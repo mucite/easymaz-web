@@ -81,3 +81,7 @@ DOM injected, no layout shift at a 390px viewport.
 Keep it that way — do not put page content, a form, or a call to action behind
 the widget. Crisp docks bottom-right; nothing of ours is fixed there. If that
 changes, move our element rather than fighting Crisp's positioning.
+
+## License
+
+Proprietary — copyright (c) 2026 Easymaz, all rights reserved. See [LICENSE](LICENSE).

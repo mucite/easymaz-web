@@ -67,8 +67,11 @@ export function Hero() {
           </Box>
         </Box>
 
-        {/* Three plain facts, set as data rather than as marketing, on a rail
-            that runs the full width and closes the hero. */}
+        {/* Three facts on a rail that closes the hero. Two tiers per cell: the
+            fact, then a quieter qualifier under it. The rail is scanned rather
+            than read, so the eye should land on three short things and only
+            drop into the detail if it wants to — a single long phrase per cell
+            wrapped to two lines and read as three more sentences of body copy. */}
         <Box
           component="ul"
           sx={{
@@ -85,17 +88,31 @@ export function Hero() {
           {d.hero.facts.map((fact, i) => (
             <Box
               component="li"
-              key={fact}
+              key={fact.label}
               sx={{
-                py: { xs: 1.5, sm: 2.25 },
+                py: { xs: 2, sm: 2.5 },
                 pl: { sm: i === 0 ? 0 : 3 },
                 borderTop: { xs: i === 0 ? 'none' : '1px solid var(--rule)', sm: 'none' },
                 borderLeft: { sm: i === 0 ? 'none' : '1px solid var(--rule)' },
-                ...labelSx({ track: '0.01em', size: '0.8rem', caps: false }),
-                color: 'var(--fg-dim)',
               }}
             >
-              {fact}
+              <Box
+                sx={{
+                  ...labelSx({ track: '0.01em', size: '0.9rem', caps: false, weight: 500 }),
+                  color: 'var(--fg)',
+                }}
+              >
+                {fact.label}
+              </Box>
+              <Box
+                sx={{
+                  mt: 0.4,
+                  ...labelSx({ track: '0.06em', size: '0.68rem', caps: true }),
+                  color: 'var(--fg-faint)',
+                }}
+              >
+                {fact.detail}
+              </Box>
             </Box>
           ))}
         </Box>

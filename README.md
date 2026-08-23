@@ -76,6 +76,30 @@ kept as keywords rather than as the pitch. The SERP description was corrected �
 it used to end "so sales keep going when the internet is down" and now ends "so
 an outage never puts you back on paper".
 
+### Keep it short
+
+The whole page is written to one rule: **the heading carries the claim, the body
+is one line, the items are scanned not read.** A restaurant owner reads a
+heading and a line, then skims. Everything past that is weight, and the page has
+been cut twice for it — the compliance section by 53%, then every other section:
+
+| Section | before | after |
+| ------- | ------ | ----- |
+| offline | 177 | 90 |
+| roles | 107 | 64 |
+| how | 99 | 60 |
+| contact | 61 | 31 |
+| compliance | 273 | 128 |
+| **English total** | **871** | **658** |
+
+Amharic is 543. The `plans` feature lists and `meta` are product data and search
+copy, so they are exempt from the rule. Two specific things that were cut and
+should not come back: `plans.footnote`, which restated the section lede in
+smaller type, and the hero fact rail, which was three full phrases that wrapped
+to two lines each and read as three more sentences of body copy — it is now a
+short fact plus a quieter qualifier per cell, so the eye takes in three things
+in one pass.
+
 ### Amharic needs a native-speaker review
 
 The Amharic is written as everyday spoken Amharic, not a line-by-line

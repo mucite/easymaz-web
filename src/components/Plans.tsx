@@ -139,9 +139,6 @@ export function Plans() {
         })}
       </Box>
 
-      <Typography component="p" sx={{ mt: 3, fontFamily: mono, fontSize: '0.72rem', color: 'var(--fg-dim)' }}>
-        {d.plans.footnote}
-      </Typography>
     </Section>
   );
 }

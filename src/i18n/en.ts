@@ -46,43 +46,53 @@ const en = {
      * compliance headline ("'The line was down' is not a defence"), so the two
      * strongest lines on the page rhyme.
      *
-     * The body then makes the comparison explicit — against paper, which is the
-     * real alternative, and never against another product.
+     * The body stays positive and concrete: what the box does, in the order it
+     * happens, ending on the one thing that needs the line. An earlier attempt
+     * spent its first two sentences on what a notebook cannot do — the argument
+     * is correct, and it belongs in the reasoning above, but as copy it made the
+     * reader wade through the alternative before reaching the product.
      */
     title: 'Stay legal when the line drops.',
-    body: 'A notebook and a cash drawer can take the order. They can’t print a Directive 1142/2026 receipt, send the ticket to the kitchen, or register the sale with the Tax Authority. Easymaz does all three on a box inside your restaurant, and registers the sale the moment the line is back. Card and mobile money need the line; nothing else does.',
+    body: 'Easymaz runs on a box inside your restaurant, so an outage stops at your door. Orders reach the kitchen, receipts print, cash goes in the drawer, and every sale is on the books. Card and mobile money need the line; nothing else does.',
     primary: 'Get Started',
     secondary: 'See the plans',
     posAlt: 'The Easymaz point of sale: touchscreen terminal, receipt printer, barcode scanner and cash drawer',
+    /**
+     * The rail under the hero is scanned, not read. Three short facts, each with
+     * a quieter qualifier under it, so the eye takes in three things in one pass
+     * and can drop into the detail only if it wants to. These were full phrases
+     * ("No hand-written bills to re-key in the morning") which wrapped to two
+     * lines and made the rail read like three more sentences of body copy.
+     */
     facts: [
-      'Receipts that meet Directive 1142/2026',
-      'No hand-written bills to re-key in the morning',
-      'Amharic and English, for your staff and your diners',
+      { label: 'Compliant receipts', detail: 'Directive 1142/2026' },
+      { label: 'No paper bills', detail: 'nothing to re-key' },
+      { label: 'አማርኛ and English', detail: 'staff and diners' },
     ],
   },
   offline: {
     eyebrow: 'When the line drops',
     title: 'An outage stops at your front door.',
-    body: 'The box is in the building. Nothing your staff have to do in the next sixty seconds depends on a connection you don’t control.',
+    body: 'The box is in the building. Nothing in the next minute waits for a connection.',
     items: [
       {
         title: 'Nobody waits for a ticket',
-        body: 'Waiters send orders from the POS, diners send them from their phones, and both land on the kitchen screen over your own wifi. Service carries on at the speed it always does.',
+        body: 'POS and phones reach the kitchen screen over your own wifi.',
         state: 'local',
       },
       {
-        title: 'Diners leave with a receipt in hand',
-        body: 'Every sale prints on the spot with the taxpayer’s identifiers on it. Nobody is asked to wait, and nobody is asked to come back tomorrow for it.',
+        title: 'Diners leave with a receipt',
+        body: 'Printed on the spot, with the taxpayer’s identifiers on it.',
         state: 'local',
       },
       {
         title: 'The drawer keeps filling',
-        body: 'Cash is taken and recorded against the order as usual. Card and mobile money through Chapa need the line, so those wait — the rest of the evening does not.',
+        body: 'Cash as usual. Card and mobile money wait for the line.',
         state: 'local',
       },
       {
         title: 'Tomorrow’s books are already right',
-        body: 'Everything sold during the outage is on the box, not on a notepad. When the line comes back the sales register with the Tax Authority on their own, with nobody re-typing anything.',
+        body: 'Nothing on a notepad. The sales register themselves when the line is back.',
         state: 'queue',
       },
     ],
@@ -90,23 +100,23 @@ const en = {
   how: {
     eyebrow: 'How an order moves',
     title: 'Four steps, one order.',
-    body: 'The same order, whether the diner starts it on their phone or a waiter takes it at the table.',
+    body: 'One order, whether the diner starts it or a waiter does.',
     steps: [
       {
         label: 'Scan',
-        body: 'The diner scans the QR code on the table and reads the menu on their own phone, in Amharic or English.',
+        body: 'Menu on the diner’s own phone, in Amharic or English.',
       },
       {
         label: 'Order',
-        body: 'They order and pay from the phone, or a waiter takes the order on the POS. One order, one box.',
+        body: 'From the phone, or from the POS. One order either way.',
       },
       {
         label: 'Kitchen',
-        body: 'The order lands on the kitchen display and orders that are running late are flagged.',
+        body: 'Lands on the kitchen display. Late orders are flagged.',
       },
       {
         label: 'Receipt',
-        body: 'The receipt prints with the taxpayer’s identifiers, and the table is cleared for the next sitting.',
+        body: 'Prints with the taxpayer’s identifiers. Table cleared for the next sitting.',
       },
     ],
   },
@@ -154,22 +164,22 @@ const en = {
   roles: {
     eyebrow: 'Who is on the POS',
     title: 'Four roles, one restaurant.',
-    body: 'Each person signs in to the part of the restaurant they work in, and sees nothing else.',
+    body: 'Each person sees their part of the restaurant, and nothing else.',
     items: [
-      { name: 'Owner', body: 'Reads the reports, sets the menu and the prices, manages the users.' },
-      { name: 'Cashier', body: 'Takes payment, prints receipts and closes the register at the end of the day.' },
-      { name: 'Waiter', body: 'Takes orders at the table and sends them to the kitchen.' },
-      { name: 'Kitchen', body: 'Works the kitchen display and marks orders ready.' },
+      { name: 'Owner', body: 'Reports, menu, prices, users.' },
+      { name: 'Cashier', body: 'Takes payment, prints receipts, closes the register.' },
+      { name: 'Waiter', body: 'Orders at the table, straight to the kitchen.' },
+      { name: 'Kitchen', body: 'Works the display, marks orders ready.' },
     ],
     language: {
       title: 'አማርኛ is not a setting we added later.',
-      body: 'The customer menu, the POS, the receipts and the reports are all in Amharic and English. Your staff and your diners each read the one they read best.',
+      body: 'Menu, POS, receipts and reports — all of it, in both.',
     },
   },
   plans: {
     eyebrow: 'Plans',
     title: 'Priced per month in birr.',
-    body: 'Subscriptions are billed for a term of 3, 6 or 12 months.',
+    body: 'Billed in advance for a term of 3, 6 or 12 months.',
     perMonth: 'per month',
     currency: 'ETB',
     includesLabel: 'Everything in {{plan}}, plus',
@@ -178,7 +188,6 @@ const en = {
     popular: 'Most restaurants',
     choose: 'Ask about {{plan}}',
     proOnly: 'Professional',
-    footnote: 'Every plan is billed in advance for a 3, 6 or 12 month term.',
     items: [
       {
         name: 'Starter',
@@ -226,7 +235,7 @@ const en = {
   contact: {
     eyebrow: 'Next step',
     title: 'Set your restaurant up tonight.',
-    body: 'Create your account, add your menu and your tables, and set up your staff. If you would rather have a person walk you through it, or you want to work out what the box needs for your dining room, write to us instead.',
+    body: 'Create your account, add your menu and your tables, set up your staff.',
     primary: 'Get Started',
     emailLabel: 'Or talk to a person',
     email: 'info@easymaz.com',

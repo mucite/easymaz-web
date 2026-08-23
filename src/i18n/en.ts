@@ -8,7 +8,7 @@ const en = {
     langShort: 'EN',
     title: 'Easymaz — Restaurant POS System in Ethiopia That Works Offline',
     description:
-      'Easymaz is a restaurant POS system for Ethiopia. QR code menu ordering, kitchen display, Chapa payments and Directive 1142/2026 receipts, all running on a box in your restaurant in Addis Ababa — so sales keep going when the internet is down.',
+      'Easymaz is a restaurant POS system for Ethiopia. QR code menu ordering, kitchen display, Chapa payments and Directive 1142/2026 receipts, all running on a box in your restaurant in Addis Ababa — so an outage never puts you back on paper.',
   },
   nav: {
     offline: 'Offline',
@@ -30,12 +30,27 @@ const en = {
   },
   hero: {
     eyebrow: 'Restaurant POS · Addis Ababa, Ethiopia',
-    // Four words, imperative, present tense. A headline is read in about a
-    // second, so there is no subordinate clause and nothing to work out: this
-    // is the one thing the product lets an owner do that the alternatives do
-    // not. The mechanism — and the Chapa exception — is the line underneath.
-    title: 'Sell without the internet.',
-    body: 'Easymaz runs on a box inside your restaurant, so an outage stops at your door. Orders reach the kitchen, receipts print, cash goes in the drawer, and every sale is on the books. Card and mobile money need the line; nothing else does.',
+    /**
+     * The proposition, and it took two wrong turns to find it.
+     *
+     * "Sell without the internet" was rejected, correctly: every restaurant in
+     * Ethiopia has always been able to sell without the internet — a notebook, a
+     * pen and a cash drawer. Selling offline is the status quo, so promising it
+     * promises nothing. What a notebook cannot do is keep the operation *legal
+     * and digital*: a receipt carrying the taxpayer's identifiers, the sale
+     * registered with the Tax Authority, a ticket in the kitchen, books that
+     * reconcile in the morning without anybody re-typing an evening.
+     *
+     * So the headline leads with the half paper cannot replicate, and names the
+     * moment it matters. It is also deliberately in the same register as the
+     * compliance headline ("'The line was down' is not a defence"), so the two
+     * strongest lines on the page rhyme.
+     *
+     * The body then makes the comparison explicit — against paper, which is the
+     * real alternative, and never against another product.
+     */
+    title: 'Stay legal when the line drops.',
+    body: 'A notebook and a cash drawer can take the order. They can’t print a Directive 1142/2026 receipt, send the ticket to the kitchen, or register the sale with the Tax Authority. Easymaz does all three on a box inside your restaurant, and registers the sale the moment the line is back. Card and mobile money need the line; nothing else does.',
     primary: 'Get Started',
     secondary: 'See the plans',
     posAlt: 'The Easymaz point of sale: touchscreen terminal, receipt printer, barcode scanner and cash drawer',

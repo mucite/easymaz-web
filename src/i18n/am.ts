@@ -24,7 +24,7 @@ const am: Resources = {
     langShort: 'አማ',
     title: 'ኢዚማዝ — ኔትወርክ ሲጠፋም የሚሠራ የምግብ ቤት POS ሲስተም | ኢትዮጵያ',
     description:
-      'ኢዚማዝ ለኢትዮጵያ ምግብ ቤቶችና ካፌዎች የተሠራ የPOS (ካሽ ሬጅስተር) ሲስተም ነው። የQR ሜኑ፣ የኩሽና ስክሪን፣ የቻፓ ክፍያና መመሪያ ቁጥር 1142/2026ን የሚያሟላ ደረሰኝ — ሁሉም በምግብ ቤትዎ ውስጥ ባለ ማሽን ላይ ይሠራል። አዲስ አበባም ሆነ የትም ኔትወርክ ቢጠፋ ሽያጭዎ አይቆምም።',
+      'ኢዚማዝ ለኢትዮጵያ ምግብ ቤቶችና ካፌዎች የተሠራ የPOS (ካሽ ሬጅስተር) ሲስተም ነው። የQR ሜኑ፣ የኩሽና ስክሪን፣ የቻፓ ክፍያና መመሪያ ቁጥር 1142/2026ን የሚያሟላ ደረሰኝ — ሁሉም በምግብ ቤትዎ ውስጥ ባለ ማሽን ላይ ይሠራል። አዲስ አበባም ሆነ የትም ኔትወርክ ቢጠፋ ወደ ወረቀት አይመለሱም።',
   },
   nav: {
     offline: 'ኔትወርክ ሲጠፋ',
@@ -46,13 +46,19 @@ const am: Resources = {
   },
   hero: {
     eyebrow: 'የምግብ ቤት POS · አዲስ አበባ፣ ኢትዮጵያ',
-    // "Sell even with the network down." Three words to the English four, and
-    // built as Amharic rather than shortened from it: ጠፍቶ + ም carries "even
-    // when it is gone" in one word, which English needs a clause for. ጠፋ is
-    // also the verb the rest of the page already uses for an outage
-    // (nav: 'ኔትወርክ ሲጠፋ'), so the headline sounds like the page it opens.
-    title: 'ኔትወርክ ጠፍቶም ይሽጡ።',
-    body: 'ኢዚማዝ የሚሠራው በምግብ ቤትዎ ውስጥ ባለ ማሽን ላይ ነው፤ ስለዚህ ኔትወርክ መጥፋቱ በሩ ላይ ይቆማል። ኦርደሩ ኩሽና ይደርሳል፣ ደረሰኝ ይወጣል፣ ጥሬ ገንዘብ ወደ ሳጥን ይገባል፣ የተሸጠውም ሁሉ ተመዝግቦ ይቀመጣል። ካርድና የሞባይል ክፍያ ኔትወርክ ይፈልጋሉ፤ ከዚያ ውጪ ያለው ግን አይፈልግም።',
+    // "Even with the network down, the receipt is legal." Five words to the
+    // English six, and the same proposition — see the long note in en.ts — but
+    // built as Amharic rather than mirrored from it.
+    //
+    // Two choices worth a native speaker's eye. It is declarative where the
+    // English is imperative: "ሕጉን ያሟሉ" would mirror "stay legal" but reads as
+    // an instruction to obey the law, which hectors the reader; a promise about
+    // ደረሰኙ — the receipt, the single most charged word for this buyer right
+    // now — lands harder and is concrete. And ጠፍቶም keeps ጠፋ, the verb the rest
+    // of the page already uses for an outage (nav: 'ኔትወርክ ሲጠፋ'), so the
+    // headline sounds like the page it opens.
+    title: 'ኔትወርክ ጠፍቶም ደረሰኙ ሕጋዊ ነው።',
+    body: 'ደብተርና የገንዘብ ሳጥን ኦርደር መያዝ ይችላሉ። መመሪያ ቁጥር 1142/2026ን የሚያሟላ ደረሰኝ ማተም፣ ኦርደሩን ኩሽና ማድረስ፣ ሽያጩን ወደ ገቢዎች መመዝገብ ግን አይችሉም። ኢዚማዝ ሦስቱንም በምግብ ቤትዎ ውስጥ ባለ ማሽን ላይ ይሠራል፤ መስመሩ ሲመለስም ሽያጩን ራሱ ይመዘግባል። ካርድና የሞባይል ክፍያ ኔትወርክ ይፈልጋሉ፤ ከዚያ ውጪ ያለው ግን አይፈልግም።',
     primary: 'አሁን ይጀምሩ',
     secondary: 'ዋጋውን ይዩ',
     posAlt: 'የኢዚማዝ POS ሲስተም፦ የመነካካት ስክሪን፣ ደረሰኝ ማተሚያ፣ ባርኮድ ስካነርና የገንዘብ ሳጥን',

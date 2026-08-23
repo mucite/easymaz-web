@@ -47,6 +47,35 @@ No component contains a user-visible string. All copy lives in `src/i18n/en.ts`
 and `src/i18n/am.ts`. `am.ts` is typed as `Resources`, derived from the English
 object, so a missing or misnamed Amharic key fails `npm run build`.
 
+### Positioning — read before touching the hero
+
+The hero is **not** "it keeps selling in an outage". Every restaurant in
+Ethiopia can already sell without the internet: a notebook, a pen and a cash
+drawer. Selling offline is the status quo, so a headline promising it promises
+the reader something they already have.
+
+What paper cannot do is keep the operation **legal and digital** — a receipt
+carrying the taxpayer's identifiers, the sale registered with the Tax Authority,
+a ticket in the kitchen, books that reconcile without re-typing an evening. That
+is the half worth money, and the moment it is worth money is the moment the line
+drops. Hence **"Stay legal when the line drops."** / **"ኔትወርክ ጠፍቶም ደረሰኙ ሕጋዊ
+ነው።"**, deliberately in the same register as the compliance headline so the two
+strongest lines on the page rhyme.
+
+The body argues against **paper**, which is the real alternative here and the
+only alternative the page may characterise — what a rival POS does during an
+outage is not ours to assert.
+
+| Rejected draft | Why |
+| -------------- | --- |
+| *A dropped line shouldn't cost you the evening.* | Well formed, but a considered observation in the subjunctive, and it read like one. |
+| *Sell without the internet.* | Punchy, active, and empty — it promises what a notebook already gives them. The flaw was the proposition, not the phrasing. |
+
+`meta.title` still says "That Works Offline": that is a search term people type,
+kept as keywords rather than as the pitch. The SERP description was corrected —
+it used to end "so sales keep going when the internet is down" and now ends "so
+an outage never puts you back on paper".
+
 ### Amharic needs a native-speaker review
 
 The Amharic is written as everyday spoken Amharic, not a line-by-line
@@ -56,8 +85,12 @@ top of `src/i18n/am.ts`. Worth a second opinion:
 - **ማሽን** for "the box" (over ሳጥን, which reads as a crate).
 - **ካሽ ሬጅስተር** for the POS and **ኦርደር** for an order — spoken forms over the
   formal መመዝገቢያ / ትዕዛዝ.
-- **"ኔትወርክ ጠፍቶም ይሽጡ።"** — the hero. Confirm the polite imperative reads as an
-  invitation to the owner, not an instruction to staff.
+- **"ኔትወርክ ጠፍቶም ደረሰኙ ሕጋዊ ነው።"** — the hero. Confirm `ጠፍቶም` carries "even when
+  the network is down" cleanly at this length, and say whether dropping the
+  copula `ነው` gives it more edge without reading as broken.
+- **ደብተር** for the notebook a restaurant writes bills in today (hero body).
+  Confirm an owner would use that word, and that it does not read as a school
+  exercise book.
 - **ሳሎን** for a restaurant's dining room, not only a domestic sitting room.
 - **ገቢዎች** for the Tax Authority — confirm it is the body named in Directive
   1142/2026.

@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- The page follows the device: light and dark are both declared, so the
+         browser paints the right ground before React ever runs, and each
+         theme-color applies only under its own media query. -->
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#F5F6F3" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0E1513" media="(prefers-color-scheme: dark)" />
+    <meta
+      name="description"
+      content="Easymaz is a restaurant POS system for Ethiopia. QR code menu ordering, kitchen display, Chapa payments and Directive 1142/2026 receipts, all running on a box in your restaurant in Addis Ababa — so sales keep going when the internet is down."
+    />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>Easymaz — Restaurant POS System in Ethiopia That Works Offline</title>
+
+    <!-- Search. The page is one URL serving two languages from the same markup,
+         so the alternates point at the language query the switcher writes, and
+         x-default at the bare URL. Title and description are re-written by the
+         app when the visitor switches language. -->
+    <link rel="canonical" href="https://easymaz.et/" />
+    <link rel="alternate" hreflang="en" href="https://easymaz.et/?lang=en" />
+    <link rel="alternate" hreflang="am" href="https://easymaz.et/?lang=am" />
+    <link rel="alternate" hreflang="x-default" href="https://easymaz.et/" />
+    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="geo.region" content="ET" />
+    <meta name="geo.placename" content="Addis Ababa" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Easymaz" />
+    <meta property="og:locale" content="en_ET" />
+    <meta property="og:locale:alternate" content="am_ET" />
+    <meta property="og:url" content="https://easymaz.et/" />
+    <meta
+      property="og:title"
+      content="Easymaz — Restaurant POS System in Ethiopia That Works Offline"
+    />
+    <meta
+      property="og:description"
+      content="QR code menu ordering, kitchen display, Chapa payments and Directive 1142/2026 receipts — running on a box in your restaurant, so sales keep going when the internet is down."
+    />
+    <meta property="og:image" content="https://easymaz.et/favicon.svg" />
+    <meta name="twitter:card" content="summary" />
+    <meta
+      name="twitter:title"
+      content="Easymaz — Restaurant POS System in Ethiopia That Works Offline"
+    />
+    <meta
+      name="twitter:description"
+      content="Restaurant POS for Ethiopia: QR menu, kitchen display, Chapa, offline receipts that register with the Tax Authority when the line returns."
+    />
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "@id": "https://easymaz.et/#software",
+            "name": "Easymaz",
+            "alternateName": "ኢዚማዝ",
+            "applicationCategory": "BusinessApplication",
+            "applicationSubCategory": "Point of Sale",
+            "operatingSystem": "Web, Android, on-premise appliance",
+            "inLanguage": ["am", "en"],
+            "description": "Restaurant POS system for Ethiopia. QR code menu ordering, kitchen display, Chapa payments and Directive 1142/2026 receipts, running on a box inside the restaurant so sales continue during an internet outage.",
+            "areaServed": { "@type": "Country", "name": "Ethiopia" },
+            "featureList": [
+              "Offline point of sale",
+              "QR code menu ordering",
+              "Kitchen display system",
+              "Chapa card and mobile money payments",
+              "Directive 1142/2026 compliant receipts",
+              "Amharic and English interface"
+            ],
+            "offers": [
+              {
+                "@type": "Offer",
+                "name": "Starter",
+                "price": "2500",
+                "priceCurrency": "ETB",
+                "category": "per month"
+              },
+              {
+                "@type": "Offer",
+                "name": "Professional",
+                "price": "5900",
+                "priceCurrency": "ETB",
+                "category": "per month"
+              },
+              {
+                "@type": "Offer",
+                "name": "Enterprise",
+                "price": "14900",
+                "priceCurrency": "ETB",
+                "category": "per month"
+              }
+            ]
+          },
+          {
+            "@type": "Organization",
+            "@id": "https://easymaz.et/#org",
+            "name": "Easymaz",
+            "url": "https://easymaz.et/",
+            "email": "info@easymaz.com",
+            "address": {
+              "@type": "PostalAddress",
+              "addressCountry": "ET",
+              "addressLocality": "Addis Ababa"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "@id": "https://easymaz.et/#faq",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "Does the POS keep working when the internet is down in Ethiopia?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. Easymaz runs on a box inside the restaurant, so orders reach the kitchen, cash is taken and receipts print during an outage. Sales made offline are registered with the Tax Authority automatically once the connection returns."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Are Easymaz receipts compliant with Directive 1142/2026?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Every receipt carries the taxpayer's identifiers, on paper and on the phone, and each sale is registered with the Tax Authority — immediately when the line is up, and on reconnect when it is not."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Which payments does Easymaz support?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Cash is taken and recorded on the box at any time. Chapa handles card and mobile money payments when the internet is up."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "Is Easymaz available in Amharic?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Yes. The customer QR menu, the POS, the receipts and the reports are all available in Amharic and English."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "How much does a restaurant POS cost in Ethiopia?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Easymaz is 2,500 ETB per month for Starter, 5,900 ETB for Professional and 14,900 ETB for Enterprise, billed in advance for a 3, 6 or 12 month term."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+    <style>
+      :root { color-scheme: light dark; }
+      html { background: #F5F6F3; }
+      @media (prefers-color-scheme: dark) { html { background: #0E1513; } }
+      /* A stored choice from a previous visit wins over the device, and is
+         applied by the inline script below before the first paint. */
+      html[data-mode='light'] { color-scheme: light; background: #F5F6F3; }
+      html[data-mode='dark'] { color-scheme: dark; background: #0E1513; }
+    </style>
+    <script>
+      try {
+        var m = localStorage.getItem('easymaz.mode');
+        if (m === 'light' || m === 'dark') document.documentElement.dataset.mode = m;
+      } catch (e) {
+        /* blocked storage — the device preference above already applies */
+      }
+    </script>
+
+    <!--
+      Crisp live chat.
+
+      This is the page's ONE external runtime dependency, and the only thing on
+      it that reaches the network after load. That is a deliberate exception to
+      the self-hosting rule the fonts follow: a font can be bundled, a live
+      conversation with a human cannot. Everything else — fonts, styles, markup,
+      the whole argument of the page — is served from this origin.
+
+      The page must therefore read correctly with client.crisp.chat unreachable,
+      which is the normal case for the audience this site is aimed at. The
+      snippet appends an async <script>, so a failed load is a console warning
+      and nothing else: no blocking, no layout shift, no bubble.
+
+      CRISP_WEBSITE_ID below is the only place the workspace id appears in the
+      repo. It is public by design — it ships in the page to every visitor — so
+      it lives here rather than in an environment variable. Change it here.
+    -->
+    <script type="text/javascript">window.$crisp=[];window.CRISP_WEBSITE_ID="4653999b-c70f-40df-a39f-f56b9e77e99a";(function(){d=document;s=d.createElement("script");s.src="https://client.crisp.chat/l.js";s.async=1;d.getElementsByTagName("head")[0].appendChild(s);})();</script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

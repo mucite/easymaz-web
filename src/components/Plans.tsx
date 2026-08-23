@@ -1,0 +1,147 @@
+import { Box, Button, Stack, Typography } from '@mui/material';
+import { useTranslation } from 'react-i18next';
+import { Section } from './Section';
+import { CheckIcon } from './Icons';
+import { labelSx, mono, tokens } from '../theme';
+import { useDict } from '../i18n/useDict';
+
+export function Plans() {
+  const { t } = useTranslation();
+  const d = useDict();
+  const featured = 1;
+
+  return (
+    <Section id="plans" eyebrow={d.plans.eyebrow} title={d.plans.title} lede={d.plans.body}>
+      <Box
+        sx={{
+          display: 'grid',
+          gridTemplateColumns: { xs: '1fr', md: 'repeat(3, minmax(0,1fr))' },
+          gap: { xs: 2.5, md: 0 },
+          border: { md: '1px solid var(--rule)' },
+          borderRadius: { md: '5px' },
+          overflow: 'hidden',
+        }}
+      >
+        {d.plans.items.map((plan, i) => {
+          const isFeatured = i === featured;
+          return (
+            <Stack
+              key={plan.name}
+              sx={{
+                p: { xs: 2.5, md: 3.5 },
+                border: { xs: '1px solid var(--rule)', md: 'none' },
+                borderRadius: { xs: '4px', md: 0 },
+                borderLeft: { md: i === 0 ? 'none' : '1px solid var(--rule)' },
+                backgroundColor: isFeatured ? 'var(--surface)' : 'transparent',
+                position: 'relative',
+                ...(isFeatured && {
+                  '&::before': {
+                    content: '""',
+                    position: 'absolute',
+                    top: 0,
+                    left: 0,
+                    right: 0,
+                    height: 2,
+                    backgroundColor: tokens.signal,
+                  },
+                }),
+              }}
+            >
+              <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between', minHeight: 22, gap: 1 }}>
+                <Typography component="h3" sx={{ ...labelSx({ track: '0.16em', size: '0.78rem' }), color: 'var(--fg)' }}>
+                  {plan.name}
+                </Typography>
+                {isFeatured && (
+                  <Typography component="span" sx={{ ...labelSx({ track: '0.08em', size: '0.62rem' }), color: tokens.signal }}>
+                    {d.plans.popular}
+                  </Typography>
+                )}
+              </Stack>
+
+              <Typography variant="body2" sx={{ mt: 1.25, color: 'var(--fg-dim)', minHeight: { md: 44 } }}>
+                {plan.forWho}
+              </Typography>
+
+              <Stack direction="row" spacing={1} sx={{ alignItems: 'baseline', mt: 3 }}>
+                <Typography
+                  component="span"
+                  sx={{ fontFamily: (th) => th.typography.h1.fontFamily, fontWeight: 700, fontSize: '2.5rem', letterSpacing: '-0.02em', lineHeight: 1, color: 'var(--fg)', fontVariantNumeric: 'tabular-nums' }}
+                >
+                  {plan.price}
+                </Typography>
+                <Typography component="span" sx={{ fontFamily: mono, fontSize: '0.8rem', color: 'var(--fg-dim)' }}>
+                  {d.plans.currency}
+                </Typography>
+              </Stack>
+              <Typography component="p" sx={{ mt: 0.75, ...labelSx({ track: '0.1em', size: '0.7rem' }), color: 'var(--fg-faint)' }}>
+                {d.plans.perMonth}
+              </Typography>
+
+              {/* Limits are the number a restaurant actually checks first. */}
+              <Stack direction="row" sx={{ mt: 3, borderTop: '1px solid var(--rule)', borderBottom: '1px solid var(--rule)' }}>
+                {[
+                  { value: plan.users, label: d.plans.limitUsers },
+                  { value: plan.tables, label: d.plans.limitTables },
+                ].map((limit, k) => (
+                  <Box
+                    key={limit.label}
+                    sx={{ flex: 1, py: 1.5, borderLeft: k === 1 ? '1px solid var(--rule)' : 'none', pl: k === 1 ? 2 : 0 }}
+                  >
+                    <Typography component="p" sx={{ fontFamily: mono, fontSize: '0.95rem', color: 'var(--fg)' }}>
+                      {limit.value}
+                    </Typography>
+                    <Typography component="p" sx={{ ...labelSx({ track: '0.1em', size: '0.64rem' }), color: 'var(--fg-faint)' }}>
+                      {limit.label}
+                    </Typography>
+                  </Box>
+                ))}
+              </Stack>
+
+              {i > 0 && (
+                <Typography component="p" sx={{ mt: 2.5, ...labelSx({ track: '0.06em', size: '0.7rem', caps: false }), color: 'var(--fg-faint)' }}>
+                  {t('plans.includesLabel', { plan: d.plans.items[i - 1].name })}
+                </Typography>
+              )}
+
+              <Box component="ul" sx={{ listStyle: 'none', m: 0, mt: i > 0 ? 1.5 : 2.5, p: 0, display: 'grid', gap: 1.1 }}>
+                {plan.features.map((feature) => (
+                  <Box component="li" key={feature} sx={{ display: 'grid', gridTemplateColumns: '18px minmax(0,1fr)', gap: 1.25, alignItems: 'start' }}>
+                    <Box aria-hidden sx={{ color: 'var(--local)', mt: '1px' }}>
+                      <CheckIcon size={16} />
+                    </Box>
+                    <Typography variant="body2" sx={{ color: 'var(--fg-dim)' }}>
+                      {feature}
+                    </Typography>
+                  </Box>
+                ))}
+              </Box>
+
+              <Box sx={{ flexGrow: 1, minHeight: 24 }} />
+              {/* Asking about a plan is an enquiry, not the primary action, so
+                  none of these is the filled blue button any more — that colour
+                  belongs only to Get Started, which is where an owner starts.
+                  The mailto keeps the plan name in the subject, which is the
+                  reason to leave it as an email rather than a link to the app. */}
+              <Button
+                href={`mailto:${d.contact.email}?subject=${encodeURIComponent(`${d.contact.subject} — ${plan.name}`)}`}
+                variant="outlined"
+                fullWidth
+                sx={{
+                  borderColor: isFeatured ? 'var(--fg)' : 'var(--fg-faint)',
+                  color: 'var(--fg)',
+                  '&:hover': { borderColor: 'var(--fg)', backgroundColor: 'var(--surface)' },
+                }}
+              >
+                {t('plans.choose', { plan: plan.name })}
+              </Button>
+            </Stack>
+          );
+        })}
+      </Box>
+
+      <Typography component="p" sx={{ mt: 3, fontFamily: mono, fontSize: '0.72rem', color: 'var(--fg-dim)' }}>
+        {d.plans.footnote}
+      </Typography>
+    </Section>
+  );
+}

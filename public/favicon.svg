@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="Easymaz">
+  <title>Easymaz</title>
+  <!--
+    The mark cropped out of the brand lockup — the #6AB187 disc and the white
+    "e" inside it, taken verbatim from src/assets/logo/easymaz-logo-on-light.svg
+    and scaled so the disc fills the tile. The wordmark is deliberately left
+    out: at 16px a 6:1 wordmark is unreadable, and squashing it to a square
+    would distort the brand. Geometry only, no recolouring.
+
+    Original disc: cx 19.5, cy 12.5, r 10.5. Mapped to cx 16, cy 16, r 16, so
+    the scale is 16 / 10.5. The "e" rides the same transform, keeping its
+    proportion and position inside the disc exactly as drawn.
+
+    One file serves light and dark browser chrome: a mid-tone green disc reads
+    on both, which is why there is no prefers-color-scheme variant here.
+  -->
+  <g transform="translate(16 16) scale(1.5238095) translate(-19.5 -12.5)">
+    <circle cx="19.5" cy="12.5" r="10.5" fill="#6AB187"/>
+    <path fill="#FFFFFF" d="M19.9844 18.1875C18.8802 18.1875 17.901 17.9479 17.0469 17.4688C16.2031 16.9792 15.5417 16.3177 15.0625 15.4844C14.5833 14.6406 14.3438 13.6927 14.3438 12.6406C14.3438 11.4844 14.6146 10.4688 15.1562 9.59375C15.6979 8.70833 16.401 8.01562 17.2656 7.51562C18.1406 7.01562 19.0729 6.76562 20.0625 6.76562C21.5312 6.76562 22.6771 7.21875 23.5 8.125C24.3229 9.03125 24.7344 10.2188 24.7344 11.6875V12.3125H17.3438V10.9688H22.2031L21.7812 11.6094V10.7188C21.7812 9.9375 21.6094 9.32292 21.2656 8.875C20.9323 8.42708 20.4635 8.20312 19.8594 8.20312C19.2552 8.20312 18.7448 8.46354 18.3281 8.98438C17.9115 9.49479 17.7031 10.2865 17.7031 11.3594V11.875C17.7031 13.0312 18.0156 13.9635 18.6406 14.6719C19.276 15.3802 20.1198 15.7344 21.1719 15.7344C21.7448 15.7344 22.2604 15.6302 22.7188 15.4219C23.1875 15.2135 23.6406 14.8594 24.0781 14.3594L24.8594 15.1094C24.3906 16.1198 23.7292 16.8854 22.875 17.4062C22.0208 17.9271 21.0573 18.1875 19.9844 18.1875Z"/>
+  </g>
+</svg>

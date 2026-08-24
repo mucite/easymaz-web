@@ -107,6 +107,18 @@ export function Compliance() {
           ))}
         </Box>
 
+        {/* The qualification, stated before a competitor states it for us. Quieter than the wedge
+            below — a note, not a claim — but above it, because a buyer should meet it here rather
+            than after signing. */}
+        <Box sx={{ maxWidth: '46rem', borderLeft: '2px solid var(--rule)', pl: { xs: 2, md: 3 } }}>
+          <Typography component="p" sx={{ ...labelSx({ track: '0.14em' }), color: 'var(--fg-faint)' }}>
+            {d.compliance.timingLabel}
+          </Typography>
+          <Typography variant="body2" sx={{ mt: 1.25, color: 'var(--fg-dim)', lineHeight: 1.7 }}>
+            {d.compliance.timing}
+          </Typography>
+        </Box>
+
         {/* The wedge. A question to ask any vendor, not a claim about one. */}
         <Box
           sx={{

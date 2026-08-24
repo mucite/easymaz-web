@@ -160,6 +160,19 @@ const en = {
       },
     ],
 
+    /**
+     * The one qualification in the pitch, and it is here rather than in the hero on purpose.
+     *
+     * The hero says only card and mobile money need the line, which is true today and will invert on
+     * a day nobody can date yet: the Directive permits a receipt to be issued only once the sale has
+     * been transmitted and a reference number and QR code returned, and that transmission is not
+     * possible until the Authority publishes how. A buyer reading this section is already thinking
+     * about the Directive, so this is where the asterisk belongs — and saying it before a competitor
+     * does is worth more than the sentence costs.
+     */
+    timingLabel: 'One thing to know about timing',
+    timing: 'Real-time transmission is not live yet — the Authority has not published how to send. Until it does, receipts print whether or not you have a line. From the day it goes live, the Directive requires the reference number and QR code before a receipt may be issued, so a receipt will need the connection. The sale itself is still taken offline and registered when the line returns, and we give you 30 days’ notice before anything changes on your box.',
+
     askLabel: 'Before you sign with anyone',
     ask: 'Ask any other system what happens to an eight o’clock sale with the line down. If the answer is a hand-written bill, that gap is yours to explain — not theirs.',
   },

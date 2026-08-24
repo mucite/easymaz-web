@@ -58,7 +58,7 @@ const en = {
     body: 'Easymaz runs on a box inside your restaurant. Orders reach the kitchen, receipts print with your taxpayer details on them, and at closing time the day’s takings are already counted — per waiter, per cashier, no evening spent re-typing a notebook. Only card and mobile money need the line; nothing else does.',
     primary: 'Get Started',
     secondary: 'See the plans',
-    posAlt: 'The Easymaz point of sale: touchscreen terminal, receipt printer, barcode scanner and cash drawer',
+    posAlt: 'The Easymaz point of sale: touchscreen terminal, receipt printer and cash drawer',
     /**
      * The rail under the hero is scanned, not read. Three short facts, each with
      * a quieter qualifier under it, so the eye takes in three things in one pass

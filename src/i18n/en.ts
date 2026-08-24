@@ -31,29 +31,31 @@ const en = {
   hero: {
     eyebrow: 'Restaurant POS · Addis Ababa, Ethiopia',
     /**
-     * The proposition, and it took two wrong turns to find it.
+     * The proposition, and it took three wrong turns to find it.
      *
      * "Sell without the internet" was rejected, correctly: every restaurant in
      * Ethiopia has always been able to sell without the internet — a notebook, a
      * pen and a cash drawer. Selling offline is the status quo, so promising it
-     * promises nothing. What a notebook cannot do is keep the operation *legal
-     * and digital*: a receipt carrying the taxpayer's identifiers, the sale
-     * registered with the Tax Authority, a ticket in the kitchen, books that
-     * reconcile in the morning without anybody re-typing an evening.
+     * promises nothing.
      *
-     * So the headline leads with the half paper cannot replicate, and names the
-     * moment it matters. It is also deliberately in the same register as the
-     * compliance headline ("'The line was down' is not a defence"), so the two
-     * strongest lines on the page rhyme.
+     * "Stay legal when the line drops" was rejected too, and for a better
+     * reason: it sells fear, and it sells the wrong half. Nobody buys a till in
+     * order to comply with something. They buy it because service is slow,
+     * because the evening has to be re-typed, and because they cannot say at
+     * closing time who took which money. Compliance is what makes it *possible*
+     * to sell them one this year; it is not the thing they want.
      *
-     * The body stays positive and concrete: what the box does, in the order it
-     * happens, ending on the one thing that needs the line. An earlier attempt
-     * spent its first two sentences on what a notebook cannot do — the argument
-     * is correct, and it belongs in the reasoning above, but as copy it made the
-     * reader wade through the alternative before reaching the product.
+     * So the headline names what an owner actually wants and cannot get from a
+     * notebook: nothing lost between the table and the drawer. Two clauses, same
+     * shape, so it scans in one pass — and "on the books" carries the legal half
+     * without hectoring anybody about the law.
+     *
+     * The body then does the work the headline is not spending words on: where
+     * the box sits, what happens in the next minute, whose takings are whose,
+     * and the one honest limit.
      */
-    title: 'Stay legal when the line drops.',
-    body: 'Easymaz runs on a box inside your restaurant, so an outage stops at your door. Orders reach the kitchen, receipts print, cash goes in the drawer, and every sale is on the books. Card and mobile money need the line; nothing else does.',
+    title: 'Every order in. Every birr on the books.',
+    body: 'Easymaz runs on a box inside your restaurant. Orders reach the kitchen, receipts print with your taxpayer details on them, and at closing time the day’s takings are already counted — per waiter, per cashier, no evening spent re-typing a notebook. Only card and mobile money need the line; nothing else does.',
     primary: 'Get Started',
     secondary: 'See the plans',
     posAlt: 'The Easymaz point of sale: touchscreen terminal, receipt printer, barcode scanner and cash drawer',

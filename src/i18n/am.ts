@@ -46,19 +46,18 @@ const am: Resources = {
   },
   hero: {
     eyebrow: 'የምግብ ቤት POS · አዲስ አበባ፣ ኢትዮጵያ',
-    // "Even with the network down, the receipt is legal." Five words to the
-    // English six, and the same proposition — see the long note in en.ts — but
-    // built as Amharic rather than mirrored from it.
+    // "Every order is recorded. Every birr is counted." Built as Amharic rather
+    // than mirrored from the English — see the long note in en.ts for why the
+    // proposition moved off compliance and onto what an owner actually wants.
     //
-    // Two choices worth a native speaker's eye. It is declarative where the
-    // English is imperative: "ሕጉን ያሟሉ" would mirror "stay legal" but reads as
-    // an instruction to obey the law, which hectors the reader; a promise about
-    // ደረሰኙ — the receipt, the single most charged word for this buyer right
-    // now — lands harder and is concrete. And ጠፍቶም keeps ጠፋ, the verb the rest
-    // of the page already uses for an outage (nav: 'ኔትወርክ ሲጠፋ'), so the
-    // headline sounds like the page it opens.
-    title: 'ኔትወርክ ጠፍቶም ደረሰኙ ሕጋዊ ነው።',
-    body: 'ኢዚማዝ የሚሠራው በምግብ ቤትዎ ውስጥ ባለ ማሽን ላይ ነው፤ ስለዚህ ኔትወርክ መጥፋቱ በሩ ላይ ይቆማል። ኦርደሩ ኩሽና ይደርሳል፣ ደረሰኝ ይወጣል፣ ጥሬ ገንዘብ ወደ ሳጥን ይገባል፣ የተሸጠውም ሁሉ ተመዝግቦ ይቀመጣል። ካርድና የሞባይል ክፍያ ኔትወርክ ይፈልጋሉ፤ ከዚያ ውጪ ያለው ግን አይፈልግም።',
+    // Two clauses of the same shape, as in the English, because the line has to
+    // scan in one pass. ተመዝግቧል for the order and ተቆጥሯል for the money keep the
+    // pair parallel without repeating a verb, and both are the plain words a
+    // restaurant owner would use for a ledger rather than accounting register.
+    //
+    // Still wants a native speaker's eye, along with the rest of this file.
+    title: 'እያንዳንዱ ኦርደር ተመዝግቧል። እያንዳንዱ ብር ተቆጥሯል።',
+    body: 'ኢዚማዝ የሚሠራው በምግብ ቤትዎ ውስጥ ባለ ማሽን ላይ ነው። ኦርደሩ ኩሽና ይደርሳል፣ ደረሰኙ የግብር ከፋይ መረጃዎን ይዞ ይወጣል፣ ሲዘጋም የቀኑ ገቢ በየሠራተኛው ተለይቶ ተቆጥሮ ይጠብቅዎታል — ማታ ማታ ደብተር የመገልበጥ ሥራ የለም። ካርድና የሞባይል ክፍያ ብቻ ኔትወርክ ይፈልጋሉ፤ ከዚያ ውጪ ያለው አይፈልግም።',
     primary: 'አሁን ይጀምሩ',
     secondary: 'ዋጋውን ይዩ',
     posAlt: 'የኢዚማዝ POS ሲስተም፦ የመነካካት ስክሪን፣ ደረሰኝ ማተሚያ፣ ባርኮድ ስካነርና የገንዘብ ሳጥን',

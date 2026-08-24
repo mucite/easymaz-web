@@ -1,5 +1,6 @@
 import { Box, Button, Stack, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
+import { askForCallback } from './CallbackForm';
 import { Section } from './Section';
 import { CheckIcon } from './Icons';
 import { labelSx, mono, tokens } from '../theme';
@@ -117,13 +118,16 @@ export function Plans() {
               </Box>
 
               <Box sx={{ flexGrow: 1, minHeight: 24 }} />
-              {/* Asking about a plan is an enquiry, not the primary action, so
-                  none of these is the filled blue button any more — that colour
-                  belongs only to Get Started, which is where an owner starts.
-                  The mailto keeps the plan name in the subject, which is the
-                  reason to leave it as an email rather than a link to the app. */}
+              {/* A press here used to open a mail client with the plan name in the subject, which
+                  asked somebody who wants to buy something to compose an email first. Now it hands
+                  the plan to the callback form at the foot of the page and puts the cursor in it:
+                  the visitor types a name and a number, and we ring them. Still outlined rather than
+                  filled — Get Started keeps the one blue button on the page. */}
               <Button
-                href={`mailto:${d.contact.email}?subject=${encodeURIComponent(`${d.contact.subject} — ${plan.name}`)}`}
+                onClick={() => {
+                  askForCallback(plan.name);
+                  document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+                }}
                 variant="outlined"
                 fullWidth
                 sx={{

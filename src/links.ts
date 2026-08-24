@@ -11,3 +11,13 @@
  * `target="_blank"` and `rel="noopener noreferrer"`; see `StartButton`.
  */
 export const APP_URL = 'https://admin.easymaz.app';
+
+/**
+ * The cloud API, for the one thing this site posts: a callback request.
+ *
+ * <p>Overridable at build time so a preview deployment can point somewhere else. The default is the
+ * Railway host rather than api.easymaz.app because that is what answers today — see
+ * easymaz-api/docs/domains.md; this default is the last line to change at the end of that cutover.
+ */
+export const API_URL: string =
+  (import.meta.env.VITE_API_URL as string | undefined) ?? 'https://easymaz-api.up.railway.app';

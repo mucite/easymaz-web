@@ -1,6 +1,7 @@
 import { Box, Stack, Typography } from '@mui/material';
 import { Section } from './Section';
 import { StartButton } from './StartButton';
+import { CallbackForm } from './CallbackForm';
 import { labelSx, mono } from '../theme';
 import { useDict } from '../i18n/useDict';
 
@@ -23,10 +24,20 @@ export function Contact() {
           alignItems: 'start',
         }}
       >
-        <Typography sx={{ color: 'var(--fg-dim)', fontSize: '1.0625rem' }}>{d.contact.body}</Typography>
-
-        <Stack sx={{ alignItems: 'flex-start' }} spacing={4}>
+        <Stack spacing={4} sx={{ alignItems: 'flex-start' }}>
+          <Typography sx={{ color: 'var(--fg-dim)', fontSize: '1.0625rem' }}>{d.contact.body}</Typography>
           <StartButton label={d.contact.primary} />
+        </Stack>
+
+        {/* Two ways to start, side by side and deliberately unequal: setting the restaurant up is the
+            action, and being phoned is for an owner who would rather talk to somebody first. The
+            heading here is the form's own, because this half answers a different question from the
+            section title above it. */}
+        <Stack sx={{ alignItems: 'flex-start' }} spacing={2}>
+          <Typography component="h3" sx={{ fontSize: '1.25rem', color: 'var(--fg)' }}>
+            {d.callback.title}
+          </Typography>
+          <CallbackForm />
 
           <Stack spacing={1.25} sx={{ alignItems: 'flex-start' }}>
             <Typography component="p" sx={{ ...labelSx({ track: '0.14em' }), color: 'var(--fg-faint)' }}>

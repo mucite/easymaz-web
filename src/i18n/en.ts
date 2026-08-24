@@ -188,7 +188,7 @@ const en = {
     limitUsers: 'users',
     limitTables: 'tables',
     popular: 'Most restaurants',
-    choose: 'Ask about {{plan}}',
+    choose: 'Request a callback',
     proOnly: 'Professional',
     items: [
       {
@@ -242,6 +242,30 @@ const en = {
     emailLabel: 'Or talk to a person',
     email: 'info@easymaz.com',
     subject: 'Easymaz for my restaurant',
+  },
+  /**
+   * The callback form. It replaced three "Ask about Starter/Professional/Enterprise"
+   * mailto buttons, which asked an owner to compose an email in order to buy
+   * something — the highest-friction way to answer an interested visitor.
+   *
+   * Two fields, because two is what is needed to phone somebody back. Anything
+   * else is a question better asked on the call.
+   */
+  callback: {
+    title: 'Ask us to call you.',
+    body: 'Leave a name and a number. We call, talk it through, and tell you what it costs for your restaurant.',
+    name: 'Full name',
+    phone: 'Phone number',
+    plan: 'Interested in',
+    planAny: 'Not sure yet',
+    submit: 'Request a callback',
+    sending: 'Sending…',
+    /** Says what happens next and when, because "thanks" answers nothing. */
+    done: 'Got it. We will call you on {{phone}} within one working day.',
+    /** Only when both the chat and the mail client are unreachable. */
+    failed: 'That did not send. Call or write to us instead:',
+    errName: 'Please enter your name.',
+    errPhone: 'Enter a phone number like 0912 345 678.',
   },
   footer: {
     rights: '© 2026 Easymaz. Point of sale for restaurants and cafés in Ethiopia.',

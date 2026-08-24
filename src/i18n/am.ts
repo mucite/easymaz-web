@@ -177,7 +177,7 @@ const am: Resources = {
     limitUsers: 'ተጠቃሚ',
     limitTables: 'ጠረጴዛ',
     popular: 'አብዛኛው ምግብ ቤት የሚመርጠው',
-    choose: 'ስለ {{plan}} ይጠይቁ',
+    choose: 'ይደውሉልኝ',
     proOnly: 'Professional',
     items: [
       {
@@ -231,6 +231,20 @@ const am: Resources = {
     emailLabel: 'ወይም ሰው ያናግሩ',
     email: 'info@easymaz.com',
     subject: 'ኢዚማዝ ለምግብ ቤቴ',
+  },
+  callback: {
+    title: 'እንዲደውልልዎ ይጠይቁ።',
+    body: 'ስምዎንና ስልክ ቁጥርዎን ይተዉ። እኛ ደውለን አብረን እናየዋለን፤ ለምግብ ቤትዎ ስንት እንደሚሆንም እንነግርዎታለን።',
+    name: 'ሙሉ ስም',
+    phone: 'ስልክ ቁጥር',
+    plan: 'የሚፈልጉት',
+    planAny: 'እስካሁን አልወሰንኩም',
+    submit: 'ይደውሉልኝ',
+    sending: 'እየተላከ ነው…',
+    done: 'ተቀብለናል። በአንድ የሥራ ቀን ውስጥ በ{{phone}} እንደውልልዎታለን።',
+    failed: 'አልተላከም። በዚህ ያግኙን፦',
+    errName: 'እባክዎ ስምዎን ያስገቡ።',
+    errPhone: 'ስልክ ቁጥሩን እንደ 0912 345 678 ያስገቡ።',
   },
   footer: {
     rights: '© 2026 ኢዚማዝ። ለኢትዮጵያ ምግብ ቤቶችና ካፌዎች የተሠራ ካሽ ሬጅስተር።',

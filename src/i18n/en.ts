@@ -271,9 +271,9 @@ const en = {
       {
         name: 'Enterprise',
         price: '14,900',
-        forWho: 'Several branches on one account.',
+        forWho: 'A chain, on one account.',
         features: [
-          'Several branches on one account',
+          'Up to 15 branches on one account',
           'Unlimited staff accounts',
           'Unlimited tables',
         ],
@@ -301,7 +301,7 @@ const en = {
    */
   callback: {
     title: 'Ask us to call you.',
-    body: 'Leave a name and a number. We call within one working day and tell you the price for your shop.',
+    body: 'Leave a name and a number. We call you back and tell you the price for your shop. We call Monday to Saturday, 8:00 to 20:00.',
     name: 'Full name',
     phone: 'Phone number',
     plan: 'Interested in',
@@ -309,7 +309,7 @@ const en = {
     submit: 'Request a callback',
     sending: 'Sending…',
     /** Says what happens next and when, because "thanks" answers nothing. */
-    done: 'Got it. We will call you on {{phone}} within one working day.',
+    done: 'Got it. We will call you on {{phone}}, Monday to Saturday between 8:00 and 20:00.',
     /** Only when both the chat and the mail client are unreachable. */
     failed: 'That did not send. Call or write to us instead:',
     errName: 'Please enter your name.',

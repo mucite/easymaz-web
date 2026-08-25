@@ -29,7 +29,7 @@ const am: Resources = {
   nav: {
     offline: 'ኔትወርክ ሲጠፋ',
     how: 'እንዴት ይሠራል',
-    compliance: 'ደረሰኝና ሕግ',
+    compliance: 'ደረሰኝ',
     plans: 'ዋጋ',
     contact: 'ያግኙን',
     /** "Start now" — the intent, not a rendering of the English words. */
@@ -122,10 +122,11 @@ const am: Resources = {
     // turns the outage story into the legal argument; the Amharic does the same
     // with the phrase an owner would actually reach for as an excuse.
     title: '“ኔትወርክ አልነበረም” መከላከያ አይሆንም።',
-    // One sentence, same as the English. Amharic runs longer, so this is cut
-    // to the two facts that matter: the receipt is a legal document, and the
-    // obligation is the restaurant's.
-    lede: 'መመሪያ ቁጥር 1142/2026 ደረሰኙን ሕጋዊ ሰነድ አድርጎታል፤ ግዴታውም የምግብ ቤቱ ነው — የሶፍትዌሩ አይደለም።',
+    // Two short sentences, same as the English, and the directive number is
+    // left to the eyebrow above rather than repeated here. Amharic runs longer,
+    // so this is cut to the two facts that matter: the receipt is a legal
+    // document, and the obligation is the restaurant's.
+    lede: 'ደረሰኙ አሁን ሕጋዊ ሰነድ ነው። ግዴታውም የእርስዎ ነው — የሶፍትዌሩ አይደለም።',
 
     // Empty on purpose — see the note in en.ts. Do not guess a date or a fine.
     deadline: '',
@@ -136,20 +137,20 @@ const am: Resources = {
     facts: [
       {
         title: 'በየሽያጩ ላይ መረጃዎ',
-        body: 'በወረቀቱ ደረሰኝም በደንበኛው ስልክም ላይ፤ በየሽያጩ።',
+        body: 'በወረቀቱ ደረሰኝም በደንበኛው ስልክም ላይ።',
       },
       {
         title: 'ኔትወርክ በሌለበት የተሸጠውም ይመዘገባል',
-        body: 'ማሽኑ ላይ ተይዞ፣ መስመሩ ሲመለስ ራሱ ወደ ገቢዎች ይመዘገባል።',
+        body: 'ማሽኑ ላይ ተይዞ፣ መስመሩ ሲመለስ ወደ ገቢዎች ይላካል።',
       },
       {
-        title: 'መዝገቡ ሕጉ በሚጠብቀው ቦታ',
-        body: 'እያንዳንዱ ሽያጭ በተሠራበት ካሽ ሬጅስተር ስም፣ በአንድ መዝገብ።',
+        title: 'ሕጉ የሚከተለው መዝገብ',
+        body: 'እያንዳንዱ ሽያጭ በተሠራበት ካሽ ሬጅስተር ስም።',
       },
     ],
 
-    timingLabel: 'ስለ ጊዜው ማወቅ ያለብዎት አንድ ነገር',
-    timing: 'የቅጽበታዊ መረጃ ማስተላለፍ እስካሁን አልተጀመረም — ባለሥልጣኑ እንዴት እንደሚላክ አላሳወቀም። እስከዚያው ኔትወርክ ቢኖርም ባይኖርም ደረሰኝ ይታተማል። ሲጀመር ግን መመሪያው የመለያ ቁጥሩና QR ኮዱ አስቀድመው እንዲገኙ ስለሚያስገድድ ደረሰኝ ኔትወርክ ይፈልጋል፤ ሽያጩ ግን ያለ ኔትወርክ ተይዞ መስመሩ ሲመለስ ይተላለፋል። በማሽንዎ ላይ ከመቀየሩ 30 ቀናት በፊት እናሳውቅዎታለን።',
+    timingLabel: 'አንድ ማወቅ ያለብዎት',
+    timing: 'የቅጽበታዊ መረጃ ማስተላለፍ እስካሁን አልተጀመረም — ባለሥልጣኑ እንዴት እንደሚላክ አላሳወቀም። እስከዚያው ኔትወርክ ቢኖርም ባይኖርም ደረሰኝ ይታተማል። ሲጀመር ደረሰኝ ኔትወርክ ይፈልጋል፤ ሽያጩ ግን ያለ ኔትወርክ ይያዛል፣ በማሽንዎ ላይ ከመቀየሩ 30 ቀናት በፊትም እናሳውቅዎታለን።',
     askLabel: 'ከማንም ጋር ከመፈረም በፊት',
     ask: 'ሌላ ሲስተም ኔትወርክ በሌለበት ምሽት 2 ሰዓት ላይ የተደረገ ሽያጭ ምን እንደሚያደርግ ይጠይቁ። መልሱ በእጅ የተጻፈ ሂሳብ ከሆነ — ያንን ክፍተት የሚጠየቁት እርስዎ ነዎት።',
   },

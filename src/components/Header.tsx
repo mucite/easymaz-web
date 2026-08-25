@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Box, Container, Drawer, IconButton, Stack, Tooltip } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
 import { useTranslation } from 'react-i18next';
@@ -11,11 +11,70 @@ import { labelSx } from '../theme';
 
 const links = ['offline', 'how', 'compliance', 'plans'] as const;
 
+/**
+ * What the marker measures against. Contact has no link in the desktop bar — the Get Started
+ * button is the action there — but it has to be measured anyway: without it, scrolling past the
+ * plans into the closing section left the marker sitting under Pricing, pointing at a section the
+ * reader had already left. Measuring it means the marker simply clears.
+ */
+const measured = [...links, 'contact'] as const;
+
+/**
+ * Which section the reader is currently in, for the marker under the nav.
+ *
+ * <p>The rule is the one the eye uses: the current section is the last one whose top has passed
+ * under the sticky header. Nothing else is a tie to break — at any scroll position exactly one
+ * section satisfies it, so the marker cannot sit on the section being left behind.
+ *
+ * <p>An IntersectionObserver was the first attempt and got this wrong. Two sections are in view
+ * for most of a scroll, and picking between them by document order marked the one above: land on
+ * Receipts and the header still said How it works, because eight pixels of the previous section
+ * were left under the bar.
+ *
+ * <p>Reads are batched into an animation frame, so a scroll costs one `getBoundingClientRect` per
+ * link per frame at most, and nothing at all while the page is still.
+ */
+const HEADER_HEIGHT = 64;
+
+function useCurrentSection(ids: readonly string[]): string | null {
+  const [current, setCurrent] = useState<string | null>(null);
+
+  useEffect(() => {
+    let frame = 0;
+
+    const measure = () => {
+      frame = 0;
+      let found: string | null = null;
+      for (const id of ids) {
+        const top = document.getElementById(id)?.getBoundingClientRect().top;
+        if (top !== undefined && top <= HEADER_HEIGHT + 24) found = id;
+      }
+      setCurrent(found);
+    };
+
+    const onScroll = () => {
+      if (frame === 0) frame = requestAnimationFrame(measure);
+    };
+
+    measure();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      if (frame !== 0) cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
+  }, [ids]);
+
+  return current;
+}
+
 export function Header({ onToggleMode }: { onToggleMode: () => void }) {
   const { t } = useTranslation();
   const theme = useTheme();
   const dark = theme.palette.mode === 'dark';
   const [open, setOpen] = useState(false);
+  const current = useCurrentSection(measured);
 
   const navSx = {
     ...labelSx({ track: '0.04em', size: '0.78rem', caps: false }),
@@ -53,7 +112,19 @@ export function Header({ onToggleMode }: { onToggleMode: () => void }) {
 
           <Stack direction="row" spacing={3} sx={{ display: { xs: 'none', md: 'flex' } }}>
             {links.map((key) => (
-              <Box key={key} component="a" href={`#${key}`} sx={navSx}>
+              <Box
+                key={key}
+                component="a"
+                href={`#${key}`}
+                aria-current={current === key ? 'true' : undefined}
+                sx={{
+                  ...navSx,
+                  ...(current === key && {
+                    color: 'var(--fg)',
+                    borderBottomColor: 'var(--fg)',
+                  }),
+                }}
+              >
                 {t(`nav.${key}`)}
               </Box>
             ))}

@@ -10,11 +10,19 @@ const en = {
     description:
       'Restaurant POS for Ethiopia. QR menu, kitchen display, Chapa payments and Directive 1142/2026 receipts — all on a box in your restaurant, so an outage never puts you back on paper. From 2,500 ETB a month.',
   },
+  /**
+   * Five labels, each a short noun phrase, so the bar scans as one row rather
+   * than as a sentence with an ampersand in the middle of it. "Receipts & the
+   * law" became "Receipts": the section's own eyebrow names the Directive, and
+   * a nav item only has to get somebody there. "Plans" became "Pricing", which
+   * is the word the hero's second button uses and the word the Amharic nav has
+   * always used.
+   */
   nav: {
     offline: 'Offline',
     how: 'How it works',
-    compliance: 'Receipts & the law',
-    plans: 'Plans',
+    compliance: 'Receipts',
+    plans: 'Pricing',
     contact: 'Contact',
     /** The primary action everywhere. Leaves the site for the app. */
     getStarted: 'Get Started',
@@ -128,10 +136,10 @@ const en = {
   compliance: {
     eyebrow: 'Directive 1142/2026',
     title: '“The line was down” is not a defence.',
-    // One sentence of context and no more. The headline already makes the
-    // argument; the three facts below are what gets skimmed. Everything that
-    // used to sit between them restated one of the two.
-    lede: 'Directive 1142/2026 makes the receipt a legal document, and the obligation is the restaurant’s — not its software’s.',
+    // Two short sentences and no more. The headline already makes the argument
+    // and the eyebrow already carries the number; the three facts below are
+    // what actually gets skimmed.
+    lede: 'The receipt is a legal document now. The obligation is yours — not your software’s.',
 
     /**
      * Two figures this section would be sharper with, and which we do not have.
@@ -151,15 +159,15 @@ const en = {
     facts: [
       {
         title: 'Identifiers on every sale',
-        body: 'On the printed slip and on the diner’s phone, every time.',
+        body: 'On the printed slip and on the diner’s phone.',
       },
       {
         title: 'Outage sales still register',
-        body: 'Held on the box, registered with the Tax Authority when the line returns.',
+        body: 'Held on the box, sent to the Tax Authority when the line is back.',
       },
       {
-        title: 'Records where the law expects them',
-        body: 'Each sale kept against the register that made it, in one record.',
+        title: 'Records the law can follow',
+        body: 'Every sale kept against the POS that rang it.',
       },
     ],
 
@@ -173,8 +181,8 @@ const en = {
      * about the Directive, so this is where the asterisk belongs — and saying it before a competitor
      * does is worth more than the sentence costs.
      */
-    timingLabel: 'One thing to know about timing',
-    timing: 'Real-time transmission is not live yet — the Authority has not published how to send. Until it does, receipts print with or without a line. From the day it goes live the Directive wants a reference number and QR code first, so a receipt will need the connection; the sale is still taken offline and registered when the line returns. You get 30 days’ notice before anything changes on your box.',
+    timingLabel: 'One thing to know',
+    timing: 'Real-time transmission is not live yet — the Authority has not published how to send. Until it does, receipts print with or without a line. When it goes live a receipt will need the connection; the sale is still taken offline, and you get 30 days’ notice before anything changes on your box.',
 
     askLabel: 'Before you sign with anyone',
     ask: 'Ask any other system what happens to an eight o’clock sale with the line down. If the answer is a hand-written bill, that gap is yours to explain — not theirs.',
@@ -195,7 +203,7 @@ const en = {
     },
   },
   plans: {
-    eyebrow: 'Plans',
+    eyebrow: 'Pricing',
     title: 'Per month, in birr. No hidden fees.',
     body: 'Billed in advance for 3, 6 or 12 months. No setup fee.',
     perMonth: 'per month',

@@ -46,7 +46,7 @@ export function Compliance() {
       lede={d.compliance.lede}
       wide
     >
-      <Stack spacing={{ xs: 5, md: 7 }}>
+      <Stack spacing={{ xs: 4, md: 5.5 }}>
         {/* Only ever rendered once a real figure exists. No accent colour:
             exposure is not one of the three states, and borrowing amber for it
             would break the code. */}

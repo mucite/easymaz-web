@@ -24,26 +24,26 @@ export function Section({ id, tone = 'paper', eyebrow, title, lede, children, wi
       id={id}
       sx={{
         ...toneVars(tone, dark),
-        py: { xs: 8, md: 14 },
+        py: { xs: 7, md: 11 },
         borderTop: '1px solid var(--rule)',
         scrollMarginTop: '72px',
       }}
     >
       <Container maxWidth="lg">
-        <Box sx={{ maxWidth: wide ? 'none' : '46rem' }}>
+        <Box sx={{ maxWidth: wide ? 'none' : '44rem' }}>
           <Eyebrow>{eyebrow}</Eyebrow>
           {title && (
-            <Typography variant="h2" sx={{ mt: 2.5, color: 'var(--fg)' }}>
+            <Typography variant="h2" sx={{ mt: 2, color: 'var(--fg)' }}>
               {title}
             </Typography>
           )}
           {lede && (
-            <Typography sx={{ mt: 2.5, color: 'var(--fg-dim)', maxWidth: '38rem' }}>
+            <Typography sx={{ mt: 2, color: 'var(--fg-dim)', maxWidth: '36rem' }}>
               {lede}
             </Typography>
           )}
         </Box>
-        <Box sx={{ mt: { xs: 5, md: 8 } }}>{children}</Box>
+        <Box sx={{ mt: { xs: 4.5, md: 6.5 } }}>{children}</Box>
       </Container>
     </Box>
   );

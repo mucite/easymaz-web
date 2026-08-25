@@ -1,6 +1,5 @@
 import { Box, Button, Container, Stack, Typography } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
-import { useTranslation } from 'react-i18next';
 import { Eyebrow } from './Section';
 import { StartButton } from './StartButton';
 import { toneVars } from './tone';
@@ -8,7 +7,6 @@ import { labelSx } from '../theme';
 import { useDict } from '../i18n/useDict';
 
 export function Hero() {
-  const { t } = useTranslation();
   const d = useDict();
   const theme = useTheme();
   const dark = theme.palette.mode === 'dark';
@@ -17,7 +15,7 @@ export function Hero() {
     <Box
       component="div"
       id="top"
-      sx={{ ...toneVars('paper', dark), pt: { xs: 6, md: 11 }, pb: { xs: 8, md: 13 } }}
+      sx={{ ...toneVars('paper', dark), pt: { xs: 5, md: 9 }, pb: { xs: 7, md: 10 } }}
     >
       <Container maxWidth="lg">
         <Box
@@ -30,14 +28,14 @@ export function Hero() {
         >
           <Box>
             <Eyebrow>{d.hero.eyebrow}</Eyebrow>
-            <Typography variant="h1" sx={{ mt: 3, maxWidth: '17em' }}>
+            <Typography variant="h1" sx={{ mt: 2.5, maxWidth: '15em' }}>
               {d.hero.title}
             </Typography>
-            <Typography sx={{ mt: 3.5, color: 'var(--fg-dim)', maxWidth: '34rem', fontSize: '1.125rem' }}>
+            <Typography sx={{ mt: 3, color: 'var(--fg-dim)', maxWidth: '32rem', fontSize: '1.0625rem' }}>
               {d.hero.body}
             </Typography>
 
-            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{ mt: 4.5 }}>
+            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{ mt: 4 }}>
               <StartButton label={d.hero.primary} />
               <Button
                 href="#plans"
@@ -58,12 +56,6 @@ export function Hero() {
               height={1024}
               sx={{ display: 'block', width: '100%', height: 'auto', maxWidth: 520, mx: 'auto' }}
             />
-            <Typography
-              component="p"
-              sx={{ mt: 1.5, ...labelSx({ track: '0.06em', size: '0.68rem' }), color: 'var(--fg-faint)' }}
-            >
-              {t('chrome.productOf')}
-            </Typography>
           </Box>
         </Box>
 
@@ -78,7 +70,7 @@ export function Hero() {
             listStyle: 'none',
             margin: 0,
             padding: 0,
-            mt: { xs: 6, md: 9 },
+            mt: { xs: 5, md: 7 },
             display: 'grid',
             gridTemplateColumns: { xs: '1fr', sm: 'repeat(3, minmax(0,1fr))' },
             borderTop: '1px solid var(--rule)',

@@ -8,7 +8,7 @@ const en = {
     langShort: 'EN',
     title: 'Easymaz — Restaurant POS System in Ethiopia That Works Offline',
     description:
-      'Easymaz is a restaurant POS system for Ethiopia. QR code menu ordering, kitchen display, Chapa payments and Directive 1142/2026 receipts, all running on a box in your restaurant in Addis Ababa — so an outage never puts you back on paper.',
+      'Restaurant POS for Ethiopia. QR menu, kitchen display, Chapa payments and Directive 1142/2026 receipts — all on a box in your restaurant, so an outage never puts you back on paper. From 2,500 ETB a month.',
   },
   nav: {
     offline: 'Offline',
@@ -26,7 +26,6 @@ const en = {
     toDark: 'Use the dark theme',
     toLight: 'Use the light theme',
     language: 'Language',
-    productOf: 'Point of sale for restaurants and cafés in Ethiopia',
   },
   hero: {
     eyebrow: 'Restaurant POS · Addis Ababa, Ethiopia',
@@ -55,21 +54,25 @@ const en = {
      * and the one honest limit.
      */
     title: 'Every order in. Every birr on the books.',
-    body: 'Easymaz runs on a box inside your restaurant. Orders reach the kitchen, receipts print with your taxpayer details on them, and at closing time the day’s takings are already counted — per waiter, per cashier, no evening spent re-typing a notebook. Only card and mobile money need the line; nothing else does.',
+    body: 'Easymaz runs on a box inside your restaurant. Orders reach the kitchen, receipts print with your taxpayer details, and at closing time the day’s takings are already counted — per waiter, per cashier. Only card and mobile money need the line.',
     primary: 'Get Started',
-    secondary: 'See the plans',
+    secondary: 'See pricing',
     posAlt: 'The Easymaz point of sale: touchscreen terminal, receipt printer and cash drawer',
     /**
-     * The rail under the hero is scanned, not read. Three short facts, each with
+     * The rail under the hero is scanned, not read: three short facts, each with
      * a quieter qualifier under it, so the eye takes in three things in one pass
-     * and can drop into the detail only if it wants to. These were full phrases
-     * ("No hand-written bills to re-key in the morning") which wrapped to two
-     * lines and made the rail read like three more sentences of body copy.
+     * and drops into the detail only if it wants to.
+     *
+     * They are the three questions an owner asks in order — does it work when
+     * the line goes, is the receipt legal, what does it cost — and the price is
+     * one of them on purpose. It used to appear for the first time three
+     * sections down, which is three scrolls of a visitor wondering whether this
+     * is priced for their dining room at all.
      */
     facts: [
+      { label: 'Works through an outage', detail: 'on your own box' },
       { label: 'Compliant receipts', detail: 'Directive 1142/2026' },
-      { label: 'No paper bills', detail: 'nothing to re-key' },
-      { label: 'አማርኛ and English', detail: 'staff and diners' },
+      { label: 'From 2,500 ETB', detail: 'per month, all in' },
     ],
   },
   offline: {
@@ -171,7 +174,7 @@ const en = {
      * does is worth more than the sentence costs.
      */
     timingLabel: 'One thing to know about timing',
-    timing: 'Real-time transmission is not live yet — the Authority has not published how to send. Until it does, receipts print whether or not you have a line. From the day it goes live, the Directive requires the reference number and QR code before a receipt may be issued, so a receipt will need the connection. The sale itself is still taken offline and registered when the line returns, and we give you 30 days’ notice before anything changes on your box.',
+    timing: 'Real-time transmission is not live yet — the Authority has not published how to send. Until it does, receipts print with or without a line. From the day it goes live the Directive wants a reference number and QR code first, so a receipt will need the connection; the sale is still taken offline and registered when the line returns. You get 30 days’ notice before anything changes on your box.',
 
     askLabel: 'Before you sign with anyone',
     ask: 'Ask any other system what happens to an eight o’clock sale with the line down. If the answer is a hand-written bill, that gap is yours to explain — not theirs.',
@@ -193,8 +196,8 @@ const en = {
   },
   plans: {
     eyebrow: 'Plans',
-    title: 'Priced per month in birr.',
-    body: 'Billed in advance for a term of 3, 6 or 12 months.',
+    title: 'Per month, in birr. No hidden fees.',
+    body: 'Billed in advance for 3, 6 or 12 months. No setup fee.',
     perMonth: 'per month',
     currency: 'ETB',
     includesLabel: 'Everything in {{plan}}, plus',
@@ -250,7 +253,7 @@ const en = {
   contact: {
     eyebrow: 'Next step',
     title: 'Set your restaurant up tonight.',
-    body: 'Create your account, add your menu and your tables, set up your staff.',
+    body: 'Create your account, add your menu and tables, set up your staff. One evening is enough.',
     primary: 'Get Started',
     emailLabel: 'Or talk to a person',
     email: 'info@easymaz.com',
@@ -266,7 +269,7 @@ const en = {
    */
   callback: {
     title: 'Ask us to call you.',
-    body: 'Leave a name and a number. We call, talk it through, and tell you what it costs for your restaurant.',
+    body: 'Leave a name and a number. We call within one working day and price it for your restaurant.',
     name: 'Full name',
     phone: 'Phone number',
     plan: 'Interested in',

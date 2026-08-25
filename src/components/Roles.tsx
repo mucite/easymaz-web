@@ -49,8 +49,8 @@ export function Roles() {
       {/* The Amharic claim, made in Amharic script in both languages. */}
       <Box
         sx={{
-          mt: { xs: 5, md: 7 },
-          pt: { xs: 4, md: 5 },
+          mt: { xs: 4.5, md: 6 },
+          pt: { xs: 3.5, md: 4.5 },
           borderTop: '2px solid var(--local)',
           display: 'grid',
           gridTemplateColumns: { xs: '1fr', md: 'minmax(0,1fr) minmax(0,1fr)' },

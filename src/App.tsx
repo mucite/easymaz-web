@@ -24,6 +24,7 @@ type Mode = 'light' | 'dark';
  * override and is remembered; index.html replays it before the first paint.
  */
 function storedMode(): Mode | null {
+  if (typeof localStorage === 'undefined') return null;
   try {
     const saved = localStorage.getItem(MODE_KEY);
     return saved === 'light' || saved === 'dark' ? saved : null;

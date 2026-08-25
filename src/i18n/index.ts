@@ -27,6 +27,10 @@ function isLang(value: string | null | undefined): value is Lang {
  * before React runs is English, so a first visit should not repaint itself.
  */
 function initialLang(): Lang {
+  // The prerender runs this in Node, where there is no location and no storage. It renders each
+  // language explicitly via changeLanguage, so the value here only has to be a legal default.
+  if (typeof window === 'undefined') return 'en';
+
   if (window.location.pathname.replace(/\/+$/, '') === '/am') return 'am';
 
   const fromUrl = new URLSearchParams(window.location.search).get('lang');

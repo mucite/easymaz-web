@@ -4,8 +4,8 @@ import { useTranslation } from 'react-i18next';
 import { buildTheme, tokens } from './theme';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
-import { Offline } from './components/Offline';
 import { HowItWorks } from './components/HowItWorks';
+import { Reports } from './components/Reports';
 import { Compliance } from './components/Compliance';
 import { Roles } from './components/Roles';
 import { Plans } from './components/Plans';
@@ -125,8 +125,8 @@ export default function App() {
       <Header onToggleMode={toggleMode} />
       <Box component="main" id="main">
         <Hero />
-        <Offline />
         <HowItWorks />
+        <Reports />
         <Compliance />
         <Roles />
         <Plans />

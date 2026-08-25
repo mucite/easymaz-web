@@ -10,7 +10,7 @@ export function HowItWorks() {
   const d = useDict();
 
   return (
-    <Section id="how" eyebrow={d.how.eyebrow} title={d.how.title} lede={d.how.body}>
+    <Section id="how" tone="ink" eyebrow={d.how.eyebrow} title={d.how.title} lede={d.how.body}>
       {/* Numbered because an order genuinely is a sequence: the number is the
           position in the order's life, not a decoration. The rail is the tape
           the order travels along. */}

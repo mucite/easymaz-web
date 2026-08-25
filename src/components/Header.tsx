@@ -9,7 +9,7 @@ import { StartButton } from './StartButton';
 import { toneVars } from './tone';
 import { labelSx } from '../theme';
 
-const links = ['offline', 'how', 'compliance', 'plans'] as const;
+const links = ['how', 'reports', 'compliance', 'plans'] as const;
 
 /**
  * What the marker measures against. Contact has no link in the desktop bar — the Get Started

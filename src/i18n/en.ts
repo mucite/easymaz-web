@@ -8,7 +8,7 @@ const en = {
     langShort: 'EN',
     title: 'Easymaz — Cash Register and POS for Cafés and Restaurants in Ethiopia',
     description:
-      'A complete cash register for cafés and restaurants in Ethiopia. Take orders, print legal receipts and see the day’s sales — with or without internet. From 2,500 ETB a month.',
+      'A complete cash register for cafés and restaurants in Ethiopia. QR menu, table service, kitchen tickets, Chapa and cash, and a report that says who took what. From 2,500 ETB a month.',
   },
   /**
    * Five labels, each a short noun phrase, so the bar scans as one row rather
@@ -19,7 +19,7 @@ const en = {
    * always used.
    */
   nav: {
-    offline: 'Offline',
+    reports: 'Reports',
     how: 'How it works',
     compliance: 'Receipts',
     plans: 'Pricing',
@@ -57,7 +57,7 @@ const en = {
      * honest limit.
      */
     title: 'Every order recorded. Every birr counted.',
-    body: 'Easymaz is a complete cash register for your café or restaurant. Take the order, send it to the kitchen, print a legal receipt, and see the day’s sales for each member of staff. It runs on a machine in your shop, so it keeps working when the internet is down — only card and mobile money need a connection.',
+    body: 'Easymaz is a complete cash register for your café or restaurant. A customer orders from a QR menu, or a waiter takes it at the table. It prints in the kitchen, settles in cash or Chapa, and at closing time you can see what every member of staff took.',
     primary: 'Get Started',
     secondary: 'See pricing',
     posAlt: 'The Easymaz register: touchscreen, receipt printer and cash drawer',
@@ -73,36 +73,56 @@ const en = {
      * is priced for their dining room at all.
      */
     facts: [
-      { label: 'Works without internet', detail: 'runs in your shop' },
+      { label: 'አማርኛ and English', detail: 'menu, till and receipts' },
       { label: 'Legal receipts', detail: 'Directive 1142/2026' },
       { label: 'From 2,500 ETB', detail: 'per month, all in' },
     ],
   },
-  offline: {
-    eyebrow: 'When the internet is down',
-    title: 'No internet? The register keeps working.',
-    body: 'Easymaz runs on a machine inside your shop, not on a website. Nothing you do in the next minute waits for a connection.',
+  /**
+   * What replaced the outage section.
+   *
+   * That section argued that the till keeps working without internet, which is
+   * true — the whole stack runs on a machine in the restaurant — and which
+   * nobody is impressed by: a notebook works without internet too. It spent the
+   * page's second screen on a non-difference.
+   *
+   * This is the other half of the headline instead, and it is the half an owner
+   * cannot get any other way. Every figure named here is one the report
+   * actually returns.
+   */
+  reports: {
+    eyebrow: 'At closing time',
+    title: 'Know who took what, before you go home.',
+    body: 'Every sale is attributed to whoever rang it. The day’s figures are ready when you are.',
     items: [
       {
-        title: 'Orders still reach the kitchen',
-        body: 'The register and your staff’s phones connect over your own wifi.',
-        state: 'local',
+        title: 'Per waiter, per cashier',
+        body: 'Orders taken, cash taken, Chapa taken — and what is still owed.',
       },
       {
-        title: 'Customers still get a receipt',
-        body: 'Printed on the spot, with your taxpayer details on it.',
-        state: 'local',
+        title: 'What sold, and when',
+        body: 'Top items, your busiest hours, the average order.',
       },
       {
-        title: 'You still take money',
-        body: 'Cash as usual. Card and mobile money wait for the connection.',
-        state: 'local',
+        title: 'Cash and Chapa, side by side',
+        body: 'What came in by each, and how much is still unpaid.',
       },
       {
-        title: 'Nothing to re-enter later',
-        body: 'Every sale is saved, then sent to the Tax Authority when the internet returns.',
-        state: 'queue',
+        title: 'Nothing left to add up',
+        body: 'Export any period to Excel when your accountant asks.',
       },
+    ],
+    /** The figures on the report itself, named as it names them. */
+    metricsLabel: 'On the report',
+    metrics: [
+      'Revenue: paid, unpaid, total',
+      'Average order value',
+      'Collection rate',
+      'Top-selling items',
+      'Busiest hours',
+      'Average time to ready',
+      'VAT and service charge',
+      'Cash against Chapa',
     ],
   },
   how: {
@@ -130,7 +150,7 @@ const en = {
   },
   compliance: {
     eyebrow: 'Directive 1142/2026',
-    title: '“The internet was down” is not an excuse.',
+    title: 'Built for Directive 1142/2026, not patched for it.',
     // Two short sentences and no more. The headline already makes the argument
     // and the eyebrow already carries the number; the three facts below are
     // what actually gets skimmed.
@@ -157,8 +177,8 @@ const en = {
         body: 'On the printed slip and on the customer’s phone.',
       },
       {
-        title: 'Offline sales still count',
-        body: 'Saved on your machine, sent to the Tax Authority when the internet returns.',
+        title: 'A record an inspector can read',
+        body: 'Every receipt, cancellation and refund is logged, and the log exports.',
       },
       {
         title: 'Records the law can follow',

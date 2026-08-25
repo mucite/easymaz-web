@@ -4,19 +4,26 @@ import type { CSSProperties } from 'react';
 /**
  * Easymaz design tokens.
  *
- * One accent, avocado, and it does every job the page's three colours used to
- * split between them. The old scheme was a state machine — blue for the cloud,
- * green for on-premise, amber for waiting to register — which read well while
- * the page argued about outages and meant nothing once that argument came off.
- * Three accents carrying no distinction is just three accents.
+ * One accent, and it is the logo's green rather than a colour chosen beside it.
  *
- * It comes as a solid plus a pair, because no single value clears 4.5:1 on
+ * The page used to carry three accents — blue for the cloud, green for
+ * on-premise, amber for waiting to register — a state machine that read well
+ * while the page argued about outages and meant nothing once that argument came
+ * off. What replaced it was an avocado picked for contrast, which left the mark
+ * in the header carrying a green nothing else on the page shared.
+ *
+ * So the accent is now derived from the mark: hue 144.5° and saturation 31%,
+ * the logo's own, darkened until it is legible. Not a colour that goes with the
+ * logo — the same colour, at a different lightness.
+ *
+ * It takes a solid and a pair, because no single lightness clears 4.5:1 on
  * every ground the page paints. `accent` is the solid: it fills buttons and
- * draws rules, and at 4.58:1 against white its label is legible. `accentOn` is
+ * draws rules, and at 5.14:1 against white its label is legible. `accentOn` is
  * for accent-coloured *text and icons*, picked for the ground under them —
- * 5.27:1 on paper, 8.05:1 on ink. Read it through `var(--accent)`, which
- * `toneVars()` sets from the ground it is painting, so a call site cannot
- * quietly choose the wrong one.
+ * 5.73:1 on paper, and on a dark ground it is the mark's own #6AB187 at 7.27:1,
+ * so there the page's accent and the logo are the same value. Read it through
+ * `var(--accent)`, which `toneVars()` sets from the ground it is painting, so a
+ * call site cannot quietly choose the wrong one.
  */
 export const tokens = {
   /** near-black chrome with a faint green cast */
@@ -27,17 +34,18 @@ export const tokens = {
   paper: '#F5F6F3',
 
   /**
-   * The logo's own green, lifted straight out of the brand file. This is the
-   * disc in the mark and nothing else — it is 2.35:1 on `paper`, so it is not
-   * a colour anything readable may be set in. Never recolour it.
+   * The mark's green, lifted straight out of the brand file, and the value the
+   * whole palette is now derived from. It is 2.35:1 on `paper`, so it is still
+   * not a colour anything readable may be set in on a light ground. Never
+   * recolour it; everything else moves around it.
    */
   brand: '#6AB187',
 
-  /** the accent: avocado, filled */
-  accent: '#568203',
+  /** the accent, filled: the mark's hue and saturation at L36 */
+  accent: '#3F7957',
 
   /** the accent as text or an icon, chosen for the ground it sits on */
-  accentOn: { onLight: '#4F7024', onDark: '#8FB84E' },
+  accentOn: { onLight: '#386B4D', onDark: '#6AB187' },
 } as const;
 
 /**

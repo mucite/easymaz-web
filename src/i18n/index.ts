@@ -13,16 +13,22 @@ function isLang(value: string | null | undefined): value is Lang {
 }
 
 /**
- * English is the default. The page is one URL in two languages, and the
- * markup, the title and the hreflang x-default all ship in English — so a
- * first visit opens in English no matter what the browser's Accept-Language
- * says, and Amharic is a choice the visitor makes.
+ * English is the default, and Amharic lives at its own path.
  *
- * `?lang=am` still wins over everything: it is what the hreflang alternates
- * point at, so anyone sharing the Amharic page lands on the language the link
- * promised. Then a remembered choice. Then English.
+ * `/am/` is a real document — the build prerenders it separately, with its own
+ * `<html lang>`, title, description and copy — because two languages sharing
+ * one URL and differing only by a query string are not two pages to a crawler.
+ * They are one page served twice, and the Amharic one cannot be indexed as
+ * Amharic if no Amharic ever appears in what the server sends.
+ *
+ * So the path wins first. `?lang=` still works, because links carrying it exist
+ * and because it is what the switcher used to write. Then a remembered choice.
+ * Then English, whatever the browser's Accept-Language says: everything served
+ * before React runs is English, so a first visit should not repaint itself.
  */
 function initialLang(): Lang {
+  if (window.location.pathname.replace(/\/+$/, '') === '/am') return 'am';
+
   const fromUrl = new URLSearchParams(window.location.search).get('lang');
   if (isLang(fromUrl)) return fromUrl;
   try {
@@ -33,6 +39,9 @@ function initialLang(): Lang {
   }
   return 'en';
 }
+
+/** Where each language's document lives. Also what the canonical and the sitemap name. */
+export const PATHS: Record<Lang, string> = { en: '/', am: '/am/' };
 
 void i18n.use(initReactI18next).init({
   resources: {
@@ -52,10 +61,10 @@ export function setLang(lang: Lang) {
   } catch {
     /* nothing to do — the choice just won't survive a reload */
   }
-  // Keep the address bar honest, so a copied link opens in the same language.
-  const url = new URL(window.location.href);
-  url.searchParams.set('lang', lang);
-  window.history.replaceState(null, '', url);
+  // Move the address bar to the other language's real path, so a copied link
+  // opens the document that is actually written in that language — and so a
+  // reload is served the prerendered version rather than this one re-deciding.
+  window.history.replaceState(null, '', PATHS[lang]);
 }
 
 declare module 'i18next' {

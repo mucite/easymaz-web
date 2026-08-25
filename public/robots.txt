@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://easymaz.et/sitemap.xml
+Sitemap: https://easymaz.app/sitemap.xml

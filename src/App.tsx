@@ -12,6 +12,7 @@ import { Plans } from './components/Plans';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { useDict } from './i18n/useDict';
+import { PATHS } from './i18n';
 
 const MODE_KEY = 'easymaz.mode';
 type Mode = 'light' | 'dark';
@@ -73,7 +74,7 @@ export default function App() {
   // tags move with it so a shared link previews in the language it opens in.
   useEffect(() => {
     const lang = i18n.language.startsWith('am') ? 'am' : 'en';
-    const href = `https://easymaz.et/?lang=${lang}`;
+    const href = `https://easymaz.app${PATHS[lang]}`;
 
     document.documentElement.lang = lang;
     document.title = d.meta.title;

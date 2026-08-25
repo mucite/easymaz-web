@@ -1,6 +1,6 @@
 import { Box, Button, Stack, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
-import { askForCallback } from './CallbackForm';
+import { askForCallback } from './callbackChannel';
 import { Section } from './Section';
 import { CheckIcon } from './Icons';
 import { labelSx, mono, tokens } from '../theme';

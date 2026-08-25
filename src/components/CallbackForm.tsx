@@ -3,21 +3,8 @@ import { Alert, Box, Button, Stack, TextField, Typography } from '@mui/material'
 import { useDict } from '../i18n/useDict';
 import { useTranslation } from 'react-i18next';
 import { API_URL } from '../links';
+import { ASK_FOR_CALLBACK } from './callbackChannel';
 import { labelSx } from '../theme';
-
-/**
- * A plan card asking the form to open with that plan attached.
- *
- * <p>A custom event rather than lifted state or a context, because the two components are far apart
- * in the tree — a plan card is inside a Section inside a grid — and the only thing that needs to
- * travel is one string, once, in response to a click. Threading a setter through three components
- * that have no other reason to know about it would be the larger change.
- */
-export const ASK_FOR_CALLBACK = 'easymaz:callback';
-
-export function askForCallback(plan?: string) {
-  window.dispatchEvent(new CustomEvent(ASK_FOR_CALLBACK, { detail: { plan } }));
-}
 
 /** What the browser can tell before bothering the server. Mirrors the API's own rule. */
 const LOOKS_LIKE_A_PHONE = /^(?:\+?251|0)(?:9|7)\d{8}$/;

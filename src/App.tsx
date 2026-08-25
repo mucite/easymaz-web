@@ -74,7 +74,7 @@ export default function App() {
   // tags move with it so a shared link previews in the language it opens in.
   useEffect(() => {
     const lang = i18n.language.startsWith('am') ? 'am' : 'en';
-    const href = `https://easymaz.app${PATHS[lang]}`;
+    const href = `https://www.easymaz.app${PATHS[lang]}`;
 
     document.documentElement.lang = lang;
     document.title = d.meta.title;

@@ -26,11 +26,10 @@ export function toneVars(tone: Tone, dark: boolean) {
     '--rule': onDark ? 'rgba(233,238,236,0.16)' : 'rgba(14,21,19,0.13)',
     '--surface': onDark ? 'rgba(255,255,255,0.04)' : '#FFFFFF',
     /**
-     * The on-premise green, picked for the ground rather than for the mode.
-     * A section can be dark while the page is light, and the green has to stay
-     * legible either way — see the note on `tokens.local`. On a dark ground it
-     * is the logo's own #6AB187.
+     * The accent as text or an icon, picked for the ground rather than for the mode. A section can
+     * be dark while the page is light, and the avocado has to stay legible either way — see the
+     * note on `tokens.accentOn`.
      */
-    '--local': onDark ? tokens.local.onDark : tokens.local.onLight,
+    '--accent': onDark ? tokens.accentOn.onDark : tokens.accentOn.onLight,
   } as const;
 }

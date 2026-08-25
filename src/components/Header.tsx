@@ -77,7 +77,7 @@ export function Header({ onToggleMode }: { onToggleMode: () => void }) {
   const current = useCurrentSection(measured);
 
   const navSx = {
-    ...labelSx({ track: '0.04em', size: '0.78rem', caps: false }),
+    ...labelSx({ track: '0.02em', size: '0.95rem', caps: false }),
     color: 'var(--fg-dim)',
     textDecoration: 'none',
     py: 0.5,
@@ -110,7 +110,7 @@ export function Header({ onToggleMode }: { onToggleMode: () => void }) {
             <Logo compact />
           </Box>
 
-          <Stack direction="row" spacing={3} sx={{ display: { xs: 'none', md: 'flex' } }}>
+          <Stack direction="row" spacing={3.5} sx={{ display: { xs: 'none', md: 'flex' } }}>
             {links.map((key) => (
               <Box
                 key={key}
@@ -193,7 +193,7 @@ export function Header({ onToggleMode }: { onToggleMode: () => void }) {
                 component="a"
                 href={`#${key}`}
                 onClick={() => setOpen(false)}
-                sx={{ ...navSx, fontSize: '0.95rem' }}
+                sx={{ ...navSx, fontSize: '1.0625rem' }}
               >
                 {t(`nav.${key}`)}
               </Box>

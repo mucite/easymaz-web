@@ -1,7 +1,6 @@
 import { Box, Stack, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { Section } from './Section';
-import { tokens } from '../theme';
 import { useDict } from '../i18n/useDict';
 
 /**
@@ -14,7 +13,7 @@ import { useDict } from '../i18n/useDict';
  * held on the box, blue has reached the Tax Authority — so the section reads as the same state
  * machine as the outage story.
  */
-const MARKERS = ['var(--local)', tokens.queue, tokens.signal] as const;
+const MARKER = 'var(--accent)';
 
 export function Compliance() {
   const d = useDict();
@@ -73,7 +72,7 @@ export function Compliance() {
             borderTop: '1px solid var(--rule)',
           }}
         >
-          {d.compliance.facts.map((fact, i) => (
+          {d.compliance.facts.map((fact) => (
             <Box
               key={fact.title}
               sx={{
@@ -89,7 +88,7 @@ export function Compliance() {
                   left: 0,
                   width: 34,
                   height: 2,
-                  backgroundColor: MARKERS[i] ?? 'var(--fg-faint)',
+                  backgroundColor: MARKER,
                 },
               }}
             >

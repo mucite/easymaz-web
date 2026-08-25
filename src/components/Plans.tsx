@@ -43,7 +43,7 @@ export function Plans() {
                     left: 0,
                     right: 0,
                     height: 2,
-                    backgroundColor: tokens.signal,
+                    backgroundColor: tokens.accent,
                   },
                 }),
               }}
@@ -53,7 +53,7 @@ export function Plans() {
                   {plan.name}
                 </Typography>
                 {isFeatured && (
-                  <Typography component="span" sx={{ ...labelSx({ track: '0.08em', size: '0.62rem' }), color: tokens.signal }}>
+                  <Typography component="span" sx={{ ...labelSx({ track: '0.08em', size: '0.62rem' }), color: 'var(--accent)' }}>
                     {d.plans.popular}
                   </Typography>
                 )}
@@ -107,7 +107,7 @@ export function Plans() {
               <Box component="ul" sx={{ listStyle: 'none', m: 0, mt: i > 0 ? 1.5 : 2.5, p: 0, display: 'grid', gap: 1.1 }}>
                 {plan.features.map((feature) => (
                   <Box component="li" key={feature} sx={{ display: 'grid', gridTemplateColumns: '18px minmax(0,1fr)', gap: 1.25, alignItems: 'start' }}>
-                    <Box aria-hidden sx={{ color: 'var(--local)', mt: '1px' }}>
+                    <Box aria-hidden sx={{ color: 'var(--accent)', mt: '1px' }}>
                       <CheckIcon size={16} />
                     </Box>
                     <Typography variant="body2" sx={{ color: 'var(--fg-dim)' }}>
@@ -143,6 +143,32 @@ export function Plans() {
         })}
       </Box>
 
+      {/* What the cards cannot say. A rate per month invites the reader to assume a month is what
+          they pay, and neither of these numbers is small enough to meet for the first time on a
+          phone call: the shortest term is three months as one sum, and commissioning is charged
+          before any of it. */}
+      <Box
+        sx={{
+          mt: { xs: 4, md: 5 },
+          display: 'grid',
+          gridTemplateColumns: { xs: '1fr', md: 'repeat(2, minmax(0,1fr))' },
+          gap: { xs: 3, md: 5 },
+        }}
+      >
+        {[
+          { label: d.plans.termsLabel, body: d.plans.terms },
+          { label: d.plans.setupLabel, body: d.plans.setup },
+        ].map((note) => (
+          <Box key={note.label} sx={{ borderTop: '2px solid var(--rule)', pt: 2 }}>
+            <Typography component="p" sx={{ ...labelSx({ track: '0.14em' }), color: 'var(--fg-faint)' }}>
+              {note.label}
+            </Typography>
+            <Typography variant="body2" sx={{ mt: 1.25, color: 'var(--fg-dim)', lineHeight: 1.65 }}>
+              {note.body}
+            </Typography>
+          </Box>
+        ))}
+      </Box>
     </Section>
   );
 }

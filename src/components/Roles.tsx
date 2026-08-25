@@ -51,7 +51,7 @@ export function Roles() {
         sx={{
           mt: { xs: 4.5, md: 6 },
           pt: { xs: 3.5, md: 4.5 },
-          borderTop: '2px solid var(--local)',
+          borderTop: '2px solid var(--accent)',
           display: 'grid',
           gridTemplateColumns: { xs: '1fr', md: 'minmax(0,1fr) minmax(0,1fr)' },
           gap: { xs: 2, md: 8 },

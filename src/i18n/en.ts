@@ -6,9 +6,9 @@ const en = {
   meta: {
     langName: 'English',
     langShort: 'EN',
-    title: 'Easymaz — Cash Register and POS for Cafés and Restaurants in Ethiopia',
+    title: 'Easymaz — Sales Register and POS for Cafés and Restaurants in Ethiopia',
     description:
-      'A complete cash register for cafés and restaurants in Ethiopia. QR menu, table service, kitchen tickets, Chapa and cash, and a report that says who took what. From 2,500 ETB a month.',
+      'A complete sales register for cafés and restaurants in Ethiopia. QR menu, table service, kitchen tickets, cash and mobile payment, and a report that says who took what. From 2,500 ETB a month.',
   },
   /**
    * Five labels, each a short noun phrase, so the bar scans as one row rather
@@ -36,7 +36,7 @@ const en = {
     language: 'Language',
   },
   hero: {
-    eyebrow: 'Cash register for cafés and restaurants · Ethiopia',
+    eyebrow: 'Sales register for cafés and restaurants · Ethiopia',
     /**
      * The proposition, in the plainest words that still carry it.
      *
@@ -57,7 +57,7 @@ const en = {
      * honest limit.
      */
     title: 'Every order recorded. Every birr counted.',
-    body: 'Easymaz is a complete cash register for your café or restaurant. A customer orders from a QR menu, or a waiter takes it at the table. It prints in the kitchen, settles in cash or Chapa, and at closing time you can see what every member of staff took.',
+    body: 'Easymaz is a complete sales register for your café or restaurant. A customer orders from a QR menu, or a waiter takes it at the table. It prints in the kitchen, settles in cash or mobile payment, and at closing time you can see what every member of staff took.',
     primary: 'Get Started',
     secondary: 'See pricing',
     posAlt: 'The Easymaz register: touchscreen, receipt printer and cash drawer',
@@ -73,9 +73,9 @@ const en = {
      * is priced for their dining room at all.
      */
     facts: [
-      { label: 'አማርኛ and English', detail: 'menu, till and receipts' },
+      { label: 'አማርኛ and English', detail: 'menu, register and receipts' },
       { label: 'Legal receipts', detail: 'Directive 1142/2026' },
-      { label: 'From 2,500 ETB', detail: 'per month, all in' },
+      { label: 'From 2,500 ETB', detail: 'per month, 3-month terms' },
     ],
   },
   /**
@@ -97,15 +97,15 @@ const en = {
     items: [
       {
         title: 'Per waiter, per cashier',
-        body: 'Orders taken, cash taken, Chapa taken — and what is still owed.',
+        body: 'Orders taken, cash taken, mobile payment taken — and what is still owed.',
       },
       {
         title: 'What sold, and when',
         body: 'Top items, your busiest hours, the average order.',
       },
       {
-        title: 'Cash and Chapa, side by side',
-        body: 'What came in by each, and how much is still unpaid.',
+        title: 'Cash and mobile payment',
+        body: 'What came in by each, side by side, and how much is still unpaid.',
       },
       {
         title: 'Nothing left to add up',
@@ -122,7 +122,7 @@ const en = {
       'Busiest hours',
       'Average time to ready',
       'VAT and service charge',
-      'Cash against Chapa',
+      'Cash against mobile payment',
     ],
   },
   how: {
@@ -140,7 +140,7 @@ const en = {
       },
       {
         label: 'Kitchen',
-        body: 'It appears on the kitchen screen. Late orders are flagged.',
+        body: 'It appears on the kitchen screen. Food prints in the kitchen, drinks at the bar.',
       },
       {
         label: 'Receipt',
@@ -174,15 +174,15 @@ const en = {
     facts: [
       {
         title: 'Your details on every receipt',
-        body: 'On the printed slip and on the customer’s phone.',
+        body: 'TIN, VAT number, FS and MRC — on paper and on the phone, dated in the Ethiopian calendar.',
       },
       {
         title: 'A record an inspector can read',
         body: 'Every receipt, cancellation and refund is logged, and the log exports.',
       },
       {
-        title: 'Records the law can follow',
-        body: 'Every sale kept against the register that made it.',
+        title: 'A register for the days it goes down',
+        body: 'Paper invoices entered and tracked against the 72 hours the law gives you to file them.',
       },
     ],
 
@@ -194,7 +194,7 @@ const en = {
     items: [
       { name: 'Owner', body: 'Reports, menu, prices, staff accounts.' },
       { name: 'Cashier', body: 'Takes payment, prints receipts, closes the register.' },
-      { name: 'Waiter', body: 'Takes orders at the table, sends them to the kitchen.' },
+      { name: 'Waiter', body: 'Takes orders at the table and sees which seats are free.' },
       { name: 'Kitchen', body: 'Works the kitchen screen, marks orders ready.' },
     ],
     language: {
@@ -204,9 +204,18 @@ const en = {
   },
   plans: {
     eyebrow: 'Pricing',
-    title: 'Per month, in birr. No hidden fees.',
-    body: 'Billed in advance for 3, 6 or 12 months. No setup fee.',
+    title: 'What it costs, in full.',
+    body: 'The monthly rate, paid up front for a term of 3, 6 or 12 months. There is no month-to-month.',
     perMonth: 'per month',
+    /**
+     * The two numbers a monthly rate does not tell you, and which a buyer finds out on the call
+     * otherwise. "No setup fee" stood here and was simply untrue: commissioning is a real charge,
+     * and the shortest term is three months paid as one sum, so nobody's first payment is 2,500.
+     */
+    termsLabel: 'The first payment',
+    terms: 'Three months is the shortest term: 7,500 ETB for Starter, 17,700 for Professional, 44,700 for Enterprise. Every term is the monthly rate times its months — no discount for going longer, no surcharge for going short.',
+    setupLabel: 'Once, per restaurant',
+    setup: 'About 80,000 ETB for the equipment and the installation — the machine, receipt printer, cash drawer, UPS, cabling and the visit. Charged at the start, and not refundable.',
     currency: 'ETB',
     includesLabel: 'Everything in {{plan}}, plus',
     limitUsers: 'staff',
@@ -261,7 +270,7 @@ const en = {
   contact: {
     eyebrow: 'Next step',
     title: 'Set your restaurant up tonight.',
-    body: 'Create your account, add your menu and your tables, and set up your staff. One evening is enough.',
+    body: 'Photograph your paper menu and Easymaz reads it back — categories, items and prices, in Amharic and English. Then your tables and your staff. One evening is enough.',
     primary: 'Get Started',
     emailLabel: 'Or talk to a person',
     email: 'info@easymaz.com',
@@ -292,7 +301,7 @@ const en = {
     errPhone: 'Enter a phone number like 0912 345 678.',
   },
   footer: {
-    rights: '© 2026 Easymaz. Cash register for cafés and restaurants in Ethiopia.',
+    rights: '© 2026 Easymaz. Sales register for cafés and restaurants in Ethiopia.',
     compliance: 'Receipts follow Directive 1142/2026.',
   },
 } as const;

@@ -4,15 +4,19 @@ import type { CSSProperties } from 'react';
 /**
  * Easymaz design tokens.
  *
- * Colour is a state machine, not decoration. Three hues, three meanings,
- * used nowhere else on the page:
- *   signal (blue)  = the cloud / synced / primary action
- *   local  (green) = running on the box, in the restaurant, no line needed
- *   queue  (amber) = held on the box, waiting to register with the Tax Authority
+ * One accent, avocado, and it does every job the page's three colours used to
+ * split between them. The old scheme was a state machine — blue for the cloud,
+ * green for on-premise, amber for waiting to register — which read well while
+ * the page argued about outages and meant nothing once that argument came off.
+ * Three accents carrying no distinction is just three accents.
  *
- * The green is not a free choice any more: the logo's disc is #6AB187, so the
- * page's "on-premise" green has to be a member of that family or the header
- * ends up carrying two unrelated greens. See `brand` and `local` below.
+ * It comes as a solid plus a pair, because no single value clears 4.5:1 on
+ * every ground the page paints. `accent` is the solid: it fills buttons and
+ * draws rules, and at 4.58:1 against white its label is legible. `accentOn` is
+ * for accent-coloured *text and icons*, picked for the ground under them —
+ * 5.27:1 on paper, 8.05:1 on ink. Read it through `var(--accent)`, which
+ * `toneVars()` sets from the ground it is painting, so a call site cannot
+ * quietly choose the wrong one.
  */
 export const tokens = {
   /** near-black chrome with a faint green cast */
@@ -25,33 +29,15 @@ export const tokens = {
   /**
    * The logo's own green, lifted straight out of the brand file. This is the
    * disc in the mark and nothing else — it is 2.35:1 on `paper`, so it is not
-   * a colour anything readable may be set in. Never recolour it; the palette
-   * moves around it.
+   * a colour anything readable may be set in. Never recolour it.
    */
   brand: '#6AB187',
 
-  /** the product's own accent */
-  signal: '#2F6FEB',
+  /** the accent: avocado, filled */
+  accent: '#568203',
 
-  /**
-   * On-premise / offline-safe, retuned onto the brand's hue (145°) from the
-   * teal #0F7A66 it used to be — 169°, which read as a second, unrelated green
-   * next to the logo.
-   *
-   * It has to be a pair. No single green clears 4.5:1 against both `paper` and
-   * `ink`: paper demands a relative luminance below 0.161 and ink demands
-   * above 0.200. `onLight` is the brand hue darkened until it passes on paper
-   * (5.59:1); `onDark` is the brand green itself, which is 7.27:1 on ink — so
-   * on the dark grounds the page's green literally *is* the logo's green.
-   *
-   * Read it through `var(--local)`, which `toneVars()` sets from the ground it
-   * is painting. It is deliberately not a plain string, so that a call site
-   * cannot quietly pick the wrong one.
-   */
-  local: { onLight: '#2A6F47', onDark: '#6AB187' },
-
-  /** waiting to register */
-  queue: '#C98A21',
+  /** the accent as text or an icon, chosen for the ground it sits on */
+  accentOn: { onLight: '#4F7024', onDark: '#8FB84E' },
 } as const;
 
 /**
@@ -146,12 +132,11 @@ export function buildTheme(mode: 'light' | 'dark'): Theme {
     cssVariables: false,
     palette: {
       mode,
-      primary: { main: tokens.signal, contrastText: '#FFFFFF' },
+      primary: { main: tokens.accent, contrastText: '#FFFFFF' },
       secondary: {
-        main: dark ? tokens.local.onDark : tokens.local.onLight,
+        main: dark ? tokens.accentOn.onDark : tokens.accentOn.onLight,
         contrastText: dark ? tokens.ink : '#FFFFFF',
       },
-      warning: { main: tokens.queue },
       background: {
         default: dark ? tokens.ink : tokens.paper,
         paper: dark ? '#151E1B' : '#FFFFFF',
@@ -257,11 +242,11 @@ export function buildTheme(mode: 'light' | 'dark'): Theme {
           // Tracked-out capitals are a Latin device. Ethiopic has no case, so
           // uppercase does nothing and 0.14em only pulls the syllables apart.
           ':lang(am) .MuiTypography-eyebrow': { letterSpacing: amTrack('0.14em') },
-          '::selection': { background: tokens.signal, color: '#fff' },
+          '::selection': { background: tokens.accent, color: '#fff' },
           // One visible focus ring for everything, including MUI's buttons,
           // which otherwise only change their background on focus.
           'a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-visible': {
-            outline: `2px solid ${tokens.signal}`,
+            outline: `2px solid ${tokens.accent}`,
             outlineOffset: '2px',
             borderRadius: '2px',
           },

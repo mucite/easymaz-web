@@ -43,7 +43,7 @@ export function HowItWorks() {
                 left: 0,
                 width: 7,
                 height: 7,
-                backgroundColor: i === 0 ? tokens.signal : 'var(--fg-faint)',
+                backgroundColor: i === 0 ? tokens.accent : 'var(--fg-faint)',
               }}
             />
             <Box sx={{ display: 'flex', alignItems: 'baseline', gap: 1.25, flexWrap: 'wrap' }}>

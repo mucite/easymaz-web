@@ -13,10 +13,14 @@ function isLang(value: string | null | undefined): value is Lang {
 }
 
 /**
- * `?lang=am` wins over everything: it is what the hreflang alternates in
- * index.html point at, so a search engine — or anyone sharing the Amharic page
- * — lands on the language the link promised. Then a remembered choice, then
- * the browser's own preference.
+ * English is the default. The page is one URL in two languages, and the
+ * markup, the title and the hreflang x-default all ship in English — so a
+ * first visit opens in English no matter what the browser's Accept-Language
+ * says, and Amharic is a choice the visitor makes.
+ *
+ * `?lang=am` still wins over everything: it is what the hreflang alternates
+ * point at, so anyone sharing the Amharic page lands on the language the link
+ * promised. Then a remembered choice. Then English.
  */
 function initialLang(): Lang {
   const fromUrl = new URLSearchParams(window.location.search).get('lang');
@@ -25,9 +29,9 @@ function initialLang(): Lang {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (isLang(saved)) return saved;
   } catch {
-    /* private mode, blocked storage — fall through to the browser's preference */
+    /* private mode, blocked storage — fall through to the default */
   }
-  return navigator.languages?.some((l) => l.toLowerCase().startsWith('am')) ? 'am' : 'en';
+  return 'en';
 }
 
 void i18n.use(initReactI18next).init({

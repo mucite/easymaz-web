@@ -214,8 +214,23 @@ const en = {
      */
     termsLabel: 'The first payment',
     terms: 'Three months is the shortest term: 7,500 ETB for Starter, 17,700 for Professional, 44,700 for Enterprise. Every term is the monthly rate times its months — no discount for going longer, no surcharge for going short.',
-    setupLabel: 'Once, per restaurant',
-    setup: 'About 80,000 ETB for the equipment and the installation — the machine, receipt printer, cash drawer, UPS, cabling and the visit. Charged at the start, and not refundable.',
+    setupLabel: 'Once, before you start',
+    /**
+     * No figure here on purpose.
+     *
+     * "About 80,000 ETB" stood in this slot, and its only source was a margin
+     * calculation in a comment in the plan seeder — a file that says of itself
+     * that its arithmetic goes stale and that the live figures live in the
+     * database. Schedule 3 of the supply agreement, which is the document that
+     * would actually bind us, reads "at [amount]": the price is still a blank,
+     * and so is whether the equipment is sold or leased.
+     *
+     * Everything below is in Schedule 3 and can be said. The number cannot,
+     * until somebody fills that blank in — and then it belongs here, because a
+     * buyer meeting a five-figure charge for the first time on a phone call is
+     * a buyer who has been sold to.
+     */
+    setup: 'The equipment and its commissioning are one charge, quoted for your restaurant: the machine, an 80 mm receipt printer, a cash drawer and a UPS — surveyed, installed and tested before we hand it over. Payable before commissioning and not refundable. Your router, cabling and wifi stay yours.',
     currency: 'ETB',
     includesLabel: 'Everything in {{plan}}, plus',
     limitUsers: 'staff',

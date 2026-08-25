@@ -10,7 +10,7 @@ export function Footer() {
   const dark = useTheme().palette.mode === 'dark';
 
   return (
-    <Box component="footer" sx={{ ...toneVars('ink', dark), borderTop: '1px solid var(--rule)', py: 4 }}>
+    <Box component="footer" sx={{ ...toneVars('tint', dark), borderTop: '1px solid var(--rule)', py: 4 }}>
       <Container maxWidth="lg">
         <Stack sx={{ alignItems: { xs: 'flex-start', sm: 'center' }, justifyContent: 'space-between' }}
           direction={{ xs: 'column', sm: 'row' }}

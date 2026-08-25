@@ -14,7 +14,7 @@ type Props = {
   wide?: boolean;
 };
 
-export function Section({ id, tone = 'paper', eyebrow, title, lede, children, wide }: Props) {
+export function Section({ id, tone = 'base', eyebrow, title, lede, children, wide }: Props) {
   const theme = useTheme();
   const dark = theme.palette.mode === 'dark';
 

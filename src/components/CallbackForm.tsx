@@ -12,14 +12,14 @@ const LOOKS_LIKE_A_PHONE = /^(?:\+?251|0)(?:9|7)\d{8}$/;
 /**
  * The fields, dressed from the section's own tokens rather than from MUI's palette.
  *
- * <p>Necessary because this form sits in a `tone="ink"` section, which is a dark ground *in both
- * themes* — the page dims where the story is about the lights going out. MUI, meanwhile, colours an
- * input from `palette.text.primary`, which in the light theme is near-black. The first version of
- * this form was therefore dark text and dark outlines on a dark panel: invisible in light mode and
- * fine in dark, which is exactly the bug that hides from whoever built it.
+ * <p>MUI colours an input from `palette.text.primary`, which is fixed per theme, while this form
+ * sits on whichever of the two grounds its section paints. An earlier version of this page put the
+ * form on a ground that was dark in *both* themes, and MUI duly rendered near-black text and
+ * near-black outlines on it: invisible in light mode, fine in dark, which is exactly the bug that
+ * hides from whoever built it.
  *
- * <p>So every colour here comes from a `--fg` / `--rule` / `--surface` variable that the section
- * itself set. The form then follows its ground, whatever the theme is doing.
+ * <p>So every colour here comes from a `--fg` / `--rule` / `--surface` variable the section itself
+ * set. The form follows its ground, whatever the theme is doing.
  */
 const fieldSx = {
   '& .MuiInputLabel-root': { color: 'var(--fg-dim)' },

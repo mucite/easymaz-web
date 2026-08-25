@@ -91,7 +91,7 @@ export function Header({ onToggleMode }: { onToggleMode: () => void }) {
     <Box
       component="header"
       sx={{
-        ...toneVars('paper', dark),
+        ...toneVars('base', dark),
         position: 'sticky',
         top: 0,
         zIndex: 20,
@@ -170,7 +170,7 @@ export function Header({ onToggleMode }: { onToggleMode: () => void }) {
         onClose={() => setOpen(false)}
         slotProps={{
           paper: {
-            sx: { ...toneVars('paper', dark), width: 260, borderLeft: '1px solid var(--rule)' },
+            sx: { ...toneVars('base', dark), width: 260, borderLeft: '1px solid var(--rule)' },
           },
         }}
       >

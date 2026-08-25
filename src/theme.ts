@@ -34,6 +34,23 @@ export const tokens = {
   paper: '#F5F6F3',
 
   /**
+   * The second light ground, for the sections that alternate against `paper`.
+   *
+   * It replaced near-black. The dark slabs were not decoration — they marked
+   * the parts of the story about the lights going out, and the page dimmed
+   * where the network did. That story came off the page with the outage
+   * section, which left two full-height black bands in the middle of a
+   * brochure, doing nothing but shouting.
+   *
+   * This is the brand hue at L88, so the alternation belongs to the same
+   * palette as everything else: 1.19:1 against paper — a step the eye reads as
+   * a new section without a jolt — while text on it holds 14.4:1, accent text
+   * 4.83:1, and a white card lifts off it at 1.29:1 where on paper it barely
+   * showed at all.
+   */
+  mist: '#DCE5E0',
+
+  /**
    * The mark's green, lifted straight out of the brand file, and the value the
    * whole palette is now derived from. It is 2.35:1 on `paper`, so it is still
    * not a colour anything readable may be set in on a light ground. Never

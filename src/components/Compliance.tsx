@@ -35,7 +35,7 @@ export function Compliance() {
   return (
     <Section
       id="compliance"
-      tone="ink"
+      tone="tint"
       eyebrow={d.compliance.eyebrow}
       title={d.compliance.title}
       lede={d.compliance.lede}

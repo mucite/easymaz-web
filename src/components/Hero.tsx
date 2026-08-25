@@ -15,7 +15,7 @@ export function Hero() {
     <Box
       component="div"
       id="top"
-      sx={{ ...toneVars('paper', dark), pt: { xs: 5, md: 9 }, pb: { xs: 7, md: 10 } }}
+      sx={{ ...toneVars('base', dark), pt: { xs: 5, md: 9 }, pb: { xs: 7, md: 10 } }}
     >
       <Container maxWidth="lg">
         <Box

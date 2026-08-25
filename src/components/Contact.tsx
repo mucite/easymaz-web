@@ -20,7 +20,7 @@ export function Contact() {
   const href = `mailto:${d.contact.email}?subject=${encodeURIComponent(d.contact.subject)}`;
 
   return (
-    <Section id="contact" tone="ink" eyebrow={d.contact.eyebrow} title={d.contact.title} wide>
+    <Section id="contact" tone="tint" eyebrow={d.contact.eyebrow} title={d.contact.title} wide>
       <Box
         sx={{
           display: 'grid',

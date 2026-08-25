@@ -10,11 +10,16 @@ The bezel one cannot be cloned. The bezel is a thin tilted band there, and any p
 to cover the name also crosses its outer edge, which then lands in the wrong place and smears into
 the background. A median wide enough to swallow a letter stroke erases the name in place instead:
 long straight structures — like the bezel edge — are exactly what a median preserves.
+
+Run from the repo root, against the ORIGINAL photograph: it rewrites the file in place, so a second
+run would clone-stamp and median an already-cleaned image. To re-run it, restore the original first:
+
+    git show 2a9c48d~1:public/pos.webp > public/pos.webp && python3 scripts/debrand.py
 """
 
 from PIL import Image, ImageDraw, ImageFilter
 
-SRC = '/Users/mgke/Desktop/easymaz-web/public/pos.webp'
+SRC = 'public/pos.webp'
 
 CLONE = [
     ((794, 521, 863, 551), (0, 36)),    # printer      <- body below

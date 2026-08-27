@@ -276,6 +276,8 @@ const en = {
           'Up to 15 branches on one account',
           'Switch between branches from one login',
           'Each branch keeps its own till, menu and staff',
+          'One bill covering every branch',
+          'Add a branch without opening a new account',
         ],
         users: 'Unlimited',
         tables: 'Unlimited',

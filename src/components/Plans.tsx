@@ -34,6 +34,12 @@ export function Plans() {
           },
           maxWidth: { md: standalone ? 820 : 'none' },
           mx: { md: 'auto' },
+          // Natural heights when the cards stand alone. Stretching two cards to match leaves the
+          // shorter one with a void between its last feature and its button — the card is the height
+          // of the other one's feature list and empty for the difference, which reads as something
+          // that failed to render. Sharing edges inside one block still needs stretch, or the rules
+          // between the columns stop short.
+          alignItems: { md: standalone ? 'start' : 'stretch' },
           gap: { xs: 2.5, md: standalone ? 3 : 0 },
           // The joined block only makes sense when the cards share edges.
           border: { md: standalone ? 'none' : '1px solid var(--rule)' },

@@ -251,7 +251,7 @@ const en = {
         features: [
           'QR menu for customers',
           'Order taking on the register',
-          'Chapa payments',
+          'Mobile payments',
           'Unlimited menu items',
           'Sales reports',
           'Receipt printing',

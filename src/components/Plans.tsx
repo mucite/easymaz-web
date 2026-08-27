@@ -32,14 +32,16 @@ export function Plans() {
             xs: '1fr',
             md: `repeat(${d.plans.items.length}, minmax(0,1fr))`,
           },
-          maxWidth: { md: standalone ? 820 : 'none' },
-          mx: { md: 'auto' },
-          // Natural heights when the cards stand alone. Stretching two cards to match leaves the
-          // shorter one with a void between its last feature and its button — the card is the height
-          // of the other one's feature list and empty for the difference, which reads as something
-          // that failed to render. Sharing edges inside one block still needs stretch, or the rules
-          // between the columns stop short.
-          alignItems: { md: standalone ? 'start' : 'stretch' },
+          // Full container width, like every other section. Capping it to 820 stopped two cards
+          // stretching across an empty third column, but it left the pricing narrower than the
+          // sections above and below it — a block that looks indented rather than deliberate. Two
+          // equal columns filling the row do the same job without breaking the page's edges.
+          // One height across the row, so the buttons sit on a line. Natural heights were tried when
+          // the row was capped narrow and the shorter card was mostly void; at full width, with the
+          // feature lists closer in length and fewer wrapped lines, the void is small and a ragged
+          // bottom edge is the more obvious fault. The card pushes its button down with a spacer, so
+          // stretching aligns the buttons rather than stranding them.
+          alignItems: 'stretch',
           gap: { xs: 2.5, md: standalone ? 3 : 0 },
           // The joined block only makes sense when the cards share edges.
           border: { md: standalone ? 'none' : '1px solid var(--rule)' },

@@ -214,7 +214,7 @@ const en = {
      * and the shortest term is three months paid as one sum, so nobody's first payment is 2,500.
      */
     termsLabel: 'The first payment',
-    terms: 'Three months is the shortest term: 69,000 ETB for Professional, and 61,500 for each location on Enterprise. Every term is the monthly rate times its months — no discount for going longer, no surcharge for going short.',
+    terms: 'Three months is the shortest term: 69,000 ETB for Professional. Enterprise is 61,500 for each restaurant and covers two at least, so 123,000. Every term is the monthly rate times its months — no discount for going longer, no surcharge for going short.',
     setupLabel: 'Once, before you start',
     /**
      * The figure is here now, and it was not before.
@@ -233,7 +233,10 @@ const en = {
     currency: 'ETB',
     includesLabel: 'Everything in {{plan}}, plus',
     limitUsers: 'staff',
-    limitTables: 'tables',
+    // Restaurants, not tables. With no cap on tables or staff the only figure that separates the
+    // two plans is how many restaurants each covers, and a stat that reads the same on both cards
+    // tells a reader nothing about which to choose.
+    limitLocations: 'restaurants',
     popular: 'Most restaurants',
     choose: 'Request a callback',
     proOnly: 'Professional',
@@ -256,13 +259,14 @@ const en = {
           'Sales reports',
           'Receipt printing',
           'Waiter and cashier accounts',
+          'Unlimited tables and staff',
           'Kitchen screen',
           'Kitchen staff accounts',
           'Table assignment',
           'Late order alerts',
         ],
-        users: '12',
-        tables: '40',
+        users: 'Unlimited',
+        locations: '1',
       },
       {
         name: 'Enterprise',
@@ -280,7 +284,9 @@ const en = {
           'Add a branch without opening a new account',
         ],
         users: 'Unlimited',
-        tables: 'Unlimited',
+        // The range says the floor without a footnote: Enterprise bills two locations at least, so
+        // it is never the cheap way to run a single restaurant.
+        locations: '2\u201315',
       },
     ],
   },

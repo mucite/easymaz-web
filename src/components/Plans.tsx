@@ -115,8 +115,8 @@ export function Plans() {
               {/* Limits are the number a restaurant actually checks first. */}
               <Stack direction="row" sx={{ mt: 3, borderTop: '1px solid var(--rule)', borderBottom: '1px solid var(--rule)' }}>
                 {[
+                  { value: plan.locations, label: d.plans.limitLocations },
                   { value: plan.users, label: d.plans.limitUsers },
-                  { value: plan.tables, label: d.plans.limitTables },
                 ].map((limit, k) => (
                   <Box
                     key={limit.label}

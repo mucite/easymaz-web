@@ -277,16 +277,17 @@ const en = {
         // directly above, and a card that lists its own stats back as features reads as padding.
         // What the tier adds is the branches and how they are run.
         features: [
-          'Up to 15 branches on one account',
+          'Every branch on one account, however many',
           'Switch between branches from one login',
           'Each branch keeps its own till, menu and staff',
           'One bill covering every branch',
           'Add a branch without opening a new account',
         ],
         users: 'Unlimited',
-        // The range says the floor without a footnote: Enterprise bills two locations at least, so
-        // it is never the cheap way to run a single restaurant.
-        locations: '2\u201315',
+        // Two at least, and no most: each restaurant pays for itself, so a ceiling would only
+        // refuse a chain that arrives with its own costs covered. The floor is the part that has to
+        // be said, or the cheaper per-location rate is the cheap way to run one restaurant.
+        locations: '2+',
       },
     ],
   },

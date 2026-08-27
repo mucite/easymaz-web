@@ -14,12 +14,17 @@ export function Plans() {
   // badging a chain plan "most restaurants" is both wrong and the opposite of the advice.
   const featured = 0;
 
+  /** Too few to fill a row, so they are drawn as separate cards rather than one divided block. */
+  const standalone = d.plans.items.length < 3;
+
   return (
     <Section id="plans" eyebrow={d.plans.eyebrow} title={d.plans.title} lede={d.plans.body}>
-      {/* Columns from however many plans there are, not a hardcoded three. With a tier withdrawn the
-          fixed grid left an empty third column and the two cards stretched to fill two thirds of the
-          row, which reads as a page with something missing from it. Capped and centred so two cards
-          are the width two cards should be. */}
+      {/* Columns from however many plans there are, not a hardcoded three.
+          Three tiers were drawn as one bordered block divided by rules, which is the right shape for
+          a row that fills its container. Two are not: the block left an empty third column, and once
+          it was capped the pair still read as one object cut in half. Two cards, each closed on all
+          four sides with air between them and margin either side, is a pair of things to choose
+          between rather than one thing with a seam down it. */}
       <Box
         sx={{
           display: 'grid',
@@ -27,12 +32,13 @@ export function Plans() {
             xs: '1fr',
             md: `repeat(${d.plans.items.length}, minmax(0,1fr))`,
           },
-          maxWidth: { md: d.plans.items.length < 3 ? 760 : 'none' },
+          maxWidth: { md: standalone ? 820 : 'none' },
           mx: { md: 'auto' },
-          gap: { xs: 2.5, md: 0 },
-          border: { md: '1px solid var(--rule)' },
+          gap: { xs: 2.5, md: standalone ? 3 : 0 },
+          // The joined block only makes sense when the cards share edges.
+          border: { md: standalone ? 'none' : '1px solid var(--rule)' },
           borderRadius: { md: '5px' },
-          overflow: 'hidden',
+          overflow: { md: standalone ? 'visible' : 'hidden' },
         }}
       >
         {d.plans.items.map((plan, i) => {
@@ -42,9 +48,14 @@ export function Plans() {
               key={plan.name}
               sx={{
                 p: { xs: 2.5, md: 3.5 },
-                border: { xs: '1px solid var(--rule)', md: 'none' },
-                borderRadius: { xs: '4px', md: 0 },
-                borderLeft: { md: i === 0 ? 'none' : '1px solid var(--rule)' },
+                // Separate cards when there are few enough to stand apart; edges shared inside the
+                // one bordered block when there are enough to fill a row. Stacked on a phone it is
+                // always separate cards, which is what the xs values have always said.
+                border: { xs: '1px solid var(--rule)', md: standalone ? '1px solid var(--rule)' : 'none' },
+                borderRadius: { xs: '5px', md: standalone ? '5px' : 0 },
+                borderLeft: { md: standalone || i === 0 ? undefined : '1px solid var(--rule)' },
+                // Clips the featured accent bar to whatever corners the card has.
+                overflow: 'hidden',
                 backgroundColor: isFeatured ? 'var(--surface)' : 'transparent',
                 position: 'relative',
                 ...(isFeatured && {

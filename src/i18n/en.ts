@@ -8,7 +8,7 @@ const en = {
     langShort: 'EN',
     title: 'Easymaz — Sales Register and POS for Cafés and Restaurants in Ethiopia',
     description:
-      'A complete sales register for cafés and restaurants in Ethiopia. QR menu, table service, kitchen tickets, cash and mobile payment, and a report that says who took what. From 2,500 ETB a month.',
+      'A complete sales register for cafés and restaurants in Ethiopia. QR menu, table service, kitchen tickets, cash and mobile payment, and a report that says who took what. From 23,000 ETB a month.',
   },
   /**
    * Five labels, each a short noun phrase, so the bar scans as one row rather
@@ -75,7 +75,7 @@ const en = {
     facts: [
       { label: 'አማርኛ and English', detail: 'menu, register and receipts' },
       { label: 'Legal receipts', detail: 'Directive 1142/2026' },
-      { label: 'From 2,500 ETB', detail: 'per month, 3-month terms' },
+      { label: 'From 23,000 ETB', detail: 'per month, 3-month terms' },
     ],
   },
   /**
@@ -207,30 +207,29 @@ const en = {
     title: 'What it costs, in full.',
     body: 'The monthly rate, paid up front for a term of 3, 6 or 12 months. There is no month-to-month.',
     perMonth: 'per month',
+    perMonthPerLocation: 'per location, per month',
     /**
      * The two numbers a monthly rate does not tell you, and which a buyer finds out on the call
      * otherwise. "No setup fee" stood here and was simply untrue: commissioning is a real charge,
      * and the shortest term is three months paid as one sum, so nobody's first payment is 2,500.
      */
     termsLabel: 'The first payment',
-    terms: 'Three months is the shortest term: 7,500 ETB for Starter, 17,700 for Professional, 44,700 for Enterprise. Every term is the monthly rate times its months — no discount for going longer, no surcharge for going short.',
+    terms: 'Three months is the shortest term: 69,000 ETB for Professional, and 61,500 for each location on Enterprise. Every term is the monthly rate times its months — no discount for going longer, no surcharge for going short.',
     setupLabel: 'Once, before you start',
     /**
-     * No figure here on purpose.
+     * The figure is here now, and it was not before.
      *
-     * "About 80,000 ETB" stood in this slot, and its only source was a margin
-     * calculation in a comment in the plan seeder — a file that says of itself
-     * that its arithmetic goes stale and that the live figures live in the
-     * database. Schedule 3 of the supply agreement, which is the document that
-     * would actually bind us, reads "at [amount]": the price is still a blank,
-     * and so is whether the equipment is sold or leased.
+     * This slot deliberately said nothing while Schedule 3 of the supply
+     * agreement read "at [amount]" — a price that exists only in a comment in
+     * the plan seeder is not a price anybody can be held to. Schedule 3 names
+     * 104,000 now, so the number belongs on the page: a buyer meeting a
+     * six-figure charge for the first time on a phone call is a buyer who has
+     * been sold to.
      *
-     * Everything below is in Schedule 3 and can be said. The number cannot,
-     * until somebody fills that blank in — and then it belongs here, because a
-     * buyer meeting a five-figure charge for the first time on a phone call is
-     * a buyer who has been sold to.
+     * Quoted rather than fixed, because the equipment is imported and the birr
+     * moves. Schedule 3 holds a quotation for thirty days and this says so.
      */
-    setup: 'The equipment and its commissioning are one charge, quoted for your restaurant: the machine, an 80 mm receipt printer, a cash drawer and a UPS — surveyed, installed and tested before we hand it over. Payable before commissioning and not refundable. Your router, cabling and wifi stay yours.',
+    setup: 'The equipment and its commissioning are one charge of 104,000 ETB: the machine, an 80 mm receipt printer, a cash drawer and a UPS — surveyed, installed and tested before we hand it over. Quoted on the day and held for thirty days, since the equipment is imported. Payable before commissioning and not refundable. Your router, cabling and wifi stay yours.',
     currency: 'ETB',
     includesLabel: 'Everything in {{plan}}, plus',
     limitUsers: 'staff',
@@ -240,9 +239,15 @@ const en = {
     proOnly: 'Professional',
     items: [
       {
-        name: 'Starter',
-        price: '2,500',
-        forWho: 'One café or a small dining room.',
+        name: 'Professional',
+        price: '23,000',
+        // Explicit rather than absent: the dictionary's type is inferred from this
+        // literal, and a field on only one plan makes the two plans different shapes.
+        perLocation: false,
+        forWho: 'A restaurant with a kitchen.',
+        // The whole list, not the difference. It used to name only what it added to Starter,
+        // which was right while Starter sat above it on the page and is a half-described
+        // product now that it is the first thing a buyer reads.
         features: [
           'QR menu for customers',
           'Order taking on the register',
@@ -251,15 +256,6 @@ const en = {
           'Sales reports',
           'Receipt printing',
           'Waiter and cashier accounts',
-        ],
-        users: '3',
-        tables: '8',
-      },
-      {
-        name: 'Professional',
-        price: '5,900',
-        forWho: 'A restaurant with a kitchen.',
-        features: [
           'Kitchen screen',
           'Kitchen staff accounts',
           'Table assignment',
@@ -270,7 +266,8 @@ const en = {
       },
       {
         name: 'Enterprise',
-        price: '14,900',
+        price: '20,500',
+        perLocation: true,
         forWho: 'A chain, on one account.',
         features: [
           'Up to 15 branches on one account',

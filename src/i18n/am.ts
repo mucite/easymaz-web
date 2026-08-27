@@ -24,7 +24,7 @@ const am: Resources = {
     langShort: 'አማ',
     title: 'ኢዚማዝ — ለካፌና ለምግብ ቤት የሚሆን የሽያጭ መመዝገቢያ | ኢትዮጵያ',
     description:
-      'ለኢትዮጵያ ካፌዎችና ምግብ ቤቶች የተሠራ ሙሉ የሽያጭ መመዝገቢያ። የQR ሜኑ፣ ጠረጴዛ ላይ አገልግሎት፣ የኩሽና ትኬት፣ ጥሬ ገንዘብና የሞባይል ክፍያ፣ እና ማን ስንት እንደተቀበለ የሚነግር ሪፖርት። ከ2,500 ብር በወር ጀምሮ።',
+      'ለኢትዮጵያ ካፌዎችና ምግብ ቤቶች የተሠራ ሙሉ የሽያጭ መመዝገቢያ። የQR ሜኑ፣ ጠረጴዛ ላይ አገልግሎት፣ የኩሽና ትኬት፣ ጥሬ ገንዘብና የሞባይል ክፍያ፣ እና ማን ስንት እንደተቀበለ የሚነግር ሪፖርት። ከ23,000 ብር በወር ጀምሮ።',
   },
   nav: {
     reports: 'ሪፖርት',
@@ -63,7 +63,7 @@ const am: Resources = {
     facts: [
       { label: 'አማርኛና እንግሊዝኛ', detail: 'ሜኑ፣ ካሽ ሬጅስተር፣ ደረሰኝ' },
       { label: 'ሕጋዊ ደረሰኝ', detail: 'መመሪያ ቁጥር 1142/2026' },
-      { label: 'ከ2,500 ብር ጀምሮ', detail: 'በወር፣ ከ3 ወር ጀምሮ' },
+      { label: 'ከ23,000 ብር ጀምሮ', detail: 'በወር፣ ከ3 ወር ጀምሮ' },
     ],
   },
   reports: {
@@ -177,8 +177,9 @@ const am: Resources = {
     title: 'ወጪው በሙሉ።',
     body: 'የወሩ ዋጋ ነው፤ ለ3፣ ለ6 ወይም ለ12 ወር በቅድሚያ ይከፈላል። ወር በወር የሚከፈልበት አማራጭ የለም።',
     perMonth: 'በወር',
+    perMonthPerLocation: 'በየቅርንጫፉ፣ በወር',
     termsLabel: 'የመጀመሪያው ክፍያ',
-    terms: 'አጭሩ ጊዜ ሦስት ወር ነው፦ ለStarter 7,500 ብር፣ ለProfessional 17,700 ብር፣ ለEnterprise 44,700 ብር። ማንኛውም ጊዜ የወሩ ዋጋ በወሮቹ ብዛት ተባዝቶ ነው — ረዘም ላለው ቅናሽ የለም፣ ላጠረውም ተጨማሪ የለም።',
+    terms: 'አጭሩ ጊዜ ሦስት ወር ነው፦ ለProfessional 69,000 ብር፣ ለEnterprise በየቅርንጫፉ 61,500 ብር። ማንኛውም ጊዜ የወሩ ዋጋ በወሮቹ ብዛት ተባዝቶ ነው — ረዘም ላለው ቅናሽ የለም፣ ላጠረውም ተጨማሪ የለም።',
     setupLabel: 'አንድ ጊዜ፣ ከመጀመርዎ በፊት',
     setup: 'መሣሪያውና ተከላው በአንድ ክፍያ ነው፤ ለምግብ ቤትዎ ተለክቶ ይነገርዎታል፦ ማሽኑ፣ የ80 ሚሜ ደረሰኝ ማተሚያ፣ የገንዘብ ሳጥንና ዩፒኤስ — ተጠንቶ፣ ተተክሎና ተፈትሾ ይሰጥዎታል። ከተከላው በፊት ይከፈላል፤ ተመላሽ አይደለም። ራውተር፣ ኬብልና ዋይፋይ የእርስዎ ናቸው።',
     currency: 'ብር',
@@ -190,9 +191,12 @@ const am: Resources = {
     proOnly: 'Professional',
     items: [
       {
-        name: 'Starter',
-        price: '2,500',
-        forWho: 'ለአንድ ካፌ ወይም ለትንሽ ምግብ ቤት።',
+        name: 'Professional',
+        price: '23,000',
+        // Explicit rather than absent: the dictionary's type is inferred from this
+        // literal, and a field on only one plan makes the two plans different shapes.
+        perLocation: false,
+        forWho: 'ኩሽና ላለው ምግብ ቤት።',
         features: [
           'ለደንበኛ የQR ሜኑ',
           'ካሽ ሬጅስተር ላይ ኦርደር መያዝ',
@@ -201,15 +205,6 @@ const am: Resources = {
           'የሽያጭ ሪፖርት',
           'ደረሰኝ ማተም',
           'ለአስተናጋጅና ለካሸር አካውንት',
-        ],
-        users: '3',
-        tables: '8',
-      },
-      {
-        name: 'Professional',
-        price: '5,900',
-        forWho: 'ኩሽና ላለው ምግብ ቤት።',
-        features: [
           'የኩሽና ስክሪን',
           'ለኩሽና ሠራተኛ አካውንት',
           'ጠረጴዛ መመደብ',
@@ -220,7 +215,8 @@ const am: Resources = {
       },
       {
         name: 'Enterprise',
-        price: '14,900',
+        price: '20,500',
+        perLocation: true,
         forWho: 'በአንድ አካውንት ለሚተዳደር ሰንሰለት።',
         features: [
           'እስከ 15 ቅርንጫፍ በአንድ አካውንት',

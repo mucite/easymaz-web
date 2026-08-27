@@ -74,8 +74,11 @@ export function Plans() {
                   {d.plans.currency}
                 </Typography>
               </Stack>
+              {/* Enterprise is charged for each branch, so the rate has to say so beside itself.
+                  A per-location rate read as a whole bill is out by the number of branches, which
+                  is the one number a chain is here to work out. */}
               <Typography component="p" sx={{ mt: 0.75, ...labelSx({ track: '0.1em', size: '0.7rem' }), color: 'var(--fg-faint)' }}>
-                {d.plans.perMonth}
+                {plan.perLocation ? d.plans.perMonthPerLocation : d.plans.perMonth}
               </Typography>
 
               {/* Limits are the number a restaurant actually checks first. */}

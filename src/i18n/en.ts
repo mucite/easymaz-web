@@ -269,10 +269,13 @@ const en = {
         price: '20,500',
         perLocation: true,
         forWho: 'A chain, on one account.',
+        // Not "unlimited staff" and "unlimited tables" — those are the two figures printed
+        // directly above, and a card that lists its own stats back as features reads as padding.
+        // What the tier adds is the branches and how they are run.
         features: [
           'Up to 15 branches on one account',
-          'Unlimited staff accounts',
-          'Unlimited tables',
+          'Switch between branches from one login',
+          'Each branch keeps its own till, menu and staff',
         ],
         users: 'Unlimited',
         tables: 'Unlimited',

@@ -9,14 +9,26 @@ import { useDict } from '../i18n/useDict';
 export function Plans() {
   const { t } = useTranslation();
   const d = useDict();
-  const featured = 1;
+  // The plan most restaurants take, which is the first one. It used to be index 1 because there were
+  // three tiers and the middle one was the recommendation; with two, index 1 is Enterprise, and
+  // badging a chain plan "most restaurants" is both wrong and the opposite of the advice.
+  const featured = 0;
 
   return (
     <Section id="plans" eyebrow={d.plans.eyebrow} title={d.plans.title} lede={d.plans.body}>
+      {/* Columns from however many plans there are, not a hardcoded three. With a tier withdrawn the
+          fixed grid left an empty third column and the two cards stretched to fill two thirds of the
+          row, which reads as a page with something missing from it. Capped and centred so two cards
+          are the width two cards should be. */}
       <Box
         sx={{
           display: 'grid',
-          gridTemplateColumns: { xs: '1fr', md: 'repeat(3, minmax(0,1fr))' },
+          gridTemplateColumns: {
+            xs: '1fr',
+            md: `repeat(${d.plans.items.length}, minmax(0,1fr))`,
+          },
+          maxWidth: { md: d.plans.items.length < 3 ? 760 : 'none' },
+          mx: { md: 'auto' },
           gap: { xs: 2.5, md: 0 },
           border: { md: '1px solid var(--rule)' },
           borderRadius: { md: '5px' },

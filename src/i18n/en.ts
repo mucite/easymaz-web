@@ -280,7 +280,7 @@ const en = {
           'Every branch on one account, however many',
           'Switch between branches from one login',
           'Each branch keeps its own till, menu and staff',
-          'One bill covering every branch',
+          'One payment for all of them, priced per restaurant',
           'Add a branch without opening a new account',
         ],
         users: 'Unlimited',

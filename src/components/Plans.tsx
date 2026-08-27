@@ -64,7 +64,13 @@ export function Plans() {
                 borderLeft: { md: standalone || i === 0 ? undefined : '1px solid var(--rule)' },
                 // Clips the featured accent bar to whatever corners the card has.
                 overflow: 'hidden',
-                backgroundColor: isFeatured ? 'var(--surface)' : 'transparent',
+                // Both cards on the same ground. Only the featured one was painted --surface, which
+                // is #FFFFFF, and the other was left transparent over a page of #F5F6F3 — so one
+                // card was white and the other was the colour of the page behind it. Inside the
+                // joined block of three that read as a highlight; as two separate cards side by side
+                // it reads as one of them having failed to paint. The accent bar above and the badge
+                // are what mark the recommendation, and they do it without changing the ground.
+                backgroundColor: 'var(--surface)',
                 position: 'relative',
                 ...(isFeatured && {
                   '&::before': {

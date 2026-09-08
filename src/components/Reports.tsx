@@ -1,6 +1,6 @@
 import { Box, Typography } from '@mui/material';
 import { Section } from './Section';
-import { labelSx } from '../theme';
+import { labelSx, mono } from '../theme';
 import { useDict } from '../i18n/useDict';
 
 /**
@@ -81,6 +81,73 @@ export function Reports() {
               {metric}
             </Box>
           ))}
+        </Box>
+      </Box>
+
+      {/* The close.
+          The metrics rail above lists figures a report can print; this is the one an owner cannot
+          get any other way, because it is the only number on the page that is a comparison rather
+          than a total — what the sales say should be in the drawer against what is in it. It is
+          set apart rather than added to the rail for that reason.
+          Neutral, like the rest of the section: no accent on the variance. The strip is figures,
+          and a red number would be the page telling an owner that 180 birr short is an emergency
+          when only they know whether it is. */}
+      <Box
+        sx={{
+          mt: { xs: 5, md: 7 },
+          pt: { xs: 3.5, md: 4.5 },
+          borderTop: '2px solid var(--rule)',
+          display: 'grid',
+          gridTemplateColumns: { xs: '1fr', md: 'minmax(0,1fr) minmax(0,1fr)' },
+          gap: { xs: 3, md: 6 },
+          alignItems: 'start',
+        }}
+      >
+        <Box>
+          <Typography component="p" sx={{ ...labelSx({ track: '0.14em' }), color: 'var(--fg-faint)' }}>
+            {d.reports.closeLabel}
+          </Typography>
+          <Typography variant="body2" sx={{ mt: 1.5, color: 'var(--fg-dim)', lineHeight: 1.65, maxWidth: '32rem' }}>
+            {d.reports.close}
+          </Typography>
+        </Box>
+
+        {/* Three figures, and the third is the difference between the first two — which is why the
+            example values in the dictionary have to keep subtracting correctly. */}
+        <Box>
+          <Typography component="p" sx={{ ...labelSx({ track: '0.1em', size: '0.62rem' }), color: 'var(--fg-faint)' }}>
+            {d.reports.closeExample}
+          </Typography>
+          <Box
+            component="dl"
+            sx={{
+              m: 0,
+              mt: 1.5,
+              display: 'grid',
+              gridTemplateColumns: { xs: '1fr', sm: 'repeat(3, minmax(0,1fr))' },
+              borderTop: '1px solid var(--rule)',
+              borderBottom: '1px solid var(--rule)',
+            }}
+          >
+            {d.reports.closeRows.map((row, i) => (
+              <Box
+                key={row.label}
+                sx={{
+                  py: { xs: 1.75, sm: 2.25 },
+                  pl: { sm: i === 0 ? 0 : 2.5 },
+                  borderTop: { xs: i === 0 ? 'none' : '1px solid var(--rule)', sm: 'none' },
+                  borderLeft: { sm: i === 0 ? 'none' : '1px solid var(--rule)' },
+                }}
+              >
+                <Box component="dd" sx={{ m: 0, fontFamily: mono, fontSize: '1.0625rem', color: 'var(--fg)' }}>
+                  {row.value}
+                </Box>
+                <Box component="dt" sx={{ mt: 0.4, ...labelSx({ track: '0.08em', size: '0.62rem' }), color: 'var(--fg-faint)' }}>
+                  {row.label}
+                </Box>
+              </Box>
+            ))}
+          </Box>
         </Box>
       </Box>
     </Section>

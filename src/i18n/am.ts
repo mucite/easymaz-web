@@ -56,8 +56,11 @@ const am: Resources = {
     //
     // Still wants a native speaker's eye, along with the rest of this file.
     title: 'እያንዳንዱ ኦርደር ይመዘገባል። እያንዳንዱ ብር ይቆጠራል።',
-    body: 'ኢዚማዝ ለካፌዎና ለምግብ ቤትዎ የሚሆን ሙሉ የሽያጭ መመዝገቢያ ነው። ደንበኛው በQR ሜኑ ያዛል፣ ወይም አስተናጋጁ ጠረጴዛ ላይ ይይዛል። ኩሽና ውስጥ ይታተማል፣ በጥሬ ገንዘብ ወይም በሞባይል ክፍያ ይከፈላል፣ ቀኑ ሲዘጋም ማን ስንት እንደተቀበለ ያያሉ።',
-    primary: 'አሁን ይጀምሩ',
+    body: 'የQR ሜኑ ወይም አስተናጋጅ ጠረጴዛ ላይ፣ በኩሽና ትኬት፣ በጥሬ ገንዘብ ወይም በሞባይል ክፍያ፣ ሕጉን የሚያሟላ ደረሰኝ። አንድ ሥርዓት፣ በሁለቱም ቋንቋ።',
+    // "Have Easymaz installed", not "start now" — see the note in en.ts. ያስገጥሙ
+    // is the polite imperative of "to have something fitted", which is what a
+    // commissioning visit is; nav.getStarted keeps አሁን ይጀምሩ for the header.
+    primary: 'ኢዚማዝን ያስገጥሙ',
     secondary: 'ዋጋውን ይዩ',
     posAlt: 'የኢዚማዝ ካሽ ሬጅስተር፦ የመነካካት ስክሪን፣ ደረሰኝ ማተሚያና የገንዘብ ሳጥን',
     facts: [
@@ -80,8 +83,8 @@ const am: Resources = {
         body: 'በብዛት የተሸጠው፣ የሚጨናነቁ ሰዓቶች፣ አማካይ የኦርደር ዋጋ።',
       },
       {
-        title: 'ጥሬ ገንዘብና የሞባይል ክፍያ',
-        body: 'በየትኛው ስንት እንደገባ ጎን ለጎን፣ ያልተከፈለውም ስንት እንደሆነ።',
+        title: 'እያንዳንዱ ኦርደር ክፍያው ተመዝግቧል',
+        body: 'ተከፍሏል ወይስ አልተከፈለም፣ በጥሬ ገንዘብ ወይስ በሞባይል — በኦርደሩ ላይ ነው፣ በሰው ትውስታ አይደለም።',
       },
       {
         title: 'የሚደመር ነገር የለም',
@@ -99,29 +102,74 @@ const am: Resources = {
       'ተጨማሪ እሴት ታክስና የአገልግሎት ክፍያ',
       'ጥሬ ገንዘብ ከሞባይል ክፍያ',
     ],
+
+    // The close. Stated as the two-step it is: Easymaz knows the cash sales,
+    // a person counts the drawer. ጎደለ — "it came up short" — is the word an
+    // owner uses for a till that does not tally, not a translation of variance.
+    closeLabel: 'ካሽ ሬጅስተሩ ሲዘጋ',
+    close: 'የጥሬ ገንዘብ ሽያጩን ኢዚማዝ ያውቃል። ካሸሩ ሳጥኑን ይቆጥራል፤ ልዩነቱና የዘጋው ሰው በሪፖርቱ ላይ ይታያሉ።',
+    closeExample: 'ምሳሌ',
+    closeRows: [
+      { label: 'የጥሬ ገንዘብ ሽያጭ', value: '12,480.00' },
+      { label: 'በሳጥኑ የተቆጠረ', value: '12,300.00' },
+      { label: 'ጎደለ', value: '180.00' },
+    ],
   },
   how: {
     eyebrow: 'ኦርደር እንዴት ይንቀሳቀሳል',
     title: 'አራት ደረጃ፤ አንድ ኦርደር።',
     body: 'ደንበኛው ይጀምረው አስተናጋጁ ይያዘው — ኦርደሩ አንድ ነው።',
-    steps: [
-      {
-        label: 'ስካን',
-        body: 'ደንበኛው ሜኑዎን በስልኩ ይከፍታል፣ በአማርኛ ወይም በእንግሊዝኛ።',
-      },
-      {
-        label: 'ኦርደር',
-        body: 'ከስልኩ ያዛል፣ ወይም አስተናጋጁ በካሽ ሬጅስተሩ ይይዛል።',
-      },
-      {
-        label: 'ኩሽና',
-        body: 'በኩሽና ስክሪን ላይ ይታያል። ምግቡ ኩሽና፣ መጠጡ ባር ላይ ይታተማል።',
-      },
-      {
-        label: 'ደረሰኝ',
-        body: 'የግብር ከፋይ መረጃዎን ይዞ ይታተማል። ጠረጴዛው ይለቀቃል።',
-      },
-    ],
+    // Labels only — the panel under each step shows what its sentence used to
+    // describe. See the note in en.ts.
+    steps: [{ label: 'ስካን' }, { label: 'ኦርደር' }, { label: 'ኩሽና' }, { label: 'ደረሰኝ' }],
+
+    // The demonstration. Figures identical to the English — they are the same
+    // order — and the note says plainly that it is drawn, not photographed.
+    demo: {
+      note: 'ምሳሌ ነው፤ ከማሽኑ የተነሳ ፎቶ አይደለም።',
+      panels: [
+        {
+          caption: 'የደንበኛው ስልክ',
+          rows: [
+            { left: 'ሽሮ', right: '2 × 240' },
+            { left: 'ቡና', right: '1 × 60' },
+          ],
+          foot: 'ኦርደር · ጠረጴዛ 7',
+          state: '',
+        },
+        {
+          caption: 'የኩሽና ስክሪን',
+          rows: [
+            { left: 'ጠረጴዛ 7 · #1042', right: '19:12' },
+            { left: '2 × ሽሮ', right: 'ኩሽና' },
+            { left: '1 × ቡና', right: 'ባር' },
+          ],
+          foot: 'ተዘጋጅቷል · 4 ደቂቃ',
+          state: '',
+        },
+        {
+          caption: 'ካሽ ሬጅስተር · ክፍያ',
+          rows: [
+            { left: 'ጠቅላላ', right: '540.00' },
+            { left: 'የተቀበለው ጥሬ ገንዘብ', right: '600.00' },
+            { left: 'ተመላሽ', right: '60.00' },
+          ],
+          foot: 'ካሸር · አበበ',
+          state: 'ተከፍሏል',
+        },
+        {
+          caption: 'ደረሰኝ',
+          rows: [
+            { left: 'ቲን', right: '0012345678' },
+            { left: 'FS / MRC', right: '04121 / 882401' },
+            { left: 'ተእታ 15% ጨምሮ', right: '70.43' },
+            { left: 'ጥቅምት 4, 2019', right: '19:24' },
+          ],
+          foot: 'ጠቅላላ 540.00 ብር',
+          state: '',
+        },
+      ],
+    },
   },
   compliance: {
     eyebrow: 'መመሪያ ቁጥር 1142/2026',
@@ -180,6 +228,11 @@ const am: Resources = {
     perMonthPerLocation: 'በየቅርንጫፉ፣ በወር',
     termsLabel: 'የመጀመሪያው ክፍያ',
     terms: 'አጭሩ ጊዜ ሦስት ወር ነው፦ ለProfessional 69,000 ብር። Enterprise በየሬስቶራንቱ 61,500 ብር ሲሆን ቢያንስ ሁለት ይሸፍናል፣ ስለዚህ 123,000 ብር። ማንኛውም ጊዜ የወሩ ዋጋ በወሮቹ ብዛት ተባዝቶ ነው — ረዘም ላለው ቅናሽ የለም፣ ላጠረውም ተጨማሪ የለም።',
+    // The earn-back, and no invented leakage figure — see the note in en.ts.
+    // Both sums are multiplication the reader can check: 23,000 ÷ 30, and
+    // 400 × 2 × 30.
+    roiLabel: 'ምን መመለስ አለበት',
+    roi: '23,000 ብር በወር ማለት በቀን ከ800 ብር በታች ነው። በየምሽቱ ሁለት የ400 ብር ጠረጴዛ ወደ ካሽ ሬጅስተሩ ካልደረሰ በወር 24,000 ብር ነው። ሁለቱም ስሌት ናቸው፤ ቃል አይደሉም።',
     setupLabel: 'አንድ ጊዜ፣ ከመጀመርዎ በፊት',
     setup: 'መሣሪያውና ተከላው በአንድ ክፍያ ነው፤ ለምግብ ቤትዎ ተለክቶ ይነገርዎታል፦ ማሽኑ፣ የ80 ሚሜ ደረሰኝ ማተሚያ፣ የገንዘብ ሳጥንና ዩፒኤስ — ተጠንቶ፣ ተተክሎና ተፈትሾ ይሰጥዎታል። ከተከላው በፊት ይከፈላል፤ ተመላሽ አይደለም። ራውተር፣ ኬብልና ዋይፋይ የእርስዎ ናቸው።',
     currency: 'ብር',
@@ -235,7 +288,7 @@ const am: Resources = {
     eyebrow: 'ቀጣዩ እርምጃ',
     title: 'ምግብ ቤትዎን ዛሬ ማታ ያዘጋጁ።',
     body: 'የወረቀት ሜኑዎን ፎቶ ያንሱ፤ ኢዚማዝ ምድቦቹን፣ ምግቦቹንና ዋጋውን በአማርኛና በእንግሊዝኛ አንብቦ ያወጣዋል። ቀጥሎ ጠረጴዛዎችዎና ሠራተኞችዎ። አንድ ምሽት ይበቃል።',
-    primary: 'አሁን ይጀምሩ',
+    primary: 'ኢዚማዝን ያስገጥሙ',
     emailLabel: 'ወይም ሰው ያናግሩ',
     email: 'info@easymaz.com',
     subject: 'ኢዚማዝ ለምግብ ቤቴ',

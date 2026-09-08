@@ -186,18 +186,23 @@ export function Plans() {
       {/* What the cards cannot say. A rate per month invites the reader to assume a month is what
           they pay, and neither of these numbers is small enough to meet for the first time on a
           phone call: the shortest term is three months as one sum, and commissioning is charged
-          before any of it. */}
+          before any of it.
+          The third column is the question the first two provoke — 69,000 and 104,000 is 173,000
+          birr before a single order is rung, and a buyer does that sum whether or not the page
+          does it with them. It reads last of the three because it only makes sense once both
+          figures have been met. */}
       <Box
         sx={{
           mt: { xs: 4, md: 5 },
           display: 'grid',
-          gridTemplateColumns: { xs: '1fr', md: 'repeat(2, minmax(0,1fr))' },
-          gap: { xs: 3, md: 5 },
+          gridTemplateColumns: { xs: '1fr', md: 'repeat(3, minmax(0,1fr))' },
+          gap: { xs: 3, md: 4 },
         }}
       >
         {[
           { label: d.plans.termsLabel, body: d.plans.terms },
           { label: d.plans.setupLabel, body: d.plans.setup },
+          { label: d.plans.roiLabel, body: d.plans.roi },
         ].map((note) => (
           <Box key={note.label} sx={{ borderTop: '2px solid var(--rule)', pt: 2 }}>
             <Typography component="p" sx={{ ...labelSx({ track: '0.14em' }), color: 'var(--fg-faint)' }}>

@@ -57,8 +57,18 @@ const en = {
      * honest limit.
      */
     title: 'Every order recorded. Every birr counted.',
-    body: 'Easymaz is a complete sales register for your café or restaurant. A customer orders from a QR menu, or a waiter takes it at the table. It prints in the kitchen, settles in cash or mobile payment, and at closing time you can see what every member of staff took.',
-    primary: 'Get Started',
+    body: 'A QR menu or a waiter at the table, a ticket in the kitchen, cash or mobile payment, and a receipt that satisfies the law. One system, in both languages.',
+    /**
+     * Install-framed, not signup-framed.
+     *
+     * "Get Started" is the verb a SaaS trial uses, and what is being bought
+     * here is a machine surveyed, installed and tested in a dining room, with a
+     * six-figure commissioning charge attached. A visitor who reads the button
+     * as a free trial meets that charge later and feels sold to. `nav.getStarted`
+     * stays short because a header button of this length wraps at 360px; the
+     * two places with room to say it say it.
+     */
+    primary: 'Get Easymaz installed',
     secondary: 'See pricing',
     posAlt: 'The Easymaz register: touchscreen, receipt printer and cash drawer',
     /**
@@ -104,8 +114,13 @@ const en = {
         body: 'Top items, your busiest hours, the average order.',
       },
       {
-        title: 'Cash and mobile payment',
-        body: 'What came in by each, side by side, and how much is still unpaid.',
+        // The old cell said "Cash and mobile payment", which is a list of the
+        // two ways money arrives and the least interesting true thing on the
+        // page — the metrics rail below already names both, side by side. What
+        // an owner cannot get from a notebook is a payment *state* attached to
+        // the order rather than held in somebody's head.
+        title: 'Every order carries its payment',
+        body: 'Paid or unpaid, cash or mobile — on the order, not in somebody’s memory.',
       },
       {
         title: 'Nothing left to add up',
@@ -124,29 +139,108 @@ const en = {
       'VAT and service charge',
       'Cash against mobile payment',
     ],
+
+    /**
+     * The close, which is the one figure on this page a notebook cannot produce
+     * at all: an expected number to hold a counted one against.
+     *
+     * It is stated as the two-step it is — Easymaz knows the cash sales, a
+     * person counts the drawer — because software that claimed to know what is
+     * physically in a drawer would be claiming something it cannot see. The
+     * variance and the name attached to it are the product.
+     *
+     * The three figures are an illustration and are labelled as one. They must
+     * stay arithmetically true: cash sales minus counted is the variance.
+     */
+    closeLabel: 'When the register closes',
+    close: 'Easymaz knows what the cash sales come to. Your cashier counts the drawer; the difference, and who closed, is on the report.',
+    closeExample: 'Example',
+    closeRows: [
+      { label: 'Cash sales', value: '12,480.00' },
+      { label: 'Counted in the drawer', value: '12,300.00' },
+      { label: 'Short', value: '180.00' },
+    ],
   },
   how: {
     eyebrow: 'How an order moves',
     title: 'Four steps, one order.',
     body: 'One order, whether the customer starts it or a waiter does.',
-    steps: [
-      {
-        label: 'Scan',
-        body: 'The customer opens your menu on their phone, in Amharic or English.',
-      },
-      {
-        label: 'Order',
-        body: 'They order from the phone, or a waiter orders on the register.',
-      },
-      {
-        label: 'Kitchen',
-        body: 'It appears on the kitchen screen. Food prints in the kitchen, drinks at the bar.',
-      },
-      {
-        label: 'Receipt',
-        body: 'Prints with your taxpayer details. The table is free again.',
-      },
-    ],
+    /**
+     * Four labels and no prose.
+     *
+     * Each of these used to carry a sentence describing what happens at that
+     * step — "it appears on the kitchen screen, food prints in the kitchen,
+     * drinks at the bar" — and the panel below it now shows exactly that, on
+     * the kitchen screen, in the order's own figures. Keeping both meant the
+     * page said everything twice: once as a claim and once as evidence.
+     */
+    steps: [{ label: 'Scan' }, { label: 'Order' }, { label: 'Kitchen' }, { label: 'Receipt' }],
+
+    /**
+     * The page's one demonstration, and the reason this section is the second
+     * screen: four steps described in words are a claim, and the same order
+     * shown moving through four surfaces is evidence.
+     *
+     * It is drawn from this data rather than photographed, and `note` says so —
+     * a mock presented as a screenshot is the one thing here that would be a
+     * lie. Replace the whole block with real captures when the app has them;
+     * until then the panels carry only figures that hold up:
+     *
+     *   2 × 240 + 1 × 60 = 540.00, the total on the register and on the receipt
+     *   600.00 tendered − 540.00 = 60.00 change
+     *   540.00 inclusive of 15% VAT = 70.43 tax (540 − 540/1.15)
+     *
+     * Both scripts appear in the panels on purpose: the demonstration is also
+     * where an owner sees that Amharic is not a language setting.
+     *
+     * `state` is a status stamp and is empty on the panels that have no state
+     * to report; nothing renders in its place.
+     */
+    demo: {
+      note: 'An illustration, not a screenshot.',
+      panels: [
+        {
+          caption: 'Customer’s phone',
+          rows: [
+            { left: 'ሽሮ · Shiro', right: '2 × 240' },
+            { left: 'ቡና · Coffee', right: '1 × 60' },
+          ],
+          foot: 'Order · Table 7',
+          state: '',
+        },
+        {
+          caption: 'Kitchen screen',
+          rows: [
+            { left: 'Table 7 · #1042', right: '19:12' },
+            { left: '2 × ሽሮ', right: 'kitchen' },
+            { left: '1 × ቡና', right: 'bar' },
+          ],
+          foot: 'Ready · 4 min',
+          state: '',
+        },
+        {
+          caption: 'Register · payment',
+          rows: [
+            { left: 'Total', right: '540.00' },
+            { left: 'Cash received', right: '600.00' },
+            { left: 'Change', right: '60.00' },
+          ],
+          foot: 'Cashier · Abebe',
+          state: 'Paid',
+        },
+        {
+          caption: 'Receipt',
+          rows: [
+            { left: 'TIN', right: '0012345678' },
+            { left: 'FS / MRC', right: '04121 / 882401' },
+            { left: 'VAT 15% incl.', right: '70.43' },
+            { left: 'ጥቅምት 4, 2019', right: '19:24' },
+          ],
+          foot: 'Total 540.00 ETB',
+          state: '',
+        },
+      ],
+    },
   },
   compliance: {
     eyebrow: 'Directive 1142/2026',
@@ -215,6 +309,22 @@ const en = {
      */
     termsLabel: 'The first payment',
     terms: 'Three months is the shortest term: 69,000 ETB for Professional. Enterprise is 61,500 for each restaurant and covers two at least, so 123,000. Every term is the monthly rate times its months — no discount for going longer, no surcharge for going short.',
+    /**
+     * The question the two numbers above provoke and nobody was answering:
+     * 69,000 for the shortest term plus 104,000 to commission is 173,000 birr
+     * before a single order is rung, and a buyer meeting that total does the
+     * arithmetic whether or not the page does it with them.
+     *
+     * So it is done here, and it is done honestly. There is no industry
+     * leakage figure quoted, no "restaurants lose 8%" — we have measured
+     * nothing, and an invented statistic in the same column as a real price is
+     * the fastest way to lose a reader who can check. What is here is
+     * multiplication the reader can do in their head, on a number they supply
+     * themselves: 23,000 ÷ 30 is under 800 a day, and 400 × 2 × 30 is 24,000.
+     * Both sums are true; neither is a claim about their restaurant.
+     */
+    roiLabel: 'What it has to earn back',
+    roi: '23,000 ETB a month is under 800 birr a day. Two 400 ETB tables an evening that never reach the till is 24,000 a month. Both sums are arithmetic, not a promise.',
     setupLabel: 'Once, before you start',
     /**
      * The figure is here now, and it was not before.
@@ -295,7 +405,7 @@ const en = {
     eyebrow: 'Next step',
     title: 'Set your restaurant up tonight.',
     body: 'Photograph your paper menu and Easymaz reads it back — categories, items and prices, in Amharic and English. Then your tables and your staff. One evening is enough.',
-    primary: 'Get Started',
+    primary: 'Get Easymaz installed',
     emailLabel: 'Or talk to a person',
     email: 'info@easymaz.com',
     subject: 'Easymaz for my restaurant',

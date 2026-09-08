@@ -36,6 +36,7 @@ src/
     Section.tsx         section shell (eyebrow, heading, lede)
     tone.ts             page grounds as CSS custom properties
     Icons.tsx  LanguageSwitch.tsx
+    OrderFlow.tsx       the four-panel demonstration under HowItWorks
     Header/Hero/Offline/HowItWorks/Compliance/Roles/Plans/Contact/Footer
 public/
   favicon.svg  icons.svg  pos.webp  robots.txt  sitemap.xml
@@ -76,6 +77,92 @@ kept as keywords rather than as the pitch. The SERP description was corrected �
 it used to end "so sales keep going when the internet is down" and now ends "so
 an outage never puts you back on paper".
 
+### The demonstration — and what may not be faked in it
+
+`how.demo` draws the same order on four surfaces (phone, kitchen screen,
+register, receipt) under the four steps, on the same four-column grid. Four
+steps described in words are a claim every POS website in the market makes; the
+same order moving across four surfaces is the only version of it that is
+evidence, and it is why this section is the second screen.
+
+The panels **replaced the step prose rather than joining it**. Each step used to
+carry a sentence — "it appears on the kitchen screen, food prints in the
+kitchen, drinks at the bar" — and the panel below it now shows exactly that, in
+the order's own figures, so `how.steps` is four labels and nothing else. A
+`how.demo.label` ("One order, four screens") went the same way: the section
+title already says it.
+
+It is **drawn from the dictionary, not photographed**, and `how.demo.note` says
+so in both languages. That sentence is not decoration — a mock presented as a
+screenshot is the one thing on this page that would be a lie, and the panels are
+built out of type and rules rather than fake chrome for the same reason. Replace
+the whole block with real captures when the app has them, and drop the note with
+them.
+
+While it is drawn, every figure in it has to hold up, because a buyer with a
+calculator is exactly the buyer we want:
+
+| | |
+| --- | --- |
+| `2 × 240 + 1 × 60` | `540.00`, the total on the register *and* on the receipt |
+| `600.00 − 540.00` | `60.00` change |
+| `540 − 540 / 1.15` | `70.43` VAT, i.e. 15% **inclusive**, which is how a VAT-registered menu price works here |
+
+Both scripts appear inside the panels deliberately: this is where an owner sees
+that Amharic is not a language setting. The Ethiopian date in the receipt panel
+is illustrative, like the rest of it — do not turn it into today's date, and do
+not compute one.
+
+### The close, and the two claims either side of it
+
+`reports.close` is the only figure on the page that is a comparison rather than
+a total: what the cash sales say should be in the drawer, against what is in it.
+It is stated as the two-step it actually is — Easymaz knows the sales, a person
+counts the drawer — because software claiming to know what is physically in a
+drawer would be claiming something it cannot see. The variance and the name
+attached to it are the product.
+
+`closeRows` is an illustration, labelled `closeExample`, and the three figures
+must keep subtracting correctly: cash sales − counted = short.
+
+The section's third cell used to read "Cash and mobile payment", which is a list
+of the two ways money arrives and the least interesting true thing on the page —
+the metrics rail below already names both, side by side. It now names the
+payment *state* on the order, which is what a notebook cannot hold.
+
+### Prices: arithmetic, never a statistic
+
+`plans.roi` answers the question the other two notes provoke — 69,000 for the
+shortest term plus 104,000 to commission is 173,000 birr before a single order
+is rung, and a buyer does that sum whether or not the page does it with them.
+
+It does it with two multiplications the reader can check: 23,000 ÷ 30 is under
+800 a day, and 400 × 2 × 30 is 24,000 a month. **No leakage statistic goes on
+this page.** "Restaurants lose 8% to unrecorded sales" and its cousins are
+numbers we have measured nothing to support, and an invented figure in the same
+column as a real price is the fastest way to lose a reader who can check one of
+them. The arithmetic is the reader's own; neither sum is a claim about their
+restaurant.
+
+The payment model behind those figures was reviewed and deliberately left as it
+is — monthly rate prepaid in 3/6/12-month terms, equipment and commissioning
+charged once before installation. Instalments, a deposit-and-balance split and
+renting the equipment were all considered and rejected in favour of stating the
+real numbers plainly; Schedule 3 is unchanged.
+
+### "Get Easymaz installed", and where it does not fit
+
+The hero and the closing section ask for an installation, not a signup:
+`hero.primary` and `contact.primary` read **"Get Easymaz installed"** /
+**"ኢዚማዝን ያስገጥሙ"**. "Get Started" is the verb a SaaS trial uses, and what is
+being sold is a machine surveyed, installed and tested in a dining room with a
+six-figure commissioning charge attached — a visitor who reads the button as a
+free trial meets that charge later and feels sold to.
+
+`nav.getStarted` stays short ("Get Started" / "አሁን ይጀምሩ"): the header button
+wraps at 360px with the longer label. All three still point at `APP_URL` through
+`StartButton`, so the destination cannot drift.
+
 ### Keep it short
 
 The whole page is written to one rule: **the heading carries the claim, the body
@@ -93,7 +180,16 @@ been cut twice for it — the compliance section by 53%, then every other sectio
 | **English total** | **871** | **658** |
 
 Amharic is 543. The `plans` feature lists and `meta` are product data and search
-copy, so they are exempt from the rule. Two specific things that were cut and
+copy, so they are exempt from the rule — as are `how.demo`'s panels and
+`reports.closeRows`, which are figures rather than prose.
+
+The round that added the demonstration also paid for it. Three prose blocks
+arrived — `reports.close`, `plans.roi`, `how.demo.note` — and four went: the
+four step sentences the panels now show, plus a shortened hero body. The
+rendered page went **1006 → 898 words** in English and **779 → 708** in
+Amharic, counted by `npm run prerender`, which prints both totals on every
+build. Watch that number: nothing new goes on this page without something
+coming off it. Two specific things that were cut and
 should not come back: `plans.footnote`, which restated the section lede in
 smaller type, and the hero fact rail, which was three full phrases that wrapped
 to two lines each and read as three more sentences of body copy — it is now a
@@ -116,12 +212,22 @@ top of `src/i18n/am.ts`. Worth a second opinion:
   Confirm an owner would use that word, and that it does not read as a school
   exercise book.
 - **ሳሎን** for a restaurant's dining room, not only a domestic sitting room.
+- **ኢዚማዝን ያስገጥሙ** for "Get Easymaz installed" (hero and closing buttons).
+  Confirm ያስገጥሙ reads as having equipment fitted in a shop rather than as
+  fitting something onto something else.
+- **ጎደለ** for a till that comes up short at the close, and **በሳጥኑ የተቆጠረ** for
+  what was counted in the drawer.
+- **ተመላሽ** for change handed back, in the payment panel — confirm it does not
+  read as a refund.
+- **ቲን** and **ተእታ** inside the receipt panel, where the compliance section
+  spells the same two out as ቲን and የተእታ ቁጥር. The panel is a receipt, so the
+  abbreviations are deliberate; confirm they are what a printed receipt says.
 - **ገቢዎች** for the Tax Authority — confirm it is the body named in Directive
   1142/2026.
 - **"ምሽት 2 ሰዓት"** — Ethiopian clock, i.e. 8pm.
-- Plan names (Starter / Professional / Enterprise) are left in Latin script as
-  product names; **ኢዚማዝ** is the transliteration of Easymaz. Client should
-  confirm both.
+- Plan names — **Professional** and **Enterprise**, the two the page now sells;
+  Starter came off it — are left in Latin script as product names, and
+  **ኢዚማዝ** is the transliteration of Easymaz. Client should confirm both.
 
 ## Third-party runtime
 

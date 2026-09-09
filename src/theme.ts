@@ -80,28 +80,35 @@ export const tokens = {
 } as const;
 
 /**
- * One type programme — Noto — for both scripts.
+ * Manrope for both scripts' company, Noto Sans Ethiopic for Ethiopic itself.
  *
- * `display` names a single family that covers Latin *and* Ethiopic:
- * @fontsource/noto-serif-ethiopic ships both subsets under the family name
- * 'Noto Serif Ethiopic', and its Latin glyphs are Noto Serif (identical
- * advance widths, checked against @fontsource/noto-serif). So an English
- * heading and its Amharic counterpart are the same typeface, and a heading
- * that mixes scripts — most of them do, "የምግብ ቤት POS", "14,900 ETB" — is set
- * in one font rather than two. It is also a serif, which is what the Easymaz
- * wordmark actually is, so the logo is no longer the only serif on the page.
+ * <p>The brief was "make the font as in mollie.com", then "maybe use Manrope". Manrope is the
+ * geometric-humanist sans that reads the way current software marketing reads: flat, tight, no
+ * serif, a low-contrast g and a very slightly squared bowl.
  *
- * `body` and `mono` stay sans. All five faces report identical vertical
- * metrics (xHeight 536, capHeight 714, typoAscender 1069, typoDescender -293
- * at 1000 upem), so nothing shifts when a line changes script.
+ * <p>The objection to a Latin-only display face was that most headings here mix scripts —
+ * "መመሪያ ቁጥር 1142/2026", "የምግብ ቤት POS", "14,900 ETB" — so the two halves of one line get set in two
+ * typefaces. That objection survives, but it stops mattering at these metrics. Normalised to the em,
+ * Manrope and Noto Sans Ethiopic are within a percent of each other on every vertical measure:
  *
- * Figures: Noto Serif's digits are all 559 units wide and Noto Sans's are all
- * 572 — tabular by construction, before anything asks for `tnum`. That is why
- * the display face is a Noto and not, say, Playfair Display, whose figures are
- * proportional and which ships no `tnum` feature at all.
+ *   Manrope             xHeight 0.540  capHeight 0.720  ascender 1.066  descender -0.300
+ *   Noto Sans Ethiopic  xHeight 0.536  capHeight 0.714  ascender 1.069  descender -0.293
+ *
+ * (Read off the shipped files with fontTools; Manrope is 2000 upem, Noto 1000.) So an Ethiopic word
+ * and a Latin word on one line share a baseline, reach the same height, and set the same line box.
+ * The two faces differ in drawing, not in size, which is the difference a reader forgives.
+ *
+ * <p>One thing Manrope does not inherit from Noto: its figures are proportional by default
+ * (0 is 1220 units, 1 is 780). Noto's were tabular by construction, and this page is full of
+ * columns of money. Manrope ships `tnum`, so `font-variant-numeric: tabular-nums` is set once on
+ * the body in CssBaseline rather than at each price. Remove that and the pricing table's birr
+ * figures stop lining up.
+ *
+ * <p>Display is Manrope at 700 with the body at 400/500/600 — one family, four files, no serif.
+ * Mono stays Noto Sans Mono for receipts, eyebrows and nav, with Noto Sans Ethiopic behind it.
  */
-const display = "'Noto Serif Ethiopic', Georgia, serif";
-const body = "'Noto Sans', 'Noto Sans Ethiopic', system-ui, sans-serif";
+const display = "'Manrope', 'Noto Sans Ethiopic', system-ui, sans-serif";
+const body = "'Manrope', 'Noto Sans Ethiopic', system-ui, sans-serif";
 export const mono = "'Noto Sans Mono', 'Noto Sans Ethiopic', ui-monospace, monospace";
 
 export const fonts = { display, body, mono };
@@ -201,29 +208,31 @@ export function buildTheme(mode: 'light' | 'dark'): Theme {
         fontFamily: display,
         fontWeight: 700,
         fontSize: 'clamp(2.2rem, 5.6vw, 4rem)',
-        lineHeight: 1.06,
-        letterSpacing: '-0.02em',
+        lineHeight: 1.04,
+        // A grotesque closes up further than a serif before its counters suffer, and a headline
+        // set loose is the difference between a page that looks drawn and one that looks typed.
+        letterSpacing: '-0.035em',
       },
       h2: {
         fontFamily: display,
         fontWeight: 700,
         fontSize: 'clamp(1.7rem, 3.6vw, 2.6rem)',
-        lineHeight: 1.12,
-        letterSpacing: '-0.018em',
+        lineHeight: 1.14,
+        letterSpacing: '-0.03em',
       },
       h3: {
         fontFamily: display,
         fontWeight: 700,
         fontSize: 'clamp(1.25rem, 2.2vw, 1.6rem)',
-        lineHeight: 1.2,
-        letterSpacing: '-0.012em',
+        lineHeight: 1.25,
+        letterSpacing: '-0.02em',
       },
       h4: {
         fontFamily: display,
         fontWeight: 700,
         fontSize: '1.0625rem',
-        lineHeight: 1.34,
-        letterSpacing: '-0.005em',
+        lineHeight: 1.4,
+        letterSpacing: '-0.01em',
       },
       body1: { fontSize: '1.0625rem', lineHeight: 1.62 },
       body2: { fontSize: '0.9375rem', lineHeight: 1.6 },
@@ -259,9 +268,10 @@ export function buildTheme(mode: 'light' | 'dark'): Theme {
           body: {
             overflowX: 'hidden',
             // This product prints receipts and quotes prices in ETB, so digits
-            // line up in columns everywhere by default. Every face here
-            // already has fixed-width digits; the declaration is here so that
-            // stays true if one is ever swapped.
+            // line up in columns everywhere by default. This is load-bearing
+            // now rather than belt-and-braces: Manrope's figures are
+            // proportional unless `tnum` is asked for, which is what this asks
+            // for. Delete it and every column of money goes ragged.
             fontVariantNumeric: 'tabular-nums',
           },
           '@media (prefers-reduced-motion: reduce)': {
@@ -273,10 +283,11 @@ export function buildTheme(mode: 'light' | 'dark'): Theme {
             },
           },
           // Ethiopic has no descender-heavy Latin rhythm and no business with
-          // negative tracking; give Amharic headings room to breathe. The size
-          // step is smaller than it used to be — the display face now covers
-          // both scripts, so this is only correcting for Ethiopic looking
-          // larger at a given size, not for two different fonts' metrics.
+          // negative tracking; give Amharic headings room to breathe. Amharic
+          // headings are set in Noto Sans Ethiopic, since Manrope has no
+          // Ethiopic — but the two share vertical metrics to within a percent
+          // (see the note on `display`), so this corrects for Ethiopic reading
+          // larger at a given size, not for a metric mismatch.
           ':lang(am) h1, :lang(am) h2, :lang(am) h3': {
             letterSpacing: '0',
             lineHeight: 1.3,

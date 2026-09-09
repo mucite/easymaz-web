@@ -1,58 +1,41 @@
 /**
  * Fonts are self-hosted, not pulled from a CDN. A page whose argument is
- * "you don't need the line" should not fall back to a system serif when a
- * font host is unreachable.
+ * "you don't need the line" should not fall back to a system sans when a font
+ * host is unreachable.
  *
- * Everything on the page comes from one type programme — Noto — so that the
- * English and the Amharic pages are the same document rather than two
- * documents that happen to share a layout. Noto Serif, Noto Sans, Noto Sans
- * Mono and both Ethiopic faces report identical vertical metrics
- * (unitsPerEm 1000, xHeight 536, capHeight 714, typoAscender 1069,
- * typoDescender -293), so a Latin word and an Ethiopic word on the same line
- * sit on the same baseline at the same size. See src/theme.ts for the stacks.
+ * Two families carry the page, split by script rather than by role:
  *
- * Two things are load-bearing about the imports below.
+ * 1. Manrope for Latin, at four weights — 400 body, 500 for the odd emphasised
+ *    line, 600 for buttons, 700 for every heading. There is no separate display
+ *    face any more; the headings are the body face at 700 with the tracking
+ *    pulled in, which is what most software marketing type does now.
  *
- * 1. `@fontsource/noto-serif-ethiopic` ships a Latin subset as well as an
- *    Ethiopic one, both under the single family name 'Noto Serif Ethiopic',
- *    and its Latin glyphs are Noto Serif — identical advance widths, verified
- *    against @fontsource/noto-serif. So one family name covers both scripts
- *    for the display face. That is the point: a heading that mixes scripts,
- *    which most of them do ("የምግብ ቤት POS", "መመሪያ ቁጥር 1142/2026",
- *    "14,900 ETB"), is set in one font instead of two.
+ * 2. Noto Sans Ethiopic for Ethiopic, at 400/600/700. Manrope has no Ethiopic
+ *    coverage, so an Amharic heading is a different typeface from an English
+ *    one — acceptable here only because the two agree on vertical metrics to
+ *    within a percent (xHeight .540 vs .536, capHeight .720 vs .714,
+ *    ascender 1.066 vs 1.069 of the em). A line mixing the scripts, and most of
+ *    them do, keeps one baseline and one line box.
  *
- * 2. Only the weights actually used are imported, and each subset is imported
- *    separately, so the browser's unicode-range test keeps the Ethiopic files
- *    off the wire entirely for a page with no Ethiopic on it. Display is a
- *    single weight (700) on purpose: it saves an Amharic reader 62 KB, and in
- *    a serif the step from 600 to 700 is not worth that.
- *
- * Wire cost per reader, read off the request log of a built page. Note that
- * the English page is not Ethiopic-free — it quotes Amharic on purpose, in the
- * language switch and in the Roles section — so it pays for two Ethiopic files
- * too. Latin subsets alone are 60.8 KB, down from 91.1 KB.
- *
- *   English  199.0 KB  (was ~241.9 KB)
- *   Amharic  279.7 KB  (was ~322.4 KB)
- *
- * Both languages got about 42 KB lighter, which is the only acceptable
- * direction on a page whose argument is that the line is unreliable. The
- * previous figures are computed from the old import list against the same
- * glyph coverage, not measured, because that build is gone.
+ * Each subset is imported separately so the browser's unicode-range test keeps
+ * the Ethiopic files off the wire for a page with no Ethiopic on it. The
+ * English page is not Ethiopic-free — it quotes Amharic in the language switch
+ * and the Roles section — so it still pays for two of them.
  */
 
-/* Display — h1..h4, prices. One family, both scripts. */
-import '@fontsource/noto-serif-ethiopic/latin-700.css';
-import '@fontsource/noto-serif-ethiopic/ethiopic-700.css';
+/* Latin: body, buttons and headings, one family. */
+import '@fontsource/manrope/latin-400.css';
+import '@fontsource/manrope/latin-500.css';
+import '@fontsource/manrope/latin-600.css';
+import '@fontsource/manrope/latin-700.css';
 
-/* Body — running text, buttons. */
-import '@fontsource/noto-sans/latin-400.css';
-import '@fontsource/noto-sans/latin-600.css';
+/* Ethiopic, for the Amharic pages and the Amharic quoted on the English one. */
 import '@fontsource/noto-sans-ethiopic/ethiopic-400.css';
 import '@fontsource/noto-sans-ethiopic/ethiopic-600.css';
+import '@fontsource/noto-sans-ethiopic/ethiopic-700.css';
 
 /* Data — receipts, ledger rows, eyebrows, nav. Ethiopic falls back to the
-   body face above, which is metrically identical, so a mono label with an
-   Amharic word in it keeps its baseline. */
+   Ethiopic face above, which sets on the same baseline, so a mono label with an
+   Amharic word in it does not step. */
 import '@fontsource/noto-sans-mono/latin-400.css';
 import '@fontsource/noto-sans-mono/latin-500.css';

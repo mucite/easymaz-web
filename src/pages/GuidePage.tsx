@@ -16,9 +16,9 @@ import type { Lang } from '../i18n';
  * columns and rails; this is prose somebody reads end to end, so it runs in a single column at
  * about 34rem — roughly 70 characters — and everything else on the page gets out of its way.
  *
- * <p>The type is the page's own: the display serif for headings, the body sans for paragraphs, the
- * mono for the labels. Nothing new is introduced for guides, because a section of a site that
- * looks like a different site is one a reader treats as a different site.
+ * <p>The type is the page's own: Manrope for headings and paragraphs, the mono for the labels.
+ * Nothing new is introduced for guides, because a section of a site that looks like a different
+ * site is one a reader treats as a different site.
  */
 export function GuidePage({ guide }: { guide: Guide }) {
   const d = useDict();

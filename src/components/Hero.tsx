@@ -1,5 +1,6 @@
 import { Box, Button, Container, Stack, Typography } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
+import { CounterDrawing } from './CounterDrawing';
 import { Eyebrow } from './Section';
 import { StartButton } from './StartButton';
 import { toneVars } from './tone';
@@ -17,15 +18,22 @@ export function Hero() {
   return (
     <Box
       component="div"
-      sx={{ ...toneVars('base', dark), pt: { xs: 5, md: 9 }, pb: { xs: 7, md: 10 } }}
+      sx={{
+        ...toneVars('base', dark),
+        position: 'relative',
+        pt: { xs: 5, md: 9 },
+        pb: { xs: 7, md: 10 },
+        overflow: 'hidden',
+      }}
     >
       <Container maxWidth="lg">
-        {/* Copy left, the machine right.
-            Four things on the left — a label, a headline, one sentence and two buttons, with the
-            facts as a caption under them — and one photograph on the right. The hero was seven
-            separate blocks stacked down the page before that, which is a lot of reading in the
-            place a visitor has the least patience for it.
-            One column on a phone, photograph last. */}
+        {/* Copy in the container, the photograph running off the right edge of the window.
+            It used to sit in a bordered box beside the copy, vertically centred, which left air
+            above and below it and made a hero image read as a screenshot somebody had pasted in.
+            Bleeding to the edge and filling the height is what the picture is for: it is the room
+            the machine is in, and a room does not have a 1px border around it.
+            The column it occupies is reserved by the grid below, so the copy never runs under it.
+            On a phone it is an ordinary block under the copy — see the end of this component. */}
         <Box
           sx={{
             display: 'grid',
@@ -33,6 +41,7 @@ export function Hero() {
             columnGap: { md: 7 },
             rowGap: { xs: 5, md: 0 },
             alignItems: 'center',
+            minHeight: { md: 440 },
           }}
         >
           <Box>
@@ -107,34 +116,32 @@ export function Hero() {
             </Box>
           </Box>
 
-          {/* What the commissioning charge actually buys, on a counter: the terminal, an 80 mm
-              receipt printer, the cash drawer and the UPS beside it. The captures further down the
-              page show what is on the screen; this shows what arrives in the room, which is what a
-              buyer of a six-figure installation is picturing. */}
-          <Box
-            sx={{
-              minWidth: 0,
-              border: '1px solid var(--rule)',
-              borderRadius: '4px',
-              backgroundColor: 'var(--mat)',
-              padding: 'var(--mat-pad)',
-              overflow: 'hidden',
-            }}
-          >
-            <Box
-              component="img"
-              src="/counter.webp"
-              alt={d.hero.shotAlt}
-              width={1376}
-              height={768}
-              // The largest thing above the fold, so it is what the page's LCP is measured on.
-              fetchPriority="high"
-              decoding="async"
-              sx={{ display: 'block', width: '100%', height: 'auto', borderRadius: '2px' }}
-            />
+          {/* On a phone the drawing sits under the copy, at the container's width. */}
+          <Box sx={{ display: { md: 'none' } }}>
+            <CounterDrawing title={d.hero.shotAlt} />
           </Box>
         </Box>
       </Container>
+
+      {/* What the commissioning charge buys, on a counter: the terminal, an 80 mm receipt printer,
+          the cash drawer and the UPS. Drawn rather than photographed — see CounterDrawing.
+          It sits in the right half of the hero and is allowed to run past the container, which is
+          what keeps it from reading as a picture pasted into a box. */}
+      <Box
+        sx={{
+          display: { xs: 'none', md: 'flex' },
+          position: 'absolute',
+          top: 0,
+          bottom: 0,
+          right: 0,
+          width: '48%',
+          alignItems: 'center',
+          pl: 4,
+          pr: { md: 4, lg: 8 },
+        }}
+      >
+        <CounterDrawing title={d.hero.shotAlt} />
+      </Box>
     </Box>
   );
 }

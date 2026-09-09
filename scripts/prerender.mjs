@@ -70,13 +70,6 @@ for (const route of ROUTES) {
   }
   html = setTag(html, 'rel="alternate" hreflang="x-default"', 'href', page.alternates[0].href);
 
-  // The hero photograph is the home page's LCP element and only exists there; a guide preloading
-  // it would fetch 84 KB it never paints. It is the same file in both languages, so unlike the
-  // capture it replaced there is nothing to rewrite — only to remove where it is not used.
-  if (route.kind !== 'home') {
-    html = html.replace(/\s*<link rel="preload" as="image"[^>]*>/, '');
-  }
-
   // The structured data is written once, in English. SoftwareApplication and Organization describe
   // the same product and company whichever language asks, so they stand on both documents. The FAQ
   // does not: its prose is English, and leaving it on the Amharic page invites English rich results

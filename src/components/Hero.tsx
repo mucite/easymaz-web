@@ -27,13 +27,13 @@ export function Hero() {
       }}
     >
       <Container maxWidth="lg">
-        {/* Copy in the container, the photograph running off the right edge of the window.
-            It used to sit in a bordered box beside the copy, vertically centred, which left air
-            above and below it and made a hero image read as a screenshot somebody had pasted in.
-            Bleeding to the edge and filling the height is what the picture is for: it is the room
-            the machine is in, and a room does not have a 1px border around it.
-            The column it occupies is reserved by the grid below, so the copy never runs under it.
-            On a phone it is an ordinary block under the copy — see the end of this component. */}
+        {/* Two columns, both of them inside the container: copy left, the drawing right.
+            The drawing was absolutely positioned against the hero's right edge, which is what a
+            full-bleed photograph wants — it was the room the machine stood in, and a room has no
+            margin. A line drawing is not a room. Hung off the window like that it cleared the
+            container and sat jammed into the corner of the screen, aligned to nothing on the page.
+            In the grid cell it lines up with the container the rest of the document uses, and it
+            centres against the copy instead of running away from it. */}
         <Box
           sx={{
             display: 'grid',
@@ -99,11 +99,13 @@ export function Hero() {
                     display: 'flex',
                     alignItems: 'center',
                     gap: 2.5,
-                    // The dot leads each item after the first rather than trailing it. Trailing, a
-                    // wrap left the mark dangling at the end of a line with nothing after it;
-                    // leading, the same wrap reads as a bulleted continuation.
-                    '&::before':
-                      i === 0
+                    // The dot trails each item but the last. A wrapping row has to break somewhere
+                    // and the mark ends up at an edge either way: leading, it starts the new line
+                    // as a bullet with no list, which is what happened at 1024px; trailing, it
+                    // closes the line it is on and reads as "continues". Hidden on xs, where the
+                    // items stack and separators have nothing to separate.
+                    '&::after':
+                      i === d.hero.facts.length - 1
                         ? {}
                         : {
                             content: '""',
@@ -122,32 +124,13 @@ export function Hero() {
             </Box>
           </Box>
 
-          {/* On a phone the drawing sits under the copy, at the container's width. */}
-          <Box sx={{ display: { md: 'none' } }}>
+          {/* On a phone this cell simply falls under the copy, at the container's width. */}
+          <Box sx={{ justifySelf: { md: 'center' }, width: '100%', maxWidth: { md: 560 } }}>
             <CounterDrawing title={d.hero.shotAlt} />
           </Box>
         </Box>
       </Container>
 
-      {/* What the commissioning charge buys, on a counter: the terminal, an 80 mm receipt printer,
-          the cash drawer and the UPS. Drawn rather than photographed — see CounterDrawing.
-          It sits in the right half of the hero and is allowed to run past the container, which is
-          what keeps it from reading as a picture pasted into a box. */}
-      <Box
-        sx={{
-          display: { xs: 'none', md: 'flex' },
-          position: 'absolute',
-          top: 0,
-          bottom: 0,
-          right: 0,
-          width: '48%',
-          alignItems: 'center',
-          pl: 4,
-          pr: { md: 4, lg: 8 },
-        }}
-      >
-        <CounterDrawing title={d.hero.shotAlt} />
-      </Box>
     </Box>
   );
 }

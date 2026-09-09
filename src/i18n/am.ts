@@ -52,7 +52,7 @@ const am: Resources = {
     language: 'ቋንቋ',
   },
   hero: {
-    eyebrow: 'ለካፌና ለምግብ ቤት የሽያጭ መመዝገቢያ · ኢትዮጵያ',
+    eyebrow: 'ለካፌና ለምግብ ቤት ካሽ ሬጅስተር · ኢትዮጵያ',
     // "Every order is recorded. Every birr is counted." Built as Amharic rather
     // than mirrored from the English — see the long note in en.ts for why the
     // proposition moved off compliance and onto what an owner actually wants.

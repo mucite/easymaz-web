@@ -7,26 +7,38 @@ import { useDict } from '../i18n/useDict';
 /** The kitchen display is on the higher plan; say so where it is claimed. */
 const PRO_STEP = 2;
 
+/** The one capture of a desktop window, and so the only one that scrolls on a phone. */
+const KITCHEN_STEP = 2;
+
 /**
- * How much of the row each screen gets, and how wide its image may draw.
+ * Four steps across one row, each in a tile of the same size.
  *
- * These are not arbitrary: a screenshot is evidence only while it is legible,
- * and legibility is a fixed number of pixels rather than a fraction of the
- * page. The kitchen board was captured from a 1500px window, so at a quarter
- * of the row its 14px labels land at six and the whole point of showing it is
- * lost. It takes the full width. The two phone captures are the opposite case:
- * a phone is 414px wide, so drawing one at 600 is an enlargement of something
- * nobody has ever seen that big, and they are capped near their own size.
+ * The spans used to be 6, 6, 12, 12 — two phones side by side, then the kitchen board full width,
+ * then the receipt centred under it. Every one of those was defensible on its own and together they
+ * read as a layout that ran out of room: a sequence of four presented as 2, then 1, then 1, which
+ * is not the shape of the thing being described.
+ *
+ * The reason it was not simply four columns is legibility. A screenshot is evidence only while it
+ * can be read, and the kitchen board was captured from a 1500px window: at a quarter of the row it
+ * draws at 19% and its labels land at three pixels.
+ *
+ * A uniform tile fixes that by cropping rather than shrinking. Each capture fills a 3:4 tile with
+ * object-fit: cover, so it draws at the scale the tile's *height* asks for and loses width off the
+ * sides — the kitchen at 38% rather than 19%, the phones near 36%, the receipt at 50%. `focus` is
+ * where each one is cropped from, chosen so the crop keeps the part of the screen the step is
+ * about: the order lines on a phone, the ticket column on the kitchen board, the totals on the
+ * receipt.
+ *
+ * Below md the tiles are dropped entirely and each capture draws at its natural height, because a
+ * 300px-wide crop of anything is a thumbnail and a phone has the room to show the whole screen.
  */
 const LAYOUT = [
-  { span: 6, maxWidth: 330, wide: false },
-  { span: 6, maxWidth: 330, wide: false },
-  { span: 12, maxWidth: 'none', wide: true },
-  // The receipt closes the sequence, so it takes the full row and stands in the middle of it.
-  // At span 6 it was a portrait slip pinned to the left of a half-empty row, with 800px of nothing
-  // beside it and a three-line caption dropped into the bottom corner to excuse the hole. Centred,
-  // the same slip reads as the thing the four steps were leading to.
-  { span: 12, maxWidth: 430, wide: false },
+  { focus: '50% 22%' },
+  { focus: '50% 62%' },
+  // Right of centre: the left of that board is the app's own sidebar and the "to approve" column,
+  // which on this capture is empty. The tickets are what the step is about.
+  { focus: '72% 38%' },
+  { focus: '50% 64%' },
 ] as const;
 
 /**
@@ -72,14 +84,11 @@ export function HowItWorks() {
       >
         {d.how.steps.map((step, i) => {
           const shot = d.how.shots.items[i];
-          const { span, maxWidth, wide } = LAYOUT[i];
+          const { focus } = LAYOUT[i];
           return (
             <Box
               key={step.label}
-              // The frame inside already centres itself with `mx: 'auto'` and its own maxWidth, so
-              // a full-row step needs nothing here: the rule and the step label run the width of the
-              // row while the capture sits in the middle of it.
-              sx={{ position: 'relative', pt: 3, minWidth: 0, gridColumn: { md: `span ${span}` } }}
+              sx={{ position: 'relative', pt: 3, minWidth: 0, gridColumn: { md: 'span 3' } }}
             >
               {/* The rail the order travels along, and the number is its position in
                   the order's life rather than a decoration. */}
@@ -129,28 +138,44 @@ export function HowItWorks() {
                   mt: 2,
                   mx: 'auto',
                   minWidth: 0,
-                  maxWidth,
+                  maxWidth: { xs: 330, md: 'none' },
                   border: '1px solid var(--rule)',
                   borderRadius: '4px',
                   backgroundColor: 'var(--mat)',
                   padding: 'var(--mat-pad)',
                   overflow: 'hidden',
-                  ...(wide && { overflowX: { xs: 'auto', md: 'hidden' }, WebkitOverflowScrolling: 'touch' }),
+                  // The tile, on md and up only. Below that each capture keeps its own height and a
+                  // wide one scrolls inside its frame, which is this page's rule for a capture too
+                  // wide to shrink.
+                  ...(i === KITCHEN_STEP && {
+                    overflowX: { xs: 'auto', md: 'hidden' },
+                    WebkitOverflowScrolling: 'touch',
+                  }),
                 }}
               >
                 <Box
-                  component="img"
-                  src={`/shots/${shot.name}-${lang}.webp`}
-                  alt={shot.alt}
-                  loading="lazy"
-                  decoding="async"
                   sx={{
-                    display: 'block',
-                    width: '100%',
-                    height: 'auto',
-                    ...(wide && { minWidth: { xs: WIDE_MIN, md: 0 } }),
+                    overflow: { md: 'hidden' },
+                    borderRadius: '2px',
+                    aspectRatio: { md: '3 / 4' },
                   }}
-                />
+                >
+                  <Box
+                    component="img"
+                    src={`/shots/${shot.name}-${lang}.webp`}
+                    alt={shot.alt}
+                    loading="lazy"
+                    decoding="async"
+                    sx={{
+                      display: 'block',
+                      width: '100%',
+                      height: { xs: 'auto', md: '100%' },
+                      objectFit: { md: 'cover' },
+                      objectPosition: { md: focus },
+                      ...(i === KITCHEN_STEP && { minWidth: { xs: WIDE_MIN, md: 0 } }),
+                    }}
+                  />
+                </Box>
               </Box>
             </Box>
           );

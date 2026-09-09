@@ -70,7 +70,7 @@ const en = {
      * and keep working when the line drops. The QR menu is still named, last, as the included thing
      * it is.
      */
-    body: 'Cash and mobile payment taken at the till, every sale under the name of whoever rang it, and a receipt that satisfies the law — printed whether or not the internet is up. Kitchen tickets and a QR menu come with it, in both languages.',
+    body: 'Cash and mobile payment taken at the till, every sale under the name of whoever rang it, and a receipt that satisfies the law, printed whether or not the internet is up. Kitchen tickets and a QR menu come with it, in both languages.',
     /**
      * Install-framed, not signup-framed.
      *

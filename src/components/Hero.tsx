@@ -24,6 +24,22 @@ export function Hero() {
       sx={{ ...toneVars('base', dark), pt: { xs: 5, md: 9 }, pb: { xs: 7, md: 10 } }}
     >
       <Container maxWidth="lg">
+        {/* Copy left, the three facts right.
+            The copy runs to a reading measure and the row is 1200px, so ranging everything left
+            left roughly a third of the hero empty on a desktop — and the facts that could have
+            filled it were in a rail underneath, where they read as a footnote to the buttons rather
+            than as the three things a reader wants confirmed before they scroll. Beside the copy
+            they answer the questions the headline provokes: which languages, is the receipt legal,
+            what does it cost.
+            One column on a phone, where the facts fall back under the copy in their old order. */}
+        <Box
+          sx={{
+            display: 'grid',
+            gridTemplateColumns: { md: 'minmax(0,1.55fr) minmax(0,1fr)' },
+            columnGap: { md: 8 },
+            alignItems: 'start',
+          }}
+        >
         <Box sx={{ maxWidth: '46rem' }}>
           <Eyebrow>{d.hero.eyebrow}</Eyebrow>
           <Typography variant="h1" sx={{ mt: 2.5, maxWidth: '15em' }}>
@@ -43,6 +59,44 @@ export function Hero() {
               {d.hero.secondary}
             </Button>
           </Stack>
+        </Box>
+
+        <Box
+          component="ul"
+          sx={{
+            listStyle: 'none',
+            margin: 0,
+            padding: 0,
+            mt: { xs: 5, md: 1 },
+            borderTop: '1px solid var(--rule)',
+          }}
+        >
+          {d.hero.facts.map((fact) => (
+            <Box
+              component="li"
+              key={fact.label}
+              sx={{ py: { xs: 2, md: 2.25 }, borderBottom: '1px solid var(--rule)' }}
+            >
+              <Box
+                sx={{
+                  ...labelSx({ track: '0.01em', size: '0.9rem', caps: false, weight: 500 }),
+                  color: 'var(--fg)',
+                }}
+              >
+                {fact.label}
+              </Box>
+              <Box
+                sx={{
+                  mt: 0.4,
+                  ...labelSx({ track: '0.06em', size: '0.68rem', caps: true }),
+                  color: 'var(--fg-faint)',
+                }}
+              >
+                {fact.detail}
+              </Box>
+            </Box>
+          ))}
+        </Box>
         </Box>
 
         {/* The product, and a detail of it rather than the whole window.
@@ -83,55 +137,6 @@ export function Hero() {
           />
         </Box>
 
-        {/* Three facts on a rail that closes the hero. Two tiers per cell: the
-            fact, then a quieter qualifier under it. The rail is scanned rather
-            than read, so the eye should land on three short things and only
-            drop into the detail if it wants to — a single long phrase per cell
-            wrapped to two lines and read as three more sentences of body copy. */}
-        <Box
-          component="ul"
-          sx={{
-            listStyle: 'none',
-            margin: 0,
-            padding: 0,
-            mt: { xs: 5, md: 7 },
-            display: 'grid',
-            gridTemplateColumns: { xs: '1fr', sm: 'repeat(3, minmax(0,1fr))' },
-            borderTop: '1px solid var(--rule)',
-            borderBottom: '1px solid var(--rule)',
-          }}
-        >
-          {d.hero.facts.map((fact, i) => (
-            <Box
-              component="li"
-              key={fact.label}
-              sx={{
-                py: { xs: 2, sm: 2.5 },
-                pl: { sm: i === 0 ? 0 : 3 },
-                borderTop: { xs: i === 0 ? 'none' : '1px solid var(--rule)', sm: 'none' },
-                borderLeft: { sm: i === 0 ? 'none' : '1px solid var(--rule)' },
-              }}
-            >
-              <Box
-                sx={{
-                  ...labelSx({ track: '0.01em', size: '0.9rem', caps: false, weight: 500 }),
-                  color: 'var(--fg)',
-                }}
-              >
-                {fact.label}
-              </Box>
-              <Box
-                sx={{
-                  mt: 0.4,
-                  ...labelSx({ track: '0.06em', size: '0.68rem', caps: true }),
-                  color: 'var(--fg-faint)',
-                }}
-              >
-                {fact.detail}
-              </Box>
-            </Box>
-          ))}
-        </Box>
       </Container>
     </Box>
   );

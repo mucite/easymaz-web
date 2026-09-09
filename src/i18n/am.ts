@@ -177,31 +177,31 @@ const am: Resources = {
     perMonthPerLocation: 'በየቅርንጫፉ፣ በወር',
     termsLabel: 'የመጀመሪያው ክፍያ',
     termsFigure: '69,000 ብር',
-    termsFigureNote: 'Professional፣ ሦስት ወር፣ በቅድሚያ የሚከፈል',
+    termsFigureNote: 'Professional፣ ሦስት ወር፣ በቅድሚያ',
     termsLines: [
-      'Enterprise በየሬስቶራንቱ 61,500 ብር ሲሆን ቢያንስ ሁለት ይሸፍናል፣ ስለዚህ 123,000 ብር።',
-      'ማንኛውም ጊዜ የወሩ ዋጋ በወሮቹ ብዛት ተባዝቶ ነው። ረዘም ላለው ቅናሽ የለም፤ ላጠረውም ተጨማሪ የለም።',
+      'Enterprise፦ በየሬስቶራንቱ 61,500 ብር፣ ቢያንስ ሁለት፣ ስለዚህ 123,000 ብር።',
+      'የየትኛውም ጊዜ ዋጋ የወሩ ዋጋ በወሮቹ ብዛት ተባዝቶ ነው። ለረዘመው ቅናሽ የለም፤ ላጠረው ተጨማሪ የለም።',
     ],
     // The earn-back, and no invented leakage figure — see the note in en.ts.
     // Both sums are multiplication the reader can check: 23,000 ÷ 30, and
     // 400 × 2 × 30.
     roiLabel: 'ምን መመለስ አለበት',
     roiFigure: 'ከ800 ብር በታች',
-    roiFigureNote: 'በቀን፣ Professional በወር 23,000 ብር ሲሆን',
+    roiFigureNote: 'በቀን፣ በProfessional 23,000 ብር በወር',
     roiLines: [
       'በየምሽቱ ሁለት የ400 ብር ጠረጴዛ ወደ ካሽ ሬጅስተሩ ካልደረሰ በወር 24,000 ብር ነው።',
-      'ሁለቱም ስሌት ናቸው፤ ቃል አይደሉም።',
+      'ስሌት ነው፤ ቃል አይደለም።',
     ],
     setupLabel: 'አንድ ጊዜ፣ ከመጀመርዎ በፊት',
     // The 104,000 figure and the thirty-day hold were only in the English until now: the Amharic
     // said the charge would be quoted, and named no number. An Amharic reader was the only one
     // being asked to ring us to find out the price of the equipment.
     setupFigure: '104,000 ብር',
-    setupFigureNote: 'መሣሪያውና ተከላው፣ በአንድ ክፍያ',
+    setupFigureNote: 'መሣሪያውና ተከላው፣ አንድ ጊዜ',
     setupLines: [
-      'ማሽኑ፣ የ80 ሚሜ ደረሰኝ ማተሚያ፣ የገንዘብ ሳጥንና ዩፒኤስ። ተጠንቶ፣ ተተክሎና ተፈትሾ ይሰጥዎታል።',
-      'በዕለቱ ተጠቅሶ ለሠላሳ ቀናት ይቆያል፤ መሣሪያው ከውጭ ስለሚገባ ነው።',
-      'ከተከላው በፊት ይከፈላል፤ ተመላሽ አይደለም። ራውተር፣ ኬብልና ዋይፋይ የእርስዎ ናቸው።',
+      'ማሽኑ፣ የ80 ሚሜ ደረሰኝ ማተሚያ፣ የገንዘብ ሳጥንና ዩፒኤስ። ተጠንቶ፣ ተተክሎና ተፈትሾ ይሰጣል።',
+      'በዕለቱ ተጠቅሶ ለሠላሳ ቀናት ይቆያል፦ መሣሪያው ከውጭ ስለሚገባ።',
+      'ከተከላው በፊት ይከፈላል። ተመላሽ አይደለም። ራውተር፣ ኬብልና ዋይፋይ የእርስዎ ናቸው።',
     ],
     currency: 'ብር',
     includesLabel: 'በ{{plan}} ያለው ሁሉ፣ ተጨማሪ',

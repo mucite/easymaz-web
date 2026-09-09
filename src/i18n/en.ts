@@ -263,10 +263,10 @@ const en = {
      */
     termsLabel: 'The first payment',
     termsFigure: '69,000 ETB',
-    termsFigureNote: 'Professional, three months, paid up front',
+    termsFigureNote: 'Professional, three months, up front',
     termsLines: [
-      'Enterprise is 61,500 for each restaurant and covers two at least, so 123,000.',
-      'Every term is the monthly rate times its months. No discount for going longer, no surcharge for going short.',
+      'Enterprise: 61,500 per restaurant, two at least, so 123,000.',
+      'Every term is the monthly rate times its months. No discount for longer, no surcharge for shorter.',
     ],
     /**
      * The question the two numbers above provoke and nobody was answering:
@@ -284,10 +284,10 @@ const en = {
      */
     roiLabel: 'What it has to earn back',
     roiFigure: 'Under 800 ETB',
-    roiFigureNote: 'A day, for Professional at 23,000 a month',
+    roiFigureNote: 'A day, on Professional’s 23,000 a month',
     roiLines: [
       'Two 400 ETB tables an evening that never reach the till is 24,000 a month.',
-      'Both sums are arithmetic, not a promise.',
+      'Arithmetic, not a promise.',
     ],
     setupLabel: 'Once, before you start',
     /**
@@ -304,11 +304,11 @@ const en = {
      * moves. Schedule 3 holds a quotation for thirty days and this says so.
      */
     setupFigure: '104,000 ETB',
-    setupFigureNote: 'Equipment and commissioning, one charge',
+    setupFigureNote: 'Equipment and commissioning, once',
     setupLines: [
-      'The machine, an 80 mm receipt printer, a cash drawer and a UPS. Surveyed, installed and tested before we hand it over.',
-      'Quoted on the day and held for thirty days, since the equipment is imported.',
-      'Payable before commissioning and not refundable. Your router, cabling and wifi stay yours.',
+      'Machine, 80 mm receipt printer, cash drawer and UPS. Surveyed, installed and tested before handover.',
+      'Quoted on the day, held thirty days: the equipment is imported.',
+      'Paid before commissioning. Not refundable. Your router, cabling and wifi stay yours.',
     ],
     currency: 'ETB',
     includesLabel: 'Everything in {{plan}}, plus',

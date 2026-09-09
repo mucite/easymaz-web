@@ -1,4 +1,5 @@
 import { Box, Typography } from '@mui/material';
+import { useTranslation } from 'react-i18next';
 import { Section } from './Section';
 import { labelSx, mono } from '../theme';
 import { useDict } from '../i18n/useDict';
@@ -17,6 +18,8 @@ import { useDict } from '../i18n/useDict';
  */
 export function Reports() {
   const d = useDict();
+  const { i18n } = useTranslation();
+  const lang = i18n.language.startsWith('am') ? 'am' : 'en';
 
   return (
     <Section id="reports" eyebrow={d.reports.eyebrow} title={d.reports.title} lede={d.reports.body}>
@@ -82,6 +85,35 @@ export function Reports() {
             </Box>
           ))}
         </Box>
+      </Box>
+
+      {/* The register with a day on it, because this section's claims are all things a screen
+          either shows or does not: a payment state per order, what was tendered, what change was
+          given, what the takings come to. Captured from the product, in the reader's language —
+          see the note on `how.shots`. */}
+      <Box
+        sx={{
+          mt: { xs: 4, md: 5 },
+          minWidth: 0,
+          border: '1px solid var(--rule)',
+          borderRadius: '4px',
+          backgroundColor: 'var(--surface)',
+          overflow: 'hidden',
+          // A 1500px window shrunk into 390 is a thumbnail, and the figures on it are
+          // the whole reason it is here. On a phone it keeps a readable width and
+          // scrolls inside its frame instead.
+          overflowX: { xs: 'auto', md: 'hidden' },
+          WebkitOverflowScrolling: 'touch',
+        }}
+      >
+        <Box
+          component="img"
+          src={`/shots/register-${lang}.webp`}
+          alt={d.reports.shotAlt}
+          loading="lazy"
+          decoding="async"
+          sx={{ display: 'block', width: '100%', height: 'auto', minWidth: { xs: 900, md: 0 } }}
+        />
       </Box>
 
       {/* The close.

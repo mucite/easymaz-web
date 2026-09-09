@@ -1,4 +1,5 @@
 import { Box, Chip, Typography } from '@mui/material';
+import { useTranslation } from 'react-i18next';
 import { Section } from './Section';
 import { labelSx, mono, tokens } from '../theme';
 import { useDict } from '../i18n/useDict';
@@ -7,56 +8,76 @@ import { useDict } from '../i18n/useDict';
 const PRO_STEP = 2;
 
 /**
- * The page's one demonstration: four steps, and the same order shown on each.
+ * How much of the row each screen gets, and how wide its image may draw.
  *
- * The steps used to carry a sentence apiece — what the customer does, what the
- * kitchen sees, what the receipt prints — and the section was four claims of a
- * kind every POS website in the market makes. The panels replaced the
- * sentences rather than joining them: a step is now a label over the order's
- * own figures, so the page shows the thing once instead of asserting it and
- * then illustrating it.
+ * These are not arbitrary: a screenshot is evidence only while it is legible,
+ * and legibility is a fixed number of pixels rather than a fraction of the
+ * page. The kitchen board was captured from a 1500px window, so at a quarter
+ * of the row its 14px labels land at six and the whole point of showing it is
+ * lost. It takes the full width. The two phone captures are the opposite case:
+ * a phone is 414px wide, so drawing one at 600 is an enlargement of something
+ * nobody has ever seen that big, and they are capped near their own size.
+ */
+const LAYOUT = [
+  { span: 6, maxWidth: 330, wide: false },
+  { span: 6, maxWidth: 330, wide: false },
+  { span: 12, maxWidth: 'none', wide: true },
+  { span: 6, maxWidth: 430, wide: false },
+] as const;
+
+/**
+ * A capture of a 1500px window is a thumbnail on a phone, and a thumbnail of a
+ * kitchen screen proves nothing. So on a small screen the wide shots keep a
+ * legible width and scroll inside their own frame; the phone captures were
+ * taken at phone size and need none of this.
+ */
+const WIDE_MIN = 900;
+
+/**
+ * Four steps, and under each one a screenshot of Easymaz doing it.
  *
- * The panels are drawn from `how.demo` rather than photographed, and
- * `how.demo.note` says so. They are built out of type and rules on purpose:
- * a mock dressed up as a screenshot is the one thing here that would be a lie.
- * Swap the block for real captures when the app has them, and drop the note.
+ * The steps used to carry a sentence apiece, then a set of panels drawn out of
+ * type and rules in the dictionary — an illustration, honestly labelled, but an
+ * illustration. These are captures of one real order: shiro and a coffee on
+ * table 7, through the kitchen board, settled in cash, receipted. A restaurant
+ * owner weighing a six-figure installation wants to see the thing running, and
+ * a claim shown beats the same claim written twice.
  *
- * The figures are the dictionary's business, not this component's — see the
- * note on `how.demo` for the arithmetic they have to hold to. `state` is a
- * stamp for a panel that has one; the empty string renders nothing, the same
- * convention `compliance.deadline` uses.
+ * Each screen exists in both languages and the active one is chosen here,
+ * because a page that promises Amharic throughout and then illustrates itself
+ * in English has argued against itself.
+ *
+ * `scripts/shots/` regenerates the images from a local box — see the README.
  */
 export function HowItWorks() {
   const d = useDict();
+  const { i18n } = useTranslation();
+  const lang = i18n.language.startsWith('am') ? 'am' : 'en';
 
   return (
     <Section id="how" tone="tint" eyebrow={d.how.eyebrow} title={d.how.title} lede={d.how.body}>
-      {/* Numbered because an order genuinely is a sequence: the number is the
-          position in the order's life, not a decoration. The rail is the tape
-          the order travels along. */}
       <Box
         sx={{
           display: 'grid',
-          gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0,1fr))', md: 'repeat(4, minmax(0,1fr))' },
-          columnGap: 3,
-          rowGap: { xs: 3, md: 4 },
-          alignItems: 'stretch',
+          gridTemplateColumns: { xs: 'minmax(0,1fr)', md: 'repeat(12, minmax(0,1fr))' },
+          columnGap: { md: 4 },
+          rowGap: { xs: 4, md: 6 },
+          alignItems: 'start',
         }}
       >
         {d.how.steps.map((step, i) => {
-          const panel = d.how.demo.panels[i];
+          const shot = d.how.shots.items[i];
+          const { span, maxWidth, wide } = LAYOUT[i];
           return (
-            <Box key={step.label} sx={{ position: 'relative', pt: 3, display: 'flex', flexDirection: 'column' }}>
+            <Box
+              key={step.label}
+              sx={{ position: 'relative', pt: 3, minWidth: 0, gridColumn: { md: `span ${span}` } }}
+            >
+              {/* The rail the order travels along, and the number is its position in
+                  the order's life rather than a decoration. */}
               <Box
                 aria-hidden
-                sx={{
-                  position: 'absolute',
-                  top: 0,
-                  left: 0,
-                  right: { xs: 0, md: -24 },
-                  height: '1px',
-                  backgroundColor: 'var(--rule)',
-                }}
+                sx={{ position: 'absolute', top: 0, left: 0, right: 0, height: '1px', backgroundColor: 'var(--rule)' }}
               />
               <Box
                 aria-hidden
@@ -92,81 +113,59 @@ export function HowItWorks() {
                 )}
               </Box>
 
+              {/* The frame is the page's own surface and rule, not a drawn phone bezel
+                  or browser chrome: those are decoration pretending to be a
+                  photograph, around something that already is one. */}
               <Box
                 sx={{
                   mt: 2,
-                  flexGrow: 1,
-                  display: 'flex',
-                  flexDirection: 'column',
+                  mx: 'auto',
+                  minWidth: 0,
+                  maxWidth,
                   border: '1px solid var(--rule)',
                   borderRadius: '4px',
                   backgroundColor: 'var(--surface)',
-                  p: { xs: 1.75, md: 2 },
+                  overflow: 'hidden',
+                  ...(wide && { overflowX: { xs: 'auto', md: 'hidden' }, WebkitOverflowScrolling: 'touch' }),
                 }}
               >
-                <Box sx={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 1 }}>
-                  <Typography component="p" sx={{ ...labelSx({ track: '0.1em', size: '0.62rem' }), color: 'var(--fg-faint)' }}>
-                    {panel.caption}
-                  </Typography>
-                  {panel.state && (
-                    <Typography component="p" sx={{ ...labelSx({ track: '0.08em', size: '0.62rem' }), color: 'var(--accent)' }}>
-                      {panel.state}
-                    </Typography>
-                  )}
-                </Box>
-
-                {/* Order lines in the mono the rest of the page uses for data, figure
-                    right-aligned so the numbers stack the way they do on a receipt. */}
-                <Box component="dl" sx={{ m: 0, mt: 1.75, display: 'grid', gap: 0.75 }}>
-                  {panel.rows.map((row) => (
-                    <Box
-                      key={row.left}
-                      sx={{ display: 'flex', alignItems: 'baseline', justifyContent: 'space-between', gap: 1.5 }}
-                    >
-                      <Box component="dt" sx={{ fontFamily: mono, fontSize: '0.75rem', color: 'var(--fg-dim)', minWidth: 0 }}>
-                        {row.left}
-                      </Box>
-                      <Box
-                        component="dd"
-                        sx={{
-                          m: 0,
-                          fontFamily: mono,
-                          fontSize: '0.75rem',
-                          color: 'var(--fg)',
-                          textAlign: 'end',
-                          whiteSpace: 'nowrap',
-                        }}
-                      >
-                        {row.right}
-                      </Box>
-                    </Box>
-                  ))}
-                </Box>
-
-                {/* Pushed down so the four foot lines sit on one line across the row,
-                    whatever number of order lines a panel carries. */}
-                <Box sx={{ flexGrow: 1, minHeight: 14 }} />
-                <Typography
-                  component="p"
+                <Box
+                  component="img"
+                  src={`/shots/${shot.name}-${lang}.webp`}
+                  alt={shot.alt}
+                  loading="lazy"
+                  decoding="async"
                   sx={{
-                    mt: 1.5,
-                    pt: 1.25,
-                    borderTop: '1px solid var(--rule)',
-                    ...labelSx({ track: '0.01em', size: '0.75rem', caps: false, weight: 500 }),
-                    color: 'var(--fg)',
+                    display: 'block',
+                    width: '100%',
+                    height: 'auto',
+                    ...(wide && { minWidth: { xs: WIDE_MIN, md: 0 } }),
                   }}
-                >
-                  {panel.foot}
-                </Typography>
+                />
               </Box>
             </Box>
           );
         })}
-      </Box>
 
-      <Typography component="p" sx={{ mt: 2, ...labelSx({ track: '0.01em', size: '0.75rem', caps: false }), color: 'var(--fg-faint)' }}>
-        {d.how.demo.note}
-      </Typography>
+        {/* Beside the receipt rather than under the grid: the last row is a portrait
+            slip in a wide row, and this is the half of it that would otherwise be
+            void. It also lands where a reader who has just looked at four screens
+            asks what they are looking at. */}
+        <Box
+          sx={{
+            gridColumn: { md: 'span 6' },
+            alignSelf: { md: 'end' },
+            pb: { md: 1 },
+          }}
+        >
+          <Typography
+            component="p"
+            sx={{ ...labelSx({ track: '0.01em', size: '0.8125rem', caps: false }), color: 'var(--fg-dim)', maxWidth: '26rem' }}
+          >
+            {d.how.shots.note}
+          </Typography>
+        </Box>
+      </Box>
     </Section>
   );
 }

@@ -106,12 +106,14 @@ const am: Resources = {
     // The close. Stated as the two-step it is: Easymaz knows the cash sales,
     // a person counts the drawer. ጎደለ — "it came up short" — is the word an
     // owner uses for a till that does not tally, not a translation of variance.
+    // The register itself, with the day's takings on it.
+    shotAlt: 'የኢዚማዝ ካሽ ሬጅስተር፦ የቀኑ አምስት ኦርደሮች፣ የተቀበለው ጥሬ ገንዘብ፣ የተሰጠው ተመላሽ፣ እና 3,450.00 ብር ገቢ።',
     closeLabel: 'ካሽ ሬጅስተሩ ሲዘጋ',
     close: 'የጥሬ ገንዘብ ሽያጩን ኢዚማዝ ያውቃል። ካሸሩ ሳጥኑን ይቆጥራል፤ ልዩነቱና የዘጋው ሰው በሪፖርቱ ላይ ይታያሉ።',
     closeExample: 'ምሳሌ',
     closeRows: [
-      { label: 'የጥሬ ገንዘብ ሽያጭ', value: '12,480.00' },
-      { label: 'በሳጥኑ የተቆጠረ', value: '12,300.00' },
+      { label: 'የጥሬ ገንዘብ ሽያጭ', value: '3,450.00' },
+      { label: 'በሳጥኑ የተቆጠረ', value: '3,270.00' },
       { label: 'ጎደለ', value: '180.00' },
     ],
   },
@@ -123,50 +125,27 @@ const am: Resources = {
     // describe. See the note in en.ts.
     steps: [{ label: 'ስካን' }, { label: 'ኦርደር' }, { label: 'ኩሽና' }, { label: 'ደረሰኝ' }],
 
-    // The demonstration. Figures identical to the English — they are the same
-    // order — and the note says plainly that it is drawn, not photographed.
-    demo: {
-      note: 'ምሳሌ ነው፤ ከማሽኑ የተነሳ ፎቶ አይደለም።',
-      panels: [
+    // The four screens, captured from Easymaz rather than drawn — see the long
+    // note in en.ts. Every screen exists in both languages; these are the
+    // Amharic captures, so an Amharic reader sees the product in Amharic.
+    shots: {
+      note: 'ኢዚማዝ በሥራ ላይ። አንድ ኦርደር ከስልኩ እስከ ደረሰኙ — ለማሳያ የተዘጋጀ ምግብ ቤት፣ ግን እውነተኛ ሶፍትዌር።',
+      items: [
         {
-          caption: 'የደንበኛው ስልክ',
-          rows: [
-            { left: 'ሽሮ', right: '2 × 240' },
-            { left: 'ቡና', right: '1 × 60' },
-          ],
-          foot: 'ኦርደር · ጠረጴዛ 7',
-          state: '',
+          name: 'menu',
+          alt: 'የደንበኛው ስልክ ላይ የእንኮይ ካፌ ሜኑ፦ ሽሮ፣ ዶሮ ወጥ፣ ክትፎና ጥብስ ከዋጋቸው ጋር።',
         },
         {
-          caption: 'የኩሽና ስክሪን',
-          rows: [
-            { left: 'ጠረጴዛ 7 · #1042', right: '19:12' },
-            { left: '2 × ሽሮ', right: 'ኩሽና' },
-            { left: '1 × ቡና', right: 'ባር' },
-          ],
-          foot: 'ተዘጋጅቷል · 4 ደቂቃ',
-          state: '',
+          name: 'order',
+          alt: 'ኦርደሩ ለመላክ ተዘጋጅቷል፦ ሁለት ሽሮ 480.00፣ አንድ ቡና 60.00፣ ድምር 540.00፣ ተእታ 15% ተጨምሮ 621.00 ብር።',
         },
         {
-          caption: 'ካሽ ሬጅስተር · ክፍያ',
-          rows: [
-            { left: 'ጠቅላላ', right: '540.00' },
-            { left: 'የተቀበለው ጥሬ ገንዘብ', right: '600.00' },
-            { left: 'ተመላሽ', right: '60.00' },
-          ],
-          foot: 'ካሸር · አበበ',
-          state: 'ተከፍሏል',
+          name: 'kitchen',
+          alt: 'የኢዚማዝ ኩሽና ስክሪን፦ አምስት ኦርደሮች — ለማጽደቅ፣ ተቀብለዋል፣ በማዘጋጀት ላይና ተዘጋጅተዋል — በየጠረጴዛ ቁጥራቸው።',
         },
         {
-          caption: 'ደረሰኝ',
-          rows: [
-            { left: 'ቲን', right: '0012345678' },
-            { left: 'FS / MRC', right: '04121 / 882401' },
-            { left: 'ተእታ 15% ጨምሮ', right: '70.43' },
-            { left: 'ጥቅምት 4, 2019', right: '19:24' },
-          ],
-          foot: 'ጠቅላላ 540.00 ብር',
-          state: '',
+          name: 'receipt',
+          alt: 'የጠረጴዛ 7 ደረሰኝ፦ በኢትዮጵያ ዘመን አቆጣጠር ተቀምጦ፣ ካሸር አበበ፣ አስተናጋጅ ሃና፣ 621.00 ብር በጥሬ ገንዘብ ተከፍሏል።',
         },
       ],
     },

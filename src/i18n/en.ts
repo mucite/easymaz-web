@@ -149,15 +149,20 @@ const en = {
      * physically in a drawer would be claiming something it cannot see. The
      * variance and the name attached to it are the product.
      *
-     * The three figures are an illustration and are labelled as one. They must
-     * stay arithmetically true: cash sales minus counted is the variance.
+     * The three figures are an illustration and are labelled as one, but they
+     * are the same day as the register capture above them — 3,450.00 taken in
+     * cash — so a reader who reads down the section is not handed two unrelated
+     * takings. They must stay arithmetically true: cash sales minus counted is
+     * the variance, and the cash sales must match what the screenshot shows.
      */
+    /** The register itself, captured with the day's takings on it. */
+    shotAlt: 'The Easymaz register: five orders for the day, each showing cash taken, what was tendered and the change given, and 3,450.00 ETB of takings.',
     closeLabel: 'When the register closes',
     close: 'Easymaz knows what the cash sales come to. Your cashier counts the drawer; the difference, and who closed, is on the report.',
     closeExample: 'Example',
     closeRows: [
-      { label: 'Cash sales', value: '12,480.00' },
-      { label: 'Counted in the drawer', value: '12,300.00' },
+      { label: 'Cash sales', value: '3,450.00' },
+      { label: 'Counted in the drawer', value: '3,270.00' },
       { label: 'Short', value: '180.00' },
     ],
   },
@@ -170,74 +175,54 @@ const en = {
      *
      * Each of these used to carry a sentence describing what happens at that
      * step — "it appears on the kitchen screen, food prints in the kitchen,
-     * drinks at the bar" — and the panel below it now shows exactly that, on
-     * the kitchen screen, in the order's own figures. Keeping both meant the
+     * drinks at the bar" — and the screenshot below it now shows exactly that,
+     * on the kitchen screen, in the order's own figures. Keeping both meant the
      * page said everything twice: once as a claim and once as evidence.
      */
     steps: [{ label: 'Scan' }, { label: 'Order' }, { label: 'Kitchen' }, { label: 'Receipt' }],
 
     /**
-     * The page's one demonstration, and the reason this section is the second
-     * screen: four steps described in words are a claim, and the same order
-     * shown moving through four surfaces is evidence.
+     * The four screens under the steps, and they are photographs of the product
+     * rather than a drawing of it.
      *
-     * It is drawn from this data rather than photographed, and `note` says so —
-     * a mock presented as a screenshot is the one thing here that would be a
-     * lie. Replace the whole block with real captures when the app has them;
-     * until then the panels carry only figures that hold up:
+     * They replaced a set of panels built out of type and rules in this file —
+     * an honest illustration, labelled as one, but an illustration, and a
+     * restaurant owner deciding whether to spend 173,000 birr wants to see the
+     * thing running. These are captures of Easymaz serving one order: a customer
+     * orders shiro and a coffee on table 7, it reaches the kitchen board, the
+     * cashier settles it in cash, and the receipt carries the pair of names.
      *
-     *   2 × 240 + 1 × 60 = 540.00, the total on the register and on the receipt
-     *   600.00 tendered − 540.00 = 60.00 change
-     *   540.00 inclusive of 15% VAT = 70.43 tax (540 − 540/1.15)
+     * Both languages exist for every screen — `/shots/<name>-en.webp` and
+     * `-am.webp` — because a page that claims Amharic throughout and then shows
+     * only English screenshots has disproved itself in its own illustration.
      *
-     * Both scripts appear in the panels on purpose: the demonstration is also
-     * where an owner sees that Amharic is not a language setting.
+     * The figures agree with each other and with the receipt, because they came
+     * from one order rather than from four mockups: 2 × 240 + 1 × 60 = 540.00
+     * subtotal, 15% VAT of 81.00 added on top, 621.00 total. Note **on top**:
+     * the product computes VAT exclusive, which is what these captures show, and
+     * the illustration they replaced wrongly showed a VAT-inclusive total.
      *
-     * `state` is a status stamp and is empty on the panels that have no state
-     * to report; nothing renders in its place.
+     * `scripts/shots/` regenerates all ten from a local box. Do that rather than
+     * editing an image when a screen changes, and keep the order the same one.
      */
-    demo: {
-      note: 'An illustration, not a screenshot.',
-      panels: [
+    shots: {
+      note: 'Screens from Easymaz in use. One order, from the phone to the receipt — our demonstration restaurant, real software.',
+      items: [
         {
-          caption: 'Customer’s phone',
-          rows: [
-            { left: 'ሽሮ · Shiro', right: '2 × 240' },
-            { left: 'ቡና · Coffee', right: '1 × 60' },
-          ],
-          foot: 'Order · Table 7',
-          state: '',
+          name: 'menu',
+          alt: 'A customer’s phone showing the Enkoy Café menu: shiro, doro wet, kitfo and tibs with their prices in birr.',
         },
         {
-          caption: 'Kitchen screen',
-          rows: [
-            { left: 'Table 7 · #1042', right: '19:12' },
-            { left: '2 × ሽሮ', right: 'kitchen' },
-            { left: '1 × ቡና', right: 'bar' },
-          ],
-          foot: 'Ready · 4 min',
-          state: '',
+          name: 'order',
+          alt: 'The same phone, order ready to send: two shiro at 480.00, one coffee at 60.00, 540.00 plus 15% VAT, 621.00 ETB total.',
         },
         {
-          caption: 'Register · payment',
-          rows: [
-            { left: 'Total', right: '540.00' },
-            { left: 'Cash received', right: '600.00' },
-            { left: 'Change', right: '60.00' },
-          ],
-          foot: 'Cashier · Abebe',
-          state: 'Paid',
+          name: 'kitchen',
+          alt: 'The Easymaz kitchen screen: five orders across To approve, Accepted, Preparing and Ready, each with its table number.',
         },
         {
-          caption: 'Receipt',
-          rows: [
-            { left: 'TIN', right: '0012345678' },
-            { left: 'FS / MRC', right: '04121 / 882401' },
-            { left: 'VAT 15% incl.', right: '70.43' },
-            { left: 'ጥቅምት 4, 2019', right: '19:24' },
-          ],
-          foot: 'Total 540.00 ETB',
-          state: '',
+          name: 'receipt',
+          alt: 'The receipt for table 7: order ZGX4HZ, dated in the Ethiopian calendar, cashier Abebe, waiter Hanna, 621.00 ETB paid in cash.',
         },
       ],
     },

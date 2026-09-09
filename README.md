@@ -36,7 +36,6 @@ src/
     Section.tsx         section shell (eyebrow, heading, lede)
     tone.ts             page grounds as CSS custom properties
     Icons.tsx  LanguageSwitch.tsx
-    OrderFlow.tsx       the four-panel demonstration under HowItWorks
     Header/Hero/Offline/HowItWorks/Compliance/Roles/Plans/Contact/Footer
 public/
   favicon.svg  icons.svg  pos.webp  robots.txt  sitemap.xml
@@ -77,41 +76,37 @@ kept as keywords rather than as the pitch. The SERP description was corrected �
 it used to end "so sales keep going when the internet is down" and now ends "so
 an outage never puts you back on paper".
 
-### The demonstration — and what may not be faked in it
+### The demonstration is a set of real screenshots
 
-`how.demo` draws the same order on four surfaces (phone, kitchen screen,
-register, receipt) under the four steps, on the same four-column grid. Four
-steps described in words are a claim every POS website in the market makes; the
-same order moving across four surfaces is the only version of it that is
-evidence, and it is why this section is the second screen.
+`how` shows four screens of Easymaz serving one order — the customer's menu, the
+order about to be sent, the kitchen board, the receipt — and `reports` shows the
+register with a day's takings on it. They are captures of the running products,
+in both languages: `public/shots/<name>-en.webp` and `-am.webp`.
 
-The panels **replaced the step prose rather than joining it**. Each step used to
-carry a sentence — "it appears on the kitchen screen, food prints in the
-kitchen, drinks at the bar" — and the panel below it now shows exactly that, in
-the order's own figures, so `how.steps` is four labels and nothing else. A
-`how.demo.label` ("One order, four screens") went the same way: the section
-title already says it.
+They **replaced the step prose and then an illustration**. Each step first
+carried a sentence ("it appears on the kitchen screen, food prints in the
+kitchen, drinks at the bar"); those were cut in favour of panels drawn out of
+type and rules in `en.ts`, labelled as an illustration; and those were cut in
+favour of these. `how.steps` is now four labels and nothing else, because the
+screenshot under each one shows what its sentence described.
 
-It is **drawn from the dictionary, not photographed**, and `how.demo.note` says
-so in both languages. That sentence is not decoration — a mock presented as a
-screenshot is the one thing on this page that would be a lie, and the panels are
-built out of type and rules rather than fake chrome for the same reason. Replace
-the whole block with real captures when the app has them, and drop the note with
-them.
-
-While it is drawn, every figure in it has to hold up, because a buyer with a
-calculator is exactly the buyer we want:
+Everything in frame comes from one service, which is why the figures agree with
+each other and with the receipt:
 
 | | |
 | --- | --- |
-| `2 × 240 + 1 × 60` | `540.00`, the total on the register *and* on the receipt |
-| `600.00 − 540.00` | `60.00` change |
-| `540 − 540 / 1.15` | `70.43` VAT, i.e. 15% **inclusive**, which is how a VAT-registered menu price works here |
+| `2 × 240 + 1 × 60` | `540.00` subtotal, on the phone and on the receipt |
+| `15% of 540.00` | `81.00`, added **on top** — the product computes VAT exclusive |
+| | `621.00` total, paid in cash, change from a 700 note |
 
-Both scripts appear inside the panels deliberately: this is where an owner sees
-that Amharic is not a language setting. The Ethiopian date in the receipt panel
-is illustrative, like the rest of it — do not turn it into today's date, and do
-not compute one.
+That last line corrects the illustration these replaced, which showed a
+VAT-inclusive total of 540.00 with 70.43 of tax inside it. The product does not
+work that way, and only a capture of it would have caught that.
+
+Regenerating them, what may never be done to them, and the two product bugs they
+expose are in [`scripts/shots/README.md`](scripts/shots/README.md). The short
+version: local boxes only, invented data only, both languages always, crop and
+scale but never retouch.
 
 ### The close, and the two claims either side of it
 
@@ -180,13 +175,15 @@ been cut twice for it — the compliance section by 53%, then every other sectio
 | **English total** | **871** | **658** |
 
 Amharic is 543. The `plans` feature lists and `meta` are product data and search
-copy, so they are exempt from the rule — as are `how.demo`'s panels and
-`reports.closeRows`, which are figures rather than prose.
+copy, so they are exempt from the rule — as is `reports.closeRows`, which is
+figures rather than prose. The screenshots' `alt` text is exempt too: it is what
+a reader who cannot see the image gets instead of it, so it may be as long as
+the image is informative.
 
 The round that added the demonstration also paid for it. Three prose blocks
-arrived — `reports.close`, `plans.roi`, `how.demo.note` — and four went: the
-four step sentences the panels now show, plus a shortened hero body. The
-rendered page went **1006 → 898 words** in English and **779 → 708** in
+arrived — `reports.close`, `plans.roi`, `how.shots.note` — and four went: the
+four step sentences the screenshots now show, plus a shortened hero body. The
+rendered page went **1006 → 841 words** in English and **779 → 649** in
 Amharic, counted by `npm run prerender`, which prints both totals on every
 build. Watch that number: nothing new goes on this page without something
 coming off it. Two specific things that were cut and

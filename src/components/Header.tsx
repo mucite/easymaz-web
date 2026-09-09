@@ -7,7 +7,7 @@ import { LanguageSwitch } from './LanguageSwitch';
 import { Logo } from './Wordmark';
 import { StartButton } from './StartButton';
 import { toneVars } from './tone';
-import { labelSx } from '../theme';
+import { labelSx, tokens } from '../theme';
 
 const links = ['how', 'reports', 'compliance', 'plans'] as const;
 
@@ -34,7 +34,17 @@ const measured = [...links, 'contact'] as const;
  * <p>Reads are batched into an animation frame, so a scroll costs one `getBoundingClientRect` per
  * link per frame at most, and nothing at all while the page is still.
  */
-const HEADER_HEIGHT = 64;
+/**
+ * What sticks, and therefore what a section has to clear.
+ *
+ * Only the section rail stays on screen; the masthead above it scrolls away like a newspaper's.
+ * So this is the rail's height rather than the whole header's, which is what makes the sticky
+ * footprint 48px instead of the 120px the two tiers come to together.
+ */
+const RAIL_HEIGHT = 48;
+
+/** The masthead above it, which is what the header is offset by so the rail lands at the top. */
+const MASTHEAD_HEIGHT = 72;
 
 function useCurrentSection(ids: readonly string[]): string | null {
   const [current, setCurrent] = useState<string | null>(null);
@@ -47,7 +57,7 @@ function useCurrentSection(ids: readonly string[]): string | null {
       let found: string | null = null;
       for (const id of ids) {
         const top = document.getElementById(id)?.getBoundingClientRect().top;
-        if (top !== undefined && top <= HEADER_HEIGHT + 24) found = id;
+        if (top !== undefined && top <= RAIL_HEIGHT + 24) found = id;
       }
       setCurrent(found);
     };
@@ -77,13 +87,11 @@ export function Header({ onToggleMode }: { onToggleMode: () => void }) {
   const current = useCurrentSection(measured);
 
   const navSx = {
-    ...labelSx({ track: '0.02em', size: '0.95rem', caps: false }),
+    ...labelSx({ track: '0.12em', size: '0.72rem' }),
     color: 'var(--fg-dim)',
     textDecoration: 'none',
-    py: 0.5,
-    borderBottom: '1px solid transparent',
-    transition: 'color 120ms, border-color 120ms',
-    '&:hover': { color: 'var(--fg)', borderBottomColor: 'var(--fg-faint)' },
+    transition: 'color 120ms',
+    '&:hover': { color: 'var(--fg)' },
     '&:focus-visible': { outline: `2px solid ${theme.palette.primary.main}`, outlineOffset: 4 },
   } as const;
 
@@ -92,43 +100,39 @@ export function Header({ onToggleMode }: { onToggleMode: () => void }) {
       component="header"
       sx={{
         ...toneVars('base', dark),
+        // The whole header sticks, pulled up by exactly the masthead's height, so what remains on
+        // screen is the section rail. Sticking the rail on its own does not work: a sticky child
+        // is only sticky within its parent's box, and this parent is 120px tall — so the rail left
+        // the screen with it, which is what the first attempt did.
+        //
+        // On a phone there is no rail (the drawer carries the sections), so the header pins as
+        // itself and the wordmark and the menu button stay reachable.
         position: 'sticky',
-        top: 0,
+        top: { xs: 0, md: `-${MASTHEAD_HEIGHT}px` },
         zIndex: 20,
-        backgroundColor: dark ? 'rgba(14,21,19,0.86)' : 'rgba(245,246,243,0.86)',
-        backdropFilter: 'saturate(140%) blur(10px)',
-        borderBottom: '1px solid var(--rule)',
       }}
     >
+      {/* Tier one: the masthead. Wordmark and the things that are about the visitor rather than
+          about the page — which language they read, which theme they are in, and the one action.
+          It scrolls away, because a name repeated down the length of a page is the least useful
+          thing on screen once the reader has started reading. */}
       <Container maxWidth="lg">
         <Stack
           direction="row"
-
-          sx={{ alignItems: 'center', justifyContent: 'space-between', height: 64, gap: 2 }}
+          sx={{
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            height: { xs: 60, md: MASTHEAD_HEIGHT },
+            gap: 2,
+          }}
         >
-          <Box component="a" href="#top" sx={{ textDecoration: 'none', '&:focus-visible': { outline: `2px solid ${theme.palette.primary.main}`, outlineOffset: 4 } }}>
-            <Logo compact />
+          <Box
+            component="a"
+            href="#top"
+            sx={{ textDecoration: 'none', '&:focus-visible': { outline: `2px solid ${theme.palette.primary.main}`, outlineOffset: 4 } }}
+          >
+            <Logo />
           </Box>
-
-          <Stack direction="row" spacing={3.5} sx={{ display: { xs: 'none', md: 'flex' } }}>
-            {links.map((key) => (
-              <Box
-                key={key}
-                component="a"
-                href={`#${key}`}
-                aria-current={current === key ? 'true' : undefined}
-                sx={{
-                  ...navSx,
-                  ...(current === key && {
-                    color: 'var(--fg)',
-                    borderBottomColor: 'var(--fg)',
-                  }),
-                }}
-              >
-                {t(`nav.${key}`)}
-              </Box>
-            ))}
-          </Stack>
 
           <Stack sx={{ alignItems: 'center' }} direction="row" spacing={1.25}>
             <LanguageSwitch />
@@ -164,6 +168,57 @@ export function Header({ onToggleMode }: { onToggleMode: () => void }) {
         </Stack>
       </Container>
 
+      {/* Tier two: the section rail, and the only part that sticks.
+          One row, one job — where you are in the document and where else you can go — set in the
+          same mono capitals as the eyebrow that opens each section, so the rail and the section it
+          points at speak in one voice. A rule above and below, and the current section carries a
+          solid marker in the brand green rather than the hairline underline it had while it was
+          sharing a row with a logo and three controls. */}
+      <Box
+        sx={{
+          ...toneVars('base', dark),
+          display: { xs: 'none', md: 'block' },
+          // Opaque, not the frosted panel the old single-row header used. Pinned over a page of
+          // body copy, a translucent rail has the line behind it ghosting through the section
+          // labels — legible enough, and cheap-looking on a rail that is meant to read as the
+          // page's own edge. The ground is the one toneVars already paints.
+          borderTop: '1px solid var(--rule)',
+          borderBottom: '1px solid var(--rule)',
+        }}
+      >
+        <Container maxWidth="lg">
+          <Stack direction="row" component="nav" aria-label={t('nav.menuLabel')} sx={{ height: RAIL_HEIGHT }}>
+            {links.map((key) => (
+              <Box
+                key={key}
+                component="a"
+                href={`#${key}`}
+                aria-current={current === key ? 'true' : undefined}
+                sx={{
+                  ...navSx,
+                  display: 'flex',
+                  alignItems: 'center',
+                  pr: 4,
+                  ...(current === key && { color: 'var(--fg)' }),
+                  '&::after': {
+                    content: '""',
+                    position: 'absolute',
+                    left: 0,
+                    right: 32,
+                    bottom: -1,
+                    height: 3,
+                    backgroundColor: current === key ? tokens.brand : 'transparent',
+                  },
+                  position: 'relative',
+                }}
+              >
+                {t(`nav.${key}`)}
+              </Box>
+            ))}
+          </Stack>
+        </Container>
+      </Box>
+
       <Drawer
         anchor="right"
         open={open}
@@ -193,7 +248,7 @@ export function Header({ onToggleMode }: { onToggleMode: () => void }) {
                 component="a"
                 href={`#${key}`}
                 onClick={() => setOpen(false)}
-                sx={{ ...navSx, fontSize: '1.0625rem' }}
+                sx={{ ...navSx, ...labelSx({ track: '0.02em', size: '1.0625rem', caps: false }), color: 'var(--fg-dim)' }}
               >
                 {t(`nav.${key}`)}
               </Box>

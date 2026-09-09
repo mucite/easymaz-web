@@ -42,7 +42,9 @@ export function Section({ id, tone = 'base', eyebrow, title, lede, children, wid
         ...toneVars(tone, dark),
         py: PADDING[rhythm],
         borderTop: '1px solid var(--rule)',
-        scrollMarginTop: '72px',
+        // Clears the sticky section rail — the masthead above it scrolls away, so it is the rail's
+        // 48px plus a little air rather than the whole header's height.
+        scrollMarginTop: '64px',
       }}
     >
       <Container maxWidth="lg">

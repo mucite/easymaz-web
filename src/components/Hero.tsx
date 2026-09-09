@@ -42,17 +42,19 @@ export function Hero() {
           </Stack>
         </Box>
 
-        {/* The product, not a picture of a product.
-            This was a rendered image of a generic till, and the render was making the page argue
-            against itself: the screen on it read "Spilt Bill", listed "Fans" and "Sonpting", priced
-            everything in dollars, and its own arithmetic did not reconcile — items summing to 18.00
-            under a subtotal of 23.00. On a page whose headline is "every birr counted" and whose
-            product exists to satisfy a revenue directive, the illustration showed a register that
-            cannot add up and does not know the currency. The same mistake as the VAT-inclusive
-            mockup the step captures replaced.
-            So: a real capture, in the reader's language, framed the way every other screen on this
-            page is framed. Full width rather than beside the copy, because a 1600px window shrunk
-            into a 520px column is a thumbnail — and the figures are the point. */}
+        {/* The product, and a detail of it rather than the whole window.
+            What was here was a render of a generic till whose screen read "Spilt Bill", listed
+            "Fans" and "Sonpting", priced in dollars and did not add up — under a headline about
+            counting birr. This is the register itself, captured in the reader's language.
+            The Reports section shows the same capture in full, so this one is cropped: the same
+            picture twice on one page reads as a page that ran out of pictures, and an editorial
+            would do it this way round anyway — the detail where the eye lands, the full context
+            further down where the claims about it are made. Cropped to the takings and the two
+            settled orders, which is what the headline is about.
+            The crop is a desktop move only. On a phone the frame keeps this page's own convention
+            for a wide capture — full window, legible width, scrolling inside its frame — because
+            cropping into 390px leaves the figures too small to read and shrinking the whole window
+            into it leaves a thumbnail. */}
         <Box
           sx={{
             mt: { xs: 6, md: 8 },
@@ -67,17 +69,38 @@ export function Hero() {
           }}
         >
           <Box
-            component="img"
-            src={`/shots/register-${lang}.webp`}
-            alt={d.hero.shotAlt}
-            width={1600}
-            height={1003}
-            // Eager and high priority: it is the largest thing above the fold, so it is what the
-            // page's LCP is measured on. Every other capture on the page is lazy.
-            fetchPriority="high"
-            decoding="async"
-            sx={{ display: 'block', width: '100%', height: 'auto', minWidth: { xs: 900, md: 0 } }}
-          />
+            sx={{
+              overflow: { md: 'hidden' },
+              borderRadius: '2px',
+              // Wider than the capture, so the crop takes a band out of it rather than scaling the
+              // whole thing down. No ratio below md: there the image keeps its own height and the
+              // frame scrolls.
+              aspectRatio: { md: '16 / 6.2' },
+            }}
+          >
+            <Box
+              component="img"
+              src={`/shots/register-${lang}.webp`}
+              alt={d.hero.shotAlt}
+              width={1600}
+              height={1003}
+              // Eager and high priority: it is the largest thing above the fold, so it is what the
+              // page's LCP is measured on. Every other capture on the page is lazy.
+              fetchPriority="high"
+              decoding="async"
+              sx={{
+                display: 'block',
+                width: '100%',
+                minWidth: { xs: 900, md: 0 },
+                height: { xs: 'auto', md: '100%' },
+                objectFit: { md: 'cover' },
+                // Down the image rather than through the middle of it: the top of that screen is a
+                // breadcrumb and a filter row, and the money — takings, table totals, cash tendered
+                // — sits below them.
+                objectPosition: { md: '50% 74%' },
+              }}
+            />
+          </Box>
         </Box>
 
         {/* Three facts on a rail that closes the hero. Two tiers per cell: the

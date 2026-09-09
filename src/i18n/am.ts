@@ -76,7 +76,7 @@ const am: Resources = {
     items: [
       {
         title: 'በየአስተናጋጁ፣ በየካሸሩ',
-        body: 'የያዘው ኦርደር፣ የተቀበለው ጥሬ ገንዘብ፣ የሞባይል ክፍያ — ያልተከፈለውም።',
+        body: 'የያዘው ኦርደር፣ የተቀበለው ጥሬ ገንዘብ፣ የሞባይል ክፍያ፣ ያልተከፈለውም።',
       },
       {
         title: 'ምን ተሸጠ፣ መቼ',
@@ -84,7 +84,7 @@ const am: Resources = {
       },
       {
         title: 'እያንዳንዱ ኦርደር ክፍያው ተመዝግቧል',
-        body: 'ተከፍሏል ወይስ አልተከፈለም፣ በጥሬ ገንዘብ ወይስ በሞባይል — በኦርደሩ ላይ ነው፣ በሰው ትውስታ አይደለም።',
+        body: 'ተከፍሏል ወይስ አልተከፈለም፣ በጥሬ ገንዘብ ወይስ በሞባይል። በኦርደሩ ላይ ነው፤ በሰው ትውስታ አይደለም።',
       },
       {
         title: 'የሚደመር ነገር የለም',
@@ -103,7 +103,7 @@ const am: Resources = {
     // note in en.ts. Every screen exists in both languages; these are the
     // Amharic captures, so an Amharic reader sees the product in Amharic.
     shots: {
-      note: 'ኢዚማዝ በሥራ ላይ። አንድ ኦርደር ከስልኩ እስከ ደረሰኙ — ለማሳያ የተዘጋጀ ምግብ ቤት፣ ግን እውነተኛ ሶፍትዌር።',
+      note: 'ኢዚማዝ በሥራ ላይ። አንድ ኦርደር ከስልኩ እስከ ደረሰኙ። ለማሳያ የተዘጋጀ ምግብ ቤት፣ ግን እውነተኛ ሶፍትዌር።',
       items: [
         {
           name: 'menu',
@@ -115,7 +115,7 @@ const am: Resources = {
         },
         {
           name: 'kitchen',
-          alt: 'የኢዚማዝ ኩሽና ስክሪን፦ አምስት ኦርደሮች — ለማጽደቅ፣ ተቀብለዋል፣ በማዘጋጀት ላይና ተዘጋጅተዋል — በየጠረጴዛ ቁጥራቸው።',
+          alt: 'የኢዚማዝ ኩሽና ስክሪን፦ አምስት ኦርደሮች፣ ለማጽደቅ፣ ተቀብለዋል፣ በማዘጋጀት ላይና ተዘጋጅተዋል፣ በየጠረጴዛ ቁጥራቸው።',
         },
         {
           name: 'receipt',
@@ -134,7 +134,7 @@ const am: Resources = {
     // left to the eyebrow above rather than repeated here. Amharic runs longer,
     // so this is cut to the two facts that matter: the receipt is a legal
     // document, and the obligation is the restaurant's.
-    lede: 'ደረሰኙ አሁን ሕጋዊ ሰነድ ነው። ኃላፊነቱም የእርስዎ ነው — የሶፍትዌሩ አይደለም።',
+    lede: 'ደረሰኙ አሁን ሕጋዊ ሰነድ ነው። ኃላፊነቱም የእርስዎ ነው፤ የሶፍትዌሩ አይደለም።',
 
     // Empty on purpose — see the note in en.ts. Do not guess a date or a fine.
     deadline: '',
@@ -145,7 +145,7 @@ const am: Resources = {
     facts: [
       {
         title: 'በየደረሰኙ ላይ መረጃዎ',
-        body: 'ቲን፣ የተእታ ቁጥር፣ FS እና MRC — በታተመው ወረቀትም በደንበኛው ስልክም፣ በኢትዮጵያ ዘመን አቆጣጠር ተቀምጦ።',
+        body: 'ቲን፣ የተእታ ቁጥር፣ FS እና MRC፤ በታተመው ወረቀትም በደንበኛው ስልክም፣ በኢትዮጵያ ዘመን አቆጣጠር ተቀምጦ።',
       },
       {
         title: 'ተቆጣጣሪ የሚያነበው መዝገብ',
@@ -176,14 +176,33 @@ const am: Resources = {
     perMonth: 'በወር',
     perMonthPerLocation: 'በየቅርንጫፉ፣ በወር',
     termsLabel: 'የመጀመሪያው ክፍያ',
-    terms: 'አጭሩ ጊዜ ሦስት ወር ነው፦ ለProfessional 69,000 ብር። Enterprise በየሬስቶራንቱ 61,500 ብር ሲሆን ቢያንስ ሁለት ይሸፍናል፣ ስለዚህ 123,000 ብር። ማንኛውም ጊዜ የወሩ ዋጋ በወሮቹ ብዛት ተባዝቶ ነው — ረዘም ላለው ቅናሽ የለም፣ ላጠረውም ተጨማሪ የለም።',
+    termsFigure: '69,000 ብር',
+    termsFigureNote: 'Professional፣ ሦስት ወር፣ በቅድሚያ የሚከፈል',
+    termsLines: [
+      'Enterprise በየሬስቶራንቱ 61,500 ብር ሲሆን ቢያንስ ሁለት ይሸፍናል፣ ስለዚህ 123,000 ብር።',
+      'ማንኛውም ጊዜ የወሩ ዋጋ በወሮቹ ብዛት ተባዝቶ ነው። ረዘም ላለው ቅናሽ የለም፤ ላጠረውም ተጨማሪ የለም።',
+    ],
     // The earn-back, and no invented leakage figure — see the note in en.ts.
     // Both sums are multiplication the reader can check: 23,000 ÷ 30, and
     // 400 × 2 × 30.
     roiLabel: 'ምን መመለስ አለበት',
-    roi: '23,000 ብር በወር ማለት በቀን ከ800 ብር በታች ነው። በየምሽቱ ሁለት የ400 ብር ጠረጴዛ ወደ ካሽ ሬጅስተሩ ካልደረሰ በወር 24,000 ብር ነው። ሁለቱም ስሌት ናቸው፤ ቃል አይደሉም።',
+    roiFigure: 'ከ800 ብር በታች',
+    roiFigureNote: 'በቀን፣ Professional በወር 23,000 ብር ሲሆን',
+    roiLines: [
+      'በየምሽቱ ሁለት የ400 ብር ጠረጴዛ ወደ ካሽ ሬጅስተሩ ካልደረሰ በወር 24,000 ብር ነው።',
+      'ሁለቱም ስሌት ናቸው፤ ቃል አይደሉም።',
+    ],
     setupLabel: 'አንድ ጊዜ፣ ከመጀመርዎ በፊት',
-    setup: 'መሣሪያውና ተከላው በአንድ ክፍያ ነው፤ ለምግብ ቤትዎ ተለክቶ ይነገርዎታል፦ ማሽኑ፣ የ80 ሚሜ ደረሰኝ ማተሚያ፣ የገንዘብ ሳጥንና ዩፒኤስ — ተጠንቶ፣ ተተክሎና ተፈትሾ ይሰጥዎታል። ከተከላው በፊት ይከፈላል፤ ተመላሽ አይደለም። ራውተር፣ ኬብልና ዋይፋይ የእርስዎ ናቸው።',
+    // The 104,000 figure and the thirty-day hold were only in the English until now: the Amharic
+    // said the charge would be quoted, and named no number. An Amharic reader was the only one
+    // being asked to ring us to find out the price of the equipment.
+    setupFigure: '104,000 ብር',
+    setupFigureNote: 'መሣሪያውና ተከላው፣ በአንድ ክፍያ',
+    setupLines: [
+      'ማሽኑ፣ የ80 ሚሜ ደረሰኝ ማተሚያ፣ የገንዘብ ሳጥንና ዩፒኤስ። ተጠንቶ፣ ተተክሎና ተፈትሾ ይሰጥዎታል።',
+      'በዕለቱ ተጠቅሶ ለሠላሳ ቀናት ይቆያል፤ መሣሪያው ከውጭ ስለሚገባ ነው።',
+      'ከተከላው በፊት ይከፈላል፤ ተመላሽ አይደለም። ራውተር፣ ኬብልና ዋይፋይ የእርስዎ ናቸው።',
+    ],
     currency: 'ብር',
     includesLabel: 'በ{{plan}} ያለው ሁሉ፣ ተጨማሪ',
     limitUsers: 'ሠራተኛ',

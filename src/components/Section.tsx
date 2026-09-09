@@ -2,6 +2,7 @@ import { Box, Container, Typography } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
 import type { ReactNode } from 'react';
 import { toneVars, type Tone } from './tone';
+import { amTrack } from '../theme';
 
 type Props = {
   id: string;
@@ -67,24 +68,27 @@ export function Section({ id, tone = 'base', eyebrow, title, lede, children, wid
   );
 }
 
-/** A mono label with a short rule in front of it. The rule is the page's spine. */
+/**
+ * The small line that names a section.
+ *
+ * It used to carry a 22px rule in front of it, which put a dash at the start of every section and
+ * in the hero — decoration standing where the reader's eye first lands, and the first thing on the
+ * page that had to be explained rather than read. The label does the naming on its own.
+ *
+ * What is left is set to be read rather than merely noticed: a step up in weight and colour from
+ * the --fg-faint it was, and wider tracking, which is what makes mono capitals at this size look
+ * deliberate instead of small.
+ */
 export function Eyebrow({ children, color }: { children: ReactNode; color?: string }) {
   return (
     <Typography
       variant="eyebrow"
       component="p"
       sx={{
-        color: color ?? 'var(--fg-faint)',
-        display: 'flex',
-        alignItems: 'center',
-        gap: 1.5,
-        '&::before': {
-          content: '""',
-          width: 22,
-          height: '1px',
-          flex: '0 0 auto',
-          backgroundColor: color ?? 'var(--fg-faint)',
-        },
+        color: color ?? 'var(--fg-dim)',
+        fontWeight: 500,
+        letterSpacing: '0.2em',
+        '&:lang(am)': { letterSpacing: amTrack('0.2em') },
       }}
     >
       {children}

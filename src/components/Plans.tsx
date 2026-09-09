@@ -223,17 +223,70 @@ export function Plans() {
         }}
       >
         {[
-          { label: d.plans.termsLabel, body: d.plans.terms },
-          { label: d.plans.setupLabel, body: d.plans.setup },
-          { label: d.plans.roiLabel, body: d.plans.roi },
+          {
+            label: d.plans.termsLabel,
+            figure: d.plans.termsFigure,
+            figureNote: d.plans.termsFigureNote,
+            lines: d.plans.termsLines,
+          },
+          {
+            label: d.plans.setupLabel,
+            figure: d.plans.setupFigure,
+            figureNote: d.plans.setupFigureNote,
+            lines: d.plans.setupLines,
+          },
+          {
+            label: d.plans.roiLabel,
+            figure: d.plans.roiFigure,
+            figureNote: d.plans.roiFigureNote,
+            lines: d.plans.roiLines,
+          },
         ].map((note) => (
-          <Box key={note.label} sx={{ borderTop: '2px solid var(--rule)', pt: 2 }}>
+          <Box key={note.label} sx={{ borderTop: '2px solid var(--rule)', pt: 2.5 }}>
             <Typography component="p" sx={{ ...labelSx({ track: '0.14em' }), color: 'var(--fg-faint)' }}>
               {note.label}
             </Typography>
-            <Typography variant="body2" sx={{ mt: 1.25, color: 'var(--fg-dim)', lineHeight: 1.65 }}>
-              {note.body}
+
+            {/* The figure first, because a price is scanned before it is read. Set in the display
+                face at the size the plan cards use for their rate, so the three numbers a buyer
+                actually leaves with — the term, the commissioning, what it has to earn — carry the
+                same weight as the monthly rate above them. */}
+            <Typography
+              component="p"
+              sx={{
+                mt: 1.75,
+                fontFamily: (th) => th.typography.h1.fontFamily,
+                fontWeight: 700,
+                fontSize: '1.75rem',
+                lineHeight: 1.1,
+                letterSpacing: '-0.015em',
+                color: 'var(--fg)',
+                fontVariantNumeric: 'tabular-nums',
+              }}
+            >
+              {note.figure}
             </Typography>
+            <Typography
+              component="p"
+              sx={{ mt: 0.6, ...labelSx({ track: '0.06em', size: '0.66rem' }), color: 'var(--fg-faint)' }}
+            >
+              {note.figureNote}
+            </Typography>
+
+            {/* One clause a line. These were a paragraph each, and a paragraph of conditions under
+                a price is read by nobody who is not already suspicious. */}
+            <Box component="ul" sx={{ listStyle: 'none', m: 0, mt: 2, p: 0, display: 'grid', rowGap: 1.25 }}>
+              {note.lines.map((line) => (
+                <Typography
+                  key={line}
+                  component="li"
+                  variant="body2"
+                  sx={{ color: 'var(--fg-dim)', lineHeight: 1.6 }}
+                >
+                  {line}
+                </Typography>
+              ))}
+            </Box>
           </Box>
         ))}
       </Box>

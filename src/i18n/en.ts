@@ -111,7 +111,7 @@ const en = {
     items: [
       {
         title: 'Per waiter, per cashier',
-        body: 'Orders taken, cash taken, mobile payment taken — and what is still owed.',
+        body: 'Orders taken, cash taken, mobile payment taken, and what is still owed.',
       },
       {
         title: 'What sold, and when',
@@ -123,7 +123,7 @@ const en = {
         // page. What an owner cannot get from a notebook is a payment *state*
         // attached to the order rather than held in somebody's head.
         title: 'Every order carries its payment',
-        body: 'Paid or unpaid, cash or mobile — on the order, not in somebody’s memory.',
+        body: 'Paid or unpaid, cash or mobile. On the order, not in somebody’s memory.',
       },
       {
         title: 'Nothing left to add up',
@@ -170,7 +170,7 @@ const en = {
      * editing an image when a screen changes, and keep the order the same one.
      */
     shots: {
-      note: 'Screens from Easymaz in use. One order, from the phone to the receipt — our demonstration restaurant, real software.',
+      note: 'Screens from Easymaz in use. One order, from the phone to the receipt. Our demonstration restaurant, real software.',
       items: [
         {
           name: 'menu',
@@ -197,7 +197,7 @@ const en = {
     // Two short sentences and no more. The headline already makes the argument
     // and the eyebrow already carries the number; the three facts below are
     // what actually gets skimmed.
-    lede: 'The receipt is now a legal document. The responsibility is yours — not your software’s.',
+    lede: 'The receipt is now a legal document. The responsibility is yours, not your software’s.',
 
     /**
      * Two figures this section would be sharper with, and which we do not have.
@@ -217,7 +217,7 @@ const en = {
     facts: [
       {
         title: 'Your details on every receipt',
-        body: 'TIN, VAT number, FS and MRC — on the printed slip and on the customer’s phone, dated in the Ethiopian calendar.',
+        body: 'TIN, VAT number, FS and MRC, on the printed slip and on the customer’s phone, dated in the Ethiopian calendar.',
       },
       {
         title: 'A record an inspector can read',
@@ -252,8 +252,22 @@ const en = {
      * otherwise. "No setup fee" stood here and was simply untrue: commissioning is a real charge,
      * and the shortest term is three months paid as one sum, so nobody's first payment is 2,500.
      */
+    /**
+     * A figure and then the short lines that qualify it, rather than a paragraph.
+     *
+     * These three were dense prose, and the numbers a buyer is actually here for — 69,000, 104,000,
+     * 800 a day — were buried mid-sentence in body text at the bottom of the page. A price is
+     * scanned before it is read, so each note now leads with its figure and the sentences are cut
+     * to one clause each. The em dashes went with the rewrite: a dash inside a sentence about money
+     * makes a reader stop to work out whether what follows is an aside or a condition.
+     */
     termsLabel: 'The first payment',
-    terms: 'Three months is the shortest term: 69,000 ETB for Professional. Enterprise is 61,500 for each restaurant and covers two at least, so 123,000. Every term is the monthly rate times its months — no discount for going longer, no surcharge for going short.',
+    termsFigure: '69,000 ETB',
+    termsFigureNote: 'Professional, three months, paid up front',
+    termsLines: [
+      'Enterprise is 61,500 for each restaurant and covers two at least, so 123,000.',
+      'Every term is the monthly rate times its months. No discount for going longer, no surcharge for going short.',
+    ],
     /**
      * The question the two numbers above provoke and nobody was answering:
      * 69,000 for the shortest term plus 104,000 to commission is 173,000 birr
@@ -269,7 +283,12 @@ const en = {
      * Both sums are true; neither is a claim about their restaurant.
      */
     roiLabel: 'What it has to earn back',
-    roi: '23,000 ETB a month is under 800 birr a day. Two 400 ETB tables an evening that never reach the till is 24,000 a month. Both sums are arithmetic, not a promise.',
+    roiFigure: 'Under 800 ETB',
+    roiFigureNote: 'A day, for Professional at 23,000 a month',
+    roiLines: [
+      'Two 400 ETB tables an evening that never reach the till is 24,000 a month.',
+      'Both sums are arithmetic, not a promise.',
+    ],
     setupLabel: 'Once, before you start',
     /**
      * The figure is here now, and it was not before.
@@ -284,7 +303,13 @@ const en = {
      * Quoted rather than fixed, because the equipment is imported and the birr
      * moves. Schedule 3 holds a quotation for thirty days and this says so.
      */
-    setup: 'The equipment and its commissioning are one charge of 104,000 ETB: the machine, an 80 mm receipt printer, a cash drawer and a UPS — surveyed, installed and tested before we hand it over. Quoted on the day and held for thirty days, since the equipment is imported. Payable before commissioning and not refundable. Your router, cabling and wifi stay yours.',
+    setupFigure: '104,000 ETB',
+    setupFigureNote: 'Equipment and commissioning, one charge',
+    setupLines: [
+      'The machine, an 80 mm receipt printer, a cash drawer and a UPS. Surveyed, installed and tested before we hand it over.',
+      'Quoted on the day and held for thirty days, since the equipment is imported.',
+      'Payable before commissioning and not refundable. Your router, cabling and wifi stay yours.',
+    ],
     currency: 'ETB',
     includesLabel: 'Everything in {{plan}}, plus',
     limitUsers: 'staff',
@@ -349,7 +374,7 @@ const en = {
   contact: {
     eyebrow: 'Next step',
     title: 'Set your restaurant up tonight.',
-    body: 'Photograph your paper menu and Easymaz reads it back — categories, items and prices, in Amharic and English. Then your tables and your staff. One evening is enough.',
+    body: 'Photograph your paper menu and Easymaz reads it back: categories, items and prices, in Amharic and English. Then your tables and your staff. One evening is enough.',
     primary: 'Get Easymaz installed',
     emailLabel: 'Or talk to a person',
     email: 'info@easymaz.com',

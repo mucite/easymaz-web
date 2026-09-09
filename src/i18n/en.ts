@@ -189,7 +189,19 @@ const en = {
      * editing an image when a screen changes, and keep the order the same one.
      */
     shots: {
-      note: 'Screens from Easymaz in use. One order, from the phone to the receipt. Our demonstration restaurant, real software.',
+      /**
+       * A disclosure, not a caption.
+       *
+       * It used to read "Screens from Easymaz in use. One order, from the phone to the receipt."
+       * — written when four captures ran under four steps. Three of those are gone, so two thirds
+       * of the sentence described things that are no longer on the page.
+       *
+       * What survives is the part that has to: Enkoy Café is not a customer, and the TIN, VAT
+       * number, FS number and MRC on that slip are invented. Without a line saying so, a page
+       * about tax compliance shows a named café with tax identifiers, which reads as a reference
+       * we have not got.
+       */
+      note: 'A receipt Easymaz printed. The café on it is our demonstration restaurant.',
       /** The one capture left on this page. The other three showed screens every product has. */
       receiptAlt: 'The receipt for table 7: TIN, VAT number, FS number and MRC, dated in the Ethiopian calendar, cashier Abebe, waiter Hanna, 621.00 ETB paid in cash.',
     },

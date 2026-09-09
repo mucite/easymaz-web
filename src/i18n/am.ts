@@ -112,7 +112,8 @@ const am: Resources = {
     // note in en.ts. Every screen exists in both languages; these are the
     // Amharic captures, so an Amharic reader sees the product in Amharic.
     shots: {
-      note: 'ኢዚማዝ በሥራ ላይ። አንድ ኦርደር ከስልኩ እስከ ደረሰኙ። ለማሳያ የተዘጋጀ ምግብ ቤት፣ ግን እውነተኛ ሶፍትዌር።',
+      /** See the note on the English string: this is the disclosure, not a caption. */
+      note: 'ኢዚማዝ ያተመው ደረሰኝ። በላዩ ላይ ያለው ምግብ ቤት ለማሳያ የተዘጋጀ ነው።',
       /** The one capture left on this page. The other three showed screens every product has. */
       receiptAlt: 'የጠረጴዛ 7 ደረሰኝ፦ ቲን፣ የተእታ ቁጥር፣ የFS ቁጥርና MRC ይዞ፣ በኢትዮጵያ ዘመን አቆጣጠር ተቀምጦ፣ ካሸር አበበ፣ አስተናጋጅ ሃና፣ 621.00 ብር በጥሬ ገንዘብ ተከፍሏል።',
     },

@@ -122,13 +122,21 @@ export function HowItWorks() {
       >
         <Box
           sx={{
-            order: 1,
-            // Row as well as column, on all three. With only a column named, auto-placement puts
-            // an item in the first row whose cursor has not passed that column — and the cursor
-            // had already passed column 2 by the time the receipt was placed, so it dropped into
-            // a second row and sat 350px below the steps it is meant to stand between.
-            gridColumn: { md: '1' },
-            gridRow: { md: '1' },
+            // Nothing here names a grid column or a row, and that is the point.
+            //
+            // The children sit in this file in the order they sit on screen — left, receipt,
+            // right — so auto-placement drops them into columns 1, 2 and 3 by itself. The first
+            // version named columns instead and left the rows to the browser, which put the
+            // receipt 350px below the steps: auto-placement only ever moves forward, so an item
+            // asking for column 2 after the cursor has passed column 2 gets the next row. Naming
+            // the row as well fixed that instance and left the trap set for the next person.
+            //
+            // The phone order is the one thing DOM order cannot give, because there the receipt
+            // goes last (it is what step four produces, and a sequence that shows its result
+            // halfway through is not a sequence). So `order` does that job on xs and is reset to
+            // 0 at md — `order` reorders grid auto-placement too, and a stray value here would
+            // shuffle the columns.
+            order: { xs: 1, md: 0 },
             display: 'grid',
             rowGap: { xs: 4, md: 6 },
             alignContent: 'center',
@@ -136,21 +144,6 @@ export function HowItWorks() {
         >
           {steps.slice(0, 2).map((step, i) => (
             <Step key={step.label} step={step} i={i} proLabel={d.plans.proOnly} />
-          ))}
-        </Box>
-
-        <Box
-          sx={{
-            order: 2,
-            gridColumn: { md: '3' },
-            gridRow: { md: '1' },
-            display: 'grid',
-            rowGap: { xs: 4, md: 6 },
-            alignContent: 'center',
-          }}
-        >
-          {steps.slice(2).map((step, i) => (
-            <Step key={step.label} step={step} i={i + 2} proLabel={d.plans.proOnly} />
           ))}
         </Box>
 
@@ -162,9 +155,7 @@ export function HowItWorks() {
             one. */}
         <Box
           sx={{
-            order: 3,
-            gridColumn: { md: '2' },
-            gridRow: { md: '1' },
+            order: { xs: 3, md: 0 },
             mt: { xs: 1, md: 0 },
             mx: 'auto',
             // Sized by its height, not its width. The capture is 600 x 1184 — a paper slip, twice
@@ -194,6 +185,19 @@ export function HowItWorks() {
               maxWidth: '100%',
             }}
           />
+        </Box>
+
+        <Box
+          sx={{
+            order: { xs: 2, md: 0 },
+            display: 'grid',
+            rowGap: { xs: 4, md: 6 },
+            alignContent: 'center',
+          }}
+        >
+          {steps.slice(2).map((step, i) => (
+            <Step key={step.label} step={step} i={i + 2} proLabel={d.plans.proOnly} />
+          ))}
         </Box>
       </Box>
 

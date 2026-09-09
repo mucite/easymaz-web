@@ -235,7 +235,17 @@ export function buildTheme(mode: 'light' | 'dark'): Theme {
         letterSpacing: '-0.01em',
       },
       body1: { fontSize: '1.0625rem', lineHeight: 1.62 },
-      body2: { fontSize: '0.9375rem', lineHeight: 1.6 },
+      /**
+       * The second body size, and the one most of the page's prose is actually set in: the four
+       * steps, the report claims, the compliance facts, the plan features, the role cards.
+       *
+       * It was 15px with 1.6 leading, which is a caption size doing a paragraph's job. Set in
+       * Manrope — drawn lighter than the Noto it replaced — a 15px line on a tinted ground read as
+       * something a visitor could skip, and the sections whose whole content is body2 read as fine
+       * print. 16px with 1.65 is the smallest this should be; it is one step down from body1
+       * rather than two, which is the distinction the variant is for.
+       */
+      body2: { fontSize: '1rem', lineHeight: 1.65 },
       eyebrow: {
         fontFamily: mono,
         fontWeight: 500,

@@ -2,6 +2,7 @@ import { Box, ButtonBase } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { LANGS, setLang, type Lang } from '../i18n';
 import { labelSx } from '../theme';
+import { HOME, pathFor, resolve } from '../routes';
 
 const shortNames: Record<Lang, string> = { en: 'EN', am: 'አማ' };
 const fullNames: Record<Lang, string> = { en: 'English', am: 'አማርኛ' };
@@ -16,6 +17,8 @@ export function LanguageSwitch() {
   const current = (LANGS as readonly string[]).includes(i18n.language)
     ? (i18n.language as Lang)
     : 'en';
+  // The document being read, so each button points at that same document in its own language.
+  const route = typeof window === 'undefined' ? HOME : resolve(window.location.pathname).route;
 
   return (
     <Box
@@ -31,7 +34,7 @@ export function LanguageSwitch() {
             lang={lang}
             aria-label={fullNames[lang]}
             aria-pressed={selected}
-            onClick={() => setLang(lang)}
+            onClick={() => setLang(lang, pathFor(route, lang))}
             sx={{
               // `lang` is on the button itself, so the Amharic label gets the
               // Ethiopic tracking even while the rest of the page is English.

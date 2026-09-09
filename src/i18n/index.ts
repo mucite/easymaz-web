@@ -31,7 +31,13 @@ function initialLang(): Lang {
   // language explicitly via changeLanguage, so the value here only has to be a legal default.
   if (typeof window === 'undefined') return 'en';
 
-  if (window.location.pathname.replace(/\/+$/, '') === '/am') return 'am';
+  // Any path under /am, not just /am itself. This tested for the exact path, which was true while
+  // the site was one document per language — and silently wrong the moment there was a second
+  // document: /am/guides/ fell through to English, so the server sent the Amharic page and the
+  // client repainted it in English, title, canonical and all. The prerendered translation was
+  // there and no reader ever saw it.
+  const path = window.location.pathname;
+  if (path === '/am' || path.startsWith('/am/')) return 'am';
 
   const fromUrl = new URLSearchParams(window.location.search).get('lang');
   if (isLang(fromUrl)) return fromUrl;
@@ -44,9 +50,6 @@ function initialLang(): Lang {
   return 'en';
 }
 
-/** Where each language's document lives. Also what the canonical and the sitemap name. */
-export const PATHS: Record<Lang, string> = { en: '/', am: '/am/' };
-
 void i18n.use(initReactI18next).init({
   resources: {
     en: { translation: en },
@@ -58,17 +61,23 @@ void i18n.use(initReactI18next).init({
   returnObjects: true,
 });
 
-export function setLang(lang: Lang) {
-  void i18n.changeLanguage(lang);
+/**
+ * Remembers the choice and goes to that language's copy of the page being read.
+ *
+ * <p>A real navigation rather than a re-render, and the destination is worked out by the caller,
+ * which knows what document this is. Two reasons. The reader gets the prerendered translation —
+ * the same words a crawler is given — instead of a client-side repaint of an English document. And
+ * a reader who switches language on a guide stays on that guide: this used to write PATHS[lang]
+ * into the address bar, which on any page other than the home page put a URL there that did not
+ * describe what was on screen.
+ */
+export function setLang(lang: Lang, href: string) {
   try {
     localStorage.setItem(STORAGE_KEY, lang);
   } catch {
     /* nothing to do — the choice just won't survive a reload */
   }
-  // Move the address bar to the other language's real path, so a copied link
-  // opens the document that is actually written in that language — and so a
-  // reload is served the prerendered version rather than this one re-deciding.
-  window.history.replaceState(null, '', PATHS[lang]);
+  window.location.assign(href);
 }
 
 declare module 'i18next' {

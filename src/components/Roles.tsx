@@ -8,8 +8,9 @@ const KITCHEN_ROLE = 3;
 export function Roles() {
   const d = useDict();
 
+  // Close rhythm: who uses it follows from what it does, and reads as part of that answer.
   return (
-    <Section id="roles" eyebrow={d.roles.eyebrow} title={d.roles.title} lede={d.roles.body}>
+    <Section id="roles" eyebrow={d.roles.eyebrow} title={d.roles.title} lede={d.roles.body} rhythm="close">
       <Box
         sx={{
           display: 'grid',

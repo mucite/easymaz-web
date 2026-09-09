@@ -32,6 +32,17 @@ export function toneVars(tone: Tone, dark: boolean) {
     '--fg-faint': onDark ? 'rgba(233,238,236,0.42)' : 'rgba(14,21,19,0.44)',
     '--rule': onDark ? 'rgba(233,238,236,0.16)' : 'rgba(14,21,19,0.13)',
     '--surface': onDark ? 'rgba(255,255,255,0.04)' : '#FFFFFF',
+    /**
+     * The mat a product capture sits in.
+     *
+     * Every capture on this page is of a light interface, so on a dark ground each one was a sheet
+     * of white butting straight against near-black — the brightest thing on the page, with a 1px
+     * rule doing all the work of separating them. A few pixels of a mid ground around it is what a
+     * framed print does: the eye steps from ground to mat to image instead of falling off a cliff.
+     * Nothing in light mode, where the capture and the card it sits on are the same white.
+     */
+    '--mat': onDark ? 'rgba(233,238,236,0.09)' : 'transparent',
+    '--mat-pad': onDark ? '10px' : '0px',
     /** The accent as text or an icon, picked for the ground it lands on — see `tokens.accentOn`. */
     '--accent': onDark ? tokens.accentOn.onDark : tokens.accentOn.onLight,
   } as const;

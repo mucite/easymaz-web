@@ -22,7 +22,11 @@ const LAYOUT = [
   { span: 6, maxWidth: 330, wide: false },
   { span: 6, maxWidth: 330, wide: false },
   { span: 12, maxWidth: 'none', wide: true },
-  { span: 6, maxWidth: 430, wide: false },
+  // The receipt closes the sequence, so it takes the full row and stands in the middle of it.
+  // At span 6 it was a portrait slip pinned to the left of a half-empty row, with 800px of nothing
+  // beside it and a three-line caption dropped into the bottom corner to excuse the hole. Centred,
+  // the same slip reads as the thing the four steps were leading to.
+  { span: 12, maxWidth: 430, wide: false },
 ] as const;
 
 /**
@@ -54,8 +58,9 @@ export function HowItWorks() {
   const { i18n } = useTranslation();
   const lang = i18n.language.startsWith('am') ? 'am' : 'en';
 
+  // Major rhythm: the product actually running is what a visitor came to see.
   return (
-    <Section id="how" tone="tint" eyebrow={d.how.eyebrow} title={d.how.title}>
+    <Section id="how" tone="tint" eyebrow={d.how.eyebrow} title={d.how.title} rhythm="major">
       <Box
         sx={{
           display: 'grid',
@@ -71,6 +76,9 @@ export function HowItWorks() {
           return (
             <Box
               key={step.label}
+              // The frame inside already centres itself with `mx: 'auto'` and its own maxWidth, so
+              // a full-row step needs nothing here: the rule and the step label run the width of the
+              // row while the capture sits in the middle of it.
               sx={{ position: 'relative', pt: 3, minWidth: 0, gridColumn: { md: `span ${span}` } }}
             >
               {/* The rail the order travels along, and the number is its position in
@@ -124,7 +132,8 @@ export function HowItWorks() {
                   maxWidth,
                   border: '1px solid var(--rule)',
                   borderRadius: '4px',
-                  backgroundColor: 'var(--surface)',
+                  backgroundColor: 'var(--mat)',
+                  padding: 'var(--mat-pad)',
                   overflow: 'hidden',
                   ...(wide && { overflowX: { xs: 'auto', md: 'hidden' }, WebkitOverflowScrolling: 'touch' }),
                 }}
@@ -147,20 +156,19 @@ export function HowItWorks() {
           );
         })}
 
-        {/* Beside the receipt rather than under the grid: the last row is a portrait
-            slip in a wide row, and this is the half of it that would otherwise be
-            void. It also lands where a reader who has just looked at four screens
-            asks what they are looking at. */}
-        <Box
-          sx={{
-            gridColumn: { md: 'span 6' },
-            alignSelf: { md: 'end' },
-            pb: { md: 1 },
-          }}
-        >
+        {/* Under the sequence, centred, where a reader who has just looked at four screens asks
+            what they have been looking at. It used to sit in the empty half of the receipt's row —
+            a caption placed to fill a hole rather than where it reads. */}
+        <Box sx={{ gridColumn: { md: 'span 12' }, mt: { xs: 1, md: 2 } }}>
           <Typography
             component="p"
-            sx={{ ...labelSx({ track: '0.01em', size: '0.8125rem', caps: false }), color: 'var(--fg-dim)', maxWidth: '26rem' }}
+            sx={{
+              ...labelSx({ track: '0.01em', size: '0.8125rem', caps: false }),
+              color: 'var(--fg-dim)',
+              maxWidth: '30rem',
+              mx: 'auto',
+              textAlign: { md: 'center' },
+            }}
           >
             {d.how.shots.note}
           </Typography>

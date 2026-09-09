@@ -12,9 +12,25 @@ type Props = {
   children: ReactNode;
   /** the section heading and lede sit in a narrow measure by default */
   wide?: boolean;
+  /**
+   * How much air the section gets.
+   *
+   * Every section had the same padding, so a page of seven of them read as one
+   * pace throughout — nothing announced itself as a chapter and nothing sat
+   * quietly in support of the one above it. `major` is for the sections a
+   * visitor is here for; `close` is for the ones that follow up on the section
+   * before them and should feel attached to it rather than announced.
+   */
+  rhythm?: 'major' | 'normal' | 'close';
 };
 
-export function Section({ id, tone = 'base', eyebrow, title, lede, children, wide }: Props) {
+const PADDING = {
+  major: { xs: 8, md: 14 },
+  normal: { xs: 7, md: 11 },
+  close: { xs: 6, md: 8.5 },
+} as const;
+
+export function Section({ id, tone = 'base', eyebrow, title, lede, children, wide, rhythm = 'normal' }: Props) {
   const theme = useTheme();
   const dark = theme.palette.mode === 'dark';
 
@@ -24,7 +40,7 @@ export function Section({ id, tone = 'base', eyebrow, title, lede, children, wid
       id={id}
       sx={{
         ...toneVars(tone, dark),
-        py: { xs: 7, md: 11 },
+        py: PADDING[rhythm],
         borderTop: '1px solid var(--rule)',
         scrollMarginTop: '72px',
       }}

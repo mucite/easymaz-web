@@ -97,7 +97,8 @@ export function Reports() {
           minWidth: 0,
           border: '1px solid var(--rule)',
           borderRadius: '4px',
-          backgroundColor: 'var(--surface)',
+          backgroundColor: 'var(--mat)',
+          padding: 'var(--mat-pad)',
           overflow: 'hidden',
           // A 1500px window shrunk into 390 is a thumbnail, and the figures on it are
           // the whole reason it is here. On a phone it keeps a readable width and

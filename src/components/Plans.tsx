@@ -17,8 +17,9 @@ export function Plans() {
   /** Too few to fill a row, so they are drawn as separate cards rather than one divided block. */
   const standalone = d.plans.items.length < 3;
 
+  // Major rhythm: the second thing anybody scrolls for.
   return (
-    <Section id="plans" eyebrow={d.plans.eyebrow} title={d.plans.title} lede={d.plans.body}>
+    <Section id="plans" eyebrow={d.plans.eyebrow} title={d.plans.title} lede={d.plans.body} rhythm="major">
       {/* Columns from however many plans there are, not a hardcoded three.
           Three tiers were drawn as one bordered block divided by rules, which is the right shape for
           a row that fills its container. Two are not: the block left an empty third column, and once
@@ -144,13 +145,35 @@ export function Plans() {
                 </Typography>
               )}
 
-              <Box component="ul" sx={{ listStyle: 'none', m: 0, mt: i > 0 ? 1.5 : 2.5, p: 0, display: 'grid', gap: 1.1 }}>
+              {/* Two columns once the list is long enough to need them.
+                  Professional lists twelve things and Enterprise five, so in one column the tall
+                  card set the row height and the short one carried 250px of void above its button —
+                  the pair read as a mistake rather than as two offers. Folding the long list into
+                  two columns brings the cards to nearly the same height, and it is denser to scan:
+                  twelve short phrases in a single column is a list somebody's eye slides down
+                  without reading. Rows are tighter than body copy for the same reason — each item
+                  is a phrase, not a sentence, and 1.6 leading is set for prose. */}
+              <Box
+                component="ul"
+                sx={{
+                  listStyle: 'none',
+                  m: 0,
+                  mt: i > 0 ? 1.5 : 2.5,
+                  p: 0,
+                  display: 'grid',
+                  gridTemplateColumns: {
+                    md: plan.features.length >= 8 ? 'repeat(2, minmax(0,1fr))' : '1fr',
+                  },
+                  columnGap: { md: 2.5 },
+                  rowGap: 0.9,
+                }}
+              >
                 {plan.features.map((feature) => (
                   <Box component="li" key={feature} sx={{ display: 'grid', gridTemplateColumns: '18px minmax(0,1fr)', gap: 1.25, alignItems: 'start' }}>
                     <Box aria-hidden sx={{ color: 'var(--accent)', mt: '1px' }}>
                       <CheckIcon size={16} />
                     </Box>
-                    <Typography variant="body2" sx={{ color: 'var(--fg-dim)' }}>
+                    <Typography variant="body2" sx={{ color: 'var(--fg-dim)', lineHeight: 1.45 }}>
                       {feature}
                     </Typography>
                   </Box>

@@ -19,8 +19,9 @@ export function Contact() {
   const d = useDict();
   const href = `mailto:${d.contact.email}?subject=${encodeURIComponent(d.contact.subject)}`;
 
+  // Close rhythm: the form belongs to the price above it rather than standing on its own.
   return (
-    <Section id="contact" tone="tint" eyebrow={d.contact.eyebrow} title={d.contact.title} wide>
+    <Section id="contact" tone="tint" eyebrow={d.contact.eyebrow} title={d.contact.title} wide rhythm="close">
       <Box
         sx={{
           display: 'grid',

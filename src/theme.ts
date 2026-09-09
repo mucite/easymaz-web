@@ -28,8 +28,22 @@ import type { CSSProperties } from 'react';
 export const tokens = {
   /** near-black chrome with a faint green cast */
   ink: '#0E1513',
-  /** a step below ink, for the darker of two alternating grounds in dark mode */
-  pitch: '#070C0B',
+  /**
+   * The second dark ground, and a step *up* from ink rather than down.
+   *
+   * It was #070C0B — ink darkened — which made the dark page two near-blacks
+   * 1.1:1 apart: the alternation that structures the light page disappeared,
+   * and the sections ran together into one slab. Lifting instead of deepening
+   * gives the same job a value the eye can actually see, on the same hue, and
+   * it lets a white product capture sit on a ground that is not the darkest
+   * thing on the page.
+   *
+   * Derived rather than picked: ink's own hue (162.9°) and saturation (20%),
+   * lifted until it is 1.19:1 against ink — the same step `mist` makes against
+   * `paper`, so the alternation has one rhythm in both themes. Text holds
+   * 13.3:1 on it and the mark's green 6.1:1.
+   */
+  pitch: '#1A2623',
   /** light ground: a cool neutral, deliberately not cream */
   paper: '#F5F6F3',
 
@@ -164,7 +178,11 @@ export function buildTheme(mode: 'light' | 'dark'): Theme {
       },
       background: {
         default: dark ? tokens.ink : tokens.paper,
-        paper: dark ? '#151E1B' : '#FFFFFF',
+        // Lifted with `pitch` below it: at #151E1B a card was inside a hair of the
+        // new tint ground and stopped reading as a card at all on those sections.
+        // 1.19:1 above the tint, which is the same step again — so a card lifts
+        // off either ground by as much as the grounds differ from each other.
+        paper: dark ? '#23342F' : '#FFFFFF',
       },
       text: {
         primary: dark ? '#E9EEEC' : tokens.ink,

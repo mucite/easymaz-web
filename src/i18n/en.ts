@@ -165,7 +165,6 @@ const en = {
      * the variance, and the cash sales must match what the screenshot shows.
      */
     /** The register itself, captured with the day's takings on it. */
-    shotAlt: 'The Easymaz register: five orders for the day, each showing cash taken, what was tendered and the change given, and 3,450.00 ETB of takings.',
     closeLabel: 'When the register closes',
     close: 'Easymaz knows what the cash sales come to. Your cashier counts the drawer; the difference, and who closed, is on the report.',
     closeExample: 'Example',

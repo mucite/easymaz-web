@@ -86,12 +86,16 @@ export function Header({ onToggleMode }: { onToggleMode: () => void }) {
   const [open, setOpen] = useState(false);
   const current = useCurrentSection(measured);
 
+  // A menu, not a row of labels. Set as mono capitals at 0.72rem in --fg-dim it was quieter than
+  // the body copy underneath it — technically a navigation, visually a caption. These are the four
+  // places a reader can go, so they are set at reading size, in the page's own foreground, and the
+  // eyebrow voice is left to the eyebrows.
   const navSx = {
-    ...labelSx({ track: '0.12em', size: '0.72rem' }),
-    color: 'var(--fg-dim)',
+    ...labelSx({ track: '0.01em', size: '0.95rem', caps: false, weight: 500 }),
+    color: 'var(--fg)',
     textDecoration: 'none',
     transition: 'color 120ms',
-    '&:hover': { color: 'var(--fg)' },
+    '&:hover': { color: 'var(--accent)' },
     '&:focus-visible': { outline: `2px solid ${theme.palette.primary.main}`, outlineOffset: 4 },
   } as const;
 
@@ -187,7 +191,15 @@ export function Header({ onToggleMode }: { onToggleMode: () => void }) {
         }}
       >
         <Container maxWidth="lg">
-          <Stack direction="row" component="nav" aria-label={t('nav.menuLabel')} sx={{ height: RAIL_HEIGHT }}>
+          {/* Centred on the row. Ranged left it sat under a wordmark that is also ranged left, so
+              the whole masthead leaned into one corner and the rail read as a continuation of the
+              logo rather than as the page's own index. */}
+          <Stack
+            direction="row"
+            component="nav"
+            aria-label={t('nav.menuLabel')}
+            sx={{ height: RAIL_HEIGHT, justifyContent: 'center', gap: { md: 4.5, lg: 6 } }}
+          >
             {links.map((key) => (
               <Box
                 key={key}
@@ -196,20 +208,21 @@ export function Header({ onToggleMode }: { onToggleMode: () => void }) {
                 aria-current={current === key ? 'true' : undefined}
                 sx={{
                   ...navSx,
+                  position: 'relative',
                   display: 'flex',
                   alignItems: 'center',
-                  pr: 4,
-                  ...(current === key && { color: 'var(--fg)' }),
+                  ...(current === key && { color: 'var(--accent)' }),
+                  // The marker spans the label itself now that the items are spaced by a gap
+                  // rather than by padding on one side.
                   '&::after': {
                     content: '""',
                     position: 'absolute',
                     left: 0,
-                    right: 32,
+                    right: 0,
                     bottom: -1,
                     height: 3,
                     backgroundColor: current === key ? tokens.brand : 'transparent',
                   },
-                  position: 'relative',
                 }}
               >
                 {t(`nav.${key}`)}

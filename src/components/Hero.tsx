@@ -46,15 +46,13 @@ export function Hero() {
             What was here was a render of a generic till whose screen read "Spilt Bill", listed
             "Fans" and "Sonpting", priced in dollars and did not add up — under a headline about
             counting birr. This is the register itself, captured in the reader's language.
-            The Reports section shows the same capture in full, so this one is cropped: the same
-            picture twice on one page reads as a page that ran out of pictures, and an editorial
-            would do it this way round anyway — the detail where the eye lands, the full context
-            further down where the claims about it are made. Cropped to the takings and the two
-            settled orders, which is what the headline is about.
-            The crop is a desktop move only. On a phone the frame keeps this page's own convention
-            for a wide capture — full window, legible width, scrolling inside its frame — because
-            cropping into 390px leaves the figures too small to read and shrinking the whole window
-            into it leaves a thumbnail. */}
+            It is the only place this screen appears. Reports used to show the same capture again
+            three sections down; cropping this one to a detail was an attempt to make the pair read
+            as deliberate, and it did not — it was still the Orders and Payments screen twice on one
+            page. The register belongs here, whole and above the fold, and Reports stands on the
+            figures it lists instead.
+            On a phone the frame keeps this page's convention for a wide capture: full window at a
+            legible width, scrolling inside its own frame. */}
         <Box
           sx={{
             mt: { xs: 6, md: 8 },
@@ -69,38 +67,17 @@ export function Hero() {
           }}
         >
           <Box
-            sx={{
-              overflow: { md: 'hidden' },
-              borderRadius: '2px',
-              // Wider than the capture, so the crop takes a band out of it rather than scaling the
-              // whole thing down. No ratio below md: there the image keeps its own height and the
-              // frame scrolls.
-              aspectRatio: { md: '16 / 6.2' },
-            }}
-          >
-            <Box
-              component="img"
-              src={`/shots/register-${lang}.webp`}
-              alt={d.hero.shotAlt}
-              width={1600}
-              height={1003}
-              // Eager and high priority: it is the largest thing above the fold, so it is what the
-              // page's LCP is measured on. Every other capture on the page is lazy.
-              fetchPriority="high"
-              decoding="async"
-              sx={{
-                display: 'block',
-                width: '100%',
-                minWidth: { xs: 900, md: 0 },
-                height: { xs: 'auto', md: '100%' },
-                objectFit: { md: 'cover' },
-                // Down the image rather than through the middle of it: the top of that screen is a
-                // breadcrumb and a filter row, and the money — takings, table totals, cash tendered
-                // — sits below them.
-                objectPosition: { md: '50% 74%' },
-              }}
-            />
-          </Box>
+            component="img"
+            src={`/shots/register-${lang}.webp`}
+            alt={d.hero.shotAlt}
+            width={1600}
+            height={1003}
+            // Eager and high priority: it is the largest thing above the fold, so it is what the
+            // page's LCP is measured on. Every other capture on the page is lazy.
+            fetchPriority="high"
+            decoding="async"
+            sx={{ display: 'block', width: '100%', height: 'auto', minWidth: { xs: 900, md: 0 } }}
+          />
         </Box>
 
         {/* Three facts on a rail that closes the hero. Two tiers per cell: the

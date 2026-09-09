@@ -106,7 +106,6 @@ const am: Resources = {
     // a person counts the drawer. ጎደለ — "it came up short" — is the word an
     // owner uses for a till that does not tally, not a translation of variance.
     // The register itself, with the day's takings on it.
-    shotAlt: 'የኢዚማዝ ካሽ ሬጅስተር፦ የቀኑ አምስት ኦርደሮች፣ የተቀበለው ጥሬ ገንዘብ፣ የተሰጠው ተመላሽ፣ እና 3,450.00 ብር ገቢ።',
     closeLabel: 'ካሽ ሬጅስተሩ ሲዘጋ',
     close: 'የጥሬ ገንዘብ ሽያጩን ኢዚማዝ ያውቃል። ካሸሩ ሳጥኑን ይቆጥራል፤ ልዩነቱና የዘጋው ሰው በሪፖርቱ ላይ ይታያሉ።',
     closeExample: 'ምሳሌ',

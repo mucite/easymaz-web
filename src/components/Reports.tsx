@@ -1,5 +1,4 @@
 import { Box, Typography } from '@mui/material';
-import { useTranslation } from 'react-i18next';
 import { Section } from './Section';
 import { labelSx, mono } from '../theme';
 import { useDict } from '../i18n/useDict';
@@ -18,8 +17,6 @@ import { useDict } from '../i18n/useDict';
  */
 export function Reports() {
   const d = useDict();
-  const { i18n } = useTranslation();
-  const lang = i18n.language.startsWith('am') ? 'am' : 'en';
 
   return (
     <Section id="reports" eyebrow={d.reports.eyebrow} title={d.reports.title} lede={d.reports.body}>
@@ -87,35 +84,15 @@ export function Reports() {
         </Box>
       </Box>
 
-      {/* The register with a day on it, because this section's claims are all things a screen
-          either shows or does not: a payment state per order, what was tendered, what change was
-          given, what the takings come to. Captured from the product, in the reader's language —
-          see the note on `how.shots`. */}
-      <Box
-        sx={{
-          mt: { xs: 4, md: 5 },
-          minWidth: 0,
-          border: '1px solid var(--rule)',
-          borderRadius: '4px',
-          backgroundColor: 'var(--mat)',
-          padding: 'var(--mat-pad)',
-          overflow: 'hidden',
-          // A 1500px window shrunk into 390 is a thumbnail, and the figures on it are
-          // the whole reason it is here. On a phone it keeps a readable width and
-          // scrolls inside its frame instead.
-          overflowX: { xs: 'auto', md: 'hidden' },
-          WebkitOverflowScrolling: 'touch',
-        }}
-      >
-        <Box
-          component="img"
-          src={`/shots/register-${lang}.webp`}
-          alt={d.reports.shotAlt}
-          loading="lazy"
-          decoding="async"
-          sx={{ display: 'block', width: '100%', height: 'auto', minWidth: { xs: 900, md: 0 } }}
-        />
-      </Box>
+      {/* No capture here, deliberately.
+          This section used to show the Orders and Payments screen — the same screen the hero shows,
+          on the same page, a few sections apart. Two views of one screen is not two pieces of
+          evidence; it reads as a page that ran out of things to show. There are five captures and
+          the product has five screens, so the honest fix is for each to appear once: this one lives
+          in the hero, where it is above the fold and doing the most work.
+          What is left here carries the section on its own — four claims, the list of what the
+          report prints, and the drawer variance below, which is the one figure on the page that is
+          a comparison rather than a total. */}
 
       {/* The close.
           The metrics rail above lists figures a report can print; this is the one an owner cannot

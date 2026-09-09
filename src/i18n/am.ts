@@ -56,7 +56,7 @@ const am: Resources = {
     //
     // Still wants a native speaker's eye, along with the rest of this file.
     title: 'እያንዳንዱ ኦርደር ይመዘገባል። እያንዳንዱ ብር ይቆጠራል።',
-    body: 'የQR ሜኑ ወይም አስተናጋጅ ጠረጴዛ ላይ፣ በኩሽና ትኬት፣ በጥሬ ገንዘብ ወይም በሞባይል ክፍያ፣ ሕጉን የሚያሟላ ደረሰኝ። አንድ ሥርዓት፣ በሁለቱም ቋንቋ።',
+    body: 'ጥሬ ገንዘብና የሞባይል ክፍያ በካሽ ሬጅስተሩ ይቀበላሉ፤ እያንዳንዱ ሽያጭ በሠራው ሰው ስም ይመዘገባል፤ ሕጉን የሚያሟላ ደረሰኝም ኢንተርኔት ቢኖርም ባይኖርም ይታተማል። የኩሽና ትኬትና የQR ሜኑ አብረው ይመጣሉ፤ በሁለቱም ቋንቋዎች።',
     // "Have Easymaz installed", not "start now" — see the note in en.ts. ያስገጥሙ
     // is the polite imperative of "to have something fitted", which is what a
     // commissioning visit is; nav.getStarted keeps አሁን ይጀምሩ for the header.

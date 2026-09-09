@@ -57,7 +57,20 @@ const en = {
      * honest limit.
      */
     title: 'Every order recorded. Every birr counted.',
-    body: 'A QR menu or a waiter at the table, a ticket in the kitchen, cash or mobile payment, and a receipt that satisfies the law. One system, in both languages.',
+    /**
+     * Ordered so the first thing read is the thing nobody else here sells.
+     *
+     * This led with the QR menu, which is the one part of the product that a dozen Ethiopian
+     * companies give away — Zmenu, Menu.et, Menu Addis, YeneMenu, DineDash and more. Opening on it
+     * invited a visitor to price a 23,000 birr register against a free menu builder and conclude we
+     * are expensive, when the menu is one of five screens and the least of them.
+     *
+     * What a menu app cannot do is what now leads: take the cash that is most of an Ethiopian
+     * restaurant's revenue, put a name against every sale, print a receipt that satisfies the law,
+     * and keep working when the line drops. The QR menu is still named, last, as the included thing
+     * it is.
+     */
+    body: 'Cash and mobile payment taken at the till, every sale under the name of whoever rang it, and a receipt that satisfies the law — printed whether or not the internet is up. Kitchen tickets and a QR menu come with it, in both languages.',
     /**
      * Install-framed, not signup-framed.
      *

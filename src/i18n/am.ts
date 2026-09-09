@@ -64,18 +64,14 @@ const am: Resources = {
     //
     // Still wants a native speaker's eye, along with the rest of this file.
     title: 'እያንዳንዱ ኦርደር ይመዘገባል። እያንዳንዱ ብር ይቆጠራል።',
-    body: 'ገንዘቡን ይቀበላል፤ የተቀበለውን ሰው ይሰይማል፤ ሕጉን የሚያሟላ ደረሰኝ ያትማል። ኢንተርኔት ባይኖርም ሦስቱንም ይሠራል።',
+    body: 'ገንዘቡን ይቀበላል፤ የተቀበለውን ሰው ይሰይማል፤ ሕጉን የሚያሟላ ደረሰኝ ያትማል፤ ኢንተርኔት ቢኖርም ባይኖርም።',
     // "Have Easymaz installed", not "start now" — see the note in en.ts. ያስገጥሙ
     // is the polite imperative of "to have something fitted", which is what a
     // commissioning visit is; nav.getStarted keeps አሁን ይጀምሩ for the header.
     primary: 'ኢዚማዝን ያስገጥሙ',
     secondary: 'ዋጋውን ይዩ',
     shotAlt: 'የኢዚማዝ ካሽ ሬጅስተር፦ የቀኑ አምስት ኦርደሮች ከየክፍያቸው ጋር፣ እና 3,450.00 ብር ገቢ።',
-    facts: [
-      'በሁሉም ቦታ አማርኛና እንግሊዝኛ',
-      'ለመመሪያ 1142/2026 የተሠራ ደረሰኝ',
-      'ከ23,000 ብር በወር ጀምሮ',
-    ],
+    facts: ['አማርኛና እንግሊዝኛ', 'የመመሪያ 1142/2026 ደረሰኝ', 'ከ23,000 ብር በወር ጀምሮ'],
   },
   reports: {
     eyebrow: 'ቀኑ ሲዘጋ',

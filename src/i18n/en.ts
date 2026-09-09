@@ -70,7 +70,7 @@ const en = {
      * and keep working when the line drops. The QR menu is still named, last, as the included thing
      * it is.
      */
-    body: 'It takes the money, names who took it, and prints a receipt that satisfies the law. With the internet down, it does all three.',
+    body: 'It takes the money, names who took it, and prints a receipt that satisfies the law, with the internet up or down.',
     /**
      * Install-framed, not signup-framed.
      *
@@ -99,11 +99,8 @@ const en = {
      * sections down, which is three scrolls of a visitor wondering whether this
      * is priced for their dining room at all.
      */
-    facts: [
-      'Amharic and English throughout',
-      'Receipts built for Directive 1142/2026',
-      'From 23,000 ETB a month',
-    ],
+    /** One line, three facts. Three lines of them was a second paragraph pretending to be a list. */
+    facts: ['Amharic and English', 'Directive 1142/2026 receipts', 'From 23,000 ETB a month'],
   },
   /**
    * What replaced the outage section.

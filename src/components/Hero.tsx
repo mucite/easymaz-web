@@ -32,20 +32,12 @@ export function Hero() {
             they answer the questions the headline provokes: which languages, is the receipt legal,
             what does it cost.
             One column on a phone, where the facts fall back under the copy in their old order. */}
-        <Box
-          sx={{
-            display: 'grid',
-            gridTemplateColumns: { md: 'minmax(0,1.55fr) minmax(0,1fr)' },
-            columnGap: { md: 8 },
-            alignItems: 'start',
-          }}
-        >
-        <Box sx={{ maxWidth: '46rem' }}>
+        <Box sx={{ maxWidth: '52rem' }}>
           <Eyebrow>{d.hero.eyebrow}</Eyebrow>
-          <Typography variant="h1" sx={{ mt: 2, maxWidth: '15em' }}>
+          <Typography variant="h1" sx={{ mt: 2, maxWidth: '19em' }}>
             {d.hero.title}
           </Typography>
-          <Typography sx={{ mt: 3, color: 'var(--fg-dim)', maxWidth: '32rem', fontSize: '1.0625rem' }}>
+          <Typography sx={{ mt: 3, color: 'var(--fg-dim)', maxWidth: '36rem', fontSize: '1.0625rem' }}>
             {d.hero.body}
           </Typography>
 
@@ -65,27 +57,34 @@ export function Hero() {
           component="ul"
           sx={{
             listStyle: 'none',
-            margin: 0,
-            padding: 0,
-            mt: { xs: 5, md: 1 },
-            borderTop: '1px solid var(--rule)',
+            m: 0,
+            mt: { xs: 3.5, md: 4 },
+            p: 0,
+            display: 'flex',
+            flexWrap: 'wrap',
+            alignItems: 'center',
+            columnGap: 3,
+            rowGap: 1,
           }}
         >
-          {d.hero.facts.map((fact) => (
+          {d.hero.facts.map((fact, i) => (
             <Box
               component="li"
               key={fact}
               sx={{
-                py: { xs: 1.75, md: 2 },
-                borderBottom: '1px solid var(--rule)',
-                ...labelSx({ track: '0.01em', size: '0.9rem', caps: false, weight: 500 }),
-                color: 'var(--fg)',
+                ...labelSx({ track: '0.06em', size: '0.72rem' }),
+                color: 'var(--fg-faint)',
+                display: 'flex',
+                alignItems: 'center',
+                gap: 3,
+                // A dot between them rather than a rule under each: three facts on one line are a
+                // caption, and a caption does not need three borders.
+                '&::after': i === 2 ? {} : { content: '""', width: 3, height: 3, borderRadius: '50%', backgroundColor: 'var(--fg-faint)' },
               }}
             >
               {fact}
             </Box>
           ))}
-        </Box>
         </Box>
 
         {/* The product, and a detail of it rather than the whole window.

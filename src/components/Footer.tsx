@@ -18,14 +18,12 @@ export function Footer() {
           spacing={2}
         >
           <Logo compact />
-          <Stack spacing={0.5} sx={{ textAlign: { sm: 'right' } }}>
-            <Typography component="p" sx={{ fontFamily: mono, fontSize: '0.7rem', color: 'var(--fg-dim)' }}>
-              {d.footer.rights}
-            </Typography>
-            <Typography component="p" sx={{ fontFamily: mono, fontSize: '0.7rem', color: 'var(--fg-faint)' }}>
-              {d.footer.compliance}
-            </Typography>
-          </Stack>
+          <Typography
+            component="p"
+            sx={{ fontFamily: mono, fontSize: '0.7rem', color: 'var(--fg-dim)', textAlign: { sm: 'right' } }}
+          >
+            {d.footer.rights}
+          </Typography>
         </Stack>
       </Container>
     </Box>

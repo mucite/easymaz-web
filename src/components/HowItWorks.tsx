@@ -55,7 +55,7 @@ export function HowItWorks() {
   const lang = i18n.language.startsWith('am') ? 'am' : 'en';
 
   return (
-    <Section id="how" tone="tint" eyebrow={d.how.eyebrow} title={d.how.title} lede={d.how.body}>
+    <Section id="how" tone="tint" eyebrow={d.how.eyebrow} title={d.how.title}>
       <Box
         sx={{
           display: 'grid',

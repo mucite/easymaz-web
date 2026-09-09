@@ -129,15 +129,20 @@ const en = {
     ],
     /** The figures on the report itself, named as it names them. */
     metricsLabel: 'On the report',
+    /**
+     * Six, and it was eight. "Revenue: paid, unpaid, total" and "Cash against
+     * mobile payment" came off because the register capture above this rail
+     * prints both of them, item by item, with the tendered and the change — a
+     * list that names what the picture beside it already shows reads as padding.
+     * What is left is the six figures a screenshot cannot show at a glance.
+     */
     metrics: [
-      'Revenue: paid, unpaid, total',
       'Average order value',
       'Collection rate',
       'Top-selling items',
       'Busiest hours',
       'Average time to ready',
       'VAT and service charge',
-      'Cash against mobile payment',
     ],
 
     /**
@@ -169,7 +174,6 @@ const en = {
   how: {
     eyebrow: 'How an order moves',
     title: 'Four steps, one order.',
-    body: 'One order, whether the customer starts it or a waiter does.',
     /**
      * Four labels and no prose.
      *
@@ -222,7 +226,7 @@ const en = {
         },
         {
           name: 'receipt',
-          alt: 'The receipt for table 7: order ZGX4HZ, dated in the Ethiopian calendar, cashier Abebe, waiter Hanna, 621.00 ETB paid in cash.',
+          alt: 'The receipt for table 7: TIN, VAT number, FS number and MRC, dated in the Ethiopian calendar, cashier Abebe, waiter Hanna, 621.00 ETB paid in cash.',
         },
       ],
     },
@@ -276,15 +280,11 @@ const en = {
       { name: 'Waiter', body: 'Takes orders at the table and sees which seats are free.' },
       { name: 'Kitchen', body: 'Works the kitchen screen, marks orders ready.' },
     ],
-    language: {
-      title: 'አማርኛ is not a setting we added later.',
-      body: 'Menu, register, receipts and reports — all of it, in both languages.',
-    },
   },
   plans: {
     eyebrow: 'Pricing',
     title: 'What it costs, in full.',
-    body: 'The monthly rate, paid up front for a term of 3, 6 or 12 months. There is no month-to-month.',
+    body: 'The monthly rate, paid up front for a term of 3, 6 or 12 months.',
     perMonth: 'per month',
     perMonthPerLocation: 'per location, per month',
     /**
@@ -419,9 +419,13 @@ const en = {
     errName: 'Please enter your name.',
     errPhone: 'Enter a phone number like 0912 345 678.',
   },
+  /**
+   * One line. It carried a second — "Receipts follow Directive 1142/2026." —
+   * which was the page's third statement of that fact after the hero rail and a
+   * section headed with the number itself.
+   */
   footer: {
     rights: '© 2026 Easymaz. Sales register for cafés and restaurants in Ethiopia.',
-    compliance: 'Receipts follow Directive 1142/2026.',
   },
 } as const;
 

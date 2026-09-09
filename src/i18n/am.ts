@@ -92,15 +92,14 @@ const am: Resources = {
       },
     ],
     metricsLabel: 'በሪፖርቱ ላይ',
+    // Six, not eight — the register capture above prints the other two. See en.ts.
     metrics: [
-      'ገቢ፦ የተከፈለ፣ ያልተከፈለ፣ ጠቅላላ',
       'አማካይ የኦርደር ዋጋ',
       'የመሰብሰብ መጠን',
       'በብዛት የተሸጡ',
       'የሚጨናነቁ ሰዓቶች',
       'እስከ መዘጋጀት አማካይ ጊዜ',
       'ተጨማሪ እሴት ታክስና የአገልግሎት ክፍያ',
-      'ጥሬ ገንዘብ ከሞባይል ክፍያ',
     ],
 
     // The close. Stated as the two-step it is: Easymaz knows the cash sales,
@@ -120,7 +119,6 @@ const am: Resources = {
   how: {
     eyebrow: 'ኦርደር እንዴት ይንቀሳቀሳል',
     title: 'አራት ደረጃ፤ አንድ ኦርደር።',
-    body: 'ደንበኛው ይጀምረው አስተናጋጁ ይያዘው — ኦርደሩ አንድ ነው።',
     // Labels only — the panel under each step shows what its sentence used to
     // describe. See the note in en.ts.
     steps: [{ label: 'ስካን' }, { label: 'ኦርደር' }, { label: 'ኩሽና' }, { label: 'ደረሰኝ' }],
@@ -145,7 +143,7 @@ const am: Resources = {
         },
         {
           name: 'receipt',
-          alt: 'የጠረጴዛ 7 ደረሰኝ፦ በኢትዮጵያ ዘመን አቆጣጠር ተቀምጦ፣ ካሸር አበበ፣ አስተናጋጅ ሃና፣ 621.00 ብር በጥሬ ገንዘብ ተከፍሏል።',
+          alt: 'የጠረጴዛ 7 ደረሰኝ፦ ቲን፣ የተእታ ቁጥር፣ የFS ቁጥርና MRC ይዞ፣ በኢትዮጵያ ዘመን አቆጣጠር ተቀምጦ፣ ካሸር አበበ፣ አስተናጋጅ ሃና፣ 621.00 ብር በጥሬ ገንዘብ ተከፍሏል።',
         },
       ],
     },
@@ -194,15 +192,11 @@ const am: Resources = {
       { name: 'አስተናጋጅ', body: 'ጠረጴዛ ላይ ኦርደር ይይዛል፣ የትኞቹ ወንበሮች ባዶ እንደሆኑም ያያል።' },
       { name: 'ኩሽና', body: 'የኩሽና ስክሪኑን ይሠራል፣ የተዘጋጀውን ያመለክታል።' },
     ],
-    language: {
-      title: 'አማርኛ ኋላ የተጨመረ ትርጉም አይደለም።',
-      body: 'ሜኑ፣ ካሽ ሬጅስተር፣ ደረሰኝና ሪፖርት — ሁሉም በሁለቱም ቋንቋ።',
-    },
   },
   plans: {
     eyebrow: 'ዋጋ',
     title: 'ወጪው በሙሉ።',
-    body: 'የወሩ ዋጋ ነው፤ ለ3፣ ለ6 ወይም ለ12 ወር በቅድሚያ ይከፈላል። ወር በወር የሚከፈልበት አማራጭ የለም።',
+    body: 'የወሩ ዋጋ ነው፤ ለ3፣ ለ6 ወይም ለ12 ወር በቅድሚያ ይከፈላል።',
     perMonth: 'በወር',
     perMonthPerLocation: 'በየቅርንጫፉ፣ በወር',
     termsLabel: 'የመጀመሪያው ክፍያ',
@@ -288,7 +282,6 @@ const am: Resources = {
   },
   footer: {
     rights: '© 2026 ኢዚማዝ። ለኢትዮጵያ ካፌዎችና ምግብ ቤቶች የተሠራ የሽያጭ መመዝገቢያ።',
-    compliance: 'ደረሰኞቹ መመሪያ ቁጥር 1142/2026ን ያከብራሉ።',
   },
 };
 

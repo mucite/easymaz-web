@@ -182,8 +182,19 @@ the image is informative.
 
 The round that added the demonstration also paid for it. Three prose blocks
 arrived — `reports.close`, `plans.roi`, `how.shots.note` — and four went: the
-four step sentences the screenshots now show, plus a shortened hero body. The
-rendered page went **1006 → 841 words** in English and **779 → 649** in
+four step sentences the screenshots now show, plus a shortened hero body.
+
+Then the screenshots made five more things redundant, and they went too:
+
+| Cut | Why |
+| --- | --- |
+| `how.body` | "One order, whether the customer starts it or a waiter does" is what the heading above it says. |
+| `roles.language` | A heading and a line claiming Amharic is not a bolted-on setting — said in the hero rail, and now shown by four Amharic screenshots. |
+| two of `reports.metrics` | The register capture prints revenue paid/unpaid/total and cash against mobile, item by item. A list naming what the picture beside it shows is padding. |
+| `footer.compliance` | The page's third statement that receipts follow Directive 1142/2026. |
+| half of `plans.body` | "There is no month-to-month" — `plans.terms` says the same thing with the figures. |
+
+The rendered page went **1006 → 794 words** in English and **779 → 609** in
 Amharic, counted by `npm run prerender`, which prints both totals on every
 build. Watch that number: nothing new goes on this page without something
 coming off it. Two specific things that were cut and

@@ -46,22 +46,6 @@ export function Roles() {
         ))}
       </Box>
 
-      {/* The Amharic claim, made in Amharic script in both languages. */}
-      <Box
-        sx={{
-          mt: { xs: 4.5, md: 6 },
-          pt: { xs: 3.5, md: 4.5 },
-          borderTop: '2px solid var(--accent)',
-          display: 'grid',
-          gridTemplateColumns: { xs: '1fr', md: 'minmax(0,1fr) minmax(0,1fr)' },
-          gap: { xs: 2, md: 8 },
-        }}
-      >
-        <Typography variant="h3" sx={{ color: 'var(--fg)' }}>
-          {d.roles.language.title}
-        </Typography>
-        <Typography sx={{ color: 'var(--fg-dim)' }}>{d.roles.language.body}</Typography>
-      </Box>
     </Section>
   );
 }

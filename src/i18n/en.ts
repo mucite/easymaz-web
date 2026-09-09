@@ -257,7 +257,7 @@ const en = {
     facts: [
       {
         title: 'Your details on every receipt',
-        body: 'TIN, VAT number, FS and MRC — on paper and on the phone, dated in the Ethiopian calendar.',
+        body: 'TIN, VAT number, FS and MRC — on the printed slip and on the customer’s phone, dated in the Ethiopian calendar.',
       },
       {
         title: 'A record an inspector can read',

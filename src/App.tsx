@@ -8,6 +8,7 @@ import { Hero } from './components/Hero';
 import { HowItWorks } from './components/HowItWorks';
 import { Reports } from './components/Reports';
 import { Compliance } from './components/Compliance';
+import { CallToAction } from './components/CallToAction';
 import { Roles } from './components/Roles';
 import { Plans } from './components/Plans';
 import { Contact } from './components/Contact';
@@ -154,6 +155,7 @@ export default function App({ route: given }: { route?: Route } = {}) {
             <HowItWorks />
             <Reports />
             <Compliance />
+            <CallToAction />
             <Roles />
             <Plans />
             <Contact />

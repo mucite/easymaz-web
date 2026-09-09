@@ -432,6 +432,15 @@ const en = {
       'Easymaz is a sales register built for these rules rather than adapted to them, in Amharic and English.',
     ctaLink: 'See what it does',
   },
+  /**
+   * The mid-page call to action. It says what happens next rather than repeating what the product
+   * is: a buyer at this point on the page knows what it does and wants to know how it arrives.
+   */
+  cta: {
+    eyebrow: 'What happens next',
+    title: 'Somebody comes, measures the room, and installs it.',
+    body: 'We survey the restaurant, set the machine up with your menu, your tables and your staff, and test it with you before it is yours. Tell us where you are and we will call you back.',
+  },
   footer: {
     rights: '© 2026 Easymaz. Sales register for cafés and restaurants in Ethiopia.',
   },

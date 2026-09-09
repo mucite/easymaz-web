@@ -70,7 +70,7 @@ export const GUIDES: Guide[] = [
           { h: 'Who it applies to' },
           {
             p: [
-              'Article 26 makes a compliant electronic sales register mandatory for every taxpayer who keeps books of accounts under the tax law. That is the test, and it is worth being precise about: it is not turnover, and it is not sector. A taxpayer below the books-of-accounts threshold is outside the mandate and may still adopt one voluntarily, which the same article permits in as many words.',
+              'Article 19(1) makes a compliant electronic sales register mandatory for every taxpayer who keeps books of accounts under the tax law. That is the test, and it is worth being precise about: it is not turnover, and it is not sector. A taxpayer below the books-of-accounts threshold is outside the mandate and may still adopt one voluntarily, which the same article permits in as many words.',
               'Annex 2 lists the sectors the Authority has in view. Restaurants and beverage service are both on it.',
             ],
           },
@@ -81,10 +81,10 @@ export const GUIDES: Guide[] = [
               'So the directive is in force and the obligation is not yet switched on for cafés and restaurants. Anyone quoting a firm commencement date for the sector today is quoting something that has not been published.',
             ],
           },
-          { h: 'What a compliant receipt has to carry' },
+          { h: 'What a compliant system has to do' },
           {
             p: [
-              'The conformity conditions in Article 4 are the part a restaurant meets daily. In practice they come down to a receipt that identifies the taxpayer properly and a system that can prove what it did:',
+              'Article 4 sets the conditions a sales register system is licensed against. They bind the system rather than the restaurant, but they are worth knowing, because they are what a restaurant is buying when it buys a till that can be used lawfully:',
             ],
           },
           {
@@ -134,7 +134,7 @@ export const GUIDES: Guide[] = [
           { h: 'በማን ላይ ተፈጻሚ ነው' },
           {
             p: [
-              'አንቀጽ 26 በታክስ ሕጉ መሠረት የሂሳብ መዝገብ በሚይዝ በእያንዳንዱ ታክስ ከፋይ ላይ ተስማሚ የኤሌክትሮኒክ ሽያጭ መመዝገቢያ መጠቀምን አስገዳጅ ያደርጋል። መስፈርቱ ይህ ነው፤ የሽያጭ መጠን ወይም ዘርፍ አይደለም። የሂሳብ መዝገብ ከመያዝ ደረጃ በታች ያለ ታክስ ከፋይ ከግዴታው ውጭ ነው፤ ሆኖም በፈቃደኝነት መጠቀም ይችላል፤ ይህንም ተመሳሳዩ አንቀጽ በግልጽ ይፈቅዳል።',
+              'አንቀጽ 19(1) በታክስ ሕጉ መሠረት የሂሳብ መዝገብ በሚይዝ በእያንዳንዱ ታክስ ከፋይ ላይ ተስማሚ የኤሌክትሮኒክ ሽያጭ መመዝገቢያ መጠቀምን አስገዳጅ ያደርጋል። መስፈርቱ ይህ ነው፤ የሽያጭ መጠን ወይም ዘርፍ አይደለም። የሂሳብ መዝገብ ከመያዝ ደረጃ በታች ያለ ታክስ ከፋይ ከግዴታው ውጭ ነው፤ ሆኖም በፈቃደኝነት መጠቀም ይችላል፤ ይህንም ተመሳሳዩ አንቀጽ በግልጽ ይፈቅዳል።',
               'አባሪ ሁለት ባለስልጣኑ የሚመለከታቸውን ዘርፎች ይዘረዝራል። ምግብ ቤትና የመጠጥ አገልግሎት ሁለቱም በዝርዝሩ ውስጥ አሉ።',
             ],
           },
@@ -145,10 +145,10 @@ export const GUIDES: Guide[] = [
               'ስለዚህ መመሪያው በሥራ ላይ ነው፤ ግዴታው ግን ለካፌና ለምግብ ቤት ገና አልበራም። ዛሬ ለዘርፉ የተወሰነ የመጀመሪያ ቀን የሚጠቅስ ማንኛውም ሰው ያልታተመ ነገር እየጠቀሰ ነው።',
             ],
           },
-          { h: 'ተስማሚ ደረሰኝ ምን መያዝ አለበት' },
+          { h: 'ተስማሚ ሥርዓት ምን ማድረግ አለበት' },
           {
             p: [
-              'በአንቀጽ 4 ያሉት የተስማሚነት ሁኔታዎች ምግብ ቤት በየቀኑ የሚያሟላቸው ክፍል ናቸው። በተግባር ታክስ ከፋዩን በአግባቡ የሚለይ ደረሰኝና ያደረገውን ማረጋገጥ የሚችል ሥርዓት ማለት ነው፦',
+              'አንቀጽ 4 የሽያጭ መመዝገቢያ ሥርዓት ፈቃድ የሚሰጥበትን ሁኔታዎች ያስቀምጣል። እነዚህ በሥርዓቱ ላይ እንጂ በምግብ ቤቱ ላይ የሚጣሉ አይደሉም፤ ሆኖም ማወቁ ይጠቅማል፤ ምክንያቱም ምግብ ቤት በሕጋዊ መንገድ መጠቀም የሚችለውን ካሽ ሬጅስተር ሲገዛ የሚገዛው ይህንን ነው፦',
             ],
           },
           {
@@ -190,22 +190,134 @@ export const GUIDES: Guide[] = [
    */
   {
     slug: 'manual-invoices-72-hours',
-    published: false,
+    published: true,
     updated: '2026-09-09',
     text: {
       en: {
         title: 'Paper invoices during an outage, and the 72 hours after',
         description:
-          'What Article 22 allows when a till cannot register a sale, what has to happen within 72 hours of the connection returning, and how to keep the count straight.',
-        standfirst: '',
-        blocks: [],
+          'When Article 22 lets a restaurant fall back to manual QR invoices, what has to happen within 72 hours of the connection returning, and how to keep the count straight.',
+        standfirst:
+          'Every till loses its connection eventually. Directive 1142/2026 expects that and permits paper, under conditions, but it attaches a duty to each invoice written that way and a clock that starts when the line comes back. The clock is the part restaurants miss.',
+        blocks: [
+          { h: 'When paper is allowed' },
+          {
+            p: [
+              'Article 22 permits manual invoices carrying a QR code, and it is specific about when. It is not a convenience for a busy service or a broken printer. The conditions it lists are:',
+            ],
+          },
+          {
+            list: [
+              'The Electronic Invoice Registration System is not functioning.',
+              'The Authority has notified taxpayers, through public media, that the system is down for a known reason or through force majeure.',
+              'The sales register software runs offline and its stock of registered backup invoices is exhausted, with no more obtainable.',
+              'The nature of the business is such that not issuing an invoice during the interruption would mean losing the sale.',
+            ],
+          },
+          {
+            p: [
+              'The last of those is the one a restaurant relies on. A diner who has finished a meal is not going to wait at the door while a line comes back, and the directive accepts that rather than pretending otherwise.',
+            ],
+          },
+          { h: 'The 72 hours' },
+          {
+            p: [
+              'This is the duty attached to the paper. Within 72 hours after the problem is resolved and the connection to the Authority’s Electronic Invoice Registration System is restored, every transaction executed on a manual QR invoice has to be registered in that system, quoting the invoice number.',
+              'Three details in that sentence decide whether a restaurant complies. The clock starts when the connection returns, not when the invoice was written, so a three-day outage does not consume any of it. Every invoice is registered individually and against its own number, so twenty paper invoices are twenty registrations. And the whole batch shares one deadline, which is what makes a long outage dangerous: the work grows while the time to do it stays at 72 hours.',
+            ],
+          },
+          { h: 'What that means on a Saturday night' },
+          {
+            p: [
+              'The failure mode is not the outage. It is the Monday after one. Service continues on paper, the line comes back at some point that nobody notices precisely, and the stack of invoices sits by the till until somebody has an afternoon. By then the 72 hours may have run, and nothing in the building has said so.',
+              'What prevents that is unglamorous: write down each invoice as it is issued rather than reconstructing the stack afterwards, know the moment registration became possible again, and count what is still outstanding against that moment rather than against a feeling of how long ago it was.',
+            ],
+          },
+          { h: 'Who has to do it' },
+          {
+            p: [
+              'The duty is the taxpayer’s. A supplier can build a system that records each paper invoice, times the deadline and files them when the specification for filing exists, but the obligation to register sits with the business that made the sale, and it is the business that answers for a missed one.',
+              'Filing itself is done in the Authority’s own Electronic Invoice Registration System, and the reference it returns is the proof the invoice was registered. Keep those references with the invoices they belong to. A registration nobody can evidence is, on an inspection, a registration that did not happen.',
+            ],
+          },
+          { h: 'A working practice' },
+          {
+            list: [
+              'Record every paper invoice as it is written: its number, the total, the tax on it, and the time.',
+              'Note when the connection came back. That moment starts the clock for every invoice in the outage.',
+              'Register each one in the Authority’s system, quoting its number, and keep the reference you get back.',
+              'Keep the paper. The invoice the customer holds and the record you registered from should agree.',
+            ],
+          },
+          {
+            p: [
+              'This is a summary written for restaurant owners, not legal advice. Article 22 is the authority on itself, and your accountant or the Ministry of Revenues is the authority on how it applies to your business.',
+            ],
+          },
+        ],
       },
       am: {
         title: 'በመቋረጥ ጊዜ የወረቀት ደረሰኝ፣ እና ከዚያ በኋላ ያሉት 72 ሰዓታት',
         description:
-          'ካሽ ሬጅስተሩ ሽያጭ መመዝገብ በማይችልበት ጊዜ አንቀጽ 22 ምን ይፈቅዳል፣ ግንኙነቱ ከተመለሰ በ72 ሰዓት ውስጥ ምን መሆን አለበት።',
-        standfirst: '',
-        blocks: [],
+          'አንቀጽ 22 ምግብ ቤት ወደ በእጅ የQR ደረሰኝ እንዲመለስ የሚፈቅደው መቼ ነው፣ ግንኙነቱ ከተመለሰ በ72 ሰዓት ውስጥ ምን መደረግ አለበት፣ እና ቁጥሩን እንዴት መያዝ ይቻላል።',
+        standfirst:
+          'ማንኛውም ካሽ ሬጅስተር በአንድ ወቅት ግንኙነቱን ያጣል። መመሪያ 1142/2026 ይህን ያውቃል፤ በሁኔታዎች ላይ ተመሥርቶ ወረቀት ይፈቅዳል፤ ሆኖም በዚያ መንገድ ለሚጻፍ ለእያንዳንዱ ደረሰኝ ግዴታና መስመሩ ሲመለስ የሚጀምር ሰዓት ያስቀምጣል። ምግብ ቤቶች የሚያመልጣቸው ይህ ሰዓት ነው።',
+        blocks: [
+          { h: 'ወረቀት መቼ ይፈቀዳል' },
+          {
+            p: [
+              'አንቀጽ 22 የQR ኮድ ያለው በእጅ ደረሰኝ እንዲጠቀሙ ይፈቅዳል፤ መቼ እንደሆነም በግልጽ ያስቀምጣል። ለተጨናነቀ አገልግሎት ወይም ለተበላሸ ማተሚያ የሚሆን አማራጭ አይደለም። የተዘረዘሩት ሁኔታዎች፦',
+            ],
+          },
+          {
+            list: [
+              'የኤሌክትሮኒክ ደረሰኝ መመዝገቢያ ሥርዓቱ አገልግሎት በማይሰጥበት ጊዜ።',
+              'ባለስልጣኑ በሚታወቅ ምክንያት ወይም በአስገዳጅ ሁኔታ ሥርዓቱ እንዳልሠራ በሕዝብ መገናኛ ብዙኃን ለታክስ ከፋዮች ሲያሳውቅ።',
+              'የሽያጭ መመዝገቢያ ሶፍትዌሩ ከቀጥታ ግንኙነት ውጭ የሚሠራ ሆኖ የተመዘገበው የመጠባበቂያ ደረሰኝ ሙሉ በሙሉ አልቆ ተጨማሪ ማግኘት ካልተቻለ።',
+              'የንግዱ ባሕርይ በመቋረጡ ወቅት ደረሰኝ አለመቁረጥ ግብይቱን የሚያሳጣ ከሆነ።',
+            ],
+          },
+          {
+            p: [
+              'ምግብ ቤት የሚደገፈው በመጨረሻው ላይ ነው። ምግቡን የጨረሰ ደንበኛ መስመር እስኪመለስ በበሩ ላይ አይጠብቅም፤ መመሪያውም ይህን ሳይክድ ይቀበላል።',
+            ],
+          },
+          { h: 'ሰባ ሁለቱ ሰዓታት' },
+          {
+            p: [
+              'ከወረቀቱ ጋር የተያያዘው ግዴታ ይህ ነው። ችግሩ ከተፈታና ከባለስልጣኑ የኤሌክትሮኒክ ደረሰኝ መመዝገቢያ ሥርዓት ጋር ያለው ግንኙነት ከተመለሰ በ72 ሰዓት ውስጥ፣ በበእጅ የQR ደረሰኝ የተከናወነ እያንዳንዱ ግብይት የደረሰኙን ቁጥር በማጣቀስ በዚያ ሥርዓት መመዝገብ አለበት።',
+              'በዚህ ዓረፍተ ነገር ውስጥ ሦስት ነጥቦች ተገዢነትን ይወስናሉ። ሰዓቱ የሚጀምረው ግንኙነቱ ሲመለስ እንጂ ደረሰኙ ሲጻፍ አይደለም፤ ስለዚህ የሦስት ቀን መቋረጥ ከጊዜው አይበላም። እያንዳንዱ ደረሰኝ በራሱ ቁጥር ተለይቶ ይመዘገባል፤ ሃያ የወረቀት ደረሰኝ ሃያ ምዝገባ ነው። ሁሉም ደግሞ አንድ የጊዜ ገደብ ይጋራሉ፤ ረዥም መቋረጥ አደገኛ የሚሆነውም ለዚህ ነው፦ ሥራው እየበዛ ጊዜው 72 ሰዓት ሆኖ ይቀራል።',
+            ],
+          },
+          { h: 'ቅዳሜ ማታ ምን ማለት ነው' },
+          {
+            p: [
+              'ችግሩ መቋረጡ አይደለም፤ ከመቋረጡ በኋላ ያለው ሰኞ ነው። አገልግሎቱ በወረቀት ይቀጥላል፤ መስመሩ ማንም በትክክል ባላስተዋለው ሰዓት ይመለሳል፤ የደረሰኞቹ ክምር ደግሞ ሰው እስኪገኝ ድረስ ካሽ ሬጅስተሩ አጠገብ ይቀመጣል። እስከዚያ 72 ሰዓቱ አልፎ ሊሆን ይችላል፤ በሕንጻው ውስጥ ያንን የሚናገር ምንም ነገር የለም።',
+              'ይህን የሚከለክለው ቀላል ልማድ ነው፦ እያንዳንዱን ደረሰኝ ኋላ ከመሰብሰብ ይልቅ ሲቆረጥ ወዲያው መመዝገብ፣ ምዝገባ የተቻለበትን ሰዓት ማወቅ፣ እና የቀረውን ብዛት በስሜት ሳይሆን በዚያ ሰዓት ላይ ተመሥርቶ መቁጠር።',
+            ],
+          },
+          { h: 'ግዴታው የማን ነው' },
+          {
+            p: [
+              'ግዴታው የታክስ ከፋዩ ነው። አቅራቢ እያንዳንዱን የወረቀት ደረሰኝ የሚመዘግብ፣ የጊዜ ገደቡን የሚቆጥርና ዝርዝሩ ሲወጣ የሚያስመዘግብ ሥርዓት ሊሠራ ይችላል፤ ሆኖም የማስመዝገብ ኃላፊነት ሽያጩን ባደረገው ንግድ ላይ ነው፤ ስለቀረውም የሚጠየቀው ንግዱ ነው።',
+              'ምዝገባው ራሱ የሚከናወነው በባለስልጣኑ የኤሌክትሮኒክ ደረሰኝ መመዝገቢያ ሥርዓት ውስጥ ነው፤ የሚሰጠው ማጣቀሻም ደረሰኙ መመዝገቡን የሚያረጋግጥ ማስረጃ ነው። እነዚያን ማጣቀሻዎች ከየደረሰኞቻቸው ጋር ያስቀምጡ። በምርመራ ጊዜ ማስረጃ የሌለው ምዝገባ እንዳልተደረገ ይቆጠራል።',
+            ],
+          },
+          { h: 'የሚሠራ ልማድ' },
+          {
+            list: [
+              'እያንዳንዱን የወረቀት ደረሰኝ ሲጻፍ ወዲያው ይመዝግቡ፦ ቁጥሩን፣ ጠቅላላውን፣ ታክሱንና ሰዓቱን።',
+              'ግንኙነቱ የተመለሰበትን ሰዓት ይመዝግቡ። ያ ሰዓት ለሁሉም ደረሰኞች ጊዜውን ይጀምራል።',
+              'እያንዳንዱን በባለስልጣኑ ሥርዓት ውስጥ ቁጥሩን በማጣቀስ ያስመዝግቡ፤ የተመለሰውንም ማጣቀሻ ይያዙ።',
+              'ወረቀቱን ይጠብቁ። ደንበኛው የያዘው ደረሰኝና እርስዎ ያስመዘገቡበት መዝገብ መስማማት አለባቸው።',
+            ],
+          },
+          {
+            p: [
+              'ይህ ለምግብ ቤት ባለቤቶች የተጻፈ ማጠቃለያ ነው እንጂ የሕግ ምክር አይደለም። ስለ ራሱ ሥልጣን ያለው አንቀጽ 22 ራሱ ነው፤ በንግድዎ ላይ እንዴት ተፈጻሚ እንደሚሆን ደግሞ የሂሳብ ባለሙያዎ ወይም የገቢዎች ሚኒስቴር ነው።',
+            ],
+          },
+        ],
       },
     },
   },

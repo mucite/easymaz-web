@@ -20,27 +20,33 @@ export function Reports() {
 
   return (
     <Section id="reports" eyebrow={d.reports.eyebrow} title={d.reports.title} lede={d.reports.body}>
+      {/* Two columns, not four.
+          Across a 1200px container four cells are 280px each, which put "Every order carries its
+          payment" onto two lines and left every claim as a narrow slab of small type with 24px of
+          padding around it — four of them in a row reading as one dense band. At two columns each
+          claim gets a measure it can be read at, the headings set on one line, and the padding can
+          be generous enough for the rules to feel like a table rather than a cage. */}
       <Box
         sx={{
           display: 'grid',
-          gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0,1fr))', lg: 'repeat(4, minmax(0,1fr))' },
+          gridTemplateColumns: { xs: '1fr', md: 'repeat(2, minmax(0,1fr))' },
           borderTop: '1px solid var(--rule)',
         }}
       >
-        {d.reports.items.map((item) => (
+        {d.reports.items.map((item, i) => (
           <Box
             key={item.title}
             sx={{
-              p: { xs: 2.5, md: 3 },
+              p: { xs: 3, md: 4 },
+              pl: { md: i % 2 === 1 ? 4 : 0 },
               borderBottom: '1px solid var(--rule)',
-              borderRight: { lg: '1px solid var(--rule)' },
-              '&:last-of-type': { borderRight: 'none' },
+              borderRight: { md: i % 2 === 0 ? '1px solid var(--rule)' : 'none' },
             }}
           >
             <Typography variant="h4" sx={{ color: 'var(--fg)' }}>
               {item.title}
             </Typography>
-            <Typography variant="body2" sx={{ mt: 1.25, color: 'var(--fg-dim)' }}>
+            <Typography variant="body2" sx={{ mt: 1.5, color: 'var(--fg-dim)', maxWidth: '30rem' }}>
               {item.body}
             </Typography>
           </Box>
@@ -50,7 +56,7 @@ export function Reports() {
       {/* The report's own line items, set in the mono the rest of the page uses for data. Naming
           them is the specificity the section is made of: "detailed reports" is what every POS on
           the market claims, and "collection rate" is not. */}
-      <Box sx={{ mt: { xs: 4, md: 5 } }}>
+      <Box sx={{ mt: { xs: 6, md: 9 } }}>
         <Typography component="p" sx={{ ...labelSx({ track: '0.14em' }), color: 'var(--fg-faint)' }}>
           {d.reports.metricsLabel}
         </Typography>
@@ -62,8 +68,12 @@ export function Reports() {
             mt: 2,
             p: 0,
             display: 'grid',
-            gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0,1fr))', lg: 'repeat(4, minmax(0,1fr))' },
-            gap: { xs: 1, md: 1.25 },
+            // Six of them, so three columns come out as two even rows. At four they wrapped to a
+            // row of four and a row of two, which reads as a list that ran out rather than as a
+            // set — and the two orphans sat under the longest cells.
+            gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0,1fr))', md: 'repeat(3, minmax(0,1fr))' },
+            columnGap: { xs: 2, md: 4 },
+            rowGap: { xs: 1.25, md: 1.75 },
           }}
         >
           {d.reports.metrics.map((metric) => (
@@ -73,8 +83,9 @@ export function Reports() {
               sx={{
                 ...labelSx({ track: '0.01em', size: '0.8125rem', caps: false }),
                 color: 'var(--fg-dim)',
-                borderLeft: '2px solid var(--rule)',
-                pl: 1.5,
+                // The 2px rule each of these carried was six more vertical lines in a section that
+                // already has a ruled grid above it and a ruled strip below. The list is short
+                // phrases in mono; it does not need marking as well as spacing.
                 py: 0.25,
               }}
             >
@@ -104,8 +115,8 @@ export function Reports() {
           when only they know whether it is. */}
       <Box
         sx={{
-          mt: { xs: 5, md: 7 },
-          pt: { xs: 3.5, md: 4.5 },
+          mt: { xs: 6, md: 9 },
+          pt: { xs: 4, md: 5.5 },
           borderTop: '2px solid var(--rule)',
           display: 'grid',
           gridTemplateColumns: { xs: '1fr', md: 'minmax(0,1fr) minmax(0,1fr)' },

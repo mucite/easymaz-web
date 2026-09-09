@@ -83,11 +83,7 @@ const en = {
      */
     primary: 'Get Easymaz installed',
     secondary: 'See pricing',
-    /**
-     * A capture now, so the alt describes a screen rather than the furniture it runs on. The image
-     * it replaced was a render of a generic till whose screen priced milk in dollars.
-     */
-    shotAlt: 'The Easymaz register: five orders for the day with what each was paid in, and 3,450.00 ETB taken.',
+    shotAlt: 'An Easymaz till on a café counter: touchscreen, 80 mm receipt printer, cash drawer and UPS.',
     /**
      * The rail under the hero is scanned, not read: three short facts, each with
      * a quieter qualifier under it, so the eye takes in three things in one pass
@@ -100,7 +96,7 @@ const en = {
      * is priced for their dining room at all.
      */
     /** One line, three facts. Three lines of them was a second paragraph pretending to be a list. */
-    facts: ['Amharic and English', 'Directive 1142/2026 receipts', 'From 23,000 ETB a month'],
+    facts: ['Amharic and English', 'Directive 1142/2026', 'From 23,000 ETB a month'],
   },
   /**
    * What replaced the outage section.

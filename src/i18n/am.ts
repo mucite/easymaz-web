@@ -70,7 +70,7 @@ const am: Resources = {
     // commissioning visit is; nav.getStarted keeps አሁን ይጀምሩ for the header.
     primary: 'ኢዚማዝን ያስገጥሙ',
     secondary: 'ዋጋውን ይዩ',
-    shotAlt: 'የኢዚማዝ ካሽ ሬጅስተር፦ የቀኑ አምስት ኦርደሮች ከየክፍያቸው ጋር፣ እና 3,450.00 ብር ገቢ።',
+    shotAlt: 'የኢዚማዝ ካሽ ሬጅስተር በካፌ ካውንተር ላይ፦ የመነካካት ስክሪን፣ የ80 ሚሜ ደረሰኝ ማተሚያ፣ የገንዘብ ሳጥንና ዩፒኤስ።',
     facts: ['አማርኛና እንግሊዝኛ', 'የመመሪያ 1142/2026 ደረሰኝ', 'ከ23,000 ብር በወር ጀምሮ'],
   },
   reports: {

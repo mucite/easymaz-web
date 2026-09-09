@@ -115,10 +115,17 @@ export function Compliance() {
           href={pathFor({ kind: 'guide', slug: 'directive-1142-2026' }, lang)}
           sx={{
             ...labelSx({ track: '0.01em', size: '0.95rem', caps: false, weight: 500 }),
+            fontFamily: 'inherit',
             color: 'var(--accent)',
-            textDecoration: 'none',
-            borderBottom: '1px solid currentColor',
             alignSelf: 'flex-start',
+            // A hairline that clears the descenders, rather than a border under the box or the
+            // browser's default line through them.
+            textDecoration: 'underline',
+            textDecorationThickness: '1px',
+            textUnderlineOffset: '4px',
+            textDecorationColor: 'color-mix(in srgb, currentColor 40%, transparent)',
+            transition: 'text-decoration-color 120ms',
+            '&:hover': { textDecorationColor: 'currentColor' },
           }}
         >
           {d.compliance.guideLink}

@@ -298,11 +298,15 @@ export function buildTheme(mode: 'light' | 'dark'): Theme {
       MuiButton: {
         defaultProps: { disableElevation: true },
         styleOverrides: {
-          root: { borderRadius: 3, paddingInline: 20, paddingBlock: 11 },
+          // One radius for everything that holds content, buttons included. The page was carrying
+          // 2, 3, 4 and 5 at once, which is the sort of difference nobody names and everybody
+          // registers as approximate.
+          root: { borderRadius: 4, paddingInline: 20, paddingBlock: 11 },
           outlined: { borderWidth: 1 },
         },
       },
       MuiLink: { defaultProps: { underline: 'none' } },
+      MuiChip: { styleOverrides: { root: { borderRadius: 2 } } },
     },
   });
 }

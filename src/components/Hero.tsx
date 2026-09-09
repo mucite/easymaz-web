@@ -42,7 +42,7 @@ export function Hero() {
         >
         <Box sx={{ maxWidth: '46rem' }}>
           <Eyebrow>{d.hero.eyebrow}</Eyebrow>
-          <Typography variant="h1" sx={{ mt: 2.5, maxWidth: '15em' }}>
+          <Typography variant="h1" sx={{ mt: 2, maxWidth: '15em' }}>
             {d.hero.title}
           </Typography>
           <Typography sx={{ mt: 3, color: 'var(--fg-dim)', maxWidth: '32rem', fontSize: '1.0625rem' }}>

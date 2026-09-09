@@ -52,12 +52,12 @@ export function Section({ id, tone = 'base', eyebrow, title, lede, children, wid
         <Box sx={{ maxWidth: wide ? 'none' : '44rem' }}>
           <Eyebrow>{eyebrow}</Eyebrow>
           {title && (
-            <Typography variant="h2" sx={{ mt: 2, color: 'var(--fg)' }}>
+            <Typography variant="h2" sx={{ mt: 1.5, color: 'var(--fg)' }}>
               {title}
             </Typography>
           )}
           {lede && (
-            <Typography sx={{ mt: 2, color: 'var(--fg-dim)', maxWidth: '36rem' }}>
+            <Typography sx={{ mt: 2.5, color: 'var(--fg-dim)', maxWidth: '36rem', lineHeight: 1.65 }}>
               {lede}
             </Typography>
           )}

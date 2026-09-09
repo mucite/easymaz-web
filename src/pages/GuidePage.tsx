@@ -130,9 +130,14 @@ export function GuidePage({ guide }: { guide: Guide }) {
               display: 'inline-block',
               mt: 2.5,
               ...labelSx({ track: '0.01em', size: '0.95rem', caps: false, weight: 500 }),
+              fontFamily: 'inherit',
               color: 'var(--accent)',
-              textDecoration: 'none',
-              borderBottom: '1px solid currentColor',
+              textDecoration: 'underline',
+              textDecorationThickness: '1px',
+              textUnderlineOffset: '4px',
+              textDecorationColor: 'color-mix(in srgb, currentColor 40%, transparent)',
+              transition: 'text-decoration-color 120ms',
+              '&:hover': { textDecorationColor: 'currentColor' },
             }}
           >
             {d.guides.ctaLink}

@@ -161,7 +161,7 @@ export function Header({
                 onClick={onToggleMode}
                 aria-label={dark ? t('chrome.toLight') : t('chrome.toDark')}
                 size="small"
-                sx={{ color: 'var(--fg-dim)', border: '1px solid var(--rule)', borderRadius: '3px' }}
+                sx={{ color: 'var(--fg-dim)', border: '1px solid var(--rule)', borderRadius: '4px' }}
               >
                 <ThemeIcon size={18} />
               </IconButton>
@@ -179,7 +179,7 @@ export function Header({
                 display: { xs: 'inline-flex', md: 'none' },
                 color: 'var(--fg-dim)',
                 border: '1px solid var(--rule)',
-                borderRadius: '3px',
+                borderRadius: '4px',
               }}
             >
               <MenuIcon size={18} />

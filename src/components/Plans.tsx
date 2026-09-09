@@ -46,7 +46,7 @@ export function Plans() {
           gap: { xs: 2.5, md: standalone ? 3 : 0 },
           // The joined block only makes sense when the cards share edges.
           border: { md: standalone ? 'none' : '1px solid var(--rule)' },
-          borderRadius: { md: '5px' },
+          borderRadius: { md: '4px' },
           overflow: { md: standalone ? 'visible' : 'hidden' },
         }}
       >
@@ -61,7 +61,7 @@ export function Plans() {
                 // one bordered block when there are enough to fill a row. Stacked on a phone it is
                 // always separate cards, which is what the xs values have always said.
                 border: { xs: '1px solid var(--rule)', md: standalone ? '1px solid var(--rule)' : 'none' },
-                borderRadius: { xs: '5px', md: standalone ? '5px' : 0 },
+                borderRadius: { xs: '4px', md: standalone ? '4px' : 0 },
                 borderLeft: { md: standalone || i === 0 ? undefined : '1px solid var(--rule)' },
                 // Clips the featured accent bar to whatever corners the card has.
                 overflow: 'hidden',

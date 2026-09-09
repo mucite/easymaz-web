@@ -136,7 +136,7 @@ export default function App({ route: given }: { route?: Route } = {}) {
           zIndex: 50,
           px: 2,
           py: 1,
-          borderRadius: '3px',
+          borderRadius: '4px',
           backgroundColor: 'primary.main',
           color: 'primary.contrastText',
           textDecoration: 'none',

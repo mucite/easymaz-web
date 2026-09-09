@@ -24,7 +24,7 @@ export function LanguageSwitch() {
     <Box
       role="group"
       aria-label={t('chrome.language')}
-      sx={{ display: 'flex', border: '1px solid var(--rule)', borderRadius: '3px', overflow: 'hidden' }}
+      sx={{ display: 'flex', border: '1px solid var(--rule)', borderRadius: '4px', overflow: 'hidden' }}
     >
       {LANGS.map((lang, i) => {
         const selected = lang === current;

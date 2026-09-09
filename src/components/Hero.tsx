@@ -14,10 +14,13 @@ export function Hero() {
   const { i18n } = useTranslation();
   const lang = i18n.language.startsWith('am') ? 'am' : 'en';
 
+  // No id="top" on the hero any more. The wordmark linked to it, and jumping to an anchor that
+  // begins below a 72px masthead and a 48px rail scrolled the page to 122px — so /#top loaded
+  // looking like the top of the page had been cut off. The wordmark goes to / instead, which is
+  // where it was always trying to go.
   return (
     <Box
       component="div"
-      id="top"
       sx={{ ...toneVars('base', dark), pt: { xs: 5, md: 9 }, pb: { xs: 7, md: 10 } }}
     >
       <Container maxWidth="lg">

@@ -7,6 +7,8 @@ import { LanguageSwitch } from './LanguageSwitch';
 import { Logo } from './Wordmark';
 import { StartButton } from './StartButton';
 import { toneVars } from './tone';
+import { HOME, pathFor } from '../routes';
+import type { Lang } from '../i18n';
 import { labelSx, tokens } from '../theme';
 
 const links = ['how', 'reports', 'compliance', 'plans'] as const;
@@ -95,6 +97,10 @@ export function Header({
   const dark = theme.palette.mode === 'dark';
   const [open, setOpen] = useState(false);
   const current = useCurrentSection(measured);
+  // The wordmark goes home, in the language being read: on /am/ it must not send a reader to the
+  // English document.
+  const { i18n } = useTranslation();
+  const home = pathFor(HOME, (i18n.language.startsWith('am') ? 'am' : 'en') as Lang);
 
   // A menu, not a row of labels. Set as mono capitals at 0.72rem in --fg-dim it was quieter than
   // the body copy underneath it — technically a navigation, visually a caption. These are the four
@@ -142,7 +148,7 @@ export function Header({
         >
           <Box
             component="a"
-            href="#top"
+            href={home}
             sx={{ textDecoration: 'none', '&:focus-visible': { outline: `2px solid ${theme.palette.primary.main}`, outlineOffset: 4 } }}
           >
             <Logo />

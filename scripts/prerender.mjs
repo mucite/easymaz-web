@@ -52,6 +52,9 @@ for (const lang of LANGS) {
   html = setTag(html, 'rel="canonical"', 'href', page.canonical);
   html = setTag(html, 'property="og:locale"', 'content', page.lang === 'am' ? 'am_ET' : 'en_ET');
   html = setTag(html, 'property="og:locale:alternate"', 'content', page.lang === 'am' ? 'en_ET' : 'am_ET');
+  // The hero capture is language-specific and it is the LCP element, so the preload has to name the
+  // one this document will actually render.
+  html = setTag(html, 'rel="preload" as="image"', 'href', `/shots/register-${page.lang === 'am' ? 'am' : 'en'}.webp`);
 
   // The structured data is written once, in English. SoftwareApplication and Organization describe
   // the same product and company whichever language asks, so they stand on both documents. The FAQ

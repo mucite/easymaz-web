@@ -70,7 +70,11 @@ const en = {
      */
     primary: 'Get Easymaz installed',
     secondary: 'See pricing',
-    posAlt: 'The Easymaz register: touchscreen, receipt printer and cash drawer',
+    /**
+     * A capture now, so the alt describes a screen rather than the furniture it runs on. The image
+     * it replaced was a render of a generic till whose screen priced milk in dollars.
+     */
+    shotAlt: 'The Easymaz register: five orders for the day with what each was paid in, and 3,450.00 ETB taken.',
     /**
      * The rail under the hero is scanned, not read: three short facts, each with
      * a quieter qualifier under it, so the eye takes in three things in one pass

@@ -1,5 +1,6 @@
 import { Box, Button, Container, Stack, Typography } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
+import { useTranslation } from 'react-i18next';
 import { Eyebrow } from './Section';
 import { StartButton } from './StartButton';
 import { toneVars } from './tone';
@@ -10,6 +11,8 @@ export function Hero() {
   const d = useDict();
   const theme = useTheme();
   const dark = theme.palette.mode === 'dark';
+  const { i18n } = useTranslation();
+  const lang = i18n.language.startsWith('am') ? 'am' : 'en';
 
   return (
     <Box
@@ -18,45 +21,62 @@ export function Hero() {
       sx={{ ...toneVars('base', dark), pt: { xs: 5, md: 9 }, pb: { xs: 7, md: 10 } }}
     >
       <Container maxWidth="lg">
+        <Box sx={{ maxWidth: '46rem' }}>
+          <Eyebrow>{d.hero.eyebrow}</Eyebrow>
+          <Typography variant="h1" sx={{ mt: 2.5, maxWidth: '15em' }}>
+            {d.hero.title}
+          </Typography>
+          <Typography sx={{ mt: 3, color: 'var(--fg-dim)', maxWidth: '32rem', fontSize: '1.0625rem' }}>
+            {d.hero.body}
+          </Typography>
+
+          <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{ mt: 4 }}>
+            <StartButton label={d.hero.primary} />
+            <Button
+              href="#plans"
+              variant="outlined"
+              sx={{ borderColor: 'var(--fg-faint)', color: 'var(--fg)', '&:hover': { borderColor: 'var(--fg)', backgroundColor: 'var(--surface)' } }}
+            >
+              {d.hero.secondary}
+            </Button>
+          </Stack>
+        </Box>
+
+        {/* The product, not a picture of a product.
+            This was a rendered image of a generic till, and the render was making the page argue
+            against itself: the screen on it read "Spilt Bill", listed "Fans" and "Sonpting", priced
+            everything in dollars, and its own arithmetic did not reconcile — items summing to 18.00
+            under a subtotal of 23.00. On a page whose headline is "every birr counted" and whose
+            product exists to satisfy a revenue directive, the illustration showed a register that
+            cannot add up and does not know the currency. The same mistake as the VAT-inclusive
+            mockup the step captures replaced.
+            So: a real capture, in the reader's language, framed the way every other screen on this
+            page is framed. Full width rather than beside the copy, because a 1600px window shrunk
+            into a 520px column is a thumbnail — and the figures are the point. */}
         <Box
           sx={{
-            display: 'grid',
-            gridTemplateColumns: { xs: '1fr', md: 'minmax(0,1.08fr) minmax(0,0.92fr)' },
-            gap: { xs: 6, md: 8 },
-            alignItems: 'start',
+            mt: { xs: 6, md: 8 },
+            minWidth: 0,
+            border: '1px solid var(--rule)',
+            borderRadius: '4px',
+            backgroundColor: 'var(--surface)',
+            overflow: 'hidden',
+            overflowX: { xs: 'auto', md: 'hidden' },
+            WebkitOverflowScrolling: 'touch',
           }}
         >
-          <Box>
-            <Eyebrow>{d.hero.eyebrow}</Eyebrow>
-            <Typography variant="h1" sx={{ mt: 2.5, maxWidth: '15em' }}>
-              {d.hero.title}
-            </Typography>
-            <Typography sx={{ mt: 3, color: 'var(--fg-dim)', maxWidth: '32rem', fontSize: '1.0625rem' }}>
-              {d.hero.body}
-            </Typography>
-
-            <Stack direction={{ xs: 'column', sm: 'row' }} spacing={1.5} sx={{ mt: 4 }}>
-              <StartButton label={d.hero.primary} />
-              <Button
-                href="#plans"
-                variant="outlined"
-                sx={{ borderColor: 'var(--fg-faint)', color: 'var(--fg)', '&:hover': { borderColor: 'var(--fg)', backgroundColor: 'var(--surface)' } }}
-              >
-                {d.hero.secondary}
-              </Button>
-            </Stack>
-          </Box>
-
-          <Box sx={{ mt: { md: 1 } }}>
-            <Box
-              component="img"
-              src="/pos.webp"
-              alt={d.hero.posAlt}
-              width={1024}
-              height={1024}
-              sx={{ display: 'block', width: '100%', height: 'auto', maxWidth: 520, mx: 'auto' }}
-            />
-          </Box>
+          <Box
+            component="img"
+            src={`/shots/register-${lang}.webp`}
+            alt={d.hero.shotAlt}
+            width={1600}
+            height={1003}
+            // Eager and high priority: it is the largest thing above the fold, so it is what the
+            // page's LCP is measured on. Every other capture on the page is lazy.
+            fetchPriority="high"
+            decoding="async"
+            sx={{ display: 'block', width: '100%', height: 'auto', minWidth: { xs: 900, md: 0 } }}
+          />
         </Box>
 
         {/* Three facts on a rail that closes the hero. Two tiers per cell: the

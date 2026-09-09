@@ -14,7 +14,10 @@
       content="A complete sales register for cafés and restaurants in Ethiopia. QR menu, table service, kitchen tickets, cash and mobile payment, and a report that says who took what. From 2,500 ETB a month."
     />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="preload" as="image" href="/pos.webp" type="image/webp" fetchpriority="high" />
+    <!-- The hero capture, which is the page's LCP element. English by default; prerender rewrites
+         the href on the Amharic document, because the hero shows the register in the reader's own
+         language and preloading the other one fetches 49 KB nobody displays. -->
+    <link rel="preload" as="image" href="/shots/register-en.webp" type="image/webp" fetchpriority="high" />
     <title>Easymaz — Sales Register and POS for Cafés and Restaurants in Ethiopia</title>
 
     <!-- Search. The page is one URL serving two languages from the same markup,

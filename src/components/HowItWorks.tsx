@@ -146,11 +146,15 @@ export function HowItWorks() {
         <Box
           sx={{
             gridColumn: { md: 'span 12' },
-            mt: { xs: 2, md: 4 },
+            mt: { xs: 3, md: 4 },
             mx: 'auto',
-            minWidth: 0,
-            maxWidth: 430,
-            width: '100%',
+            // Sized by its height, not its width. The capture is 600 x 1184 — a paper slip, twice
+            // as tall as it is wide — and it was capped at 430px across, which made it 850px tall
+            // and turned one supporting illustration into the largest object on the page. A reader
+            // scrolled through a receipt to get past the section that explains an order.
+            // Bounded by height it comes out about 265px wide: the size a receipt actually is in
+            // the hand, and small enough that the four steps above it stay the point.
+            width: 'fit-content',
             border: '1px solid var(--rule)',
             borderRadius: '4px',
             backgroundColor: 'var(--mat)',
@@ -162,9 +166,16 @@ export function HowItWorks() {
             component="img"
             src={`/shots/receipt-${lang}.webp`}
             alt={d.how.shots.receiptAlt}
+            width={600}
+            height={1184}
             loading="lazy"
             decoding="async"
-            sx={{ display: 'block', width: '100%', height: 'auto' }}
+            sx={{
+              display: 'block',
+              height: { xs: 400, md: 520 },
+              width: 'auto',
+              maxWidth: '100%',
+            }}
           />
         </Box>
 
@@ -179,7 +190,10 @@ export function HowItWorks() {
               color: 'var(--fg-dim)',
               maxWidth: '30rem',
               mx: 'auto',
-              textAlign: { md: 'center' },
+              // Centred at every width, now that the capture above it is a narrow slip centred in
+              // the column. Ranged left under a centred object, the caption read as belonging to
+              // something else.
+              textAlign: 'center',
             }}
           >
             {d.how.shots.note}

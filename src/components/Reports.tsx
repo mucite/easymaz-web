@@ -36,7 +36,12 @@ export function Reports() {
           <Box
             key={item.title}
             sx={{
-              p: { xs: 3, md: 4 },
+              // No side padding on a phone. In two columns the padding is what separates the
+              // claims from each other and from the rule between them; stacked in one column it
+              // only pushes every line 24px in from the heading above it, so the section reads
+              // as though it has been indented for no reason.
+              py: { xs: 3, md: 4 },
+              px: { xs: 0, md: 4 },
               pl: { md: i % 2 === 1 ? 4 : 0 },
               borderBottom: '1px solid var(--rule)',
               borderRight: { md: i % 2 === 0 ? '1px solid var(--rule)' : 'none' },

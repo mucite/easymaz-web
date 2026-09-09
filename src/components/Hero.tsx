@@ -78,10 +78,15 @@ export function Hero() {
                 mt: { xs: 3.5, md: 4 },
                 p: 0,
                 display: 'flex',
+                // A row on anything wider than a phone; a stack on one. Wrapped into two lines at
+                // 390px the row put a leading dot at the start of a line with nothing before it,
+                // which reads as a bullet that lost its list. Stacked, the dots have no work to do
+                // at all — see the rule below.
+                flexDirection: { xs: 'column', sm: 'row' },
                 flexWrap: 'wrap',
-                alignItems: 'center',
+                alignItems: { xs: 'flex-start', sm: 'center' },
                 columnGap: 3,
-                rowGap: 1,
+                rowGap: { xs: 1.25, sm: 1 },
               }}
             >
               {d.hero.facts.map((fact, i) => (
@@ -102,6 +107,7 @@ export function Hero() {
                         ? {}
                         : {
                             content: '""',
+                            display: { xs: 'none', sm: 'block' },
                             width: 3,
                             height: 3,
                             borderRadius: '50%',

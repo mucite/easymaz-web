@@ -87,8 +87,12 @@ export function Eyebrow({ children, color }: { children: ReactNode; color?: stri
       sx={{
         color: color ?? 'var(--fg-dim)',
         fontWeight: 500,
-        letterSpacing: '0.2em',
-        '&:lang(am)': { letterSpacing: amTrack('0.2em') },
+        // Tighter on a phone. At 0.2em the hero's own eyebrow — "Sales register for cafés and
+        // restaurants · Ethiopia" — took two lines of a 390px screen before the headline had
+        // started, and a label that wraps stops reading as a label.
+        fontSize: { xs: '0.66rem', md: '0.7rem' },
+        letterSpacing: { xs: '0.12em', md: '0.2em' },
+        '&:lang(am)': { letterSpacing: { xs: amTrack('0.12em'), md: amTrack('0.2em') } },
       }}
     >
       {children}

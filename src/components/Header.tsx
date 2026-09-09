@@ -155,17 +155,23 @@ export function Header({
           </Box>
 
           <Stack sx={{ alignItems: 'center' }} direction="row" spacing={1.25}>
-            <LanguageSwitch />
-            <Tooltip title={dark ? t('chrome.toLight') : t('chrome.toDark')}>
-              <IconButton
-                onClick={onToggleMode}
-                aria-label={dark ? t('chrome.toLight') : t('chrome.toDark')}
-                size="small"
-                sx={{ color: 'var(--fg-dim)', border: '1px solid var(--rule)', borderRadius: '4px' }}
-              >
-                <ThemeIcon size={18} />
-              </IconButton>
-            </Tooltip>
+            {/* Language and theme are in the drawer on a phone, not here. Four controls in a 390px
+                bar — two of them bordered boxes — made the masthead the busiest thing on the
+                document, and both of these are settings a reader touches once. What is left on xs
+                is the name and the way in. */}
+            <Box sx={{ display: { xs: 'none', sm: 'flex' }, alignItems: 'center', gap: 1.25 }}>
+              <LanguageSwitch />
+              <Tooltip title={dark ? t('chrome.toLight') : t('chrome.toDark')}>
+                <IconButton
+                  onClick={onToggleMode}
+                  aria-label={dark ? t('chrome.toLight') : t('chrome.toDark')}
+                  size="small"
+                  sx={{ color: 'var(--fg-dim)', border: '1px solid var(--rule)', borderRadius: '4px' }}
+                >
+                  <ThemeIcon size={18} />
+                </IconButton>
+              </Tooltip>
+            </Box>
             <StartButton
               label={t('nav.getStarted')}
               small
@@ -286,6 +292,31 @@ export function Header({
           {/* On xs the header's own button is hidden, so this is the only place
               the primary action appears on a phone. */}
           <StartButton label={t('nav.getStarted')} sx={{ mt: 0.5 }} />
+
+          {/* And the two settings the masthead no longer carries on a phone. Below the action, on
+              the other side of a rule: this is the bottom of the menu, where a reader looks for
+              settings, and not something to step over on the way to the sections. */}
+          <Stack
+            direction="row"
+            sx={{
+              display: { xs: 'flex', sm: 'none' },
+              alignItems: 'center',
+              justifyContent: 'space-between',
+              mt: 0.5,
+              pt: 2.5,
+              borderTop: '1px solid var(--rule)',
+            }}
+          >
+            <LanguageSwitch />
+            <IconButton
+              onClick={onToggleMode}
+              aria-label={dark ? t('chrome.toLight') : t('chrome.toDark')}
+              size="small"
+              sx={{ color: 'var(--fg-dim)', border: '1px solid var(--rule)', borderRadius: '4px' }}
+            >
+              <ThemeIcon size={18} />
+            </IconButton>
+          </Stack>
         </Stack>
       </Drawer>
     </Box>

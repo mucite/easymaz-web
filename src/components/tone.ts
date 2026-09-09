@@ -28,8 +28,22 @@ export function toneVars(tone: Tone, dark: boolean) {
     backgroundColor: bg,
     color: onDark ? '#E9EEEC' : tokens.ink,
     '--fg': onDark ? '#E9EEEC' : tokens.ink,
-    '--fg-dim': onDark ? 'rgba(233,238,236,0.66)' : 'rgba(14,21,19,0.62)',
-    '--fg-faint': onDark ? 'rgba(233,238,236,0.42)' : 'rgba(14,21,19,0.44)',
+    /**
+     * Body copy and the small labels under it, both a step stronger than they were.
+     *
+     * They were 0.62 and 0.44 in light, 0.66 and 0.42 in dark, and they were set that way when the
+     * page was Noto Sans. Manrope is drawn lighter at the same weight, so the same alphas came out
+     * grey: paragraphs read as a caption and the mono labels read as disabled. The alphas move
+     * rather than the weights, because a paragraph set at 500 to fix contrast is a paragraph that
+     * shouts, and because contrast is the thing that was actually short.
+     *
+     * Measured against both light grounds and both dark ones — dim now holds 8.9:1 on paper and
+     * 7.9:1 on mist, 10.3:1 on ink and 9.0:1 on pitch. Faint is the floor: it sets 11px tracked
+     * capitals, so it has to clear 4.5:1 as ordinary text, and at these values it holds 4.9:1 on
+     * paper, 4.6:1 on mist, 6.6:1 on ink and 6.0:1 on pitch. Do not lower it.
+     */
+    '--fg-dim': onDark ? 'rgba(233,238,236,0.80)' : 'rgba(14,21,19,0.78)',
+    '--fg-faint': onDark ? 'rgba(233,238,236,0.62)' : 'rgba(14,21,19,0.62)',
     '--rule': onDark ? 'rgba(233,238,236,0.16)' : 'rgba(14,21,19,0.13)',
     '--surface': onDark ? 'rgba(255,255,255,0.04)' : '#FFFFFF',
     /**

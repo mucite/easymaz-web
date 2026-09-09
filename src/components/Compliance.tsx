@@ -81,7 +81,11 @@ export function Compliance() {
             <Box
               key={fact.title}
               sx={{
-                p: { xs: 2.5, md: 3 },
+                // Side padding belongs to the three-column arrangement; stacked on a phone it only
+                // indents the text away from the heading. The green marker sits at left: 0 either
+                // way, so on xs it now lines up with the words it marks.
+                py: { xs: 2.5, md: 3 },
+                px: { xs: 0, md: 3 },
                 borderBottom: '1px solid var(--rule)',
                 borderRight: { md: '1px solid var(--rule)' },
                 '&:last-of-type': { borderRight: 'none' },

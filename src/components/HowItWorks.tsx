@@ -33,12 +33,19 @@ const KITCHEN_STEP = 2;
  * 300px-wide crop of anything is a thumbnail and a phone has the room to show the whole screen.
  */
 const LAYOUT = [
-  { focus: '50% 22%' },
-  { focus: '50% 62%' },
+  { span: 4, focus: '50% 22%', tile: '3 / 4' },
+  { span: 4, focus: '50% 62%', tile: '3 / 4' },
   // Right of centre: the left of that board is the app's own sidebar and the "to approve" column,
   // which on this capture is empty. The tickets are what the step is about.
-  { focus: '72% 38%' },
-  { focus: '50% 64%' },
+  { span: 4, focus: '72% 38%', tile: '3 / 4' },
+  // The receipt takes the row it closes. Four across was tidy and it was tight: four tiles, four
+  // captions and four rules inside 1200px, with the slip that the whole sequence is leading to
+  // given the same quarter as the menu it started from. On its own row it is the payoff it is, and
+  // the three steps above it get a third of the row each instead of a quarter.
+  //
+  // The order stays 1, 2, 3, 4. Putting the kitchen last — which is the other way to give it room —
+  // would number the row 1, 2, 4, 3, and a sequence that does not run in order is not a sequence.
+  { span: 12, focus: '50% 50%', tile: null },
 ] as const;
 
 /**
@@ -77,18 +84,18 @@ export function HowItWorks() {
         sx={{
           display: 'grid',
           gridTemplateColumns: { xs: 'minmax(0,1fr)', md: 'repeat(12, minmax(0,1fr))' },
-          columnGap: { md: 4 },
-          rowGap: { xs: 4, md: 6 },
+          columnGap: { md: 5 },
+          rowGap: { xs: 4, md: 8 },
           alignItems: 'start',
         }}
       >
         {d.how.steps.map((step, i) => {
           const shot = d.how.shots.items[i];
-          const { focus } = LAYOUT[i];
+          const { span, focus, tile } = LAYOUT[i];
           return (
             <Box
               key={step.label}
-              sx={{ position: 'relative', pt: 3, minWidth: 0, gridColumn: { md: 'span 3' } }}
+              sx={{ position: 'relative', pt: 3, minWidth: 0, gridColumn: { md: `span ${span}` } }}
             >
               {/* The rail the order travels along, and the number is its position in
                   the order's life rather than a decoration. */}
@@ -138,7 +145,9 @@ export function HowItWorks() {
                   mt: 2,
                   mx: 'auto',
                   minWidth: 0,
-                  maxWidth: { xs: 330, md: 'none' },
+                  // The receipt is a portrait slip: on its own row it is centred at its own size
+                  // rather than stretched across twelve columns.
+                  maxWidth: { xs: 330, md: tile ? 'none' : 430 },
                   border: '1px solid var(--rule)',
                   borderRadius: '4px',
                   backgroundColor: 'var(--mat)',
@@ -155,9 +164,9 @@ export function HowItWorks() {
               >
                 <Box
                   sx={{
-                    overflow: { md: 'hidden' },
+                    overflow: { md: tile ? 'hidden' : 'visible' },
                     borderRadius: '2px',
-                    aspectRatio: { md: '3 / 4' },
+                    ...(tile && { aspectRatio: { md: tile } }),
                   }}
                 >
                   <Box
@@ -169,9 +178,8 @@ export function HowItWorks() {
                     sx={{
                       display: 'block',
                       width: '100%',
-                      height: { xs: 'auto', md: '100%' },
-                      objectFit: { md: 'cover' },
-                      objectPosition: { md: focus },
+                      height: { xs: 'auto', md: tile ? '100%' : 'auto' },
+                      ...(tile && { objectFit: { md: 'cover' }, objectPosition: { md: focus } }),
                       ...(i === KITCHEN_STEP && { minWidth: { xs: WIDE_MIN, md: 0 } }),
                     }}
                   />

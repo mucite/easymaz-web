@@ -189,6 +189,125 @@ export const GUIDES: Guide[] = [
    * built to it, which is the only durable reason to outrank a competitor on them.
    */
   {
+    slug: 'qr-menu-is-not-a-sales-register',
+    published: true,
+    updated: '2026-09-09',
+    text: {
+      en: {
+        title: 'A QR menu is not a sales register',
+        description:
+          'What a digital menu does for a restaurant in Ethiopia, what it cannot do, and which of the two the Revenue Authority is asking about.',
+        standfirst:
+          'Ethiopia has a dozen QR menu products and several are free. They are worth what they cost and often more. They are also not the thing a tax authority means by a sales register, and a restaurant that has confused the two finds out at the worst moment.',
+        blocks: [
+          { h: 'What a menu app does well' },
+          {
+            p: [
+              'A diner scans a code, reads the menu on their own phone, and sends an order to the kitchen without waiting for anyone. Prices change without reprinting anything. Photographs of the food do more than a description ever did. Restaurants adopt these products because they work, and none of what follows is an argument that they do not.',
+              'What they are is a better way to take an order. The question is what happens to the money afterwards.',
+            ],
+          },
+          { h: 'The money is cash' },
+          {
+            p: [
+              'Most restaurant revenue in Ethiopia arrives as notes. A menu app has no drawer to open, no change to calculate, and no way to know what is in the till at closing time. Somebody counts, somebody remembers, and the difference between what was sold and what is in the box is a conversation rather than a number.',
+              'A register exists for exactly that: it knows what the cash sales come to, so counting the drawer produces a variance instead of an argument.',
+            ],
+          },
+          { h: 'Somebody took the order' },
+          {
+            p: [
+              'An order that arrives from a phone belongs to a table, not to a person. When a sale is voided, a bill discounted, or a payment marked as taken and never reaches the till, the question an owner asks is who — and a menu app has no answer, because it was never asked to have one.',
+              'This is the loss owners describe when they describe losses. Not theft in the dramatic sense: a fortnight of small corrections that nobody can attribute.',
+            ],
+          },
+          { h: 'The line will drop' },
+          {
+            p: [
+              'A menu app is a URL. When the connection goes, the menu goes, the ordering goes, and service continues on paper with nothing recording it. A register that runs on a machine in the building keeps taking orders and printing receipts through the outage, because the sale is recorded where it happens.',
+              'That is also what the law expects. Directive 1142/2026 permits manual invoices while registration is unavailable and requires every one of them to be registered within 72 hours of the connection returning. A restaurant needs a system that can produce that list. A menu app has no idea an outage occurred.',
+            ],
+          },
+          { h: 'What the Authority is asking about' },
+          {
+            p: [
+              'The directive regulates sales register systems: what a receipt must carry, what must be logged, and who may supply the software at all. A supplier has to be accredited before a taxpayer may lawfully use its system, and the conditions run to security clearance and a checksum proving the code has not changed.',
+              'No QR menu product claims to be an accredited sales register, and none of them should — it is a different category with a different obligation attached. The distinction matters because a restaurant that has digitised its menu has not, by doing so, done anything about the directive.',
+            ],
+          },
+          { h: 'You can have both' },
+          {
+            p: [
+              'This is not an argument for throwing away something that works. If a menu product is earning its keep, keep it. What a restaurant also needs is a system of record: the thing that takes the money, names who took it, prints the receipt the law asks for, and can still do all three with the internet down.',
+              'Easymaz includes a QR menu because a register that could not take an order from a phone would be missing an obvious feature. But the menu is one of five screens, and it is the least of them.',
+            ],
+          },
+          {
+            p: [
+              'This is a summary written for restaurant owners, not legal advice. Directive 1142/2026 is the authority on itself, and your accountant or the Ministry of Revenues is the authority on how it applies to your business.',
+            ],
+          },
+        ],
+      },
+      am: {
+        title: 'የQR ሜኑ የሽያጭ መመዝገቢያ አይደለም',
+        description:
+          'በኢትዮጵያ ዲጂታል ሜኑ ለምግብ ቤት ምን ይሠራል፣ ምን አይሠራም፣ እና ከሁለቱ የትኛውን ነው የገቢዎች ባለስልጣን የሚጠይቀው።',
+        standfirst:
+          'በኢትዮጵያ ውስጥ አሥር ያህል የQR ሜኑ ምርቶች አሉ፤ አንዳንዶቹም ነጻ ናቸው። ከዋጋቸው በላይ ይጠቅማሉ። ሆኖም ታክስ ባለስልጣን «የሽያጭ መመዝገቢያ» ሲል የሚያመለክተው እነሱን አይደለም፤ ሁለቱን ያምታታ ምግብ ቤትም የሚያውቀው በጣም በማይመችበት ሰዓት ነው።',
+        blocks: [
+          { h: 'ሜኑ አፕ በደንብ የሚሠራው' },
+          {
+            p: [
+              'ደንበኛ ኮድ ይቃኛል፤ ሜኑውን በራሱ ስልክ ያነባል፤ ማንንም ሳይጠብቅ ኦርደር ወደ ኩሽና ይልካል። ዋጋ ሲቀየር ምንም አይታተምም። የምግብ ፎቶ ከማንኛውም መግለጫ በላይ ይሠራል። ምግብ ቤቶች እነዚህን ምርቶች የሚወስዱት ስለሚሠሩ ነው፤ ከዚህ በታች ያለውም ሁሉ አይሠሩም የሚል ክርክር አይደለም።',
+              'እነሱ ኦርደር የመቀበያ የተሻለ መንገድ ናቸው። ጥያቄው ከዚያ በኋላ ገንዘቡ ምን ይሆናል የሚለው ነው።',
+            ],
+          },
+          { h: 'ገንዘቡ ጥሬ ነው' },
+          {
+            p: [
+              'በኢትዮጵያ አብዛኛው የምግብ ቤት ገቢ በኖት ይመጣል። ሜኑ አፕ የሚከፈት ሳጥን የለውም፤ ተመላሽ አያሰላም፤ በመዝጊያ ሰዓት በካሽ ሬጅስተሩ ውስጥ ምን እንዳለ አያውቅም። አንድ ሰው ይቆጥራል፣ ሌላው ያስታውሳል፤ የተሸጠውና በሳጥኑ ውስጥ ያለው ልዩነትም ቁጥር ሳይሆን ክርክር ይሆናል።',
+              'ካሽ ሬጅስተር የሚኖረው ለዚህ ነው፦ የጥሬ ገንዘብ ሽያጩን ስለሚያውቅ ሳጥኑን መቁጠር ክርክር ሳይሆን ልዩነት ያስገኛል።',
+            ],
+          },
+          { h: 'ኦርደሩን የያዘ ሰው አለ' },
+          {
+            p: [
+              'ከስልክ የመጣ ኦርደር የጠረጴዛ እንጂ የሰው አይደለም። ሽያጭ ሲሰረዝ፣ ሂሳብ ሲቀነስ፣ ወይም ክፍያ ተቀብሏል ተብሎ ወደ ካሽ ሬጅስተሩ ሳይደርስ ሲቀር ባለቤቱ የሚጠይቀው «ማን?» ብሎ ነው፤ ሜኑ አፕ ደግሞ መልስ የለውም፤ እንዲኖረው ተጠይቆ አያውቅምና።',
+              'ባለቤቶች ኪሳራ ሲሉ የሚገልጹት ይህንን ነው። በአስደናቂ መልኩ ስርቆት ሳይሆን፦ ማንም ሊያመላክተው የማይችል የሁለት ሳምንት ትንንሽ እርማቶች።',
+            ],
+          },
+          { h: 'መስመሩ ይቋረጣል' },
+          {
+            p: [
+              'ሜኑ አፕ ማለት አንድ አድራሻ ነው። ግንኙነቱ ሲቋረጥ ሜኑውም ኦርደሩም አብረው ይሄዳሉ፤ አገልግሎቱ በወረቀት ይቀጥላል፤ የሚመዘግበው ግን የለም። በሕንጻው ውስጥ ባለ ማሽን ላይ የሚሠራ ካሽ ሬጅስተር ግን በመቋረጡ ውስጥም ኦርደር ይቀበላል፣ ደረሰኝም ያትማል፤ ሽያጩ የሚመዘገበው በተከናወነበት ቦታ ስለሆነ።',
+              'ሕጉም የሚጠብቀው ይህንኑ ነው። መመሪያ 1142/2026 ምዝገባ በማይቻልበት ጊዜ በእጅ ደረሰኝ ይፈቅዳል፤ ግንኙነቱ ከተመለሰም በ72 ሰዓት ውስጥ እያንዳንዱ እንዲመዘገብ ይጠይቃል። ምግብ ቤት ያንን ዝርዝር ማውጣት የሚችል ሥርዓት ያስፈልገዋል። ሜኑ አፕ መቋረጥ መከሰቱን እንኳ አያውቅም።',
+            ],
+          },
+          { h: 'ባለስልጣኑ የሚጠይቀው ምንድን ነው' },
+          {
+            p: [
+              'መመሪያው የሚመራው የሽያጭ መመዝገቢያ ሥርዓቶችን ነው፦ ደረሰኝ ምን መያዝ እንዳለበት፣ ምን መመዝገብ እንዳለበት፣ እና ሶፍትዌሩን ማን ማቅረብ እንደሚችል። አቅራቢ ታክስ ከፋይ በሕጋዊ መንገድ ከመጠቀሙ በፊት እውቅና ማግኘት አለበት፤ ሁኔታዎቹም የደኅንነት ማረጋገጫና ኮዱ አለመቀየሩን የሚያሳይ ቼክሰም ያካትታሉ።',
+              'ማንኛውም የQR ሜኑ ምርት እውቅና ያለው የሽያጭ መመዝገቢያ ነኝ አይልም፤ ማለትም የለበትም — የተለየ ምድብ ከተለየ ግዴታ ጋር ነው። ልዩነቱ የሚያስፈልገው ሜኑውን ዲጂታል ያደረገ ምግብ ቤት በዚያው ምክንያት ስለ መመሪያው ምንም እንዳላደረገ ስለሆነ ነው።',
+            ],
+          },
+          { h: 'ሁለቱንም መያዝ ይቻላል' },
+          {
+            p: [
+              'ይህ የሚሠራን ነገር ጣሉት የሚል ክርክር አይደለም። የሜኑ ምርትዎ ዋጋውን እያወጣ ከሆነ ይያዙት። ምግብ ቤት ተጨማሪ የሚያስፈልገው የመዝገብ ሥርዓት ነው፦ ገንዘቡን የሚቀበል፣ የተቀበለውን ሰው የሚሰይም፣ ሕጉ የሚጠይቀውን ደረሰኝ የሚያትም፣ እና ኢንተርኔት ሲጠፋም ሦስቱንም መሥራት የሚችል።',
+              'ኢዚማዝ የQR ሜኑ አለው፤ ከስልክ ኦርደር መቀበል የማይችል ካሽ ሬጅስተር ግልጽ የሆነ ነገር ይጎድለዋልና። ሆኖም ሜኑው ከአምስቱ ስክሪኖች አንዱ ነው፤ ከሁሉም ያንሳል።',
+            ],
+          },
+          {
+            p: [
+              'ይህ ለምግብ ቤት ባለቤቶች የተጻፈ ማጠቃለያ ነው እንጂ የሕግ ምክር አይደለም። ስለ ራሱ ሥልጣን ያለው መመሪያ 1142/2026 ራሱ ነው፤ በንግድዎ ላይ እንዴት ተፈጻሚ እንደሚሆን ደግሞ የሂሳብ ባለሙያዎ ወይም የገቢዎች ሚኒስቴር ነው።',
+            ],
+          },
+        ],
+      },
+    },
+  },
+  {
     slug: 'manual-invoices-72-hours',
     published: true,
     updated: '2026-09-09',

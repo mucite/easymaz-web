@@ -91,29 +91,6 @@ const am: Resources = {
         body: 'የፈለጉትን ጊዜ ወደ ኤክሴል አውጥተው ለሒሳብ ሠራተኛዎ ይስጡ።',
       },
     ],
-    metricsLabel: 'በሪፖርቱ ላይ',
-    // Six, not eight — the register capture above prints the other two. See en.ts.
-    metrics: [
-      'አማካይ የኦርደር ዋጋ',
-      'የመሰብሰብ መጠን',
-      'በብዛት የተሸጡ',
-      'የሚጨናነቁ ሰዓቶች',
-      'እስከ መዘጋጀት አማካይ ጊዜ',
-      'ተጨማሪ እሴት ታክስና የአገልግሎት ክፍያ',
-    ],
-
-    // The close. Stated as the two-step it is: Easymaz knows the cash sales,
-    // a person counts the drawer. ጎደለ — "it came up short" — is the word an
-    // owner uses for a till that does not tally, not a translation of variance.
-    // The register itself, with the day's takings on it.
-    closeLabel: 'ካሽ ሬጅስተሩ ሲዘጋ',
-    close: 'የጥሬ ገንዘብ ሽያጩን ኢዚማዝ ያውቃል። ካሸሩ ሳጥኑን ይቆጥራል፤ ልዩነቱና የዘጋው ሰው በሪፖርቱ ላይ ይታያሉ።',
-    closeExample: 'ምሳሌ',
-    closeRows: [
-      { label: 'የጥሬ ገንዘብ ሽያጭ', value: '3,450.00' },
-      { label: 'በሳጥኑ የተቆጠረ', value: '3,270.00' },
-      { label: 'ጎደለ', value: '180.00' },
-    ],
   },
   how: {
     eyebrow: 'ኦርደር እንዴት ይንቀሳቀሳል',

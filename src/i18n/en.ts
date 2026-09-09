@@ -120,9 +120,8 @@ const en = {
       {
         // The old cell said "Cash and mobile payment", which is a list of the
         // two ways money arrives and the least interesting true thing on the
-        // page — the metrics rail below already names both, side by side. What
-        // an owner cannot get from a notebook is a payment *state* attached to
-        // the order rather than held in somebody's head.
+        // page. What an owner cannot get from a notebook is a payment *state*
+        // attached to the order rather than held in somebody's head.
         title: 'Every order carries its payment',
         body: 'Paid or unpaid, cash or mobile — on the order, not in somebody’s memory.',
       },
@@ -130,48 +129,6 @@ const en = {
         title: 'Nothing left to add up',
         body: 'Export any period to Excel when your accountant asks.',
       },
-    ],
-    /** The figures on the report itself, named as it names them. */
-    metricsLabel: 'On the report',
-    /**
-     * Six, and it was eight. "Revenue: paid, unpaid, total" and "Cash against
-     * mobile payment" came off because the register capture above this rail
-     * prints both of them, item by item, with the tendered and the change — a
-     * list that names what the picture beside it already shows reads as padding.
-     * What is left is the six figures a screenshot cannot show at a glance.
-     */
-    metrics: [
-      'Average order value',
-      'Collection rate',
-      'Top-selling items',
-      'Busiest hours',
-      'Average time to ready',
-      'VAT and service charge',
-    ],
-
-    /**
-     * The close, which is the one figure on this page a notebook cannot produce
-     * at all: an expected number to hold a counted one against.
-     *
-     * It is stated as the two-step it is — Easymaz knows the cash sales, a
-     * person counts the drawer — because software that claimed to know what is
-     * physically in a drawer would be claiming something it cannot see. The
-     * variance and the name attached to it are the product.
-     *
-     * The three figures are an illustration and are labelled as one, but they
-     * are the same day as the register capture above them — 3,450.00 taken in
-     * cash — so a reader who reads down the section is not handed two unrelated
-     * takings. They must stay arithmetically true: cash sales minus counted is
-     * the variance, and the cash sales must match what the screenshot shows.
-     */
-    /** The register itself, captured with the day's takings on it. */
-    closeLabel: 'When the register closes',
-    close: 'Easymaz knows what the cash sales come to. Your cashier counts the drawer; the difference, and who closed, is on the report.',
-    closeExample: 'Example',
-    closeRows: [
-      { label: 'Cash sales', value: '3,450.00' },
-      { label: 'Counted in the drawer', value: '3,270.00' },
-      { label: 'Short', value: '180.00' },
     ],
   },
   how: {

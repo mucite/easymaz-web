@@ -156,7 +156,20 @@ const en = {
      * on the kitchen screen, in the order's own figures. Keeping both meant the
      * page said everything twice: once as a claim and once as evidence.
      */
-    steps: [{ label: 'Scan' }, { label: 'Order' }, { label: 'Kitchen' }, { label: 'Receipt' }],
+    /**
+     * A line each, because the steps used to be labels with a screenshot under every one.
+     *
+     * Three of those four captures proved nothing: a menu list, a cart and a kitchen board look the
+     * same in every product in this category, so showing them argued only that we have the same
+     * screens as everybody else. A sentence says what happens at that step in less room and without
+     * pretending to be evidence.
+     */
+    steps: [
+      { label: 'Scan', body: 'A diner scans the code on the table and reads the menu in Amharic or English.' },
+      { label: 'Order', body: 'They send it themselves, or a waiter takes the order on the register.' },
+      { label: 'Kitchen', body: 'It prints in the kitchen and at the bar, and the board shows what is still to make.' },
+      { label: 'Receipt', body: 'The cashier settles it in cash or by mobile payment, and this is what prints.' },
+    ],
 
     /**
      * The four screens under the steps, and they are photographs of the product
@@ -184,24 +197,8 @@ const en = {
      */
     shots: {
       note: 'Screens from Easymaz in use. One order, from the phone to the receipt. Our demonstration restaurant, real software.',
-      items: [
-        {
-          name: 'menu',
-          alt: 'A customer’s phone showing the Enkoy Café menu: shiro, doro wet, kitfo and tibs with their prices in birr.',
-        },
-        {
-          name: 'order',
-          alt: 'The same phone, order ready to send: two shiro at 480.00, one coffee at 60.00, 540.00 plus 15% VAT, 621.00 ETB total.',
-        },
-        {
-          name: 'kitchen',
-          alt: 'The Easymaz kitchen screen: five orders across To approve, Accepted, Preparing and Ready, each with its table number.',
-        },
-        {
-          name: 'receipt',
-          alt: 'The receipt for table 7: TIN, VAT number, FS number and MRC, dated in the Ethiopian calendar, cashier Abebe, waiter Hanna, 621.00 ETB paid in cash.',
-        },
-      ],
+      /** The one capture left on this page. The other three showed screens every product has. */
+      receiptAlt: 'The receipt for table 7: TIN, VAT number, FS number and MRC, dated in the Ethiopian calendar, cashier Abebe, waiter Hanna, 621.00 ETB paid in cash.',
     },
   },
   compliance: {

@@ -22,9 +22,17 @@ const am: Resources = {
   meta: {
     langName: 'አማርኛ',
     langShort: 'አማ',
-    title: 'ኢዚማዝ — ለካፌና ለምግብ ቤት የሚሆን የሽያጭ መመዝገቢያ | ኢትዮጵያ',
+    /**
+     * Two words for the same machine, because buyers and the law do not use the same one.
+     *
+     * The page said only የሽያጭ መመዝገቢያ, which is what the directive calls it and what an accountant
+     * writes. What a restaurant owner types into a search box is ካሽ ሬጅስተር, and often POS. Both are
+     * here now, once each and in a sentence that still reads: this is vocabulary the audience
+     * actually uses, not a list of terms.
+     */
+    title: 'ኢዚማዝ — የምግብ ቤት ካሽ ሬጅስተርና የሽያጭ መመዝገቢያ | ኢትዮጵያ',
     description:
-      'ለኢትዮጵያ ካፌዎችና ምግብ ቤቶች የተሠራ ሙሉ የሽያጭ መመዝገቢያ። የQR ሜኑ፣ ጠረጴዛ ላይ አገልግሎት፣ የኩሽና ትኬት፣ ጥሬ ገንዘብና የሞባይል ክፍያ፣ እና ማን ስንት እንደተቀበለ የሚነግር ሪፖርት። ከ23,000 ብር በወር ጀምሮ።',
+      'ለኢትዮጵያ ካፌዎችና ምግብ ቤቶች የተሠራ ሙሉ ካሽ ሬጅስተር (POS) እና የሽያጭ መመዝገቢያ። ጥሬ ገንዘብና የሞባይል ክፍያ፣ ሕጋዊ ደረሰኝ፣ የQR ሜኑ፣ የኩሽና ትኬት፣ እና ማን ስንት እንደተቀበለ የሚነግር ሪፖርት። ከ23,000 ብር በወር ጀምሮ።',
   },
   nav: {
     reports: 'ሪፖርት',
@@ -97,31 +105,20 @@ const am: Resources = {
     title: 'አራት ደረጃ፤ አንድ ኦርደር።',
     // Labels only — the panel under each step shows what its sentence used to
     // describe. See the note in en.ts.
-    steps: [{ label: 'ስካን' }, { label: 'ኦርደር' }, { label: 'ኩሽና' }, { label: 'ደረሰኝ' }],
+    steps: [
+      { label: 'ስካን', body: 'ደንበኛ በጠረጴዛው ላይ ያለውን ኮድ ቃኝቶ ሜኑውን በአማርኛ ወይም በእንግሊዝኛ ያነባል።' },
+      { label: 'ኦርደር', body: 'ራሱ ይልካል፤ ወይም አስተናጋጅ በካሽ ሬጅስተሩ ላይ ይይዘዋል።' },
+      { label: 'ኩሽና', body: 'በኩሽናና በባር ይታተማል፤ ቦርዱም ገና የሚሠራውን ያሳያል።' },
+      { label: 'ደረሰኝ', body: 'ካሸሩ በጥሬ ገንዘብ ወይም በሞባይል ክፍያ ይዘጋዋል፤ የሚታተመውም ይህ ነው።' },
+    ],
 
     // The four screens, captured from Easymaz rather than drawn — see the long
     // note in en.ts. Every screen exists in both languages; these are the
     // Amharic captures, so an Amharic reader sees the product in Amharic.
     shots: {
       note: 'ኢዚማዝ በሥራ ላይ። አንድ ኦርደር ከስልኩ እስከ ደረሰኙ። ለማሳያ የተዘጋጀ ምግብ ቤት፣ ግን እውነተኛ ሶፍትዌር።',
-      items: [
-        {
-          name: 'menu',
-          alt: 'የደንበኛው ስልክ ላይ የእንኮይ ካፌ ሜኑ፦ ሽሮ፣ ዶሮ ወጥ፣ ክትፎና ጥብስ ከዋጋቸው ጋር።',
-        },
-        {
-          name: 'order',
-          alt: 'ኦርደሩ ለመላክ ተዘጋጅቷል፦ ሁለት ሽሮ 480.00፣ አንድ ቡና 60.00፣ ድምር 540.00፣ ተእታ 15% ተጨምሮ 621.00 ብር።',
-        },
-        {
-          name: 'kitchen',
-          alt: 'የኢዚማዝ ኩሽና ስክሪን፦ አምስት ኦርደሮች፣ ለማጽደቅ፣ ተቀብለዋል፣ በማዘጋጀት ላይና ተዘጋጅተዋል፣ በየጠረጴዛ ቁጥራቸው።',
-        },
-        {
-          name: 'receipt',
-          alt: 'የጠረጴዛ 7 ደረሰኝ፦ ቲን፣ የተእታ ቁጥር፣ የFS ቁጥርና MRC ይዞ፣ በኢትዮጵያ ዘመን አቆጣጠር ተቀምጦ፣ ካሸር አበበ፣ አስተናጋጅ ሃና፣ 621.00 ብር በጥሬ ገንዘብ ተከፍሏል።',
-        },
-      ],
+      /** The one capture left on this page. The other three showed screens every product has. */
+      receiptAlt: 'የጠረጴዛ 7 ደረሰኝ፦ ቲን፣ የተእታ ቁጥር፣ የFS ቁጥርና MRC ይዞ፣ በኢትዮጵያ ዘመን አቆጣጠር ተቀምጦ፣ ካሸር አበበ፣ አስተናጋጅ ሃና፣ 621.00 ብር በጥሬ ገንዘብ ተከፍሏል።',
     },
   },
   compliance: {

@@ -7,9 +7,6 @@ import { useDict } from '../i18n/useDict';
 /** The kitchen display is on the higher plan; say so where it is claimed. */
 const PRO_STEP = 2;
 
-/** The one capture of a desktop window, and so the only one that scrolls on a phone. */
-const KITCHEN_STEP = 2;
-
 /**
  * Four steps across one row, each in a tile of the same size.
  *
@@ -32,30 +29,21 @@ const KITCHEN_STEP = 2;
  * Below md the tiles are dropped entirely and each capture draws at its natural height, because a
  * 300px-wide crop of anything is a thumbnail and a phone has the room to show the whole screen.
  */
-const LAYOUT = [
-  { span: 4, focus: '50% 22%', tile: '3 / 4' },
-  { span: 4, focus: '50% 62%', tile: '3 / 4' },
-  // Right of centre: the left of that board is the app's own sidebar and the "to approve" column,
-  // which on this capture is empty. The tickets are what the step is about.
-  { span: 4, focus: '72% 38%', tile: '3 / 4' },
-  // The receipt takes the row it closes. Four across was tidy and it was tight: four tiles, four
-  // captions and four rules inside 1200px, with the slip that the whole sequence is leading to
-  // given the same quarter as the menu it started from. On its own row it is the payoff it is, and
-  // the three steps above it get a third of the row each instead of a quarter.
-  //
-  // The order stays 1, 2, 3, 4. Putting the kitchen last — which is the other way to give it room —
-  // would number the row 1, 2, 4, 3, and a sequence that does not run in order is not a sequence.
-  { span: 12, focus: '50% 50%', tile: null },
-] as const;
-
 /**
- * A capture of a 1500px window is a thumbnail on a phone, and a thumbnail of a
- * kitchen screen proves nothing. So on a small screen the wide shots keep a
- * legible width and scroll inside their own frame; the phone captures were
- * taken at phone size and need none of this.
+ * One capture, on the last step.
+ *
+ * There were four, one under each step, and three of them were showing the reader nothing. A menu
+ * list, a cart and a kitchen board look the same in every product in this category — a competitor
+ * could screenshot the same three — so they argued only that we have the screens everybody has,
+ * while taking a quarter of the row each and forcing every one into a crop to stay legible.
+ *
+ * The receipt is the exception and the reason the section exists. It carries the TIN, the VAT
+ * number, the FS number and the MRC, dated in the Ethiopian calendar, with 15% computed on top of
+ * the subtotal rather than inside it. Nothing else on this page is evidence in that sense, and no
+ * menu app can produce it at all. So it stands alone, whole, at the size it prints.
+ *
+ * The other three steps keep their place in the sequence and say what happens in a line.
  */
-const WIDE_MIN = 900;
-
 /**
  * Four steps, and under each one a screenshot of Easymaz doing it.
  *
@@ -90,12 +78,15 @@ export function HowItWorks() {
         }}
       >
         {d.how.steps.map((step, i) => {
-          const shot = d.how.shots.items[i];
-          const { span, focus, tile } = LAYOUT[i];
           return (
             <Box
               key={step.label}
-              sx={{ position: 'relative', pt: 3, minWidth: 0, gridColumn: { md: `span ${span}` } }}
+              sx={{
+                position: 'relative',
+                pt: 3,
+                minWidth: 0,
+                gridColumn: { md: 'span 3' },
+              }}
             >
               {/* The rail the order travels along, and the number is its position in
                   the order's life rather than a decoration. */}
@@ -137,57 +128,45 @@ export function HowItWorks() {
                 )}
               </Box>
 
-              {/* The frame is the page's own surface and rule, not a drawn phone bezel
-                  or browser chrome: those are decoration pretending to be a
-                  photograph, around something that already is one. */}
-              <Box
-                sx={{
-                  mt: 2,
-                  mx: 'auto',
-                  minWidth: 0,
-                  // The receipt is a portrait slip: on its own row it is centred at its own size
-                  // rather than stretched across twelve columns.
-                  maxWidth: { xs: 330, md: tile ? 'none' : 430 },
-                  border: '1px solid var(--rule)',
-                  borderRadius: '4px',
-                  backgroundColor: 'var(--mat)',
-                  padding: 'var(--mat-pad)',
-                  overflow: 'hidden',
-                  // The tile, on md and up only. Below that each capture keeps its own height and a
-                  // wide one scrolls inside its frame, which is this page's rule for a capture too
-                  // wide to shrink.
-                  ...(i === KITCHEN_STEP && {
-                    overflowX: { xs: 'auto', md: 'hidden' },
-                    WebkitOverflowScrolling: 'touch',
-                  }),
-                }}
-              >
-                <Box
-                  sx={{
-                    overflow: { md: tile ? 'hidden' : 'visible' },
-                    borderRadius: '2px',
-                    ...(tile && { aspectRatio: { md: tile } }),
-                  }}
-                >
-                  <Box
-                    component="img"
-                    src={`/shots/${shot.name}-${lang}.webp`}
-                    alt={shot.alt}
-                    loading="lazy"
-                    decoding="async"
-                    sx={{
-                      display: 'block',
-                      width: '100%',
-                      height: { xs: 'auto', md: tile ? '100%' : 'auto' },
-                      ...(tile && { objectFit: { md: 'cover' }, objectPosition: { md: focus } }),
-                      ...(i === KITCHEN_STEP && { minWidth: { xs: WIDE_MIN, md: 0 } }),
-                    }}
-                  />
-                </Box>
-              </Box>
+              <Typography variant="body2" sx={{ mt: 1.5, color: 'var(--fg-dim)', maxWidth: '22rem' }}>
+                {step.body}
+              </Typography>
+
             </Box>
           );
         })}
+
+        {/* The one capture, under the four steps rather than inside the last of them.
+            Inside step four it sat in a twelve-column row with its caption ranged left and 800px of
+            nothing beside it — the same hole this section had when the receipt was pinned to half a
+            row. Under the whole sequence it reads as what the four steps produce.
+            The frame is the page's own surface and rule, not a drawn phone bezel or browser chrome:
+            those are decoration pretending to be a photograph, around something that already is
+            one. */}
+        <Box
+          sx={{
+            gridColumn: { md: 'span 12' },
+            mt: { xs: 2, md: 4 },
+            mx: 'auto',
+            minWidth: 0,
+            maxWidth: 430,
+            width: '100%',
+            border: '1px solid var(--rule)',
+            borderRadius: '4px',
+            backgroundColor: 'var(--mat)',
+            padding: 'var(--mat-pad)',
+            overflow: 'hidden',
+          }}
+        >
+          <Box
+            component="img"
+            src={`/shots/receipt-${lang}.webp`}
+            alt={d.how.shots.receiptAlt}
+            loading="lazy"
+            decoding="async"
+            sx={{ display: 'block', width: '100%', height: 'auto' }}
+          />
+        </Box>
 
         {/* Under the sequence, centred, where a reader who has just looked at four screens asks
             what they have been looking at. It used to sit in the empty half of the receipt's row —

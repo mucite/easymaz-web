@@ -74,26 +74,15 @@ export function Hero() {
           {d.hero.facts.map((fact) => (
             <Box
               component="li"
-              key={fact.label}
-              sx={{ py: { xs: 2, md: 2.25 }, borderBottom: '1px solid var(--rule)' }}
+              key={fact}
+              sx={{
+                py: { xs: 1.75, md: 2 },
+                borderBottom: '1px solid var(--rule)',
+                ...labelSx({ track: '0.01em', size: '0.9rem', caps: false, weight: 500 }),
+                color: 'var(--fg)',
+              }}
             >
-              <Box
-                sx={{
-                  ...labelSx({ track: '0.01em', size: '0.9rem', caps: false, weight: 500 }),
-                  color: 'var(--fg)',
-                }}
-              >
-                {fact.label}
-              </Box>
-              <Box
-                sx={{
-                  mt: 0.4,
-                  ...labelSx({ track: '0.06em', size: '0.68rem', caps: true }),
-                  color: 'var(--fg-faint)',
-                }}
-              >
-                {fact.detail}
-              </Box>
+              {fact}
             </Box>
           ))}
         </Box>

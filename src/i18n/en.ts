@@ -70,7 +70,7 @@ const en = {
      * and keep working when the line drops. The QR menu is still named, last, as the included thing
      * it is.
      */
-    body: 'Cash and mobile payment taken at the till, every sale under the name of whoever rang it, and a receipt that satisfies the law, printed whether or not the internet is up. Kitchen tickets and a QR menu come with it, in both languages.',
+    body: 'It takes the money, names who took it, and prints a receipt that satisfies the law. With the internet down, it does all three.',
     /**
      * Install-framed, not signup-framed.
      *
@@ -100,9 +100,9 @@ const en = {
      * is priced for their dining room at all.
      */
     facts: [
-      { label: 'አማርኛ and English', detail: 'menu, register and receipts' },
-      { label: 'Legal receipts', detail: 'Directive 1142/2026' },
-      { label: 'From 23,000 ETB', detail: 'per month, 3-month terms' },
+      'Amharic and English throughout',
+      'Receipts built for Directive 1142/2026',
+      'From 23,000 ETB a month',
     ],
   },
   /**

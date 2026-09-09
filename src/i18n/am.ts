@@ -64,7 +64,7 @@ const am: Resources = {
     //
     // Still wants a native speaker's eye, along with the rest of this file.
     title: 'እያንዳንዱ ኦርደር ይመዘገባል። እያንዳንዱ ብር ይቆጠራል።',
-    body: 'ጥሬ ገንዘብና የሞባይል ክፍያ በካሽ ሬጅስተሩ ይቀበላሉ፤ እያንዳንዱ ሽያጭ በሠራው ሰው ስም ይመዘገባል፤ ሕጉን የሚያሟላ ደረሰኝም ኢንተርኔት ቢኖርም ባይኖርም ይታተማል። የኩሽና ትኬትና የQR ሜኑ አብረው ይመጣሉ፤ በሁለቱም ቋንቋዎች።',
+    body: 'ገንዘቡን ይቀበላል፤ የተቀበለውን ሰው ይሰይማል፤ ሕጉን የሚያሟላ ደረሰኝ ያትማል። ኢንተርኔት ባይኖርም ሦስቱንም ይሠራል።',
     // "Have Easymaz installed", not "start now" — see the note in en.ts. ያስገጥሙ
     // is the polite imperative of "to have something fitted", which is what a
     // commissioning visit is; nav.getStarted keeps አሁን ይጀምሩ for the header.
@@ -72,9 +72,9 @@ const am: Resources = {
     secondary: 'ዋጋውን ይዩ',
     shotAlt: 'የኢዚማዝ ካሽ ሬጅስተር፦ የቀኑ አምስት ኦርደሮች ከየክፍያቸው ጋር፣ እና 3,450.00 ብር ገቢ።',
     facts: [
-      { label: 'አማርኛና እንግሊዝኛ', detail: 'ሜኑ፣ ካሽ ሬጅስተር፣ ደረሰኝ' },
-      { label: 'ሕጋዊ ደረሰኝ', detail: 'መመሪያ ቁጥር 1142/2026' },
-      { label: 'ከ23,000 ብር ጀምሮ', detail: 'በወር፣ ከ3 ወር ጀምሮ' },
+      'በሁሉም ቦታ አማርኛና እንግሊዝኛ',
+      'ለመመሪያ 1142/2026 የተሠራ ደረሰኝ',
+      'ከ23,000 ብር በወር ጀምሮ',
     ],
   },
   reports: {

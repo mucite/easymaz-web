@@ -7,6 +7,23 @@
   },
   "trailingSlash": true,
   "cleanUrls": false,
+  "redirects": [
+    {
+      "source": "/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/am/index.html",
+      "destination": "/am/",
+      "permanent": true
+    },
+    {
+      "source": "/guides/:slug/index.html",
+      "destination": "/guides/:slug/",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/assets/(.*)",

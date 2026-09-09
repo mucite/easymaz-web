@@ -2,6 +2,9 @@ import { Box, Stack, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { Section } from './Section';
 import { useDict } from '../i18n/useDict';
+import { labelSx } from '../theme';
+import { pathFor } from '../routes';
+import type { Lang } from '../i18n';
 
 /**
  * The strongest card in the deck, so it argues rather than reassures.
@@ -17,6 +20,8 @@ const MARKER = 'var(--accent)';
 
 export function Compliance() {
   const d = useDict();
+  const { i18n } = useTranslation();
+  const lang: Lang = i18n.language.startsWith('am') ? 'am' : 'en';
   const { t } = useTranslation();
 
   // A real enforcement date or fine is the sharpest line this section could
@@ -102,6 +107,22 @@ export function Compliance() {
           ))}
         </Box>
 
+        {/* Into the guide, from the section that raises the subject. This is the internal link
+            that matters most: it is topically exact, and it is the path a reader takes when the
+            section has made them want more than a section can hold. */}
+        <Box
+          component="a"
+          href={pathFor({ kind: 'guide', slug: 'directive-1142-2026' }, lang)}
+          sx={{
+            ...labelSx({ track: '0.01em', size: '0.95rem', caps: false, weight: 500 }),
+            color: 'var(--accent)',
+            textDecoration: 'none',
+            borderBottom: '1px solid currentColor',
+            alignSelf: 'flex-start',
+          }}
+        >
+          {d.compliance.guideLink}
+        </Box>
       </Stack>
     </Section>
   );

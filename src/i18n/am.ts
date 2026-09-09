@@ -126,6 +126,7 @@ const am: Resources = {
   },
   compliance: {
     eyebrow: 'መመሪያ ቁጥር 1142/2026',
+    guideLink: 'ስለ መመሪያ 1142/2026 ማብራሪያውን ያንብቡ',
     // "“There was no network” does not become a defence." The English headline
     // turns the outage story into the legal argument; the Amharic does the same
     // with the phrase an owner would actually reach for as an excuse.
@@ -274,6 +275,17 @@ const am: Resources = {
     failed: 'አልተላከም። በዚህ ያግኙን፦',
     errName: 'እባክዎ ስምዎን ያስገቡ።',
     errPhone: 'ስልክ ቁጥሩን እንደ 0912 345 678 ያስገቡ።',
+  },
+  guides: {
+    eyebrow: 'መመሪያ',
+    updated: 'የተሻሻለው',
+    indexTitle: 'ምግብ ቤት የሚሸጥባቸው ሕጎች ማብራሪያ',
+    indexLede:
+      'በኢትዮጵያ ካፌና ምግብ ቤት ላይ ተፈጻሚ የሆኑ መመሪያዎችና ግዴታዎች፣ ከሰነዶቹ ራሳቸው ተነስተው በቀላል ቋንቋ።',
+    ctaLabel: 'ይህ ከየት መጣ',
+    ctaBody:
+      'ኢዚማዝ ለእነዚህ ሕጎች ተብሎ የተሠራ የሽያጭ መመዝገቢያ ነው፤ በአማርኛና በእንግሊዝኛ።',
+    ctaLink: 'ምን እንደሚሠራ ይዩ',
   },
   footer: {
     rights: '© 2026 ኢዚማዝ። ለኢትዮጵያ ካፌዎችና ምግብ ቤቶች የተሠራ የሽያጭ መመዝገቢያ።',

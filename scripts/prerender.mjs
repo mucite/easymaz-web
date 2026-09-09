@@ -21,9 +21,16 @@ import { join, dirname } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
 const DIST = 'dist';
-const OUT = { en: 'index.html', am: 'am/index.html' };
 
-const { render, LANGS } = await import(
+/** Where a route's document is written, relative to dist. Mirrors pathFor() in src/routes.ts. */
+function fileFor(route, lang) {
+  const prefix = lang === 'am' ? 'am/' : '';
+  if (route.kind === 'home') return `${prefix}index.html`;
+  if (route.kind === 'guides') return `${prefix}guides/index.html`;
+  return `${prefix}guides/${route.slug}/index.html`;
+}
+
+const { render, LANGS, ROUTES } = await import(
   pathToFileURL(join(process.cwd(), 'dist-ssr/entry-server.js')).href
 );
 
@@ -37,9 +44,12 @@ function setTag(html, matcher, attr, value) {
 const escapeAttr = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 const escapeText = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 
-for (const lang of LANGS) {
-  const page = await render(lang);
-  let html = template;
+const written = [];
+
+for (const route of ROUTES) {
+  for (const lang of LANGS) {
+    const page = await render(lang, route);
+    let html = template;
 
   html = html.replace(/<html lang="[^"]*"/, `<html lang="${page.lang}"`);
   html = html.replace(/<title>[\s\S]*?<\/title>/, `<title>${escapeText(page.title)}</title>`);
@@ -52,15 +62,38 @@ for (const lang of LANGS) {
   html = setTag(html, 'rel="canonical"', 'href', page.canonical);
   html = setTag(html, 'property="og:locale"', 'content', page.lang === 'am' ? 'am_ET' : 'en_ET');
   html = setTag(html, 'property="og:locale:alternate"', 'content', page.lang === 'am' ? 'en_ET' : 'am_ET');
-  // The hero capture is language-specific and it is the LCP element, so the preload has to name the
-  // one this document will actually render.
-  html = setTag(html, 'rel="preload" as="image"', 'href', `/shots/register-${page.lang === 'am' ? 'am' : 'en'}.webp`);
+  // hreflang points at this route in each language, not at the home page. A guide whose alternates
+  // named "/" and "/am/" would be telling Google that the English guide and the Amharic home page
+  // are the same document, which is how a translated page ends up unindexed.
+  for (const alt of page.alternates) {
+    html = setTag(html, `rel="alternate" hreflang="${alt.lang}"`, 'href', alt.href);
+  }
+  html = setTag(html, 'rel="alternate" hreflang="x-default"', 'href', page.alternates[0].href);
+
+  // The hero capture is the home page's LCP element and only exists there; a guide preloading it
+  // would fetch 49 KB it never paints.
+  if (route.kind === 'home') {
+    html = setTag(html, 'rel="preload" as="image"', 'href', `/shots/register-${page.lang === 'am' ? 'am' : 'en'}.webp`);
+  } else {
+    html = html.replace(/\s*<link rel="preload" as="image"[^>]*>/, '');
+  }
 
   // The structured data is written once, in English. SoftwareApplication and Organization describe
   // the same product and company whichever language asks, so they stand on both documents. The FAQ
   // does not: its prose is English, and leaving it on the Amharic page invites English rich results
   // for an Amharic query. Until it is translated, that page simply does not claim one.
-  if (lang !== 'en') {
+  if (route.kind !== 'home') {
+    // SoftwareApplication, Organization and the FAQ describe the product and belong on the document
+    // that sells it. A guide claiming them would be three pages asserting the same offers, which
+    // Google reads as the same page.
+    html = html.replace(/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/, '');
+    if (page.articleSchema) {
+      html = html.replace(
+        '</head>',
+        `  <script type="application/ld+json">\n${page.articleSchema}\n    </script>\n  </head>`,
+      );
+    }
+  } else if (lang !== 'en') {
     html = html.replace(
       /(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/,
       (whole, open, body, close) => {
@@ -79,10 +112,43 @@ for (const lang of LANGS) {
   html = html.replace('</head>', `${page.styles}\n  </head>`);
   html = html.replace('<div id="root"></div>', `<div id="root">${page.html}</div>`);
 
-  const out = join(DIST, OUT[lang]);
+  const file = fileFor(route, lang);
+  const out = join(DIST, file);
   await mkdir(dirname(out), { recursive: true });
   await writeFile(out, html);
+  written.push({ loc: page.canonical, alternates: page.alternates, home: route.kind === 'home' });
 
   const words = page.html.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
-  console.log(`  ${OUT[lang].padEnd(15)} lang=${page.lang}  ${words} words  ${page.title.slice(0, 46)}`);
+  console.log(`  ${file.padEnd(34)} lang=${page.lang}  ${words} words  ${page.title.slice(0, 42)}`);
+  }
 }
+
+/**
+ * The sitemap, generated rather than kept by hand.
+ *
+ * A hand-maintained sitemap is a list somebody forgets to add a page to, and the page that is
+ * missing from it is the new one nobody has linked to yet — exactly the page that needed it. This
+ * one is written from the same route list the documents are.
+ */
+const urls = written
+  .map(({ loc, alternates, home }) => {
+    const links = alternates
+      .map((a) => `    <xhtml:link rel="alternate" hreflang="${a.lang}" href="${a.href}" />`)
+      .join('\n');
+    return [
+      '  <url>',
+      `    <loc>${loc}</loc>`,
+      links,
+      `    <xhtml:link rel="alternate" hreflang="x-default" href="${alternates[0].href}" />`,
+      '    <changefreq>monthly</changefreq>',
+      `    <priority>${home ? '1.0' : '0.7'}</priority>`,
+      '  </url>',
+    ].join('\n');
+  })
+  .join('\n');
+
+await writeFile(
+  join(DIST, 'sitemap.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset\n  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n  xmlns:xhtml="http://www.w3.org/1999/xhtml"\n>\n${urls}\n</urlset>\n`,
+);
+console.log(`  sitemap.xml                        ${written.length} urls`);

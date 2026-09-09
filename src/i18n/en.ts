@@ -193,6 +193,7 @@ const en = {
   },
   compliance: {
     eyebrow: 'Directive 1142/2026',
+    guideLink: 'Read the guide to Directive 1142/2026',
     title: 'Built for Directive 1142/2026, not patched for it.',
     // Two short sentences and no more. The headline already makes the argument
     // and the eyebrow already carries the number; the three facts below are
@@ -409,6 +410,18 @@ const en = {
    * which was the page's third statement of that fact after the hero rail and a
    * section headed with the number itself.
    */
+  /** The guides section: its own chrome, in both languages. The articles live in content/guides.ts. */
+  guides: {
+    eyebrow: 'Guide',
+    updated: 'Updated',
+    indexTitle: 'Guides to the rules a restaurant sells under',
+    indexLede:
+      'Plain explanations of the directives and duties that apply to a café or restaurant in Ethiopia, written from the instruments themselves.',
+    ctaLabel: 'Where this comes from',
+    ctaBody:
+      'Easymaz is a sales register built for these rules rather than adapted to them, in Amharic and English.',
+    ctaLink: 'See what it does',
+  },
   footer: {
     rights: '© 2026 Easymaz. Sales register for cafés and restaurants in Ethiopia.',
   },

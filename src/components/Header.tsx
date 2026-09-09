@@ -79,7 +79,17 @@ function useCurrentSection(ids: readonly string[]): string | null {
   return current;
 }
 
-export function Header({ onToggleMode }: { onToggleMode: () => void }) {
+/**
+ * @param sections whether this document has the sections the rail points at. A guide does not, and
+ *   a rail of dead anchors on it would be four links that scroll nowhere.
+ */
+export function Header({
+  onToggleMode,
+  sections = true,
+}: {
+  onToggleMode: () => void;
+  sections?: boolean;
+}) {
   const { t } = useTranslation();
   const theme = useTheme();
   const dark = theme.palette.mode === 'dark';
@@ -181,7 +191,7 @@ export function Header({ onToggleMode }: { onToggleMode: () => void }) {
       <Box
         sx={{
           ...toneVars('base', dark),
-          display: { xs: 'none', md: 'block' },
+          display: { xs: 'none', md: sections ? 'block' : 'none' },
           // Opaque, not the frosted panel the old single-row header used. Pinned over a page of
           // body copy, a translucent rail has the line behind it ghosting through the section
           // labels — legible enough, and cheap-looking on a rail that is meant to read as the

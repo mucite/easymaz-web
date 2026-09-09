@@ -12,8 +12,11 @@ import { Roles } from './components/Roles';
 import { Plans } from './components/Plans';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
+import { GuidePage } from './pages/GuidePage';
+import { GuideIndex } from './pages/GuideIndex';
+import { guideBySlug } from './content/guides';
 import { useDict } from './i18n/useDict';
-import { PATHS } from './i18n';
+import { HOME, pathFor, resolve, type Route } from './routes';
 
 const MODE_KEY = 'easymaz.mode';
 type Mode = 'light' | 'dark';
@@ -57,7 +60,15 @@ function paintChrome(mode: Mode) {
   document.head.appendChild(meta);
 }
 
-export default function App() {
+/**
+ * Which document this is.
+ *
+ * <p>The prerender passes the route it is building; in the browser it comes from the address, so a
+ * reader who landed on a guide keeps the guide when React takes over instead of being dropped onto
+ * the home page. There is no router: every page is its own file and a link between them is an
+ * ordinary navigation — see routes.ts.
+ */
+export default function App({ route: given }: { route?: Route } = {}) {
   const prefersDark = useMediaQuery('(prefers-color-scheme: dark)', { noSsr: true });
   const [chosen, setChosen] = useState<Mode | null>(storedMode);
   const mode: Mode = chosen ?? (prefersDark ? 'dark' : 'light');
@@ -65,6 +76,9 @@ export default function App() {
 
   const { i18n } = useTranslation();
   const d = useDict();
+  const route: Route =
+    given ?? (typeof window === 'undefined' ? HOME : resolve(window.location.pathname).route);
+  const guide = route.kind === 'guide' ? guideBySlug(route.slug) : undefined;
 
   useEffect(() => {
     paintChrome(mode);
@@ -76,21 +90,27 @@ export default function App() {
   // tags move with it so a shared link previews in the language it opens in.
   useEffect(() => {
     const lang = i18n.language.startsWith('am') ? 'am' : 'en';
-    const href = `https://www.easymaz.app${PATHS[lang]}`;
+    const href = `https://www.easymaz.app${pathFor(route, lang)}`;
+    // A guide describes itself. Leaving the home page's title on it would put the same title and
+    // description on every URL, which is one of the few on-page mistakes that reliably costs
+    // rankings rather than merely wasting an opportunity.
+    const text = guide?.text[lang];
+    const title = text?.title ?? (route.kind === 'guides' ? d.guides.indexTitle : d.meta.title);
+    const description = text?.description ?? (route.kind === 'guides' ? d.guides.indexLede : d.meta.description);
 
     document.documentElement.lang = lang;
-    document.title = d.meta.title;
+    document.title = title;
 
-    setMeta('name', 'description', d.meta.description);
-    setMeta('property', 'og:title', d.meta.title);
-    setMeta('property', 'og:description', d.meta.description);
+    setMeta('name', 'description', description);
+    setMeta('property', 'og:title', title);
+    setMeta('property', 'og:description', description);
     setMeta('property', 'og:url', href);
     setMeta('property', 'og:locale', lang === 'am' ? 'am_ET' : 'en_ET');
     setMeta('property', 'og:locale:alternate', lang === 'am' ? 'en_ET' : 'am_ET');
-    setMeta('name', 'twitter:title', d.meta.title);
-    setMeta('name', 'twitter:description', d.meta.description);
+    setMeta('name', 'twitter:title', title);
+    setMeta('name', 'twitter:description', description);
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', href);
-  }, [i18n.language, d]);
+  }, [i18n.language, d, route, guide]);
 
   function toggleMode() {
     const next: Mode = mode === 'dark' ? 'light' : 'dark';
@@ -126,15 +146,21 @@ export default function App() {
       >
         {d.nav.skip}
       </Box>
-      <Header onToggleMode={toggleMode} />
+      <Header onToggleMode={toggleMode} sections={route.kind === 'home'} />
       <Box component="main" id="main">
-        <Hero />
-        <HowItWorks />
-        <Reports />
-        <Compliance />
-        <Roles />
-        <Plans />
-        <Contact />
+        {route.kind === 'home' && (
+          <>
+            <Hero />
+            <HowItWorks />
+            <Reports />
+            <Compliance />
+            <Roles />
+            <Plans />
+            <Contact />
+          </>
+        )}
+        {route.kind === 'guides' && <GuideIndex />}
+        {guide && <GuidePage guide={guide} />}
       </Box>
       <Footer />
     </ThemeProvider>

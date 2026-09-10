@@ -403,12 +403,12 @@ const en = {
      * that in that order.
      */
     termsLines: [
-      '13,800 off if you pay at signing, so 124,200. Or twelve monthly payments of 11,500.',
-      'Buy no support at all and the till still works. Stop paying for it later and nothing changes either — the receipts keep printing and your records stay yours.',
+      '124,200 if you pay at signing. Or twelve payments of 11,500.',
+      'Take no support and the till still works. Stop later and nothing changes.',
     ],
     setupLabel: 'Before you start',
     setupFigure: '257,600 ETB',
-    setupFigureNote: 'Equipment and the licence, and then it is yours',
+    setupFigureNote: 'Equipment and licence',
     /*
      * What it takes to open, and support is not in it.
      *
@@ -419,10 +419,10 @@ const en = {
      * with a deposit, and that is the thing this model exists not to be.
      */
     setupLines: [
-      '119,600 for the machine, 80 mm receipt printer, cash drawer and UPS — surveyed, installed and tested before handover.',
-      '138,000 for the licence, or 124,200 paid at signing. After that the system is yours and nobody can take it back.',
-      'Support is optional and bought separately: 17,250 a month, for 3, 6 or 12 months at a time.',
-      'Quoted on the day, held thirty days: the equipment is imported. Your router, cabling and wifi stay yours.',
+      '119,600 — machine, 80 mm receipt printer, cash drawer, UPS. Surveyed, installed and tested.',
+      '138,000 — the licence. After this nobody can take the system back.',
+      'Support is optional: 17,250 a month, bought 3, 6 or 12 months at a time.',
+      'Quoted on the day, held thirty days: the equipment is imported.',
     ],
     /*
      * The earn-back, set against what they actually pay rather than the smallest part of it.
@@ -440,10 +440,10 @@ const en = {
      */
     roiLabel: 'What it has to earn back',
     roiFigure: 'Under 975 ETB',
-    roiFigureNote: 'A day in the first year, then under 600',
+    roiFigureNote: 'A day in year one, under 600 after',
     roiLines: [
-      'With support, licence and support together are 28,750 a month for twelve months, then 17,250. Without it, nothing.',
-      'Three 400 ETB tables an evening that never reach the till is 36,000 a month.',
+      'Year one is 28,750 a month with support, then 17,250. Without support, nothing.',
+      'Three 400 ETB tables an evening that miss the till is 36,000 a month.',
       'Arithmetic, not a promise.',
     ],
     currency: 'ETB',

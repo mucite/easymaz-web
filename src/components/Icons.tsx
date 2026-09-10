@@ -99,3 +99,33 @@ export const SheetIcon = ({ size = 20 }: P) => (
     <path d="M10 7.5V17" />
   </svg>
 );
+
+/*
+ * The three compliance facts. Same box, same weight, same reasoning as the four above.
+ */
+
+/** A printed slip with a total ruled off: the receipt the directive describes. */
+export const ReceiptIcon = ({ size = 20 }: P) => (
+  <svg {...base(size)}>
+    <path d="M5 17V4.5a1 1 0 011-1h8a1 1 0 011 1V17l-2-1.3-2 1.3-2-1.3-2 1.3-2-1.3z" />
+    <path d="M8 7.5h4M8 10.5h4" />
+  </svg>
+);
+
+/** A page under a lens: the record an inspector reads. */
+export const InspectIcon = ({ size = 20 }: P) => (
+  <svg {...base(size)}>
+    <path d="M15.5 9.5V4.2a1 1 0 00-1-1H5.5a1 1 0 00-1 1v11.6a1 1 0 001 1h4" />
+    <path d="M7.2 6.8h5.6M7.2 9.6h3.4" />
+    <circle cx="13.4" cy="13.4" r="2.9" />
+    <path d="M15.6 15.6L17.6 17.6" />
+  </svg>
+);
+
+/** A clock: the 72 hours the law gives to file what was written on paper. */
+export const ClockIcon = ({ size = 20 }: P) => (
+  <svg {...base(size)}>
+    <circle cx="10" cy="10" r="7" />
+    <path d="M10 5.8V10l3 1.8" />
+  </svg>
+);

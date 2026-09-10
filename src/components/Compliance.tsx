@@ -1,6 +1,7 @@
 import { Box, Stack, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { Section } from './Section';
+import { ClockIcon, InspectIcon, ReceiptIcon } from './Icons';
 import { useDict } from '../i18n/useDict';
 import { labelSx } from '../theme';
 import { pathFor } from '../routes';
@@ -12,11 +13,20 @@ import type { Lang } from '../i18n';
  * It is also short on purpose. An owner reads the headline and one line, then skims the three
  * facts — so that is all there is.
  *
- * The three markers reuse the page's colour code in order — green happens on the box, amber is
- * held on the box, blue has reached the Tax Authority — so the section reads as the same state
- * machine as the outage story.
+ * <p>The three green marker bars are gone. They were the last surviving piece of a colour code
+ * that meant something specific — green happens on the box, amber is held on the box, blue has
+ * reached the Tax Authority — and the section that argued it came off the page. What was left was
+ * an accent used as decoration on a claim, which is the one thing this page's colour is not for.
  */
-const MARKER = 'var(--accent)';
+
+/**
+ * One mark per fact, in the order the dictionary writes them: the receipt itself, the record an
+ * inspector reads, and the clock the 72 hours runs on.
+ *
+ * <p>Positional rather than keyed off the English title — the strings are translated, and a lookup
+ * by title would leave the Amharic page unmarked.
+ */
+const ICONS = [ReceiptIcon, InspectIcon, ClockIcon] as const;
 
 export function Compliance() {
   const d = useDict();
@@ -69,46 +79,38 @@ export function Compliance() {
           </Box>
         )}
 
+        {/* Three claims, marked rather than ruled — the same treatment the report claims got, so
+            the two sections that make the page's argument look like one page.
+            What came off: the rule above the row, the rule under each cell, the two dividers
+            between the columns, and the green marker bar at the top-left of each. The bars were
+            the last survivor of a colour code that described a state machine this page no longer
+            argues — green on the box, amber waiting, blue at the Authority — so they were three
+            green ticks decorating a claim rather than saying anything. The glyphs say what the
+            colour used to pretend to. */}
         <Box
           sx={{
             display: 'grid',
             gridTemplateColumns: { xs: '1fr', md: 'repeat(3, minmax(0,1fr))' },
-            gap: 0,
-            borderTop: '1px solid var(--rule)',
+            columnGap: { md: 6 },
+            rowGap: { xs: 4.5, md: 0 },
           }}
         >
-          {d.compliance.facts.map((fact) => (
-            <Box
-              key={fact.title}
-              sx={{
-                // Side padding belongs to the three-column arrangement; stacked on a phone it only
-                // indents the text away from the heading. The green marker sits at left: 0 either
-                // way, so on xs it now lines up with the words it marks.
-                py: { xs: 2.5, md: 3 },
-                px: { xs: 0, md: 3 },
-                borderBottom: '1px solid var(--rule)',
-                borderRight: { md: '1px solid var(--rule)' },
-                '&:last-of-type': { borderRight: 'none' },
-                position: 'relative',
-                '&::before': {
-                  content: '""',
-                  position: 'absolute',
-                  top: -1,
-                  left: 0,
-                  width: 34,
-                  height: 2,
-                  backgroundColor: MARKER,
-                },
-              }}
-            >
-              <Typography component="h3" variant="h4" sx={{ color: 'var(--fg)' }}>
-                {fact.title}
-              </Typography>
-              <Typography variant="body2" sx={{ mt: 1.25, color: 'var(--fg-dim)' }}>
-                {fact.body}
-              </Typography>
-            </Box>
-          ))}
+          {d.compliance.facts.map((fact, i) => {
+            const Icon = ICONS[i % ICONS.length];
+            return (
+              <Box key={fact.title} sx={{ maxWidth: '26rem' }}>
+                <Box sx={{ color: 'var(--fg-dim)', display: 'flex', mb: 2 }}>
+                  <Icon size={28} />
+                </Box>
+                <Typography component="h3" variant="h4" sx={{ color: 'var(--fg)' }}>
+                  {fact.title}
+                </Typography>
+                <Typography variant="body2" sx={{ mt: 1.25, color: 'var(--fg-dim)' }}>
+                  {fact.body}
+                </Typography>
+              </Box>
+            );
+          })}
         </Box>
 
         {/* Into the guide, from the section that raises the subject. This is the internal link

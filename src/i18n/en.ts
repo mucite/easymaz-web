@@ -223,7 +223,7 @@ const en = {
      *
      * They replaced a set of panels built out of type and rules in this file —
      * an honest illustration, labelled as one, but an illustration, and a
-     * restaurant owner deciding whether to spend 149,000 birr wants to see the
+     * restaurant owner deciding whether to spend 171,350 birr wants to see the
      * thing running. These are captures of Easymaz serving one order: a customer
      * orders shiro and a coffee on table 7, it reaches the kitchen board, the
      * cashier settles it in cash, and the receipt carries the pair of names.
@@ -348,11 +348,11 @@ const en = {
      * This line sits under the rate on every card and it is not optional.
      *
      * A card reading "15,000 / per month" beside a competitor's subscription is a card that has
-     * quietly hidden a 120,000 licence, and a buyer who finds it on the phone call has been sold
+     * quietly hidden a 138,000 licence, and a buyer who finds it on the phone call has been sold
      * to. The rate and the thing the rate does not include are one thought, so they are printed as
      * one.
      */
-    licenceNote: 'plus 120,000 ETB once, and the system is yours',
+    licenceNote: 'plus 138,000 ETB once, and the system is yours',
     /*
      * VAT, said once and said plainly.
      *
@@ -362,7 +362,7 @@ const en = {
      * restaurant the Directive reaches is VAT-registered, and a registered buyer recovers the tax,
      * so the fifteen per cent is a cash-flow question for them rather than a cost.
      */
-    vatNote: 'All figures exclude 15% VAT. If you are VAT-registered you reclaim it in the normal way.',
+    vatNote: 'Every figure on this page includes 15% VAT. If you are VAT-registered you reclaim it in the normal way.',
     /**
      * A figure and then the short lines that qualify it, rather than a paragraph. A price is
      * scanned before it is read, so each note leads with its figure and the sentences are cut to
@@ -382,25 +382,48 @@ const en = {
      * sums are true; neither is a claim about their restaurant.
      */
     termsLabel: 'The licence, once',
-    termsFigure: '120,000 ETB',
+    termsFigure: '138,000 ETB',
     termsFigureNote: 'Per restaurant. Yours permanently',
+    /*
+     * One price, and a discount described as one.
+     *
+     * This read "Pay it at signing for 108,000, or spread it over twelve months at 10,000", which
+     * puts two numbers in front of a reader without saying which is the price. The answer is that
+     * 138,000 is the price and 13,800 is what comes off for paying at signing, so the line says
+     * that in that order.
+     */
     termsLines: [
-      'Pay it at signing for 108,000, or spread it over twelve months at 10,000.',
+      '13,800 off if you pay at signing, so 124,200. Or twelve monthly payments of 11,500.',
       'Stop paying for support and the till keeps working, the receipts keep printing, your records stay yours.',
     ],
     setupLabel: 'Before you start',
-    setupFigure: '149,000 ETB',
+    setupFigure: '171,350 ETB',
     setupFigureNote: 'Equipment, then the first three months',
     setupLines: [
-      '104,000 for the machine, 80 mm receipt printer, cash drawer and UPS — surveyed, installed and tested before handover.',
-      '45,000 for the first three months of support. Terms are 3, 6 or 12 months, paid as one sum.',
+      '119,600 for the machine, 80 mm receipt printer, cash drawer and UPS — surveyed, installed and tested before handover.',
+      '51,750 for the first three months of support. Terms are 3, 6 or 12 months, paid as one sum.',
       'Quoted on the day, held thirty days: the equipment is imported. Your router, cabling and wifi stay yours.',
     ],
-    roiLabel: 'What support has to earn back',
-    roiFigure: 'Under 500 ETB',
-    roiFigureNote: 'A day, on 15,000 a month',
+    /*
+     * The earn-back, set against what they actually pay rather than the smallest part of it.
+     *
+     * This said "under 500 a day, on 15,000 a month" and offered two 400 ETB tables an evening —
+     * 24,000 a month, 800 a day — as the thing that covers it. The comparison was true of the old
+     * 23,000 subscription and is not true of the first year here: licence instalment and support
+     * together are 25,000 a month, which is 833 a day, and 800 does not cover 833. Quoting the
+     * support fee alone would have hidden that behind the smallest of the three sums a restaurant
+     * pays, on the one note whose whole purpose is to be checkable.
+     *
+     * So both figures are given, and the tables go from two to three: 400 x 3 x 30 is 36,000 a
+     * month, which covers the first year and the years after it. Still multiplication the reader
+     * can do on a number they supply themselves, and still no leakage statistic anywhere.
+     */
+    roiLabel: 'What it has to earn back',
+    roiFigure: 'Under 975 ETB',
+    roiFigureNote: 'A day in the first year, then under 600',
     roiLines: [
-      'Two 400 ETB tables an evening that never reach the till is 24,000 a month.',
+      'Licence and support together are 28,750 a month for twelve months, then support alone is 17,250.',
+      'Three 400 ETB tables an evening that never reach the till is 36,000 a month.',
       'Arithmetic, not a promise.',
     ],
     currency: 'ETB',
@@ -416,7 +439,7 @@ const en = {
     items: [
       {
         name: 'Professional',
-        price: '15,000',
+        price: '17,250',
         // Explicit rather than absent: the dictionary's type is inferred from this
         // literal, and a field on only one plan makes the two plans different shapes.
         perLocation: false,
@@ -451,7 +474,7 @@ const en = {
       },
       {
         name: 'Enterprise',
-        price: '13,500',
+        price: '15,525',
         perLocation: true,
         forWho: 'A chain, on one account.',
         // Not "unlimited staff" and "unlimited tables" — those are the two figures printed

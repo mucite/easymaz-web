@@ -185,33 +185,34 @@ const am: Resources = {
     perMonthPerLocation: 'በየቅርንጫፉ፣ በወር፣ ለድጋፍ',
     // Printed under the rate on every card. A monthly figure standing alone hides the licence, and
     // an Amharic reader must not be the one who finds it out on the phone. See the note in en.ts.
-    licenceNote: 'እንዲሁም አንድ ጊዜ 120,000 ብር፤ ሥርዓቱም የእርስዎ ይሆናል',
+    licenceNote: 'እንዲሁም አንድ ጊዜ 138,000 ብር፤ ሥርዓቱም የእርስዎ ይሆናል',
     // VAT, said once and plainly — see the note in en.ts. An Amharic reader must not be the one who
     // works out the wrong total.
-    vatNote: 'ሁሉም ዋጋዎች 15% ተጨማሪ እሴት ታክስን አያካትቱም። በተጨማሪ እሴት ታክስ የተመዘገቡ ከሆኑ በተለመደው መንገድ ተመላሽ ያደርጋሉ።',
+    vatNote: 'በዚህ ገጽ ላይ ያሉ ሁሉም ዋጋዎች 15% ተጨማሪ እሴት ታክስን ያካትታሉ። በተጨማሪ እሴት ታክስ የተመዘገቡ ከሆኑ በተለመደው መንገድ ተመላሽ ያደርጋሉ።',
     termsLabel: 'ፈቃዱ፣ አንድ ጊዜ',
-    termsFigure: '120,000 ብር',
+    termsFigure: '138,000 ብር',
     termsFigureNote: 'በየሬስቶራንቱ። ለዘለቄታው የእርስዎ',
     termsLines: [
-      'ውል ሲፈራረሙ በ108,000 ብር ይክፈሉ፣ ወይም በአሥራ ሁለት ወር በየወሩ 10,000 ብር።',
+      'ውል ሲፈራረሙ ሲከፍሉ 13,800 ብር ቅናሽ፣ ስለዚህ 124,200 ብር። ወይም በአሥራ ሁለት ወር በየወሩ 11,500 ብር።',
       'የድጋፍ ክፍያውን ቢያቆሙ ካሽ ሬጅስተሩ ይሠራል፣ ደረሰኞቹ ይታተማሉ፣ መዝገቦችዎም የእርስዎ ሆነው ይቀጥላሉ።',
     ],
     setupLabel: 'ከመጀመርዎ በፊት',
-    setupFigure: '149,000 ብር',
+    setupFigure: '171,350 ብር',
     setupFigureNote: 'መሣሪያው፣ ከዚያም የመጀመሪያዎቹ ሦስት ወራት',
     setupLines: [
-      '104,000 ብር ለማሽኑ፣ ለ80 ሚሜ ደረሰኝ ማተሚያ፣ ለገንዘብ ሳጥንና ለዩፒኤስ — ተጠንቶ፣ ተተክሎና ተፈትሾ ይሰጣል።',
-      '45,000 ብር ለመጀመሪያዎቹ ሦስት ወራት ድጋፍ። ጊዜው 3፣ 6 ወይም 12 ወር ሆኖ በአንድ ጊዜ ይከፈላል።',
+      '119,600 ብር ለማሽኑ፣ ለ80 ሚሜ ደረሰኝ ማተሚያ፣ ለገንዘብ ሳጥንና ለዩፒኤስ — ተጠንቶ፣ ተተክሎና ተፈትሾ ይሰጣል።',
+      '51,750 ብር ለመጀመሪያዎቹ ሦስት ወራት ድጋፍ። ጊዜው 3፣ 6 ወይም 12 ወር ሆኖ በአንድ ጊዜ ይከፈላል።',
       'በዕለቱ ተጠቅሶ ለሠላሳ ቀናት ይቆያል፦ መሣሪያው ከውጭ ስለሚገባ። ራውተር፣ ኬብልና ዋይፋይ የእርስዎ ናቸው።',
     ],
-    // The earn-back, and no invented leakage figure — see the note in en.ts.
-    // Both sums are multiplication the reader can check: 15,000 ÷ 30, and
-    // 400 × 2 × 30.
-    roiLabel: 'ድጋፉ ምን መመለስ አለበት',
-    roiFigure: 'ከ500 ብር በታች',
-    roiFigureNote: 'በቀን፣ በ15,000 ብር በወር',
+    // The earn-back, and no invented leakage figure — see the note in en.ts. Set against the first
+    // year's 25,000 a month rather than the support fee alone, because 800 a day does not cover 833.
+    // Both sums are multiplication the reader can check: 25,000 ÷ 30, and 400 × 3 × 30.
+    roiLabel: 'ምን መመለስ አለበት',
+    roiFigure: 'ከ975 ብር በታች',
+    roiFigureNote: 'በመጀመሪያው ዓመት በቀን፤ ከዚያ በኋላ ከ600 በታች',
     roiLines: [
-      'በየምሽቱ ሁለት የ400 ብር ጠረጴዛ ወደ ካሽ ሬጅስተሩ ካልደረሰ በወር 24,000 ብር ነው።',
+      'ፈቃዱና ድጋፉ ተደምረው ለአሥራ ሁለት ወር በወር 28,750 ብር፣ ከዚያ በኋላ ድጋፍ ብቻ 17,250 ብር።',
+      'በየምሽቱ ሦስት የ400 ብር ጠረጴዛ ወደ ካሽ ሬጅስተሩ ካልደረሰ በወር 36,000 ብር ነው።',
       'ስሌት ነው፤ ቃል አይደለም።',
     ],
     currency: 'ብር',
@@ -224,7 +225,7 @@ const am: Resources = {
     items: [
       {
         name: 'Professional',
-        price: '15,000',
+        price: '17,250',
         // Explicit rather than absent: the dictionary's type is inferred from this
         // literal, and a field on only one plan makes the two plans different shapes.
         perLocation: false,
@@ -249,7 +250,7 @@ const am: Resources = {
       },
       {
         name: 'Enterprise',
-        price: '13,500',
+        price: '15,525',
         perLocation: true,
         forWho: 'በአንድ አካውንት ለሚተዳደር ሰንሰለት።',
         features: [

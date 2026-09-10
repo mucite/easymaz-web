@@ -218,9 +218,12 @@ export function Plans() {
           The licence first: it is the whole difference between this and every subscription in
           Addis, it is why the monthly figure is a third of what it was, and it is the one thing a
           competitor cannot match without giving up their own licensing category.
-          Then the day-one total, 149,000, which is the number that decides whether the conversation
-          continues — and it is lower than the 173,000 the subscription asked, which is worth a
+          Then the day-one total, 171,350, which is the number that decides whether the conversation
+          continues — and it is lower than the 198,950 the subscription asked, which is worth a
           reader working out for themselves rather than being told.
+          Every figure on this page is VAT-inclusive: it is what the restaurant hands over, which is
+          the only number they can check against their own bank. The net figures and the tax shown
+          separately belong on the invoice and in Schedule 2 of the supply agreement, not here.
           The earn-back reads last because it only means anything once both figures have been met. */}
       <Box
         sx={{

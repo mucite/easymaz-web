@@ -1,6 +1,16 @@
 import { Box, Typography } from '@mui/material';
 import { Section } from './Section';
+import { ChartIcon, PaymentIcon, PeopleIcon, SheetIcon } from './Icons';
 import { useDict } from '../i18n/useDict';
+
+/**
+ * One mark per claim, in the order the claims are written.
+ *
+ * <p>Positional rather than keyed off the text, because the strings are translated and a lookup by
+ * English title would leave the Amharic page unmarked. The dictionary decides the order; this
+ * follows it.
+ */
+const ICONS = [PeopleIcon, ChartIcon, PaymentIcon, SheetIcon] as const;
 
 /**
  * The other half of the headline: every birr counted.
@@ -19,42 +29,44 @@ export function Reports() {
 
   return (
     <Section id="reports" eyebrow={d.reports.eyebrow} title={d.reports.title} lede={d.reports.body}>
-      {/* Two columns, not four.
-          Across a 1200px container four cells are 280px each, which put "Every order carries its
-          payment" onto two lines and left every claim as a narrow slab of small type with 24px of
-          padding around it — four of them in a row reading as one dense band. At two columns each
-          claim gets a measure it can be read at, the headings set on one line, and the padding can
-          be generous enough for the rules to feel like a table rather than a cage. */}
+      {/* Two columns, and no longer a table.
+          The rules that boxed these four in — a line above, one under each, one down the middle —
+          were doing a job the claims can do themselves. Ruled into cells, four short paragraphs
+          read as a specification: something to be checked rather than something to be believed.
+          What separates them now is space and a mark, which is the lighter of the two ways to say
+          "these are four things" and the one that does not make a marketing page look like a form.
+
+          The icons are the marks. They are drawn in Icons.tsx at the same 20px and hairline weight
+          as everything else here, rather than installed: four glyphs do not justify a library, and
+          a library arrives with its own corner radii and optical weight sitting next to a
+          hand-drawn till. They are set in grey rather than the accent — an icon that competes with
+          its own heading is decoration, and this section has an explicit rule against decorating
+          numbers — but --fg-faint made them ghosts at this size, so they sit at the body text's own
+          weight instead: present enough to mark a claim, quiet enough not to announce one. */}
       <Box
         sx={{
           display: 'grid',
           gridTemplateColumns: { xs: '1fr', md: 'repeat(2, minmax(0,1fr))' },
-          borderTop: '1px solid var(--rule)',
+          columnGap: { md: 8 },
+          rowGap: { xs: 4.5, md: 6 },
         }}
       >
-        {d.reports.items.map((item, i) => (
-          <Box
-            key={item.title}
-            sx={{
-              // No side padding on a phone. In two columns the padding is what separates the
-              // claims from each other and from the rule between them; stacked in one column it
-              // only pushes every line 24px in from the heading above it, so the section reads
-              // as though it has been indented for no reason.
-              py: { xs: 3, md: 4 },
-              px: { xs: 0, md: 4 },
-              pl: { md: i % 2 === 1 ? 4 : 0 },
-              borderBottom: '1px solid var(--rule)',
-              borderRight: { md: i % 2 === 0 ? '1px solid var(--rule)' : 'none' },
-            }}
-          >
-            <Typography variant="h4" sx={{ color: 'var(--fg)' }}>
-              {item.title}
-            </Typography>
-            <Typography variant="body2" sx={{ mt: 1.5, color: 'var(--fg-dim)', maxWidth: '30rem' }}>
-              {item.body}
-            </Typography>
-          </Box>
-        ))}
+        {d.reports.items.map((item, i) => {
+          const Icon = ICONS[i % ICONS.length];
+          return (
+            <Box key={item.title} sx={{ maxWidth: '30rem' }}>
+              <Box sx={{ color: 'var(--fg-dim)', display: 'flex', mb: 2 }}>
+                <Icon size={28} />
+              </Box>
+              <Typography variant="h4" sx={{ color: 'var(--fg)' }}>
+                {item.title}
+              </Typography>
+              <Typography variant="body2" sx={{ mt: 1.5, color: 'var(--fg-dim)' }}>
+                {item.body}
+              </Typography>
+            </Box>
+          );
+        })}
       </Box>
 
       {/* What was here, and why it is not.

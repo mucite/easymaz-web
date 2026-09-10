@@ -48,3 +48,54 @@ export const ArrowIcon = ({ size = 20 }: P) => (
     <path d="M4 10h11M11 6l4 4-4 4" />
   </svg>
 );
+
+/*
+ * The four report claims, one glyph each.
+ *
+ * Drawn here rather than installed. Four icons do not justify a library, and the two obvious
+ * candidates would both have cost more than they saved: react-icons and Font Awesome each arrive
+ * with a house style — different corner radii, different optical weight, filled counters — which
+ * on this page would sit next to a hand-drawn till and a set of hairline rules and look borrowed.
+ * The whole type and line programme here is self-hosted for the same reason.
+ *
+ * Same 20px box and 1.4 stroke as the rest, so they align with the body text they label rather
+ * than floating at their own weight.
+ */
+
+/** Two people: the report is per person, which is the claim. */
+export const PeopleIcon = ({ size = 20 }: P) => (
+  <svg {...base(size)}>
+    <circle cx="7.5" cy="7" r="2.6" />
+    <path d="M3 16.5c0-2.5 2-4.2 4.5-4.2s4.5 1.7 4.5 4.2" />
+    <path d="M13.2 5.2a2.4 2.4 0 010 4.7" />
+    <path d="M13.8 12.5c2 .4 3.2 1.9 3.2 4" />
+  </svg>
+);
+
+/** Rising bars on a baseline: what sold, and when. */
+export const ChartIcon = ({ size = 20 }: P) => (
+  <svg {...base(size)}>
+    <path d="M3 16.5h14" />
+    <path d="M6.2 16.5V11" />
+    <path d="M10 16.5V6.5" />
+    <path d="M13.8 16.5V9" />
+  </svg>
+);
+
+/** A note with a coin on it: the payment travels with the order. */
+export const PaymentIcon = ({ size = 20 }: P) => (
+  <svg {...base(size)}>
+    <rect x="2.5" y="5.5" width="15" height="9" rx="1.6" />
+    <circle cx="10" cy="10" r="2.2" />
+    <path d="M5.2 10h.01M14.8 10h.01" />
+  </svg>
+);
+
+/** A sheet ruled into columns: the export an accountant asks for. */
+export const SheetIcon = ({ size = 20 }: P) => (
+  <svg {...base(size)}>
+    <rect x="3.5" y="3" width="13" height="14" rx="1.6" />
+    <path d="M3.5 7.5h13" />
+    <path d="M10 7.5V17" />
+  </svg>
+);

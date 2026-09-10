@@ -529,7 +529,13 @@ const en = {
    */
   callback: {
     title: 'Ask us to call you.',
-    body: 'Leave a name and a number. We call you back and tell you the price for your shop. We call Monday to Saturday, 8:00 to 20:00.',
+    /*
+     * Sales callback hours, not support hours, but they were the same over-promise: one person sells
+     * here, and Monday to Saturday 8:00 to 20:00 is seventy-two hours a week. It matches the
+     * ordinary support band in Schedule 1 §4.1 now — a callback that arrives when promised is worth
+     * more than a wider window that does not.
+     */
+    body: 'Leave a name and a number. We call you back and tell you the price for your shop. We call Monday to Saturday, 8:30 to 18:30.',
     name: 'Full name',
     phone: 'Phone number',
     plan: 'Interested in',
@@ -537,7 +543,7 @@ const en = {
     submit: 'Request a callback',
     sending: 'Sending…',
     /** Says what happens next and when, because "thanks" answers nothing. */
-    done: 'Got it. We will call you on {{phone}}, Monday to Saturday between 8:00 and 20:00.',
+    done: 'Got it. We will call you on {{phone}}, Monday to Saturday between 8:30 and 18:30.',
     /** Only when both the chat and the mail client are unreachable. */
     failed: 'That did not send. Call or write to us instead:',
     errName: 'Please enter your name.',

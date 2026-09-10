@@ -151,6 +151,12 @@ const am: Resources = {
         body: 'እያንዳንዱ ደረሰኝ፣ ስረዛና ተመላሽ ተመዝግቦ ይቀመጣል፤ ማውጣትም ይቻላል።',
       },
       {
+        // The only claim on the page a reader can check for themselves: the receipt two sections
+        // above prints these three figures. See the note on the English string.
+        title: 'ተእታው ልክ ይሰላል',
+        body: '15% ከድምሩ ላይ ተጨምሮ እንጂ በውስጡ ተይዞ አይደለም። ከላይ ያለው ደረሰኝ ያሳያል፦ 540.00፣ ከዚያ 81.00፣ ከዚያ 621.00። በተእታ ያልተመዘገበ ምግብ ቤት ምንም አያስከፍልም።',
+      },
+      {
         title: 'መመዝገቢያው በሚቋረጥበት ቀን',
         body: 'የወረቀት ደረሰኞች ገብተው፣ ሕጉ በሚሰጠው 72 ሰዓት ውስጥ እንዲቀርቡ ይከታተላል።',
       },
@@ -254,8 +260,10 @@ const am: Resources = {
   },
   contact: {
     eyebrow: 'ቀጣዩ እርምጃ',
-    title: 'ምግብ ቤትዎን ዛሬ ማታ ያዘጋጁ።',
-    body: 'የወረቀት ሜኑዎን ፎቶ ያንሱ፤ ኢዚማዝ ምድቦቹን፣ ምግቦቹንና ዋጋውን በአማርኛና በእንግሊዝኛ አንብቦ ያወጣዋል። ቀጥሎ ጠረጴዛዎችዎና ሠራተኞችዎ። አንድ ምሽት ይበቃል።',
+    // The menu-photograph line moved up into the closing section. What belongs here is the
+    // question somebody asks with a phone in their hand: do you come to where I am.
+    title: 'ምግብ ቤትዎ የት እንዳለ ይንገሩን።',
+    body: 'በአካል መጥተን እንመለከታለን፣ እንተክላለን፣ እንደግፋለን፤ ስለዚህ የመጀመሪያው ጥያቄ የት እንዳሉ ነው። ይህንና ምን እንደሚሸጡ ይንገሩን፤ ዋጋውን እንነግርዎታለን።',
     primary: 'ኢዚማዝን ያስገጥሙ',
     emailLabel: 'ወይም ሰው ያናግሩ',
     email: 'info@easymaz.com',
@@ -288,8 +296,11 @@ const am: Resources = {
   },
   cta: {
     eyebrow: 'ቀጥሎ ምን ይሆናል',
-    title: 'ሰው መጥቶ ቦታውን ለክቶ ይተክለዋል።',
-    body: 'ምግብ ቤቱን እንመለከታለን፤ ማሽኑን ከሜኑዎ፣ ከጠረጴዛዎችዎና ከሠራተኞችዎ ጋር እናዘጋጃለን፤ ከመስጠታችን በፊትም ከእርስዎ ጋር እንፈትሸዋለን። የት እንዳሉ ይንገሩን፤ እንደውልልዎታለን።',
+    // The switching cost, answered where it is felt. See the note on the English string: what
+    // stops a restaurant changing till is the evening somebody imagines spending typing the menu
+    // in twice, not the installation visit.
+    title: 'ሜኑዎ ከፎቶ።',
+    body: 'የወረቀት ሜኑዎን ፎቶ ያንሱ፤ ኢዚማዝ ምድቦቹን፣ ምግቦቹንና ዋጋውን በአማርኛና በእንግሊዝኛ አንብቦ ያወጣዋል። ቀጥሎ ሰው መጥቶ ቦታውን ለክቶ ማሽኑን ተክሎ ከእርስዎ ጋር ይፈትሸዋል። አንድ ምሽት እንጂ አንድ ሳምንት አይደለም።',
   },
   footer: {
     rights: '© 2026 ኢዚማዝ። ለኢትዮጵያ ካፌዎችና ምግብ ቤቶች የተሠራ የሽያጭ መመዝገቢያ።',

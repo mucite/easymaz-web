@@ -1,7 +1,7 @@
 import { Box, Stack, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { Section } from './Section';
-import { ClockIcon, InspectIcon, ReceiptIcon } from './Icons';
+import { ClockIcon, InspectIcon, PercentIcon, ReceiptIcon } from './Icons';
 import { useDict } from '../i18n/useDict';
 import { labelSx } from '../theme';
 import { pathFor } from '../routes';
@@ -26,7 +26,7 @@ import type { Lang } from '../i18n';
  * <p>Positional rather than keyed off the English title — the strings are translated, and a lookup
  * by title would leave the Amharic page unmarked.
  */
-const ICONS = [ReceiptIcon, InspectIcon, ClockIcon] as const;
+const ICONS = [ReceiptIcon, InspectIcon, PercentIcon, ClockIcon] as const;
 
 export function Compliance() {
   const d = useDict();
@@ -90,15 +90,18 @@ export function Compliance() {
         <Box
           sx={{
             display: 'grid',
-            gridTemplateColumns: { xs: '1fr', md: 'repeat(3, minmax(0,1fr))' },
-            columnGap: { md: 6 },
-            rowGap: { xs: 4.5, md: 0 },
+            // Two columns, not three. A fourth fact arrived and three columns would have left it
+            // alone on a second row, which reads as an afterthought rather than as the fourth of
+            // four. Two by two also gives each claim the measure the report claims get.
+            gridTemplateColumns: { xs: '1fr', md: 'repeat(2, minmax(0,1fr))' },
+            columnGap: { md: 8 },
+            rowGap: { xs: 4.5, md: 5.5 },
           }}
         >
           {d.compliance.facts.map((fact, i) => {
             const Icon = ICONS[i % ICONS.length];
             return (
-              <Box key={fact.title} sx={{ maxWidth: '26rem' }}>
+              <Box key={fact.title} sx={{ maxWidth: '30rem' }}>
                 <Box sx={{ color: 'var(--fg-dim)', display: 'flex', mb: 2 }}>
                   <Icon size={28} />
                 </Box>

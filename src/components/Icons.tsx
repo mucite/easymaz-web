@@ -129,3 +129,12 @@ export const ClockIcon = ({ size = 20 }: P) => (
     <path d="M10 5.8V10l3 1.8" />
   </svg>
 );
+
+/** A percent sign: the one number on the receipt a taxpayer is judged on. */
+export const PercentIcon = ({ size = 20 }: P) => (
+  <svg {...base(size)}>
+    <circle cx="6.6" cy="6.6" r="2.3" />
+    <circle cx="13.4" cy="13.4" r="2.3" />
+    <path d="M15.2 4.8L4.8 15.2" />
+  </svg>
+);

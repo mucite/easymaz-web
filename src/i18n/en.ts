@@ -279,6 +279,22 @@ const en = {
         body: 'Every receipt, cancellation and refund is logged, and the log exports.',
       },
       {
+        /*
+         * The one claim on this page a reader can check without trusting us.
+         *
+         * It is placed third on purpose: two sections above it there is a photograph of a receipt
+         * this software printed, and that receipt shows 540.00, 81.00, 621.00. So the sentence
+         * below is not an assertion about arithmetic, it is a caption for arithmetic already on
+         * the page. Naming the figures is what makes it checkable rather than reassuring.
+         *
+         * The second half matters more than it reads. Getting VAT wrong in the other direction —
+         * charging 15% on a shop that is not registered for it — is the error a general-purpose
+         * till makes, and it is the taxpayer who answers for it.
+         */
+        title: 'VAT that adds up',
+        body: '15% on top of the subtotal, never inside it. The receipt above shows it: 540.00, then 81.00, then 621.00. A restaurant that is not VAT-registered charges nothing.',
+      },
+      {
         title: 'A register for the days it goes down',
         body: 'Paper invoices entered and tracked against the 72 hours the law gives you to file them.',
       },
@@ -442,8 +458,13 @@ const en = {
   },
   contact: {
     eyebrow: 'Next step',
-    title: 'Set your restaurant up tonight.',
-    body: 'Photograph your paper menu and Easymaz reads it back: categories, items and prices, in Amharic and English. Then your tables and your staff. One evening is enough.',
+    /*
+     * The menu-photograph line moved up into the closing section, where it answers the objection
+     * it exists for. What belongs here is the question somebody asks with a phone in their hand:
+     * do you come to where I am, and what will it cost me.
+     */
+    title: 'Tell us where your restaurant is.',
+    body: 'We survey, install and support in person, so the first question is where you are. Tell us that and what you sell, and we will tell you what it costs.',
     primary: 'Get Easymaz installed',
     emailLabel: 'Or talk to a person',
     email: 'info@easymaz.com',
@@ -494,10 +515,23 @@ const en = {
    * The mid-page call to action. It says what happens next rather than repeating what the product
    * is: a buyer at this point on the page knows what it does and wants to know how it arrives.
    */
+  /**
+   * The switching cost, answered where it is felt.
+   *
+   * This said "Somebody comes, measures the room, and installs it", which is true and answers a
+   * question nobody was asking. What stops a restaurant changing till is not the visit; it is the
+   * evening somebody imagines spending typing two hundred dishes into a machine in two languages.
+   * That is the real adoption barrier in this trade, and the answer to it — photograph the paper
+   * menu and it reads itself back — was buried at the bottom of the page in the contact block,
+   * where it read as a nicety rather than as the reason the switch is survivable.
+   *
+   * "One evening, not one week" is the whole claim, and it is the one a competitor cannot copy by
+   * writing it down.
+   */
   cta: {
     eyebrow: 'What happens next',
-    title: 'Somebody comes, measures the room, and installs it.',
-    body: 'We survey the restaurant, set the machine up with your menu, your tables and your staff, and test it with you before it is yours. Tell us where you are and we will call you back.',
+    title: 'Your menu, from a photograph.',
+    body: 'Photograph the paper menu and Easymaz reads it back: categories, items and prices, in Amharic and English. Then somebody comes, measures the room, installs the machine and tests it with you. One evening, not one week.',
   },
   footer: {
     rights: '© 2026 Easymaz. Sales register for cafés and restaurants in Ethiopia.',

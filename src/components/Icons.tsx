@@ -55,7 +55,7 @@ export const ArrowIcon = ({ size = 20 }: P) => (
  * Drawn here rather than installed. Four icons do not justify a library, and the two obvious
  * candidates would both have cost more than they saved: react-icons and Font Awesome each arrive
  * with a house style — different corner radii, different optical weight, filled counters — which
- * on this page would sit next to a hand-drawn till and a set of hairline rules and look borrowed.
+ * on this page would sit next to a hand-drawn register and a set of hairline rules and look borrowed.
  * The whole type and line programme here is self-hosted for the same reason.
  *
  * Same 20px box and 1.4 stroke as the rest, so they align with the body text they label rather

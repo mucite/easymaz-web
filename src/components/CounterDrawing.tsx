@@ -2,7 +2,7 @@ import { Box } from '@mui/material';
 import { tokens } from '../theme';
 
 /**
- * The till, drawn rather than photographed, and drawn in the order it works.
+ * The register, drawn rather than photographed, and drawn in the order it works.
  *
  * <p>What this replaces was a generated photograph of a café counter. The hardware in it was
  * convincing and the screen was not: enlarged into a hero it read "Tokeaway", "Doo Wet - 320.00"
@@ -18,7 +18,7 @@ import { tokens } from '../theme';
  * closes them, the total sets under it, and the receipt feeds out from under the printer. It runs
  * once, in about a second and a half, and then stops. Nothing loops except the light on the UPS,
  * which is the one thing on a counter that genuinely does blink, and which is what the page claims
- * two sections further down: the till keeps working when the power and the line do not.
+ * two sections further down: the system keeps working when the power and the line do not.
  *
  * <p>The keyframes are declared in this component's `sx` rather than with @emotion's `keyframes`
  * helper. That is load-bearing. The helper's return value only registers its @keyframes rule when
@@ -157,7 +157,7 @@ export function CounterDrawing({ title }: { title: string }) {
         <line x1="368" y1="226" x2="424" y2="226" stroke="currentColor" strokeWidth="3" />
       </g>
 
-      {/* UPS, and the light that says the till is up when the mains is not. */}
+      {/* UPS, and the light that says the register is up when the mains is not. */}
       <rect x="678" y="356" width="60" height="74" rx="4" fill="var(--surface)" stroke="currentColor" />
       <circle
         cx="696"

@@ -15,7 +15,7 @@ const ICONS = [PeopleIcon, ChartIcon, PaymentIcon, SheetIcon] as const;
 /**
  * The other half of the headline: every birr counted.
  *
- * It stands where the outage section used to. That one argued the till keeps working without
+ * It stands where the outage section used to. That one argued the system keeps working without
  * internet, which is true and which sells nothing — a notebook works without internet too. This
  * one names what an owner cannot get from a notebook, and every figure in the rail below is one
  * the report genuinely returns rather than one that sounded good in a meeting.
@@ -39,7 +39,7 @@ export function Reports() {
           The icons are the marks. They are drawn in Icons.tsx at the same 20px and hairline weight
           as everything else here, rather than installed: four glyphs do not justify a library, and
           a library arrives with its own corner radii and optical weight sitting next to a
-          hand-drawn till. They are set in grey rather than the accent — an icon that competes with
+          hand-drawn register. They are set in grey rather than the accent — an icon that competes with
           its own heading is decoration, and this section has an explicit rule against decorating
           numbers — but --fg-faint made them ghosts at this size, so they sit at the body text's own
           weight instead: present enough to mark a claim, quiet enough not to announce one. */}

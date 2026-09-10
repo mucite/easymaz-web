@@ -64,7 +64,7 @@ export const GUIDES: Guide[] = [
           {
             p: [
               'The directive governs two things at once: how an electronic invoice is issued, registered and corrected, and who is allowed to sell the software that does it. Most of its length is about the second. A sales register system has to be accredited before a taxpayer may lawfully use it, and the conditions on the supplier run to security clearance, a performance guarantee and a checksum proving the code has not changed since it was approved.',
-              'For a restaurant, that division matters. Most of the obligations the directive creates fall on whoever built the till, not on the business ringing sales into it. What falls on the business is narrower and more practical.',
+              'For a restaurant, that division matters. Most of the obligations the directive creates fall on whoever built the system, not on the business ringing sales into it. What falls on the business is narrower and more practical.',
             ],
           },
           { h: 'Who it applies to' },
@@ -84,7 +84,7 @@ export const GUIDES: Guide[] = [
           { h: 'What a compliant system has to do' },
           {
             p: [
-              'Article 4 sets the conditions a sales register system is licensed against. They bind the system rather than the restaurant, but they are worth knowing, because they are what a restaurant is buying when it buys a till that can be used lawfully:',
+              'Article 4 sets the conditions a sales register system is licensed against. They bind the system rather than the restaurant, but they are worth knowing, because they are what a restaurant is buying when it buys a system that can be used lawfully:',
             ],
           },
           {
@@ -104,14 +104,14 @@ export const GUIDES: Guide[] = [
           { h: 'What happens when the line goes down' },
           {
             p: [
-              'Article 22 is the one to read twice, because it is where a restaurant is most likely to fall out of compliance without noticing. The till may fall back to manual invoices while registration is unavailable. Every one of those invoices then has to be registered with the Authority within 72 hours of the connection returning, quoting its own number.',
-              'Seventy-two hours is short, it runs from the moment the till can register again rather than from when the invoice was written, and nothing about it is automatic. A restaurant that writes twenty paper invoices during an outage owes twenty registrations, and the clock on all of them starts together.',
+              'Article 22 is the one to read twice, because it is where a restaurant is most likely to fall out of compliance without noticing. The system may fall back to manual invoices while registration is unavailable. Every one of those invoices then has to be registered with the Authority within 72 hours of the connection returning, quoting its own number.',
+              'Seventy-two hours is short, it runs from the moment the system can register again rather than from when the invoice was written, and nothing about it is automatic. A restaurant that writes twenty paper invoices during an outage owes twenty registrations, and the clock on all of them starts together.',
             ],
           },
           { h: 'What to do about it now' },
           {
             p: [
-              'Nothing about the commencement date is in a restaurant’s control, and there is no advantage in acting before the Authority names one. What is worth doing is the part that takes time regardless: knowing your four identifiers and having them recorded correctly, keeping the records the directive expects you to be able to produce, and satisfying yourself that whoever supplies your till is going to be accredited when the day comes. A system that is not accredited is not one you may lawfully sell through, and that is the supplier’s problem to solve before it becomes yours.',
+              'Nothing about the commencement date is in a restaurant’s control, and there is no advantage in acting before the Authority names one. What is worth doing is the part that takes time regardless: knowing your four identifiers and having them recorded correctly, keeping the records the directive expects you to be able to produce, and satisfying yourself that whoever supplies your sales register is going to be accredited when the day comes. A system that is not accredited is not one you may lawfully sell through, and that is the supplier’s problem to solve before it becomes yours.',
               'This is a summary written for restaurant owners, not legal advice. The directive is the authority on itself, and your accountant or the Ministry of Revenues is the authority on how it applies to your business.',
             ],
           },
@@ -210,14 +210,14 @@ export const GUIDES: Guide[] = [
           { h: 'The money is cash' },
           {
             p: [
-              'Most restaurant revenue in Ethiopia arrives as notes. A menu app has no drawer to open, no change to calculate, and no way to know what is in the till at closing time. Somebody counts, somebody remembers, and the difference between what was sold and what is in the box is a conversation rather than a number.',
+              'Most restaurant revenue in Ethiopia arrives as notes. A menu app has no drawer to open, no change to calculate, and no way to know what is in the drawer at closing time. Somebody counts, somebody remembers, and the difference between what was sold and what is in the box is a conversation rather than a number.',
               'A register exists for exactly that: it knows what the cash sales come to, so counting the drawer produces a variance instead of an argument.',
             ],
           },
           { h: 'Somebody took the order' },
           {
             p: [
-              'An order that arrives from a phone belongs to a table, not to a person. When a sale is voided, a bill discounted, or a payment marked as taken and never reaches the till, the question an owner asks is who — and a menu app has no answer, because it was never asked to have one.',
+              'An order that arrives from a phone belongs to a table, not to a person. When a sale is voided, a bill discounted, or a payment marked as taken and never reaches the register, the question an owner asks is who — and a menu app has no answer, because it was never asked to have one.',
               'This is the loss owners describe when they describe losses. Not theft in the dramatic sense: a fortnight of small corrections that nobody can attribute.',
             ],
           },
@@ -317,7 +317,7 @@ export const GUIDES: Guide[] = [
         description:
           'When Article 22 lets a restaurant fall back to manual QR invoices, what has to happen within 72 hours of the connection returning, and how to keep the count straight.',
         standfirst:
-          'Every till loses its connection eventually. Directive 1142/2026 expects that and permits paper, under conditions, but it attaches a duty to each invoice written that way and a clock that starts when the line comes back. The clock is the part restaurants miss.',
+          'Every sales register loses its connection eventually. Directive 1142/2026 expects that and permits paper, under conditions, but it attaches a duty to each invoice written that way and a clock that starts when the line comes back. The clock is the part restaurants miss.',
         blocks: [
           { h: 'When paper is allowed' },
           {
@@ -348,7 +348,7 @@ export const GUIDES: Guide[] = [
           { h: 'What that means on a Saturday night' },
           {
             p: [
-              'The failure mode is not the outage. It is the Monday after one. Service continues on paper, the line comes back at some point that nobody notices precisely, and the stack of invoices sits by the till until somebody has an afternoon. By then the 72 hours may have run, and nothing in the building has said so.',
+              'The failure mode is not the outage. It is the Monday after one. Service continues on paper, the line comes back at some point that nobody notices precisely, and the stack of invoices sits by the register until somebody has an afternoon. By then the 72 hours may have run, and nothing in the building has said so.',
               'What prevents that is unglamorous: write down each invoice as it is issued rather than reconstructing the stack afterwards, know the moment registration became possible again, and count what is still outstanding against that moment rather than against a feeling of how long ago it was.',
             ],
           },

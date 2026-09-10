@@ -227,7 +227,7 @@ top of `src/i18n/am.ts`. Worth a second opinion:
 - **ኢዚማዝን ያስገጥሙ** for "Get Easymaz installed" (hero and closing buttons).
   Confirm ያስገጥሙ reads as having equipment fitted in a shop rather than as
   fitting something onto something else.
-- **ጎደለ** for a till that comes up short at the close, and **በሳጥኑ የተቆጠረ** for
+- **ጎደለ** for a drawer that comes up short at the close, and **በሳጥኑ የተቆጠረ** for
   what was counted in the drawer.
 - **ተመላሽ** for change handed back, in the payment panel — confirm it does not
   read as a refund.

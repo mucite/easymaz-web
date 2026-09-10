@@ -311,7 +311,7 @@ const am: Resources = {
   cta: {
     eyebrow: 'ቀጥሎ ምን ይሆናል',
     // The switching cost, answered where it is felt. See the note on the English string: what
-    // stops a restaurant changing till is the evening somebody imagines spending typing the menu
+    // stops a restaurant changing register is the evening somebody imagines spending typing the menu
     // in twice, not the installation visit.
     title: 'ሜኑዎ ከፎቶ።',
     body: 'የወረቀት ሜኑዎን ፎቶ ያንሱ፤ ኢዚማዝ ምድቦቹን፣ ምግቦቹንና ዋጋውን በአማርኛና በእንግሊዝኛ አንብቦ ያወጣዋል። ቀጥሎ ሰው መጥቶ ቦታውን ለክቶ ማሽኑን ተክሎ ከእርስዎ ጋር ይፈትሸዋል። አንድ ምሽት እንጂ አንድ ሳምንት አይደለም።',

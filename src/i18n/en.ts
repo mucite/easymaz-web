@@ -55,7 +55,7 @@ const en = {
      * nothing — every restaurant in Ethiopia has always been able to sell
      * without the internet, with a notebook and a cash drawer. "Stay legal when
      * the line drops" sells fear, and it sells the wrong half: nobody buys a
-     * till in order to comply with something. Compliance is what makes it
+     * register in order to comply with something. Compliance is what makes it
      * possible to sell one this year; it is not the thing they want.
      *
      * A third named the want but said it in idiom — "every birr on the books" —
@@ -93,7 +93,7 @@ const en = {
      *  2. **What the law asks for.** Directive 1142/2026 is the deadline that forces the decision
      *     rather than the reason for it — and its commencement date is not even set yet, so a page
      *     that leads on the law is selling to a date nobody has been given.
-     *  3. **When the power and the line go.** Both fail here, routinely, and a till that stops is a
+     *  3. **When the power and the line go.** Both fail here, routinely, and a register that stops is a
      *     shop that stops. "Internet up or down" understated it: the power is the commoner failure
      *     and the UPS in the commissioning charge is bought for it.
      *
@@ -140,7 +140,7 @@ const en = {
   /**
    * What replaced the outage section.
    *
-   * That section argued that the till keeps working without internet, which is
+   * That section argued that the system keeps working without internet, which is
    * true — the whole stack runs on a machine in the restaurant — and which
    * nobody is impressed by: a notebook works without internet too. It spent the
    * page's second screen on a non-difference.
@@ -303,7 +303,7 @@ const en = {
          *
          * The second half matters more than it reads. Getting VAT wrong in the other direction —
          * charging 15% on a shop that is not registered for it — is the error a general-purpose
-         * till makes, and it is the taxpayer who answers for it.
+         * register makes, and it is the taxpayer who answers for it.
          */
         title: 'VAT that adds up',
         body: '15% on top of the subtotal, never inside it. The receipt above shows it: 540.00, then 81.00, then 621.00. A restaurant that is not VAT-registered charges nothing.',
@@ -342,7 +342,8 @@ const en = {
      * figure with "per month" under it, or they will read the monthly number as the whole price.
      */
     /*
-     * "till" is British and technical, and it names one thing in a product that also takes mobile
+     * The word "till" is the one thing on this page allowed to say it, because it is the rule:
+     * British, technical, and it names one thing in a product that also takes mobile
      * money, cards and QR orders. The sentence also buried its own point in a subordinate clause:
      * what a reader needs is that stopping the fee does not stop the system, said in that order.
      */
@@ -477,7 +478,7 @@ const en = {
          *
          * This opened on "QR menu for customers" and "Unlimited menu items" — the two lines every
          * free competitor in Addis also prints. A reader comparing lists met the commodity first
-         * and the register second. The till, the named accounts and the printed receipt lead now;
+         * and the register second. The register, the named accounts and the printed receipt lead now;
          * the menu is last, where an included extra belongs.
          */
         features: [
@@ -589,7 +590,7 @@ const en = {
    * The switching cost, answered where it is felt.
    *
    * This said "Somebody comes, measures the room, and installs it", which is true and answers a
-   * question nobody was asking. What stops a restaurant changing till is not the visit; it is the
+   * question nobody was asking. What stops a restaurant changing register is not the visit; it is the
    * evening somebody imagines spending typing two hundred dishes into a machine in two languages.
    * That is the real adoption barrier in this trade, and the answer to it — photograph the paper
    * menu and it reads itself back — was buried at the bottom of the page in the contact block,

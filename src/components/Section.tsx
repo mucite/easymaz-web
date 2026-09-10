@@ -43,9 +43,12 @@ export function Section({ id, tone = 'base', eyebrow, title, lede, children, wid
         ...toneVars(tone, dark),
         py: PADDING[rhythm],
         borderTop: '1px solid var(--rule)',
-        // Clears the sticky section rail — the masthead above it scrolls away, so it is the rail's
-        // 48px plus a little air rather than the whole header's height.
-        scrollMarginTop: '64px',
+        // Clears the sticky header — one row of 68px — plus air, so a heading does not land against
+        // the rule. Kept below the marker's own threshold in Header.tsx on purpose: an anchor jump
+        // parks a section at exactly this offset, and if the two numbers were equal the section a
+        // reader had just jumped to would fail the "has it passed under the header" test by a
+        // fraction of a pixel and the marker would stay on the section above it.
+        scrollMarginTop: '84px',
       }}
     >
       <Container maxWidth="lg">

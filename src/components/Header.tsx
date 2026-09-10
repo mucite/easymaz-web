@@ -9,44 +9,33 @@ import { StartButton } from './StartButton';
 import { toneVars } from './tone';
 import { HOME, pathFor } from '../routes';
 import type { Lang } from '../i18n';
-import { labelSx, tokens } from '../theme';
+import { tokens } from '../theme';
 
 const links = ['how', 'reports', 'compliance', 'plans'] as const;
 
 /**
- * What the marker measures against. Contact has no link in the desktop bar — the Get Started
- * button is the action there — but it has to be measured anyway: without it, scrolling past the
- * plans into the closing section left the marker sitting under Pricing, pointing at a section the
- * reader had already left. Measuring it means the marker simply clears.
+ * What the marker measures against. Contact has no link in the bar — the Get Started button is the
+ * action there — but it has to be measured anyway: without it, scrolling past the plans into the
+ * closing section left the marker sitting under Pricing, pointing at a section the reader had
+ * already left. Measuring it means the marker simply clears.
  */
 const measured = [...links, 'contact'] as const;
 
 /**
- * Which section the reader is currently in, for the marker under the nav.
+ * One row, and it is the whole header.
  *
- * <p>The rule is the one the eye uses: the current section is the last one whose top has passed
- * under the sticky header. Nothing else is a tie to break — at any scroll position exactly one
- * section satisfies it, so the marker cannot sit on the section being left behind.
+ * <p>It was two tiers: a masthead that scrolled away and a 48px rail of mono capitals that stuck
+ * to the top, centred under the wordmark. That is a newspaper's arrangement and it read as one —
+ * deliberately, at the time. What it costs is 120px of chrome above the fold, a wordmark that
+ * disappears the moment a reader starts reading, and a navigation set in the same voice as the
+ * receipts.
  *
- * <p>An IntersectionObserver was the first attempt and got this wrong. Two sections are in view
- * for most of a scroll, and picking between them by document order marked the one above: land on
- * Receipts and the header still said How it works, because eight pixels of the previous section
- * were left under the bar.
- *
- * <p>Reads are batched into an animation frame, so a scroll costs one `getBoundingClientRect` per
- * link per frame at most, and nothing at all while the page is still.
+ * <p>This is the arrangement every current software site converges on, and it converges for
+ * reasons: the name stays visible, the sections sit immediately beside it where the eye lands
+ * after the logo, and the one action a visitor might take is at the far right where a hand
+ * reaches. Everything is on one line, so the header costs 68px instead of 120.
  */
-/**
- * What sticks, and therefore what a section has to clear.
- *
- * Only the section rail stays on screen; the masthead above it scrolls away like a newspaper's.
- * So this is the rail's height rather than the whole header's, which is what makes the sticky
- * footprint 48px instead of the 120px the two tiers come to together.
- */
-const RAIL_HEIGHT = 48;
-
-/** The masthead above it, which is what the header is offset by so the rail lands at the top. */
-const MASTHEAD_HEIGHT = 72;
+const HEADER_HEIGHT = 68;
 
 function useCurrentSection(ids: readonly string[]): string | null {
   const [current, setCurrent] = useState<string | null>(null);
@@ -59,7 +48,7 @@ function useCurrentSection(ids: readonly string[]): string | null {
       let found: string | null = null;
       for (const id of ids) {
         const top = document.getElementById(id)?.getBoundingClientRect().top;
-        if (top !== undefined && top <= RAIL_HEIGHT + 24) found = id;
+        if (top !== undefined && top <= HEADER_HEIGHT + 24) found = id;
       }
       setCurrent(found);
     };
@@ -82,8 +71,8 @@ function useCurrentSection(ids: readonly string[]): string | null {
 }
 
 /**
- * @param sections whether this document has the sections the rail points at. A guide does not, and
- *   a rail of dead anchors on it would be four links that scroll nowhere.
+ * @param sections whether this document has the sections the links point at. A guide does not, and
+ *   four dead anchors on it would be four links that scroll nowhere.
  */
 export function Header({
   onToggleMode,
@@ -102,16 +91,22 @@ export function Header({
   const { i18n } = useTranslation();
   const home = pathFor(HOME, (i18n.language.startsWith('am') ? 'am' : 'en') as Lang);
 
-  // A menu, not a row of labels. Set as mono capitals at 0.72rem in --fg-dim it was quieter than
-  // the body copy underneath it — technically a navigation, visually a caption. These are the four
-  // places a reader can go, so they are set at reading size, in the page's own foreground, and the
-  // eyebrow voice is left to the eyebrows.
+  /**
+   * Navigation is set in the page's own sans, not in the mono.
+   *
+   * <p>The mono is this page's voice for data: receipts, figures, eyebrows, the labels on a table.
+   * A navigation bar is none of those — it is the shortest prose on the page — and setting it in
+   * the receipt face made the top of the document read as a terminal. Manrope at 15px, medium,
+   * puts it in the same voice as the headline it sits above.
+   */
   const navSx = {
-    ...labelSx({ track: '0.01em', size: '0.95rem', caps: false, weight: 500 }),
-    color: 'var(--fg)',
+    fontSize: '0.9375rem',
+    fontWeight: 500,
+    letterSpacing: '0.005em',
+    color: 'var(--fg-dim)',
     textDecoration: 'none',
     transition: 'color 120ms',
-    '&:hover': { color: 'var(--accent)' },
+    '&:hover': { color: 'var(--fg)' },
     '&:focus-visible': { outline: `2px solid ${theme.palette.primary.main}`, outlineOffset: 4 },
   } as const;
 
@@ -120,107 +115,42 @@ export function Header({
       component="header"
       sx={{
         ...toneVars('base', dark),
-        // The whole header sticks, pulled up by exactly the masthead's height, so what remains on
-        // screen is the section rail. Sticking the rail on its own does not work: a sticky child
-        // is only sticky within its parent's box, and this parent is 120px tall — so the rail left
-        // the screen with it, which is what the first attempt did.
-        //
-        // On a phone there is no rail (the drawer carries the sections), so the header pins as
-        // itself and the wordmark and the menu button stay reachable.
         position: 'sticky',
-        top: { xs: 0, md: `-${MASTHEAD_HEIGHT}px` },
+        top: 0,
         zIndex: 20,
+        borderBottom: '1px solid var(--rule)',
       }}
     >
-      {/* Tier one: the masthead. Wordmark and the things that are about the visitor rather than
-          about the page — which language they read, which theme they are in, and the one action.
-          It scrolls away, because a name repeated down the length of a page is the least useful
-          thing on screen once the reader has started reading. */}
       <Container maxWidth="lg">
         <Stack
           direction="row"
-          sx={{
-            alignItems: 'center',
-            justifyContent: 'space-between',
-            height: { xs: 60, md: MASTHEAD_HEIGHT },
-            gap: 2,
-          }}
+          sx={{ alignItems: 'center', height: { xs: 60, md: HEADER_HEIGHT }, gap: 2 }}
         >
           <Box
             component="a"
             href={home}
-            sx={{ textDecoration: 'none', '&:focus-visible': { outline: `2px solid ${theme.palette.primary.main}`, outlineOffset: 4 } }}
+            sx={{
+              display: 'flex',
+              textDecoration: 'none',
+              '&:focus-visible': { outline: `2px solid ${theme.palette.primary.main}`, outlineOffset: 4 },
+            }}
           >
             <Logo />
           </Box>
 
-          <Stack sx={{ alignItems: 'center' }} direction="row" spacing={1.25}>
-            {/* Language and theme are in the drawer on a phone, not here. Four controls in a 390px
-                bar — two of them bordered boxes — made the masthead the busiest thing on the
-                document, and both of these are settings a reader touches once. What is left on xs
-                is the name and the way in. */}
-            <Box sx={{ display: { xs: 'none', sm: 'flex' }, alignItems: 'center', gap: 1.25 }}>
-              <LanguageSwitch />
-              <Tooltip title={dark ? t('chrome.toLight') : t('chrome.toDark')}>
-                <IconButton
-                  onClick={onToggleMode}
-                  aria-label={dark ? t('chrome.toLight') : t('chrome.toDark')}
-                  size="small"
-                  sx={{ color: 'var(--fg-dim)', border: '1px solid var(--rule)', borderRadius: '4px' }}
-                >
-                  <ThemeIcon size={18} />
-                </IconButton>
-              </Tooltip>
-            </Box>
-            <StartButton
-              label={t('nav.getStarted')}
-              small
-              sx={{ display: { xs: 'none', sm: 'inline-flex' }, py: 0.85 }}
-            />
-            <IconButton
-              onClick={() => setOpen(true)}
-              aria-label={t('nav.menuLabel')}
-              size="small"
-              sx={{
-                display: { xs: 'inline-flex', md: 'none' },
-                color: 'var(--fg-dim)',
-                border: '1px solid var(--rule)',
-                borderRadius: '4px',
-              }}
-            >
-              <MenuIcon size={18} />
-            </IconButton>
-          </Stack>
-        </Stack>
-      </Container>
-
-      {/* Tier two: the section rail, and the only part that sticks.
-          One row, one job — where you are in the document and where else you can go — set in the
-          same mono capitals as the eyebrow that opens each section, so the rail and the section it
-          points at speak in one voice. A rule above and below, and the current section carries a
-          solid marker in the brand green rather than the hairline underline it had while it was
-          sharing a row with a logo and three controls. */}
-      <Box
-        sx={{
-          ...toneVars('base', dark),
-          display: { xs: 'none', md: sections ? 'block' : 'none' },
-          // Opaque, not the frosted panel the old single-row header used. Pinned over a page of
-          // body copy, a translucent rail has the line behind it ghosting through the section
-          // labels — legible enough, and cheap-looking on a rail that is meant to read as the
-          // page's own edge. The ground is the one toneVars already paints.
-          borderTop: '1px solid var(--rule)',
-          borderBottom: '1px solid var(--rule)',
-        }}
-      >
-        <Container maxWidth="lg">
-          {/* Centred on the row. Ranged left it sat under a wordmark that is also ranged left, so
-              the whole masthead leaned into one corner and the rail read as a continuation of the
-              logo rather than as the page's own index. */}
+          {/* Beside the wordmark rather than centred under it. Centred, the links belonged to the
+              logo; here they belong to the document, which is what they are for. */}
           <Stack
             direction="row"
             component="nav"
             aria-label={t('nav.menuLabel')}
-            sx={{ height: RAIL_HEIGHT, justifyContent: 'center', gap: { md: 4.5, lg: 6 } }}
+            sx={{
+              display: { xs: 'none', md: sections ? 'flex' : 'none' },
+              alignItems: 'center',
+              alignSelf: 'stretch',
+              gap: { md: 3, lg: 4 },
+              ml: { md: 3.5, lg: 5 },
+            }}
           >
             {links.map((key) => (
               <Box
@@ -233,16 +163,19 @@ export function Header({
                   position: 'relative',
                   display: 'flex',
                   alignItems: 'center',
-                  ...(current === key && { color: 'var(--accent)' }),
-                  // The marker spans the label itself now that the items are spaced by a gap
-                  // rather than by padding on one side.
+                  // Full height, so the marker below lands on the header's own bottom rule rather
+                  // than floating under the word like an underline.
+                  alignSelf: 'stretch',
+                  ...(current === key && { color: 'var(--fg)' }),
+                  // The marker sits on the header's own bottom edge, so the current section reads
+                  // as a tab of the document rather than as an underlined word.
                   '&::after': {
                     content: '""',
                     position: 'absolute',
                     left: 0,
                     right: 0,
                     bottom: -1,
-                    height: 3,
+                    height: 2,
                     backgroundColor: current === key ? tokens.brand : 'transparent',
                   },
                 }}
@@ -251,8 +184,54 @@ export function Header({
               </Box>
             ))}
           </Stack>
-        </Container>
-      </Box>
+
+          {/* Everything a visitor might do, at the end of the line where a hand reaches. */}
+          <Stack direction="row" sx={{ alignItems: 'center', ml: 'auto' }} spacing={{ xs: 1, md: 1.25 }}>
+            {/* Language and theme are settings, touched once. On a phone they are in the drawer:
+                four controls in a 390px bar made the masthead the busiest thing on the document. */}
+            <Box sx={{ display: { xs: 'none', sm: 'flex' }, alignItems: 'center', gap: 0.75 }}>
+              <LanguageSwitch />
+              <Tooltip title={dark ? t('chrome.toLight') : t('chrome.toDark')}>
+                <IconButton
+                  onClick={onToggleMode}
+                  aria-label={dark ? t('chrome.toLight') : t('chrome.toDark')}
+                  size="small"
+                  // No border. Two bordered boxes beside a filled button made three competing
+                  // rectangles in the corner of the page; a settings control is not a call to
+                  // action and should not be framed like one.
+                  sx={{
+                    color: 'var(--fg-dim)',
+                    borderRadius: '4px',
+                    '&:hover': { color: 'var(--fg)', backgroundColor: 'var(--surface)' },
+                  }}
+                >
+                  <ThemeIcon size={18} />
+                </IconButton>
+              </Tooltip>
+            </Box>
+
+            <StartButton
+              label={t('nav.getStarted')}
+              small
+              sx={{ display: { xs: 'none', sm: 'inline-flex' }, px: 2, py: 0.9 }}
+            />
+
+            <IconButton
+              onClick={() => setOpen(true)}
+              aria-label={t('nav.menuLabel')}
+              size="small"
+              sx={{
+                display: { xs: 'inline-flex', md: 'none' },
+                color: 'var(--fg)',
+                border: '1px solid var(--rule)',
+                borderRadius: '4px',
+              }}
+            >
+              <MenuIcon size={18} />
+            </IconButton>
+          </Stack>
+        </Stack>
+      </Container>
 
       <Drawer
         anchor="right"
@@ -260,7 +239,7 @@ export function Header({
         onClose={() => setOpen(false)}
         slotProps={{
           paper: {
-            sx: { ...toneVars('base', dark), width: 260, borderLeft: '1px solid var(--rule)' },
+            sx: { ...toneVars('base', dark), width: 280, borderLeft: '1px solid var(--rule)' },
           },
         }}
       >
@@ -276,26 +255,25 @@ export function Header({
               <CloseIcon size={18} />
             </IconButton>
           </Stack>
-          <Stack spacing={1.75}>
+          <Stack spacing={2}>
             {[...links, 'contact' as const].map((key) => (
               <Box
                 key={key}
                 component="a"
                 href={`#${key}`}
                 onClick={() => setOpen(false)}
-                sx={{ ...navSx, ...labelSx({ track: '0.02em', size: '1.0625rem', caps: false }), color: 'var(--fg-dim)' }}
+                sx={{ ...navSx, fontSize: '1.0625rem', color: 'var(--fg)' }}
               >
                 {t(`nav.${key}`)}
               </Box>
             ))}
           </Stack>
-          {/* On xs the header's own button is hidden, so this is the only place
-              the primary action appears on a phone. */}
+          {/* On xs the header's own button is hidden, so this is the only place the primary action
+              appears on a phone. */}
           <StartButton label={t('nav.getStarted')} sx={{ mt: 0.5 }} />
 
-          {/* And the two settings the masthead no longer carries on a phone. Below the action, on
-              the other side of a rule: this is the bottom of the menu, where a reader looks for
-              settings, and not something to step over on the way to the sections. */}
+          {/* And the two settings the bar no longer carries on a phone, below the action and behind
+              a rule: the bottom of a menu is where a reader looks for settings. */}
           <Stack
             direction="row"
             sx={{

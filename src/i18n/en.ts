@@ -172,20 +172,21 @@ const en = {
       },
       {
         /*
-         * "Export any period" was not true and this page cannot afford an untrue line.
+         * "Any period" is true again, and only because the picker was built rather than because the
+         * sentence was rewritten.
          *
-         * The export is real — a two-sheet workbook, Summary and Orders, with the taxpayer's own
-         * identifiers in the header block and the statutory rate rather than whatever the
-         * restaurant has configured. What it does not have is an arbitrary date range: the screen
-         * offers today, this week, this month and last month, and nothing else. The API behind it
-         * takes any two dates, so a custom range is a picker away, but until that picker exists the
-         * page says what the button does.
+         * It said "any period" once before while the screen offered four presets and nothing else,
+         * which is the kind of line that survives on a page for a year because nobody who writes it
+         * ever opens the product. It was narrowed to the four, the date range was added to the
+         * dashboard, and the claim came back. "Up to a year at a time" is the real ceiling and is
+         * said rather than discovered: the export pulls every order into memory on a mini PC, and a
+         * quarter or a fiscal year — which is what is actually asked for — sits well inside it.
          *
          * The identifiers are worth the words. A spreadsheet of takings with no TIN on it is a
          * spreadsheet an accountant has to annotate before it is evidence of anything.
          */
         title: 'Nothing left to add up',
-        body: 'Today, this week, this month or last month to Excel, with your TIN and licence numbers on the sheet.',
+        body: 'Any period to Excel, up to a year at a time, with your TIN and licence numbers on the sheet.',
       },
     ],
   },

@@ -127,12 +127,16 @@ payment *state* on the order, which is what a notebook cannot hold.
 
 ### Prices: arithmetic, never a statistic
 
-`plans.roi` answers the question the other two notes provoke — 69,000 for the
-shortest term plus 104,000 to commission is 173,000 birr before a single order
-is rung, and a buyer does that sum whether or not the page does it with them.
+The three notes under the plan cards carry the numbers a monthly rate hides, in
+the order a buyer meets them: the licence (120,000 once, or 108,000 at signing),
+the day-one total (149,000 — 104,000 to commission plus the first three months of
+support), and what support has to earn back. `plans.licenceNote` repeats the
+licence against the rate on each card, and that is not decoration: a card reading
+"15,000 per month" beside a competitor's subscription has hidden the largest
+number on the page.
 
-It does it with two multiplications the reader can check: 23,000 ÷ 30 is under
-800 a day, and 400 × 2 × 30 is 24,000 a month. **No leakage statistic goes on
+`plans.roi` does it with two multiplications the reader can check: 15,000 ÷ 30 is
+under 500 a day, and 400 × 2 × 30 is 24,000 a month. **No leakage statistic goes on
 this page.** "Restaurants lose 8% to unrecorded sales" and its cousins are
 numbers we have measured nothing to support, and an invented figure in the same
 column as a real price is the fastest way to lose a reader who can check one of

@@ -19,7 +19,7 @@ import { useDict } from '../i18n/useDict';
  *
  * <p>The same two actions as the hero, deliberately: a page that offers a different next step every
  * time it asks is a page that has not decided what it wants. And what it says between them is the
- * thing a buyer of a 173,000 birr installation actually wants to hear — that somebody comes,
+ * thing a buyer of a 149,000 birr installation actually wants to hear — that somebody comes,
  * measures the room, installs it and tests it before it is theirs.
  */
 export function CallToAction() {

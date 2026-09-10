@@ -118,6 +118,14 @@ export function Plans() {
               <Typography component="p" sx={{ mt: 0.75, ...labelSx({ track: '0.1em', size: '0.7rem' }), color: 'var(--fg-faint)' }}>
                 {plan.perLocation ? d.plans.perMonthPerLocation : d.plans.perMonth}
               </Typography>
+              {/* The licence, printed against the rate rather than left to the notes below.
+                  The monthly figure is the smallest number on this page and the licence is the
+                  largest, and a reader who meets the first without the second has been told the
+                  price is 15,000. Set in body copy rather than the label face because it is a
+                  sentence to be read, not a caption to be skimmed. */}
+              <Typography variant="body2" sx={{ mt: 1, color: 'var(--fg-dim)' }}>
+                {d.plans.licenceNote}
+              </Typography>
 
               {/* Limits are the number a restaurant actually checks first. */}
               <Stack direction="row" sx={{ mt: 3, borderTop: '1px solid var(--rule)', borderBottom: '1px solid var(--rule)' }}>
@@ -206,14 +214,14 @@ export function Plans() {
         })}
       </Box>
 
-      {/* What the cards cannot say. A rate per month invites the reader to assume a month is what
-          they pay, and neither of these numbers is small enough to meet for the first time on a
-          phone call: the shortest term is three months as one sum, and commissioning is charged
-          before any of it.
-          The third column is the question the first two provoke — 69,000 and 104,000 is 173,000
-          birr before a single order is rung, and a buyer does that sum whether or not the page
-          does it with them. It reads last of the three because it only makes sense once both
-          figures have been met. */}
+      {/* What the cards cannot say, in the order a buyer meets it.
+          The licence first: it is the whole difference between this and every subscription in
+          Addis, it is why the monthly figure is a third of what it was, and it is the one thing a
+          competitor cannot match without giving up their own licensing category.
+          Then the day-one total, 149,000, which is the number that decides whether the conversation
+          continues — and it is lower than the 173,000 the subscription asked, which is worth a
+          reader working out for themselves rather than being told.
+          The earn-back reads last because it only means anything once both figures have been met. */}
       <Box
         sx={{
           mt: { xs: 4, md: 5 },
@@ -290,6 +298,20 @@ export function Plans() {
           </Box>
         ))}
       </Box>
+
+      {/* VAT, once, under all three notes rather than repeated against each figure.
+          Every number above it is exclusive of the tax, and a page quoting six-figure sums without
+          saying so invites the reader to compute the wrong total — the same omission the licence
+          line on each card exists to close. Set faint and small because it qualifies the prices
+          rather than competing with them, but it is not a disclaimer to be missed: it is the last
+          thing between the reader and a number they will otherwise hear first on the phone. */}
+      <Typography
+        component="p"
+        variant="body2"
+        sx={{ mt: { xs: 3, md: 4 }, color: 'var(--fg-faint)' }}
+      >
+        {d.plans.vatNote}
+      </Typography>
     </Section>
   );
 }

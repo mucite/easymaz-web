@@ -19,7 +19,7 @@ const en = {
      * 155 characters, which is all most results display, carry all three arguments.
      */
     description:
-      'Sales register for cafés and restaurants in Ethiopia. Names who took every birr and prints a receipt that satisfies Directive 1142/2026, with the power and the line down. QR menu, kitchen tickets and mobile payment included. From 23,000 ETB a month.',
+      'Sales register for cafés and restaurants in Ethiopia. Names who took every birr and prints a receipt that satisfies Directive 1142/2026, with the power and the line down. QR menu, kitchen tickets and mobile payment included. Bought outright, not rented.',
   },
   /**
    * Five labels, each a short noun phrase, so the bar scans as one row rather
@@ -223,7 +223,7 @@ const en = {
      *
      * They replaced a set of panels built out of type and rules in this file —
      * an honest illustration, labelled as one, but an illustration, and a
-     * restaurant owner deciding whether to spend 173,000 birr wants to see the
+     * restaurant owner deciding whether to spend 149,000 birr wants to see the
      * thing running. These are captures of Easymaz serving one order: a customer
      * orders shiro and a coffee on table 7, it reaches the kitchen board, the
      * cashier settles it in cash, and the receipt carries the pair of names.
@@ -334,72 +334,74 @@ const en = {
   },
   plans: {
     eyebrow: 'Pricing',
-    title: 'What it costs, in full.',
-    body: 'The monthly rate, paid up front for a term of 3, 6 or 12 months.',
-    perMonth: 'per month',
-    perMonthPerLocation: 'per location, per month',
-    /**
-     * The two numbers a monthly rate does not tell you, and which a buyer finds out on the call
-     * otherwise. "No setup fee" stood here and was simply untrue: commissioning is a real charge,
-     * and the shortest term is three months paid as one sum, so nobody's first payment is 2,500.
+    title: 'You buy it. You own it.',
+    /*
+     * The page used to open on "the monthly rate" because the product was a subscription. It is a
+     * sale now — Easymaz is licensed under Directive 1142/2026 as a supplier, which means the
+     * system is sold rather than rented — and the heading has to say so before the reader meets a
+     * figure with "per month" under it, or they will read the monthly number as the whole price.
      */
-    /**
-     * A figure and then the short lines that qualify it, rather than a paragraph.
+    body: 'The system is yours outright for one payment. The monthly fee is support, and it can stop without your till stopping.',
+    perMonth: 'per month, support',
+    perMonthPerLocation: 'per branch, per month, support',
+    /*
+     * This line sits under the rate on every card and it is not optional.
      *
-     * These three were dense prose, and the numbers a buyer is actually here for — 69,000, 104,000,
-     * 800 a day — were buried mid-sentence in body text at the bottom of the page. A price is
-     * scanned before it is read, so each note now leads with its figure and the sentences are cut
-     * to one clause each. The em dashes went with the rewrite: a dash inside a sentence about money
-     * makes a reader stop to work out whether what follows is an aside or a condition.
+     * A card reading "15,000 / per month" beside a competitor's subscription is a card that has
+     * quietly hidden a 120,000 licence, and a buyer who finds it on the phone call has been sold
+     * to. The rate and the thing the rate does not include are one thought, so they are printed as
+     * one.
      */
-    termsLabel: 'The first payment',
-    termsFigure: '69,000 ETB',
-    termsFigureNote: 'Professional, three months, up front',
+    licenceNote: 'plus 120,000 ETB once, and the system is yours',
+    /*
+     * VAT, said once and said plainly.
+     *
+     * Every figure on this page is exclusive of it, and a page that quotes six-figure sums without
+     * saying so is inviting the reader to work out the wrong total — the same omission the licence
+     * note above exists to close. It carries the answer to the objection with it: nearly every
+     * restaurant the Directive reaches is VAT-registered, and a registered buyer recovers the tax,
+     * so the fifteen per cent is a cash-flow question for them rather than a cost.
+     */
+    vatNote: 'All figures exclude 15% VAT. If you are VAT-registered you reclaim it in the normal way.',
+    /**
+     * A figure and then the short lines that qualify it, rather than a paragraph. A price is
+     * scanned before it is read, so each note leads with its figure and the sentences are cut to
+     * one clause each. Keep the em dashes out of these: a dash inside a sentence about money makes
+     * a reader stop to work out whether what follows is an aside or a condition.
+     */
+    /*
+     * Three numbers, in the order a buyer meets them.
+     *
+     * The licence leads, because it is the whole difference between this and every subscription in
+     * Addis and it is the reason the monthly figure is low. Then what they actually hand over on
+     * day one, which is the number that decides whether the conversation continues. Then what it
+     * has to earn back.
+     *
+     * No invented statistic anywhere here. What is offered is multiplication the reader can do on a
+     * figure they supply themselves: 15,000 / 30 is 500 a day, and 400 x 2 x 30 is 24,000. Both
+     * sums are true; neither is a claim about their restaurant.
+     */
+    termsLabel: 'The licence, once',
+    termsFigure: '120,000 ETB',
+    termsFigureNote: 'Per restaurant. Yours permanently',
     termsLines: [
-      'Enterprise: 61,500 per restaurant, two at least, so 123,000.',
-      'Every term is the monthly rate times its months. No discount for longer, no surcharge for shorter.',
+      'Pay it at signing for 108,000, or spread it over twelve months at 10,000.',
+      'Stop paying for support and the till keeps working, the receipts keep printing, your records stay yours.',
     ],
-    /**
-     * The question the two numbers above provoke and nobody was answering:
-     * 69,000 for the shortest term plus 104,000 to commission is 173,000 birr
-     * before a single order is rung, and a buyer meeting that total does the
-     * arithmetic whether or not the page does it with them.
-     *
-     * So it is done here, and it is done honestly. There is no industry
-     * leakage figure quoted, no "restaurants lose 8%" — we have measured
-     * nothing, and an invented statistic in the same column as a real price is
-     * the fastest way to lose a reader who can check. What is here is
-     * multiplication the reader can do in their head, on a number they supply
-     * themselves: 23,000 ÷ 30 is under 800 a day, and 400 × 2 × 30 is 24,000.
-     * Both sums are true; neither is a claim about their restaurant.
-     */
-    roiLabel: 'What it has to earn back',
-    roiFigure: 'Under 800 ETB',
-    roiFigureNote: 'A day, on Professional’s 23,000 a month',
+    setupLabel: 'Before you start',
+    setupFigure: '149,000 ETB',
+    setupFigureNote: 'Equipment, then the first three months',
+    setupLines: [
+      '104,000 for the machine, 80 mm receipt printer, cash drawer and UPS — surveyed, installed and tested before handover.',
+      '45,000 for the first three months of support. Terms are 3, 6 or 12 months, paid as one sum.',
+      'Quoted on the day, held thirty days: the equipment is imported. Your router, cabling and wifi stay yours.',
+    ],
+    roiLabel: 'What support has to earn back',
+    roiFigure: 'Under 500 ETB',
+    roiFigureNote: 'A day, on 15,000 a month',
     roiLines: [
       'Two 400 ETB tables an evening that never reach the till is 24,000 a month.',
       'Arithmetic, not a promise.',
-    ],
-    setupLabel: 'Once, before you start',
-    /**
-     * The figure is here now, and it was not before.
-     *
-     * This slot deliberately said nothing while Schedule 3 of the supply
-     * agreement read "at [amount]" — a price that exists only in a comment in
-     * the plan seeder is not a price anybody can be held to. Schedule 3 names
-     * 104,000 now, so the number belongs on the page: a buyer meeting a
-     * six-figure charge for the first time on a phone call is a buyer who has
-     * been sold to.
-     *
-     * Quoted rather than fixed, because the equipment is imported and the birr
-     * moves. Schedule 3 holds a quotation for thirty days and this says so.
-     */
-    setupFigure: '104,000 ETB',
-    setupFigureNote: 'Equipment and commissioning, once',
-    setupLines: [
-      'Machine, 80 mm receipt printer, cash drawer and UPS. Surveyed, installed and tested before handover.',
-      'Quoted on the day, held thirty days: the equipment is imported.',
-      'Paid before commissioning. Not refundable. Your router, cabling and wifi stay yours.',
     ],
     currency: 'ETB',
     includesLabel: 'Everything in {{plan}}, plus',
@@ -414,7 +416,7 @@ const en = {
     items: [
       {
         name: 'Professional',
-        price: '23,000',
+        price: '15,000',
         // Explicit rather than absent: the dictionary's type is inferred from this
         // literal, and a field on only one plan makes the two plans different shapes.
         perLocation: false,
@@ -449,7 +451,7 @@ const en = {
       },
       {
         name: 'Enterprise',
-        price: '20,500',
+        price: '13,500',
         perLocation: true,
         forWho: 'A chain, on one account.',
         // Not "unlimited staff" and "unlimited tables" — those are the two figures printed

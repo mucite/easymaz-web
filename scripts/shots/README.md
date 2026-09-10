@@ -7,7 +7,7 @@ Amharic. The `how` section and the `reports` section draw them.
 They are **captures of the real products**, not drawings of them. The section
 they sit in used to carry panels built out of type and rules in `src/i18n/en.ts`
 — honest, labelled as an illustration, and still an illustration. A restaurant
-owner deciding whether to spend 173,000 birr wants to see the thing running.
+owner deciding whether to spend 149,000 birr wants to see the thing running.
 
 Everything in the frame comes from one service: a customer orders two shiro and
 a coffee on table 7, four more tables order, the kitchen board is worked across

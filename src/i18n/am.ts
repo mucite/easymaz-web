@@ -186,6 +186,9 @@ const am: Resources = {
     // Printed under the rate on every card. A monthly figure standing alone hides the licence, and
     // an Amharic reader must not be the one who finds it out on the phone. See the note in en.ts.
     licenceNote: 'እንዲሁም አንድ ጊዜ 138,000 ብር፤ ሥርዓቱም የእርስዎ ይሆናል',
+    // Per branch, not per chain — see the note in en.ts. Each branch is its own Box and its own
+    // licence, so a shared sentence understates what a chain is buying.
+    licenceNotePerLocation: 'እንዲሁም በየቅርንጫፉ አንድ ጊዜ 138,000 ብር፤ ሥርዓቶቹም የእርስዎ ይሆናሉ',
     // VAT, said once and plainly — see the note in en.ts. An Amharic reader must not be the one who
     // works out the wrong total.
     vatNote: 'በዚህ ገጽ ላይ ያሉ ሁሉም ዋጋዎች 15% ተጨማሪ እሴት ታክስን ያካትታሉ። በተጨማሪ እሴት ታክስ የተመዘገቡ ከሆኑ በተለመደው መንገድ ተመላሽ ያደርጋሉ።',

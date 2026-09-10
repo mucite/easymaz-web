@@ -124,7 +124,7 @@ export function Plans() {
                   price is 15,000. Set in body copy rather than the label face because it is a
                   sentence to be read, not a caption to be skimmed. */}
               <Typography variant="body2" sx={{ mt: 1, color: 'var(--fg-dim)' }}>
-                {d.plans.licenceNote}
+                {plan.perLocation ? d.plans.licenceNotePerLocation : d.plans.licenceNote}
               </Typography>
 
               {/* Limits are the number a restaurant actually checks first. */}

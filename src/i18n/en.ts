@@ -354,6 +354,16 @@ const en = {
      */
     licenceNote: 'plus 138,000 ETB once, and the system is yours',
     /*
+     * The same sentence is wrong on the Enterprise card, which is why there are two.
+     *
+     * The licence is per premises: each branch is its own Box, its own FS number and machine
+     * registration code, its own installation. A chain buying three branches buys three systems.
+     * "Plus 138,000 once" beside a per-branch rate reads as one licence covering the whole chain,
+     * which understates a three-branch purchase by 276,000 — the largest number on the page, wrong,
+     * on the card belonging to the customer who spends the most.
+     */
+    licenceNotePerLocation: 'plus 138,000 ETB once per branch, and the systems are yours',
+    /*
      * VAT, said once and said plainly.
      *
      * Every figure on this page is exclusive of it, and a page that quotes six-figure sums without

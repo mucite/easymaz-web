@@ -122,7 +122,7 @@ const en = {
      */
     primary: 'Get Easymaz installed',
     secondary: 'See pricing',
-    shotAlt: 'An Easymaz till on a café counter: touchscreen, 80 mm receipt printer, cash drawer and UPS.',
+    shotAlt: 'An Easymaz sales register on a café counter: touchscreen, 80 mm receipt printer, cash drawer and UPS.',
     /*
      * There was a strip of three tracked-capital facts here — "Amharic and English", "Directive
      * 1142/2026", "From 23,000 ETB a month" — and it is gone.
@@ -341,7 +341,12 @@ const en = {
      * system is sold rather than rented — and the heading has to say so before the reader meets a
      * figure with "per month" under it, or they will read the monthly number as the whole price.
      */
-    body: 'The system is yours outright for one payment. The monthly fee is support, and it can stop without your till stopping.',
+    /*
+     * "till" is British and technical, and it names one thing in a product that also takes mobile
+     * money, cards and QR orders. The sentence also buried its own point in a subordinate clause:
+     * what a reader needs is that stopping the fee does not stop the system, said in that order.
+     */
+    body: 'The system is yours outright for one payment. The monthly fee is support — stop paying it and Easymaz keeps working.',
     perMonth: 'per month, support',
     perMonthPerLocation: 'per branch, per month, support',
     /*
@@ -404,7 +409,7 @@ const en = {
      */
     termsLines: [
       '124,200 if you pay at signing. Or twelve payments of 11,500.',
-      'Take no support and the till still works. Stop later and nothing changes.',
+      'Take no support and Easymaz still works. Stop later and nothing changes.',
     ],
     setupLabel: 'Before you start',
     setupFigure: '257,600 ETB',
@@ -443,7 +448,7 @@ const en = {
     roiFigureNote: 'A day in year one, under 600 after',
     roiLines: [
       'Year one is 28,750 a month with support, then 17,250. Without support, nothing.',
-      'Three 400 ETB tables an evening that miss the till is 36,000 a month.',
+      'Three 400 ETB tables an evening that never get recorded is 36,000 a month.',
       'Arithmetic, not a promise.',
     ],
     currency: 'ETB',
@@ -503,7 +508,7 @@ const en = {
         features: [
           'Every branch on one account, however many',
           'Switch between branches from one login',
-          'Each branch keeps its own till, menu and staff',
+          'Each branch keeps its own register, menu and staff',
           'One payment for all of them, priced per restaurant',
           'Add a branch without opening a new account',
         ],

@@ -10,6 +10,8 @@
     "preview": "vite preview",
     "og": "node scripts/og-image.mjs",
     "indexnow": "node scripts/indexnow.mjs",
+    "translate:export": "node scripts/translation-export.mjs",
+    "translate:import": "node scripts/translation-export.mjs import",
     "prerender": "vite build --ssr src/entry-server.tsx --outDir dist-ssr --logLevel warn && node scripts/prerender.mjs"
   },
   "dependencies": {

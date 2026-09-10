@@ -171,8 +171,21 @@ const en = {
         body: 'Paid or unpaid, cash or mobile. On the order, not in somebody’s memory.',
       },
       {
+        /*
+         * "Export any period" was not true and this page cannot afford an untrue line.
+         *
+         * The export is real — a two-sheet workbook, Summary and Orders, with the taxpayer's own
+         * identifiers in the header block and the statutory rate rather than whatever the
+         * restaurant has configured. What it does not have is an arbitrary date range: the screen
+         * offers today, this week, this month and last month, and nothing else. The API behind it
+         * takes any two dates, so a custom range is a picker away, but until that picker exists the
+         * page says what the button does.
+         *
+         * The identifiers are worth the words. A spreadsheet of takings with no TIN on it is a
+         * spreadsheet an accountant has to annotate before it is evidence of anything.
+         */
         title: 'Nothing left to add up',
-        body: 'Export any period to Excel when your accountant asks.',
+        body: 'Today, this week, this month or last month to Excel, with your TIN and licence numbers on the sheet.',
       },
     ],
   },

@@ -24,3 +24,6 @@ dist-ssr
 *.sw?
 .vercel
 scripts/shots/out/
+
+# The translator's working copy, not source. Regenerate with npm run translate:export.
+translation-review*.csv

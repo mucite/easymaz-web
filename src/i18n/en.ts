@@ -404,14 +404,24 @@ const en = {
      */
     termsLines: [
       '13,800 off if you pay at signing, so 124,200. Or twelve monthly payments of 11,500.',
-      'Stop paying for support and the till keeps working, the receipts keep printing, your records stay yours.',
+      'Buy no support at all and the till still works. Stop paying for it later and nothing changes either — the receipts keep printing and your records stay yours.',
     ],
     setupLabel: 'Before you start',
-    setupFigure: '171,350 ETB',
-    setupFigureNote: 'Equipment, then the first three months',
+    setupFigure: '257,600 ETB',
+    setupFigureNote: 'Equipment and the licence, and then it is yours',
+    /*
+     * What it takes to open, and support is not in it.
+     *
+     * This led with 171,350 — equipment plus a first quarter of support — which quietly made support
+     * part of the price of starting. It is not: the equipment and the licence are what commission a
+     * restaurant, and a customer may take no support at all and still trade, which is the whole
+     * meaning of a perpetual licence. Quoting a figure that bundles support describes a subscription
+     * with a deposit, and that is the thing this model exists not to be.
+     */
     setupLines: [
       '119,600 for the machine, 80 mm receipt printer, cash drawer and UPS — surveyed, installed and tested before handover.',
-      '51,750 for the first three months of support. Terms are 3, 6 or 12 months, paid as one sum.',
+      '138,000 for the licence, or 124,200 paid at signing. After that the system is yours and nobody can take it back.',
+      'Support is optional and bought separately: 17,250 a month, for 3, 6 or 12 months at a time.',
       'Quoted on the day, held thirty days: the equipment is imported. Your router, cabling and wifi stay yours.',
     ],
     /*
@@ -432,7 +442,7 @@ const en = {
     roiFigure: 'Under 975 ETB',
     roiFigureNote: 'A day in the first year, then under 600',
     roiLines: [
-      'Licence and support together are 28,750 a month for twelve months, then support alone is 17,250.',
+      'With support, licence and support together are 28,750 a month for twelve months, then 17,250. Without it, nothing.',
       'Three 400 ETB tables an evening that never reach the till is 36,000 a month.',
       'Arithmetic, not a promise.',
     ],

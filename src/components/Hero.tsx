@@ -4,7 +4,6 @@ import { CounterDrawing } from './CounterDrawing';
 import { Eyebrow } from './Section';
 import { StartButton } from './StartButton';
 import { toneVars } from './tone';
-import { labelSx } from '../theme';
 import { useDict } from '../i18n/useDict';
 
 export function Hero() {
@@ -68,60 +67,6 @@ export function Hero() {
               </Button>
             </Stack>
 
-            {/* Three facts on one line, separated by dots. Stacked, each with a rule under it, they
-                were a second paragraph pretending to be a list. */}
-            <Box
-              component="ul"
-              sx={{
-                listStyle: 'none',
-                m: 0,
-                mt: { xs: 3.5, md: 4 },
-                p: 0,
-                display: 'flex',
-                // A row on anything wider than a phone; a stack on one. Wrapped into two lines at
-                // 390px the row put a leading dot at the start of a line with nothing before it,
-                // which reads as a bullet that lost its list. Stacked, the dots have no work to do
-                // at all — see the rule below.
-                flexDirection: { xs: 'column', sm: 'row' },
-                flexWrap: 'wrap',
-                alignItems: { xs: 'flex-start', sm: 'center' },
-                columnGap: 3,
-                rowGap: { xs: 1.25, sm: 1 },
-              }}
-            >
-              {d.hero.facts.map((fact, i) => (
-                <Box
-                  component="li"
-                  key={fact}
-                  sx={{
-                    ...labelSx({ track: '0.05em', size: '0.7rem' }),
-                    color: 'var(--fg-faint)',
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: 2.5,
-                    // The dot trails each item but the last. A wrapping row has to break somewhere
-                    // and the mark ends up at an edge either way: leading, it starts the new line
-                    // as a bullet with no list, which is what happened at 1024px; trailing, it
-                    // closes the line it is on and reads as "continues". Hidden on xs, where the
-                    // items stack and separators have nothing to separate.
-                    '&::after':
-                      i === d.hero.facts.length - 1
-                        ? {}
-                        : {
-                            content: '""',
-                            display: { xs: 'none', sm: 'block' },
-                            width: 3,
-                            height: 3,
-                            borderRadius: '50%',
-                            backgroundColor: 'var(--fg-faint)',
-                            flex: '0 0 auto',
-                          },
-                  }}
-                >
-                  {fact}
-                </Box>
-              ))}
-            </Box>
           </Box>
 
           {/* On a phone this cell simply falls under the copy, at the container's width. */}

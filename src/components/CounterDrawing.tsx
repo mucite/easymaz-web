@@ -77,6 +77,20 @@ export function CounterDrawing({ title }: { title: string }) {
           counter that stops inside the picture is a table and the machine is standing on nothing. */}
       <line x1="0" y1="430" x2="760" y2="430" stroke="var(--rule)" />
 
+      {/*
+        Everything on the counter, centred on it.
+
+        The machines were laid out from x=150 to x=738 in a 760-wide canvas, so the group's middle
+        sat 64px right of the drawing's middle. On its own that is the sort of thing only a ruler
+        notices — but the counter line runs the full width, and a symmetrical line under an
+        asymmetrical object states the error rather than hiding it: the drawing read as sliding off
+        to the right.
+
+        Corrected here rather than by editing every coordinate, so the numbers below still describe
+        the machine as it was drawn and there is one place to adjust if a device is ever added.
+      */}
+      <g transform="translate(-64, 0)">
+
       {/* The receipt, drawn before the printer so the printer's body covers where it comes from. */}
       <g style={{ opacity: 0, animation: 'counterFeed 760ms cubic-bezier(0.2, 0.7, 0.3, 1) 1180ms forwards' }}>
         <path
@@ -156,6 +170,7 @@ export function CounterDrawing({ title }: { title: string }) {
       <circle cx="714" cy="376" r="4" fill="none" stroke="var(--rule)" />
       <line x1="692" y1="398" x2="724" y2="398" stroke="var(--rule)" />
       <line x1="692" y1="412" x2="716" y2="412" stroke="var(--rule)" />
+      </g>
     </Box>
   );
 }

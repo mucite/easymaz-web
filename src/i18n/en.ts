@@ -84,19 +84,19 @@ const en = {
     primary: 'Get Easymaz installed',
     secondary: 'See pricing',
     shotAlt: 'An Easymaz till on a café counter: touchscreen, 80 mm receipt printer, cash drawer and UPS.',
-    /**
-     * The rail under the hero is scanned, not read: three short facts, each with
-     * a quieter qualifier under it, so the eye takes in three things in one pass
-     * and drops into the detail only if it wants to.
+    /*
+     * There was a strip of three tracked-capital facts here — "Amharic and English", "Directive
+     * 1142/2026", "From 23,000 ETB a month" — and it is gone.
      *
-     * They are the three questions an owner asks in order — does it work when
-     * the line goes, is the receipt legal, what does it cost — and the price is
-     * one of them on purpose. It used to appear for the first time three
-     * sections down, which is three scrolls of a visitor wondering whether this
-     * is priced for their dining room at all.
+     * Each was already answered somewhere a reader would believe it more. The language switch in
+     * the masthead is Amharic support, demonstrated rather than claimed. The directive has a
+     * section of its own and a guide behind it. The price has a pricing section and a button in
+     * this very hero pointing at it. A hero that lists what the page contains is a hero competing
+     * with the page.
+     *
+     * What it cost was the last thing above the fold: a line of small capitals under the buttons,
+     * read as a footnote by anyone who reached it, skipped by everyone else.
      */
-    /** One line, three facts. Three lines of them was a second paragraph pretending to be a list. */
-    facts: ['Amharic and English', 'Directive 1142/2026', 'From 23,000 ETB a month'],
   },
   /**
    * What replaced the outage section.

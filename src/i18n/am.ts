@@ -31,8 +31,10 @@ const am: Resources = {
      * actually uses, not a list of terms.
      */
     title: 'ኢዚማዝ — የምግብ ቤት ካሽ ሬጅስተርና የሽያጭ መመዝገቢያ | ኢትዮጵያ',
+    // Same order as the English: the money, the law, the outage, then the menu. See the note
+    // there for why the QR menu no longer opens the sentence a search result shows.
     description:
-      'ለኢትዮጵያ ካፌዎችና ምግብ ቤቶች የተሠራ ሙሉ ካሽ ሬጅስተር (POS) እና የሽያጭ መመዝገቢያ። ጥሬ ገንዘብና የሞባይል ክፍያ፣ ሕጋዊ ደረሰኝ፣ የQR ሜኑ፣ የኩሽና ትኬት፣ እና ማን ስንት እንደተቀበለ የሚነግር ሪፖርት። ከ23,000 ብር በወር ጀምሮ።',
+      'ለኢትዮጵያ ካፌዎችና ምግብ ቤቶች ካሽ ሬጅስተር (POS) እና የሽያጭ መመዝገቢያ። እያንዳንዱን ብር ማን እንደተቀበለ ይሰይማል፤ መመሪያ ቁጥር 1142/2026ን የሚያሟላ ደረሰኝ ያትማል፤ መብራትና መስመር ሲቋረጡም ይሠራል። የQR ሜኑ፣ የኩሽና ትኬትና የሞባይል ክፍያ ተካትተዋል። ከ23,000 ብር በወር ጀምሮ።',
   },
   nav: {
     reports: 'ሪፖርት',
@@ -58,13 +60,16 @@ const am: Resources = {
     // proposition moved off compliance and onto what an owner actually wants.
     //
     // Two clauses of the same shape, as in the English, because the line has to
-    // scan in one pass. ተመዝግቧል for the order and ተቆጥሯል for the money keep the
-    // pair parallel without repeating a verb, and both are the plain words a
-    // restaurant owner would use for a ledger rather than accounting register.
+    // scan in one pass. ይቆጠራል for the money and ሕጋዊ ነው for the receipt keep the
+    // pair parallel, and both are the plain words a restaurant owner would use
+    // rather than the accountant's.
     //
     // Still wants a native speaker's eye, along with the rest of this file.
-    title: 'እያንዳንዱ ኦርደር ይመዘገባል። እያንዳንዱ ብር ይቆጠራል።',
-    body: 'ገንዘቡን ይቀበላል፤ የተቀበለውን ሰው ይሰይማል፤ ሕጉን የሚያሟላ ደረሰኝ ያትማል፤ ኢንተርኔት ቢኖርም ባይኖርም።',
+    title: 'እያንዳንዱ ብር ይቆጠራል። እያንዳንዱ ደረሰኝ ሕጋዊ ነው።',
+    // Three sentences, as in the English, and in the same order: who took the money, what the law
+    // asks for, and that it keeps working when the power and the line go. The single semicoloned
+    // sentence it replaces carried all three past a reader in one breath.
+    body: 'ገንዘቡን ማን እንደተቀበለ ይሰይማል። ሕጉ የሚጠይቀውን ያትማል። መብራትና መስመር ሲቋረጡም ይሠራል።',
     // "Have Easymaz installed", not "start now" — see the note in en.ts. ያስገጥሙ
     // is the polite imperative of "to have something fitted", which is what a
     // commissioning visit is; nav.getStarted keeps አሁን ይጀምሩ for the header.
@@ -155,7 +160,7 @@ const am: Resources = {
   roles: {
     eyebrow: 'ማን ይጠቀመዋል',
     title: 'አራት ሰው፤ አንድ ምግብ ቤት።',
-    body: 'እያንዳንዱ ሠራተኛ የሚሠራበትን ክፍል ብቻ ነው የሚያየው።',
+    body: 'እያንዳንዱ ሠራተኛ የሚሠራበትን ክፍል ብቻ ነው የሚያየው። ማንም መለያ አይጋራም፤ ስለዚህ ኃላፊነትም አይጋራም።',
     items: [
       { name: 'ባለቤት', body: 'ሪፖርት፣ ሜኑ፣ ዋጋ፣ የሠራተኛ አካውንት።' },
       { name: 'ካሸር', body: 'ክፍያ ይቀበላል፣ ደረሰኝ ያትማል፣ ሬጅስተሩን ይዘጋል።' },
@@ -212,19 +217,20 @@ const am: Resources = {
         // literal, and a field on only one plan makes the two plans different shapes.
         perLocation: false,
         forWho: 'ኩሽና ላለው ምግብ ቤት።',
+        // Same order as the English: what a menu app cannot do, first.
         features: [
-          'ለደንበኛ የQR ሜኑ',
           'ካሽ ሬጅስተር ላይ ኦርደር መያዝ',
-          'የሞባይል ክፍያ',
-          'ያለ ገደብ ምግብ ማስገባት',
-          'የሽያጭ ሪፖርት',
-          'ደረሰኝ ማተም',
           'ለአስተናጋጅና ለካሸር አካውንት',
-          'ያለ ገደብ ጠረጴዛና ሠራተኛ',
+          'ደረሰኝ ማተም',
+          'የሽያጭ ሪፖርት',
           'የኩሽና ስክሪን',
           'ለኩሽና ሠራተኛ አካውንት',
           'ጠረጴዛ መመደብ',
           'የዘገዩ ኦርደሮች ማሳወቂያ',
+          'የሞባይል ክፍያ',
+          'ያለ ገደብ ጠረጴዛና ሠራተኛ',
+          'ለደንበኛ የQR ሜኑ',
+          'ያለ ገደብ ምግብ ማስገባት',
         ],
         users: 'ያለ ገደብ',
         locations: '1',

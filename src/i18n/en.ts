@@ -7,8 +7,19 @@ const en = {
     langName: 'English',
     langShort: 'EN',
     title: 'Easymaz — Sales Register and POS for Cafés and Restaurants in Ethiopia',
+    /**
+     * What a search result gets, so the first clause has to be the reason rather than the feature.
+     *
+     * It opened on the QR menu. A dozen Ethiopian companies give that away — Zmenu, Menu.et, Menu
+     * Addis, YeneMenu, DineDash — so a searcher read "QR menu" and priced a 23,000 birr register
+     * against a free menu builder before reaching the second clause. The hero was fixed for exactly
+     * this reason and this was left behind, which is the copy Google actually shows.
+     *
+     * Now: the money, the law, the outage, then the menu as the included thing it is. The first
+     * 155 characters, which is all most results display, carry all three arguments.
+     */
     description:
-      'A complete sales register for cafés and restaurants in Ethiopia. QR menu, table service, kitchen tickets, cash and mobile payment, and a report that says who took what. From 23,000 ETB a month.',
+      'Sales register for cafés and restaurants in Ethiopia. Names who took every birr and prints a receipt that satisfies Directive 1142/2026, with the power and the line down. QR menu, kitchen tickets and mobile payment included. From 23,000 ETB a month.',
   },
   /**
    * Five labels, each a short noun phrase, so the bar scans as one row rather
@@ -56,8 +67,36 @@ const en = {
      * the thing is, what it does in the next minute, where it runs, and the one
      * honest limit.
      */
-    title: 'Every order recorded. Every birr counted.',
+    /*
+     * Tightened from "Every order recorded. Every birr counted." Same shape — two clauses, one
+     * pass — but both halves now name a reason to buy rather than a mechanism. "Order recorded" is
+     * what the software does; "receipt legal" is what the owner is exposed on. Two mechanisms in a
+     * headline leaves the reader to work out the consequence, and a headline is the one line on a
+     * page that cannot afford to be worked out.
+     *
+     * Six words, and it survives the switch to Amharic without a change of register, which an
+     * imperative — "Take the money. Keep the record." — does not: imperative marketing copy is not
+     * idiomatic Amharic, and half of this audience reads the Amharic document.
+     */
+    title: 'Every birr counted. Every receipt legal.',
     /**
+     * Three sentences, in the order an Ethiopian restaurant owner decides.
+     *
+     * It was one sentence of twenty words carrying all three claims — the money, the receipt, the
+     * outage — and a reader took none of them in a single pass. Broken into three beats with the
+     * verb first, each claim lands on its own.
+     *
+     * The order is the market's, not the product's:
+     *
+     *  1. **Who took the money.** Cash is most of the revenue in this trade and leakage is the
+     *     daily wound. This is what an owner actually wants and what no menu app touches.
+     *  2. **What the law asks for.** Directive 1142/2026 is the deadline that forces the decision
+     *     rather than the reason for it — and its commencement date is not even set yet, so a page
+     *     that leads on the law is selling to a date nobody has been given.
+     *  3. **When the power and the line go.** Both fail here, routinely, and a till that stops is a
+     *     shop that stops. "Internet up or down" understated it: the power is the commoner failure
+     *     and the UPS in the commissioning charge is bought for it.
+     *
      * Ordered so the first thing read is the thing nobody else here sells.
      *
      * This led with the QR menu, which is the one part of the product that a dozen Ethiopian
@@ -70,7 +109,7 @@ const en = {
      * and keep working when the line drops. The QR menu is still named, last, as the included thing
      * it is.
      */
-    body: 'It takes the money, names who took it, and prints a receipt that satisfies the law, with the internet up or down.',
+    body: 'Names who took the money. Prints what the law asks for. Keeps working when the power and the line do not.',
     /**
      * Install-framed, not signup-framed.
      *
@@ -249,7 +288,13 @@ const en = {
   roles: {
     eyebrow: 'Who uses it',
     title: 'Four roles, one restaurant.',
-    body: 'Each person sees only the part of the shop they work in.',
+    /*
+     * Named as the control it is. "Each person sees only the part of the shop they work in" is true
+     * and sounds like a permissions matrix; what an owner is buying is the sentence after it. A
+     * shared login is the normal state of a small restaurant here, and it is exactly what makes a
+     * day's figures unattributable.
+     */
+    body: 'Each person sees only the part of the shop they work in. Nobody shares a login, so nobody shares the blame.',
     items: [
       { name: 'Owner', body: 'Reports, menu, prices, staff accounts.' },
       { name: 'Cashier', body: 'Takes payment, prints receipts, closes the register.' },
@@ -347,19 +392,27 @@ const en = {
         // The whole list, not the difference. It used to name only what it added to Starter,
         // which was right while Starter sat above it on the page and is a half-described
         // product now that it is the first thing a buyer reads.
+        /*
+         * Ordered by what a menu app cannot do, not by what is easiest to say.
+         *
+         * This opened on "QR menu for customers" and "Unlimited menu items" — the two lines every
+         * free competitor in Addis also prints. A reader comparing lists met the commodity first
+         * and the register second. The till, the named accounts and the printed receipt lead now;
+         * the menu is last, where an included extra belongs.
+         */
         features: [
-          'QR menu for customers',
           'Order taking on the register',
-          'Mobile payments',
-          'Unlimited menu items',
-          'Sales reports',
-          'Receipt printing',
           'Waiter and cashier accounts',
-          'Unlimited tables and staff',
+          'Receipt printing',
+          'Sales reports',
           'Kitchen screen',
           'Kitchen staff accounts',
           'Table assignment',
           'Late order alerts',
+          'Mobile payments',
+          'Unlimited tables and staff',
+          'QR menu for customers',
+          'Unlimited menu items',
         ],
         users: 'Unlimited',
         locations: '1',

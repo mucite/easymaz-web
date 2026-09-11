@@ -66,14 +66,10 @@ const am: Resources = {
     //
     // Still wants a native speaker's eye, along with the rest of this file.
     title: 'እያንዳንዱ ብር ይቆጠራል። እያንዳንዱ ደረሰኝ ሕጋዊ ነው።',
-    // Three sentences, as in the English, and in the same order: who took the money, what the law
-    // asks for, and that it keeps working when the power and the line go — each now naming the
-    // thing the alternatives here do not do. See the long note in en.ts.
-    //
-    // The Amharic reader needs the second beat least — they are not the one comparing an imported
-    // register — so it stays shorter than the English, and the weight goes on the third: bought,
-    // not rented, and the records stay in the restaurant.
-    body: 'ገንዘቡን ማን እንደተቀበለ ይሰይማል። ቲን ቁጥር፣ የተጨማሪ እሴት ታክስ ቁጥርና የኢትዮጵያ ቀን አስቀምጦ ሕጉ የሚጠይቀውን ያትማል። መብራትና መስመር ሲቋረጡም ይሸጣል — በገዙት ማሽን ላይ፣ መዝገቡም ከምግብ ቤትዎ ሳይወጣ።',
+    // Four short sentences, matching the English beat for beat — see the note there. Declarative,
+    // not imperative: "know", "print", "buy once" is ordinary English marketing and is not
+    // idiomatic Amharic, which is the same reason the headline above is not an imperative.
+    body: 'ገንዘቡን ማን እንደተቀበለ ይሰይማል። ሕጉ የሚጠይቀውን ደረሰኝ በአማርኛ ያትማል። መብራትና መስመር ሲቋረጡም ይሸጣል። የእርስዎ ንብረት ነው — ወርሃዊ ኪራይ የለም።',
     // "Have Easymaz installed", not "start now" — see the note in en.ts. ያስገጥሙ
     // is the polite imperative of "to have something fitted", which is what a
     // commissioning visit is; nav.getStarted keeps አሁን ይጀምሩ for the header.

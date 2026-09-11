@@ -110,23 +110,24 @@ const en = {
      * it is.
      */
     /*
-     * Each beat now carries a reason to choose this one, because the three things it does are also
-     * the three things the alternatives here do not.
+     * Four short sentences, because this is read by somebody standing up.
      *
-     *  1. Cash, and a name against it — what a QR menu app cannot touch, and most of the revenue
-     *     in this trade.
-     *  2. Ethiopian, specifically: the TIN and VAT number on the slip, the Ethiopian calendar date,
-     *     and Amharic that is a first-class locale rather than a translation layer. An imported
-     *     register prints a Gregorian date and no MRC, which is the concrete reason it cannot be
-     *     used here — and the fastest thing to say to somebody comparing one.
-     *  3. Owned, and offline. A rented cloud register stops in a power cut and stops again when the
-     *     subscription lapses; this is a machine in the room, bought outright, whose records are in
-     *     the restaurant rather than on somebody else's server.
+     * It ran to three long ones — the middle listing the TIN, the VAT number, the Ethiopian date
+     * and both languages in a single breath — and a line that has to be re-read has already lost.
+     * Each beat is one idea in the words an owner would use, and each is still a reason to choose
+     * this over what else is sold here:
      *
-     * The word "outright" earns its place: every competing register here is rented monthly, and a
-     * perpetual licence is the single fact that most changes what a buyer is comparing.
+     *  1. Cash, with a name against it. What a QR menu app cannot touch, and most of the takings.
+     *     "The money", not "every birr": the headline one line above already spends that word, and
+     *     hearing it twice in two lines reads as a slogan rather than a sentence.
+     *  2. A receipt that is right here, in Amharic. The detail — TIN, VAT number, Ethiopian date —
+     *     belongs further down the page where there is room to be believed; up here it is enough
+     *     that it is the receipt the law asks for and it is not in English only.
+     *  3. Power and internet both fail, routinely. A register that stops is a shop that stops.
+     *  4. Yours outright. Every competing register here is rented by the month, and this is the
+     *     fact that most changes what a buyer thinks they are comparing.
      */
-    body: 'Names who took the money. Prints the TIN, VAT number and Ethiopian date the law asks for, in Amharic or English. Keeps selling when the power and the line go — on a machine you own outright, holding records that never leave your restaurant.',
+    body: 'Names who took the money. Prints the receipt the law asks for, in Amharic. Keeps selling when the power and the internet go. Yours outright — no monthly rent.',
     /**
      * Install-framed, not signup-framed.
      *

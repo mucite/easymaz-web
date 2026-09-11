@@ -531,7 +531,9 @@ const en = {
      * something has already gone wrong.
      */
     fallbackPhone: '0712-689272',
-    fallbackHours: 'Mon–Sat, 8:30–18:30 · If Easymaz stops working: every day, 8:00–22:00',
+    fallbackHours: 'Mon–Sat, 8:30–18:30',
+    /** The longer band, its own field now — see SupportContact on the API. */
+    fallbackHoursCritical: 'If Easymaz stops working: every day, 8:00–22:00',
     answerWithin: 'A fault reported by telephone is answered within two hours.',
     /*
      * The article, in the order a restaurant meets it: what the answer gets them first, the

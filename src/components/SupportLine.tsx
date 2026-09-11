@@ -6,6 +6,11 @@ import { useDict } from '../i18n/useDict';
 interface SupportContact {
   phone: string;
   hours: string;
+  /**
+   * The longer band, for a Box that cannot register a sale. Optional because a cloud that predates
+   * the split sends both bands joined inside `hours` — see the band list below.
+   */
+  hoursCritical?: string;
   answerWithin: string;
 }
 
@@ -47,7 +52,23 @@ export function SupportLine() {
   }, []);
 
   const phone = contact?.phone ?? d.support.fallbackPhone;
-  const hours = contact?.hours ?? d.support.fallbackHours;
+
+  /**
+   * The two schedules Schedule 1 §4.1 commits to, as two lines.
+   *
+   * <p>They are two fields on the endpoint now. The middot split is kept only for a cloud that has
+   * not been redeployed yet: it used to serve both bands joined in `hours`, and a site that printed
+   * that verbatim showed one confusing opening time. Once every deployment is on the two-field
+   * response this reduces to the first branch and the fallback pair.
+   */
+  const served = contact?.hours ?? d.support.fallbackHours;
+  const [ordinary, joined] = served.includes('·')
+    ? [served.slice(0, served.indexOf('·')).trim(), served.slice(served.indexOf('·') + 1).trim()]
+    : [served, undefined];
+  const hoursCritical = contact
+    ? (contact.hoursCritical ?? joined)
+    : (joined ?? d.support.fallbackHoursCritical);
+  const bands = [ordinary, hoursCritical].filter(Boolean) as string[];
 
   return (
     <Stack spacing={1.25} sx={{ alignItems: 'flex-start', pt: 1 }}>
@@ -68,13 +89,11 @@ export function SupportLine() {
       >
         {phone}
       </Box>
-      {/* Two schedules, on two lines. The cloud serves them as one string joined with a middot —
-          ordinary hours, then the longer hours that apply when the system is down — and run
-          together they read as one confusing opening time. Split for display only: the value is
-          the cloud's, and a string without the separator is shown exactly as it arrived. */}
-      {hours.split('·').map((part) => (
-        <Typography key={part} variant="body2" sx={{ color: 'var(--fg-dim)' }}>
-          {part.trim()}
+      {/* One band a line. Ordinary hours, then the hours that apply when a restaurant cannot
+          sell — which is the one somebody is reading this page to find. */}
+      {bands.map((band) => (
+        <Typography key={band} variant="body2" sx={{ color: 'var(--fg-dim)' }}>
+          {band}
         </Typography>
       ))}
       {/* The two hours are not a service level we chose. Article 22(1)(b)(1) makes the answer a

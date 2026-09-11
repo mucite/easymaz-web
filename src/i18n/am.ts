@@ -276,7 +276,9 @@ const am: Resources = {
     label: 'ድጋፍ',
     // Fallback only — see the note in en.ts.
     fallbackPhone: '0712-689272',
-    fallbackHours: 'ሰኞ–ቅዳሜ፣ 8:30–18:30 · ኢዚማዝ መሥራት ካቆመ፡ በየቀኑ፣ 8:00–22:00',
+    fallbackHours: 'ሰኞ–ቅዳሜ፣ 8:30–18:30',
+    /** The longer band, its own field now — see SupportContact on the API. */
+    fallbackHoursCritical: 'ኢዚማዝ መሥራት ካቆመ፡ በየቀኑ፣ 8:00–22:00',
     answerWithin: 'በስልክ የተነገረ ብልሽት በሁለት ሰዓት ውስጥ ይመለሳል።',
     // The citation second, and what it buys them first — see the note in en.ts.
     answerWithinNote: 'ያ ምላሽ የመመሪያ ቁጥር 1142/2026 አንቀጽ 22(1)(b)(1) ማረጋገጫን ይዞ ይመጣል — ሥርዓቱ በማይሠራበት ጊዜ በወረቀት ደረሰኝ እንዲቆርጡ የሚፈቅደው ማረጋገጫ።',

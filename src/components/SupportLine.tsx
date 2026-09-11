@@ -68,14 +68,24 @@ export function SupportLine() {
       >
         {phone}
       </Box>
-      <Typography variant="body2" sx={{ color: 'var(--fg-dim)' }}>
-        {hours}
-      </Typography>
+      {/* Two schedules, on two lines. The cloud serves them as one string joined with a middot —
+          ordinary hours, then the longer hours that apply when the system is down — and run
+          together they read as one confusing opening time. Split for display only: the value is
+          the cloud's, and a string without the separator is shown exactly as it arrived. */}
+      {hours.split('·').map((part) => (
+        <Typography key={part} variant="body2" sx={{ color: 'var(--fg-dim)' }}>
+          {part.trim()}
+        </Typography>
+      ))}
       {/* The two hours are not a service level we chose. Article 22(1)(b)(1) makes the answer a
           condition of the restaurant's own cover for invoicing on paper, so it belongs beside the
-          number rather than in a document they read once. */}
-      <Typography variant="body2" sx={{ color: 'var(--fg-dim)' }}>
+          number rather than in a document they read once — and it is two sentences, because what
+          the answer gets them has to land before the clause number does. */}
+      <Typography variant="body2" sx={{ color: 'var(--fg)' }}>
         {d.support.answerWithin}
+      </Typography>
+      <Typography variant="body2" sx={{ color: 'var(--fg-dim)' }}>
+        {d.support.answerWithinNote}
       </Typography>
     </Stack>
   );

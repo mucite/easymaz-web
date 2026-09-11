@@ -270,6 +270,13 @@ const am: Resources = {
       },
     ],
   },
+  support: {
+    label: 'ድጋፍ',
+    // Fallback only — see the note in en.ts.
+    fallbackPhone: '0712-689272',
+    fallbackHours: 'ሰኞ–ቅዳሜ፣ 8:30–18:30 · ኢዚማዝ መሥራት ካቆመ፡ በየቀኑ፣ 8:00–22:00',
+    answerWithin: 'በስልክ የተነገረ ብልሽት በሁለት ሰዓት ውስጥ ይመለሳል — መመሪያ ቁጥር 1142/2026 አንቀጽ 22(1)(b)(1) የሚመሠረትበት ማረጋገጫ።',
+  },
   contact: {
     eyebrow: 'ቀጣዩ እርምጃ',
     // The menu-photograph line moved up into the closing section. What belongs here is the

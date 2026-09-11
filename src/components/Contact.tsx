@@ -2,6 +2,7 @@ import { Box, Stack, Typography } from '@mui/material';
 import { Section } from './Section';
 import { StartButton } from './StartButton';
 import { CallbackForm } from './CallbackForm';
+import { SupportLine } from './SupportLine';
 import { labelSx, mono } from '../theme';
 import { useDict } from '../i18n/useDict';
 
@@ -33,6 +34,12 @@ export function Contact() {
         <Stack spacing={3.5} sx={{ alignItems: 'flex-start' }}>
           <Typography sx={{ color: 'var(--fg-dim)', fontSize: '1.0625rem' }}>{d.contact.body}</Typography>
           <StartButton label={d.contact.primary} />
+
+          {/* The support line, beside the ways to start rather than buried in a footer. This page
+              offered to ring a prospect back and published no way to reach support at all, which is
+              the first thing an assessor checking Article 14(1)(e) would look for — and the first
+              thing a customer looks for when something is wrong. */}
+          <SupportLine />
 
           <Stack spacing={1.25} sx={{ alignItems: 'flex-start', pt: 1 }}>
             <Typography component="p" sx={{ ...labelSx({ track: '0.14em' }), color: 'var(--fg-faint)' }}>

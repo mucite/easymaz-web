@@ -192,31 +192,33 @@ const am: Resources = {
     // VAT, said once and plainly — see the note in en.ts. An Amharic reader must not be the one who
     // works out the wrong total.
     vatNote: 'በዚህ ገጽ ላይ ያሉ ሁሉም ዋጋዎች 15% ተጨማሪ እሴት ታክስን ያካትታሉ። በተጨማሪ እሴት ታክስ የተመዘገቡ ከሆኑ በተለመደው መንገድ ተመላሽ ያደርጋሉ።',
-    termsLabel: 'ፈቃዱ፣ አንድ ጊዜ',
-    termsFigure: '138,000 ብር',
-    termsFigureNote: 'በየሬስቶራንቱ። ለዘለቄታው የእርስዎ',
+    termsLabel: 'ድጋፍ፣ ከፈለጉ',
+    termsFigure: '17,250 ብር',
+    termsFigureNote: 'በወር፤ በምርጫ ነው',
     termsLines: [
-      'ውል ሲፈራረሙ ሲከፍሉ 124,200 ብር። ወይም በአሥራ ሁለት ጊዜ በየወሩ 11,500 ብር።',
-      'ድጋፍ ባይወስዱም ካሽ ሬጅስተሩ ይሠራል። በኋላ ቢያቆሙም ምንም አይለወጥም።',
+      'ሁለት ወይም ከዚያ በላይ ሲኖርዎት በየሬስቶራንቱ በወር 15,525 ብር።',
+      'ለ3፣ ለ6 ወይም ለ12 ወር ተወስዶ አስቀድሞ ይከፈላል።',
+      'ድጋፍ ባይወስዱም፣ በኋላ ቢያቆሙም ካሽ ሬጅስተሩ ሽያጭ መመዝገቡን ይቀጥላል።',
     ],
-    setupLabel: 'ከመጀመርዎ በፊት',
+    setupLabel: 'ለመክፈት ምን ያስከፍላል',
     setupFigure: '257,600 ብር',
-    setupFigureNote: 'መሣሪያውና ፈቃዱ',
+    setupFigureNote: 'አንድ ጊዜ፣ ለአንድ ሬስቶራንት',
     // Support is not part of what it costs to open — see the note in en.ts.
     setupLines: [
       '119,600 ብር — ማሽኑ፣ የ80 ሚሜ ደረሰኝ ማተሚያ፣ የገንዘብ ሳጥንና ዩፒኤስ። ተጠንቶ፣ ተተክሎና ተፈትሾ።',
-      '138,000 ብር — ፈቃዱ። ከዚያ በኋላ ሥርዓቱን ማንም ሊወስደው አይችልም።',
-      'ድጋፍ በምርጫ ነው፦ በወር 17,250 ብር፣ ለ3፣ ለ6 ወይም ለ12 ወር።',
-      'በዕለቱ ተጠቅሶ ለሠላሳ ቀናት ይቆያል፦ መሣሪያው ከውጭ ስለሚገባ። ራውተር፣ ኬብልና ዋይፋይ የእርስዎ ናቸው።',
+      '138,000 ብር — ፈቃዱ፣ ለዘለቄታው የእርስዎ። ከዚያ በኋላ ሥርዓቱን ማንም ሊወስደው አይችልም።',
+      'ፈቃዱን ውል ሲፈራረሙ ቢከፍሉ 124,200 ብር፣ ወይም በአሥራ ሁለት ጊዜ በየወሩ 11,500 ብር።',
+      'መሣሪያው ከውጭ ስለሚገባ ዋጋው ለሠላሳ ቀናት ይቆያል። ራውተር፣ ኬብልና ዋይፋይ የእርስዎ ናቸው።',
     ],
     // The earn-back, and no invented leakage figure — see the note in en.ts. Set against the first
     // year's 25,000 a month rather than the support fee alone, because 800 a day does not cover 833.
     // Both sums are multiplication the reader can check: 25,000 ÷ 30, and 400 × 3 × 30.
     roiLabel: 'ምን መመለስ አለበት',
     roiFigure: 'ከ975 ብር በታች',
-    roiFigureNote: 'በመጀመሪያው ዓመት በቀን፤ ከዚያ በኋላ ከ600 በታች',
+    roiFigureNote: 'በቀን፣ በመጀመሪያው ዓመት',
     roiLines: [
-      'የመጀመሪያው ዓመት ከድጋፍ ጋር በወር 28,750 ብር፣ ከዚያ በኋላ 17,250 ብር። ያለ ድጋፍ ምንም።',
+      'የመጀመሪያው ዓመት በወር 28,750 ብር ነው፦ የ11,500 ብር የፈቃድ ክፍያና የ17,250 ብር ድጋፍ።',
+      'በሠላሳ ቀን ሲካፈል ከላይ ያለው ቁጥር ነው። ከመጀመሪያው ዓመት በኋላ ድጋፍ ብቻ ይቀራል፦ ከ600 በታች።',
       'በየምሽቱ ሦስት የ400 ብር ጠረጴዛ ወደ ካሽ ሬጅስተሩ ካልደረሰ በወር 36,000 ብር ነው።',
       'ስሌት ነው፤ ቃል አይደለም።',
     ],
@@ -275,7 +277,9 @@ const am: Resources = {
     // Fallback only — see the note in en.ts.
     fallbackPhone: '0712-689272',
     fallbackHours: 'ሰኞ–ቅዳሜ፣ 8:30–18:30 · ኢዚማዝ መሥራት ካቆመ፡ በየቀኑ፣ 8:00–22:00',
-    answerWithin: 'በስልክ የተነገረ ብልሽት በሁለት ሰዓት ውስጥ ይመለሳል — መመሪያ ቁጥር 1142/2026 አንቀጽ 22(1)(b)(1) የሚመሠረትበት ማረጋገጫ።',
+    answerWithin: 'በስልክ የተነገረ ብልሽት በሁለት ሰዓት ውስጥ ይመለሳል።',
+    // The citation second, and what it buys them first — see the note in en.ts.
+    answerWithinNote: 'ያ ምላሽ የመመሪያ ቁጥር 1142/2026 አንቀጽ 22(1)(b)(1) ማረጋገጫን ይዞ ይመጣል — ሥርዓቱ በማይሠራበት ጊዜ በወረቀት ደረሰኝ እንዲቆርጡ የሚፈቅደው ማረጋገጫ።',
   },
   contact: {
     eyebrow: 'ቀጣዩ እርምጃ',

@@ -235,16 +235,16 @@ export function Plans() {
       >
         {[
           {
-            label: d.plans.termsLabel,
-            figure: d.plans.termsFigure,
-            figureNote: d.plans.termsFigureNote,
-            lines: d.plans.termsLines,
-          },
-          {
             label: d.plans.setupLabel,
             figure: d.plans.setupFigure,
             figureNote: d.plans.setupFigureNote,
             lines: d.plans.setupLines,
+          },
+          {
+            label: d.plans.termsLabel,
+            figure: d.plans.termsFigure,
+            figureNote: d.plans.termsFigureNote,
+            lines: d.plans.termsLines,
           },
           {
             label: d.plans.roiLabel,
@@ -303,11 +303,11 @@ export function Plans() {
       </Box>
 
       {/* VAT, once, under all three notes rather than repeated against each figure.
-          Every number above it is exclusive of the tax, and a page quoting six-figure sums without
-          saying so invites the reader to compute the wrong total — the same omission the licence
-          line on each card exists to close. Set faint and small because it qualifies the prices
-          rather than competing with them, but it is not a disclaimer to be missed: it is the last
-          thing between the reader and a number they will otherwise hear first on the phone. */}
+          Every number above it already includes the tax — 119,600 is 104,000 and the fifteen per
+          cent — and a page quoting six-figure sums without saying which it is invites the reader to
+          compute the wrong total. Set faint and small because it qualifies the prices rather than
+          competing with them, but it is not a disclaimer to be missed: it is the last thing between
+          the reader and a number they will otherwise hear first on the phone. */}
       <Typography
         component="p"
         variant="body2"

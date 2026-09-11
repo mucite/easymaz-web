@@ -397,9 +397,9 @@ const en = {
      * figure they supply themselves: 15,000 / 30 is 500 a day, and 400 x 2 x 30 is 24,000. Both
      * sums are true; neither is a claim about their restaurant.
      */
-    termsLabel: 'The licence, once',
-    termsFigure: '138,000 ETB',
-    termsFigureNote: 'Per restaurant. Yours permanently',
+    termsLabel: 'Support, if you want it',
+    termsFigure: '17,250 ETB',
+    termsFigureNote: 'A month, and optional',
     /*
      * One price, and a discount described as one.
      *
@@ -409,12 +409,13 @@ const en = {
      * that in that order.
      */
     termsLines: [
-      '124,200 if you pay at signing. Or twelve payments of 11,500.',
-      'Take no support and Easymaz still works. Stop later and nothing changes.',
+      '15,525 a month for each restaurant, once you have two or more.',
+      'Bought three, six or twelve months at a time, paid in advance.',
+      'Take none, or stop later. Easymaz goes on registering sales either way.',
     ],
-    setupLabel: 'Before you start',
+    setupLabel: 'What it costs to open',
     setupFigure: '257,600 ETB',
-    setupFigureNote: 'Equipment and licence',
+    setupFigureNote: 'Once, for one restaurant',
     /*
      * What it takes to open, and support is not in it.
      *
@@ -426,9 +427,9 @@ const en = {
      */
     setupLines: [
       '119,600 — machine, 80 mm receipt printer, cash drawer, UPS. Surveyed, installed and tested.',
-      '138,000 — the licence. After this nobody can take the system back.',
-      'Support is optional: 17,250 a month, bought 3, 6 or 12 months at a time.',
-      'Quoted on the day, held thirty days: the equipment is imported.',
+      '138,000 — the licence, yours permanently. After this nobody can take the system back.',
+      'The licence is 124,200 if you pay it at signing, or twelve instalments of 11,500.',
+      'The equipment is imported, so a quote holds for thirty days.',
     ],
     /*
      * The earn-back, set against what they actually pay rather than the smallest part of it.
@@ -446,10 +447,11 @@ const en = {
      */
     roiLabel: 'What it has to earn back',
     roiFigure: 'Under 975 ETB',
-    roiFigureNote: 'A day in year one, under 600 after',
+    roiFigureNote: 'A day, in the first year',
     roiLines: [
-      'Year one is 28,750 a month with support, then 17,250. Without support, nothing.',
-      'Three 400 ETB tables an evening that never get recorded is 36,000 a month.',
+      'Year one is 28,750 a month: an 11,500 licence instalment, and 17,250 of support.',
+      'Over thirty days that is the figure above. After year one only support is left: under 600.',
+      'Three 400 ETB tables an evening that never reach the register is 36,000 a month.',
       'Arithmetic, not a promise.',
     ],
     currency: 'ETB',
@@ -530,7 +532,14 @@ const en = {
      */
     fallbackPhone: '0712-689272',
     fallbackHours: 'Mon–Sat, 8:30–18:30 · If Easymaz stops working: every day, 8:00–22:00',
-    answerWithin: 'A fault reported by telephone is answered within two hours — the confirmation Directive 1142/2026 Article 22(1)(b)(1) turns on.',
+    answerWithin: 'A fault reported by telephone is answered within two hours.',
+    /*
+     * The article, in the order a restaurant meets it: what the answer gets them first, the
+     * citation second. It read as one sentence ending "the confirmation Directive 1142/2026
+     * Article 22(1)(b)(1) turns on", which asks somebody to hold a clause number in their head
+     * before being told what it buys them — and what it buys them is the whole point of the line.
+     */
+    answerWithinNote: 'That answer carries the confirmation under Article 22(1)(b)(1) of Directive 1142/2026 — the one that lets you invoice on paper while the system is down.',
   },
   contact: {
     eyebrow: 'Next step',

@@ -67,9 +67,13 @@ const am: Resources = {
     // Still wants a native speaker's eye, along with the rest of this file.
     title: 'እያንዳንዱ ብር ይቆጠራል። እያንዳንዱ ደረሰኝ ሕጋዊ ነው።',
     // Three sentences, as in the English, and in the same order: who took the money, what the law
-    // asks for, and that it keeps working when the power and the line go. The single semicoloned
-    // sentence it replaces carried all three past a reader in one breath.
-    body: 'ገንዘቡን ማን እንደተቀበለ ይሰይማል። ሕጉ የሚጠይቀውን ያትማል። መብራትና መስመር ሲቋረጡም ይሠራል።',
+    // asks for, and that it keeps working when the power and the line go — each now naming the
+    // thing the alternatives here do not do. See the long note in en.ts.
+    //
+    // The Amharic reader needs the second beat least — they are not the one comparing an imported
+    // register — so it stays shorter than the English, and the weight goes on the third: bought,
+    // not rented, and the records stay in the restaurant.
+    body: 'ገንዘቡን ማን እንደተቀበለ ይሰይማል። ቲን ቁጥር፣ የተጨማሪ እሴት ታክስ ቁጥርና የኢትዮጵያ ቀን አስቀምጦ ሕጉ የሚጠይቀውን ያትማል። መብራትና መስመር ሲቋረጡም ይሸጣል — በገዙት ማሽን ላይ፣ መዝገቡም ከምግብ ቤትዎ ሳይወጣ።',
     // "Have Easymaz installed", not "start now" — see the note in en.ts. ያስገጥሙ
     // is the polite imperative of "to have something fitted", which is what a
     // commissioning visit is; nav.getStarted keeps አሁን ይጀምሩ for the header.

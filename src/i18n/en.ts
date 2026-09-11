@@ -109,7 +109,24 @@ const en = {
      * and keep working when the line drops. The QR menu is still named, last, as the included thing
      * it is.
      */
-    body: 'Names who took the money. Prints what the law asks for. Keeps working when the power and the line do not.',
+    /*
+     * Each beat now carries a reason to choose this one, because the three things it does are also
+     * the three things the alternatives here do not.
+     *
+     *  1. Cash, and a name against it — what a QR menu app cannot touch, and most of the revenue
+     *     in this trade.
+     *  2. Ethiopian, specifically: the TIN and VAT number on the slip, the Ethiopian calendar date,
+     *     and Amharic that is a first-class locale rather than a translation layer. An imported
+     *     register prints a Gregorian date and no MRC, which is the concrete reason it cannot be
+     *     used here — and the fastest thing to say to somebody comparing one.
+     *  3. Owned, and offline. A rented cloud register stops in a power cut and stops again when the
+     *     subscription lapses; this is a machine in the room, bought outright, whose records are in
+     *     the restaurant rather than on somebody else's server.
+     *
+     * The word "outright" earns its place: every competing register here is rented monthly, and a
+     * perpetual licence is the single fact that most changes what a buyer is comparing.
+     */
+    body: 'Names who took the money. Prints the TIN, VAT number and Ethiopian date the law asks for, in Amharic or English. Keeps selling when the power and the line go — on a machine you own outright, holding records that never leave your restaurant.',
     /**
      * Install-framed, not signup-framed.
      *

@@ -241,6 +241,52 @@ top of `src/i18n/am.ts`. Worth a second opinion:
   Starter came off it — are left in Latin script as product names, and
   **ኢዚማዝ** is the transliteration of Easymaz. Client should confirm both.
 
+## Accreditation — what may be said, and when
+
+**Status, as at 13 September 2026: a submission is being prepared.** Easymaz is not
+accredited under Directive 1142/2026, and nothing on this site says or implies that it is.
+Keep it that way until a certificate exists.
+
+The invariant is grep-able: no user-visible string in `src/i18n/` contains "accredited" or
+"እውቅና" applied to Easymaz. The word appears only in the guides, where it describes what the
+directive requires of a supplier in general and what to ask any vendor — including us.
+
+Two reasons this is worth being strict about, beyond the obvious one. A claim about legal
+standing is the claim a buyer verifies and a competitor reports, so it is the worst one to
+get ahead of. And structured data asserting a credential that does not exist is not a
+wasted opportunity but an active liability: Google withdraws rich results for the site, not
+for the tag.
+
+A dated, stage-accurate sentence — "submitted for inspection on <date>" — would be
+defensible once a submission has actually been made, and would beat every competitor who
+says nothing at all. It was considered and declined on 13 September 2026: not yet
+submitted, so there is no date to publish. Revisit it the day the filing goes in.
+
+### The day it is granted
+
+In this order. Amharic is part of each step, not a follow-up.
+
+1. **The guide.** `src/content/guides.ts`, slug `accredited-sales-register-supplier`, the
+   "What Easymaz answers" block: add the reference number, the date and the issuing body.
+   Bump that guide's `updated` — the sitemap's `lastmod` follows from it automatically.
+2. **The price page's questions.** `pricing.faq` in `src/i18n/en.ts` and `am.ts`: add "Is
+   Easymaz accredited?" with the number in the answer. No code change is needed for the
+   schema — `entry-server.tsx` builds the `FAQPage` from that array — and this is the entry
+   most likely to be lifted verbatim into an AI answer or a search result.
+3. **The compliance section** on the home page: one line, with the number.
+4. **The schema, and only now.** A `Certification` node on the `SoftwareApplication`:
+   `issuedBy` the Ministry of Revenues, the identifier, the date. It goes in two places that
+   must agree — `OFFERS`' neighbours in `src/entry-server.tsx` and the hand-written graph in
+   `index.html`.
+5. **Titles.** `meta.title` and `pricing.title` may then use the word. It is a high-intent
+   modifier that no unaccredited competitor can honestly use, which is most of them.
+6. **Search Console.** Request indexing for the four changed URLs rather than waiting for a
+   crawl.
+7. **Off-site, and this outweighs items 1 to 6 together.** If the Authority publishes a
+   register of accredited suppliers, get listed under the exact name used everywhere else —
+   "Easymaz", matching `Organization.name` — because a citation from a government domain is
+   worth more than anything this repository can do to itself. Then the trade press.
+
 ## Third-party runtime
 
 The only external runtime dependency is the Crisp chat widget, loaded from the

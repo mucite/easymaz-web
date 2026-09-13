@@ -354,9 +354,15 @@ const en = {
     title: 'You buy it. You own it.',
     /*
      * The page used to open on "the monthly rate" because the product was a subscription. It is a
-     * sale now — Easymaz is licensed under Directive 1142/2026 as a supplier, which means the
-     * system is sold rather than rented — and the heading has to say so before the reader meets a
-     * figure with "per month" under it, or they will read the monthly number as the whole price.
+     * sale now — the system is sold outright and the fee buys support — and the heading has to say
+     * so before the reader meets a figure with "per month" under it, or they will read the monthly
+     * number as the whole price.
+     *
+     * This said the change followed from Easymaz being "licensed under Directive 1142/2026 as a
+     * supplier". It does not, and Easymaz is not: a submission is being prepared. The sentence was
+     * in a comment rather than in copy, which is the only reason it never shipped — and a comment
+     * is where next year's copy gets written from. See the accreditation section in the README for
+     * what may be said and when.
      */
     /*
      * The word "till" is the one thing on this page allowed to say it, because it is the rule:

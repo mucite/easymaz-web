@@ -308,6 +308,130 @@ export const GUIDES: Guide[] = [
     },
   },
   {
+    /*
+     * The commercial guide of the four, and the one that answers a buying question rather than a
+     * legal one: a restaurant comparing quotes wants to know what separates a register it may
+     * lawfully use from one it may not, and the answer is a word — accredited — that no vendor's
+     * price list explains.
+     *
+     * <p>What it may not say: that Easymaz is accredited. Nothing else on this site claims it and
+     * this page will not be the first, because a claim about a register's legal standing is the
+     * one a buyer checks and the one a competitor reports. What it says instead is what Easymaz
+     * answers to the six questions, which is checkable, and leaves the status to a conversation.
+     */
+    slug: 'accredited-sales-register-supplier',
+    published: true,
+    updated: '2026-09-13',
+    text: {
+      en: {
+        title: 'How to check a sales register supplier is accredited',
+        description:
+          'Directive 1142/2026 approves the system and the supplier behind it. What that means for a café or restaurant comparing quotes, and the six questions to ask before buying one.',
+        standfirst:
+          'Most of Directive 1142/2026 is not about restaurants. It is about who may sell a restaurant the machine, and it sets conditions a supplier has to meet before a taxpayer may lawfully register a sale through its system. That is a vendor problem until the day you have paid for the wrong one.',
+        blocks: [
+          { h: 'Two approvals, not one' },
+          {
+            p: [
+              'Article 4 sets the conditions a sales register system is licensed against: the taxpayer’s own identifiers on the document, an audit log that records what was done and by whom and can be exported for an inspection, access that distinguishes a waiter from a cashier, encrypted transmission with a digital signature on what is sent, and geo-fencing where the point of sale moves.',
+              'The supplier is held to conditions of its own. Those run to security clearance, a performance guarantee, and a checksum proving the code has not changed since it was approved. A restaurant buying a register is buying both approvals at once, and only one of them is visible in a demonstration.',
+            ],
+          },
+          { h: 'Why this is the restaurant’s problem' },
+          {
+            p: [
+              'Article 19(1) puts the obligation on the taxpayer who keeps books of accounts, not on the company that wrote the software. The supplier’s accreditation is the supplier’s to obtain; the duty to issue a valid invoice is yours, and a system that is not accredited is not one you may lawfully sell through.',
+              'So the cost of a system that cannot be accredited is not the refund. It is the second purchase, the menu typed in again, the staff retrained, and the stretch in between where the receipts you are handing out are not the ones the law asks for.',
+            ],
+          },
+          { h: 'Six questions to ask any supplier' },
+          {
+            list: [
+              'Under what accreditation is the system registered, and in whose name?',
+              'Has it been submitted for inspection, and what stage is that at today?',
+              'Does the receipt carry all four identifiers — TIN, VAT registration, FS number and machine registration code — on the printed slip and on the customer’s phone?',
+              'Does the audit log export in a form an inspector can read, and can I get at it without asking you?',
+              'What happens to my records if your accreditation is refused or withdrawn?',
+              'Can the register keep selling with the line down, and does it track the 72 hours the law then gives me?',
+            ],
+          },
+          {
+            p: [
+              'The fifth is the one that separates the answers. A system that keeps its records on a supplier’s server, under a subscription, has an answer to it that involves trusting the supplier. A system that keeps them in the restaurant has an answer that does not.',
+            ],
+          },
+          { h: 'Nothing has a date yet, and that is not a reason to buy badly' },
+          {
+            p: [
+              'Article 29 leaves commencement to a schedule the Authority has not published for this sector, so no café in Addis is late for anything today. What that buys is the chance to make the decision once. A register bought this year on price alone is a register bought again when the schedule arrives.',
+            ],
+          },
+          { h: 'What Easymaz answers' },
+          {
+            p: [
+              'Easymaz is built to the directive rather than adapted to it, which is the whole of the difference the six questions are asking about. Receipts carry the four identifiers, on the slip and on the phone, dated in the Ethiopian calendar. Every receipt, cancellation and refund goes into an audit log that exports. Sales are recorded on the register in the restaurant, so the answer to the fifth question is that the records are already where they would have to be sent. It keeps selling through a power cut and an outage, and it times the 72 hours afterwards.',
+              'Put the six questions to us the way you would put them to anybody else quoting you. The ones about the system have answers you can check on a machine in your own dining room.',
+              'This is a summary written for restaurant owners, not legal advice. Directive 1142/2026 is the authority on itself, and your accountant or the Ministry of Revenues is the authority on how it applies to your business.',
+            ],
+          },
+        ],
+      },
+      am: {
+        title: 'የሽያጭ መመዝገቢያ አቅራቢ እውቅና እንዳለው እንዴት ማረጋገጥ ይቻላል',
+        description:
+          'መመሪያ 1142/2026 ሥርዓቱንም ከኋላው ያለውን አቅራቢም ያጸድቃል። ይህ ዋጋ ለሚያወዳድር ካፌና ምግብ ቤት ምን ማለት ነው፣ ከመግዛትዎ በፊትም መጠየቅ ያለብዎት ስድስት ጥያቄዎች።',
+        standfirst:
+          'የመመሪያ 1142/2026 አብዛኛው ክፍል ስለ ምግብ ቤቶች አይደለም። ማሽኑን ለምግብ ቤት መሸጥ ስለሚችለው ነው፤ ታክስ ከፋይ በሥርዓቱ በኩል ሽያጭ በሕጋዊ መንገድ ከመመዝገቡ በፊት አቅራቢው ማሟላት ያለበትን ሁኔታዎችም ያስቀምጣል። ይህ የተሳሳተውን ሥርዓት እስኪከፍሉ ድረስ የአቅራቢው ጉዳይ ነው።',
+        blocks: [
+          { h: 'ሁለት ማጽደቅ እንጂ አንድ አይደለም' },
+          {
+            p: [
+              'አንቀጽ 4 የሽያጭ መመዝገቢያ ሥርዓት ፈቃድ የሚያገኝበትን ሁኔታዎች ያስቀምጣል፦ የታክስ ከፋዩ መለያዎች በሰነዱ ላይ፣ የተከናወነውንና ያከናወነውን ሰው የሚመዘግብና ለምርመራ መውጣት የሚችል ኦዲት ሎግ፣ አስተናጋጅንና ካሸርን የሚለይ መዳረሻ፣ የተመሰጠረ ግንኙነትና በሚተላለፈው ላይ ዲጂታል ፊርማ፣ እንዲሁም የሽያጭ ነጥቡ ተንቀሳቃሽ ሲሆን ጂኦ-ፌንሲንግ።',
+              'በአቅራቢው ላይም የራሱ ሁኔታዎች ይጣላሉ። እነሱም የደኅንነት ማረጋገጫ፣ የመልካም አፈጻጸም ዋስትና፣ እና ኮዱ ከጸደቀ በኋላ አለመለወጡን የሚያረጋግጥ ቼክሰም ናቸው። ካሽ ሬጅስተር የሚገዛ ምግብ ቤት ሁለቱንም ማጽደቅ በአንድ ላይ እየገዛ ነው፤ ከሁለቱ የሚታየው ግን በማሳያ ላይ አንዱ ብቻ ነው።',
+            ],
+          },
+          { h: 'ይህ ለምን የምግብ ቤቱ ጉዳይ ሆነ' },
+          {
+            p: [
+              'አንቀጽ 19(1) ግዴታውን የሚጥለው የሂሳብ መዝገብ በሚይዘው ታክስ ከፋይ ላይ እንጂ ሶፍትዌሩን በጻፈው ኩባንያ ላይ አይደለም። የአቅራቢው እውቅና የአቅራቢው ሥራ ነው፤ ተስማሚ ደረሰኝ የመስጠት ግዴታው ግን የእርስዎ ነው፤ እውቅና የሌለው ሥርዓት ደግሞ በሕጋዊ መንገድ ሊሸጡበት የሚችሉት አይደለም።',
+              'ስለዚህ እውቅና ሊያገኝ የማይችል ሥርዓት የሚያስከፍለው ተመላሽ ገንዘቡን አይደለም። ሁለተኛውን ግዢ፣ ሜኑውን እንደገና መተየብን፣ ሠራተኛውን እንደገና ማሠልጠንን፣ እና በመሃል ላይ የሚሰጡት ደረሰኝ ሕጉ የሚጠይቀው ያልሆነበትን ጊዜ ነው።',
+            ],
+          },
+          { h: 'ማንኛውንም አቅራቢ የሚጠይቋቸው ስድስት ጥያቄዎች' },
+          {
+            list: [
+              'ሥርዓቱ በምን እውቅና፣ በማን ስም ተመዝግቧል?',
+              'ለምርመራ ቀርቧል? ዛሬ በምን ደረጃ ላይ ነው?',
+              'ደረሰኙ አራቱንም መለያዎች — ቲን፣ የተእታ ምዝገባ፣ የደረሰኝ ቁጥርና የማሽን ምዝገባ ኮድ — በታተመው ወረቀትም በደንበኛው ስልክም ላይ ይይዛል?',
+              'ኦዲት ሎጉ መርማሪ ሊያነበው በሚችል መልኩ ይወጣል? እናንተን ሳልጠይቅ ማግኘት እችላለሁ?',
+              'እውቅናችሁ ከተከለከለ ወይም ከተነሳ የእኔ መዝገቦች ምን ይሆናሉ?',
+              'መስመሩ ሲቋረጥ መመዝገቢያው መሸጥ ይቀጥላል? ከዚያም ሕጉ የሚሰጠኝን 72 ሰዓት ይቆጥራል?',
+            ],
+          },
+          {
+            p: [
+              'መልሶቹን የሚለየው አምስተኛው ነው። መዝገቦቹን በደንበኝነት ምዝገባ በአቅራቢው ሰርቨር ላይ የሚያስቀምጥ ሥርዓት የሚሰጠው መልስ አቅራቢውን ማመንን ይጠይቃል። በምግብ ቤቱ ውስጥ የሚያስቀምጥ ሥርዓት የሚሰጠው መልስ ግን አይጠይቅም።',
+            ],
+          },
+          { h: 'ገና ቀን የለውም፤ ይህ ግን መጥፎ ግዢ ለመግዛት ምክንያት አይደለም' },
+          {
+            p: [
+              'አንቀጽ 29 መጀመሪያውን ባለስልጣኑ ለሚያወጣው መርሐ ግብር ይተዋል፤ ለዚህ ዘርፍ ደግሞ ገና አልወጣም። ስለዚህ ዛሬ በአዲስ አበባ ያለ ካፌ ለምንም አልዘገየም። ይህ የሚሰጠው ዕድል ውሳኔውን አንድ ጊዜ የማድረግ ነው። ዘንድሮ በዋጋ ብቻ የተገዛ መመዝገቢያ መርሐ ግብሩ ሲመጣ እንደገና የሚገዛ መመዝገቢያ ነው።',
+            ],
+          },
+          { h: 'ኢዚማዝ የሚመልሰው' },
+          {
+            p: [
+              'ኢዚማዝ ለመመሪያው ተስተካክሎ ሳይሆን ለመመሪያው ተብሎ የተሠራ ነው፤ ስድስቱ ጥያቄዎች የሚጠይቁትም ልዩነት ይኸው ነው። ደረሰኞች አራቱን መለያዎች በወረቀቱም በስልኩም ላይ ይይዛሉ፤ በኢትዮጵያ ዘመን አቆጣጠርም ተጻፈው። እያንዳንዱ ደረሰኝ፣ ስረዛና ተመላሽ ወደ ሚወጣ ኦዲት ሎግ ይገባል። ሽያጭ የሚመዘገበው በምግብ ቤቱ ውስጥ ባለው መመዝገቢያ ላይ ነው፤ ስለዚህ የአምስተኛው ጥያቄ መልስ መዝገቦቹ መሄድ ወደሚገባቸው ቦታ አስቀድመው መድረሳቸው ነው። መብራትና መስመር ሲቋረጡ መሸጡን ይቀጥላል፤ ከዚያም 72 ሰዓቱን ይቆጥራል።',
+              'ስድስቱን ጥያቄዎች ዋጋ ለሚሰጥዎት ለማንኛውም ሰው እንደሚጠይቁት ሁሉ ለእኛም ይጠይቁን። ስለ ሥርዓቱ ያሉት መልሶች በራስዎ ምግብ ቤት ውስጥ ባለ ማሽን ላይ የሚረጋገጡ ናቸው።',
+              'ይህ ለምግብ ቤት ባለቤቶች የተጻፈ ማጠቃለያ ነው እንጂ የሕግ ምክር አይደለም። ስለ ራሱ ሥልጣን ያለው መመሪያ 1142/2026 ራሱ ነው፤ በንግድዎ ላይ እንዴት ተፈጻሚ እንደሚሆን ደግሞ የሂሳብ ባለሙያዎ ወይም የገቢዎች ሚኒስቴር ነው።',
+            ],
+          },
+        ],
+      },
+    },
+  },
+  {
     slug: 'manual-invoices-72-hours',
     published: true,
     updated: '2026-09-09',

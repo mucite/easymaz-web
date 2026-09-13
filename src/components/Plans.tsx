@@ -296,20 +296,25 @@ export function Plans({ onPricingPage = false }: { onPricingPage?: boolean } = {
               {note.figureNote}
             </Typography>
 
-            {/* One clause a line. These were a paragraph each, and a paragraph of conditions under
-                a price is read by nobody who is not already suspicious. */}
-            <Box component="ul" sx={{ listStyle: 'none', m: 0, mt: 2, p: 0, display: 'grid', rowGap: 1.25 }}>
-              {note.lines.map((line) => (
-                <Typography
-                  key={line}
-                  component="li"
-                  variant="body2"
-                  sx={{ color: 'var(--fg-dim)', lineHeight: 1.6 }}
-                >
-                  {line}
-                </Typography>
-              ))}
-            </Box>
+            {/* One clause a line, and only on the page that exists to carry them.
+                On the home page these three notes ran to eleven lines of instalments, terms and
+                arithmetic under a section that had already made its point — the three figures. A
+                brochure states the price; the conditions on it belong where somebody has gone
+                looking for them, which is now a page of its own, and the link below leads there. */}
+            {onPricingPage && (
+              <Box component="ul" sx={{ listStyle: 'none', m: 0, mt: 2, p: 0, display: 'grid', rowGap: 1.25 }}>
+                {note.lines.map((line) => (
+                  <Typography
+                    key={line}
+                    component="li"
+                    variant="body2"
+                    sx={{ color: 'var(--fg-dim)', lineHeight: 1.6 }}
+                  >
+                    {line}
+                  </Typography>
+                ))}
+              </Box>
+            )}
           </Box>
         ))}
       </Box>

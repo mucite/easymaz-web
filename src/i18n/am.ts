@@ -75,7 +75,6 @@ const am: Resources = {
     // commissioning visit is; nav.getStarted keeps አሁን ይጀምሩ for the header.
     primary: 'ኢዚማዝን ያስገጥሙ',
     secondary: 'ዋጋውን ይዩ',
-    shotAlt: 'የኢዚማዝ ካሽ ሬጅስተር በካፌ ካውንተር ላይ፦ የመነካካት ስክሪን፣ የ80 ሚሜ ደረሰኝ ማተሚያ፣ የገንዘብ ሳጥንና ዩፒኤስ።',
   },
   reports: {
     eyebrow: 'ቀኑ ሲዘጋ',

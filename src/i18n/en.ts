@@ -140,7 +140,6 @@ const en = {
      */
     primary: 'Get Easymaz installed',
     secondary: 'See pricing',
-    shotAlt: 'An Easymaz sales register on a café counter: touchscreen, 80 mm receipt printer, cash drawer and UPS.',
     /*
      * There was a strip of three tracked-capital facts here — "Amharic and English", "Directive
      * 1142/2026", "From 23,000 ETB a month" — and it is gone.

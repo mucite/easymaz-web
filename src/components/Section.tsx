@@ -1,5 +1,4 @@
 import { Box, Container, Typography } from '@mui/material';
-import { useTheme } from '@mui/material/styles';
 import type { ReactNode } from 'react';
 import { toneVars, type Tone } from './tone';
 import { amTrack } from '../theme';
@@ -32,15 +31,13 @@ const PADDING = {
 } as const;
 
 export function Section({ id, tone = 'base', eyebrow, title, lede, children, wide, rhythm = 'normal' }: Props) {
-  const theme = useTheme();
-  const dark = theme.palette.mode === 'dark';
 
   return (
     <Box
       component="section"
       id={id}
       sx={{
-        ...toneVars(tone, dark),
+        ...toneVars(tone),
         py: PADDING[rhythm],
         borderTop: '1px solid var(--rule)',
         // Clears the sticky header — one row of 68px — plus air, so a heading does not land against

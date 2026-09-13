@@ -1,40 +1,56 @@
 import { Box, Button, Container, Stack, Typography } from '@mui/material';
-import { useTheme } from '@mui/material/styles';
 import { Eyebrow } from './Section';
 import { StartButton } from './StartButton';
 import { toneVars } from './tone';
-import { tokens } from '../theme';
 import { useDict } from '../i18n/useDict';
 
 /**
  * The photograph behind the hero: an owner at the counter, counting the day's cash beside the
  * register, the receipts and the card terminal.
  *
- * Two files rather than one. The source is 1584 x 672 and the layout never needs more than the
- * larger of them, so there is no 2x — a photograph sitting under a scrim at 15% opacity does not
- * repay a 200 KB retina file, and the whole pair costs less than one of the product captures.
+ * Three widths, and no 2x. The source is 1584 x 672, which is as wide as the layout ever needs,
+ * and a photograph sitting under a scrim does not repay a retina file — but a laptop was being
+ * sent the full-width one and throwing a third of it away, so there is a 1280 between the phone
+ * file and it. All three together cost less than one of the product captures.
  */
 const HERO_IMAGE = {
-  small: '/hero/sales-easymaz-880.webp',
-  large: '/hero/sales-easymaz-1584.webp',
+  /** 880 for a phone, 1280 for a laptop, 1584 for anything wider — the source's own width. */
+  widths: [880, 1280, 1584],
+  src: (w: number) => `/hero/sales-easymaz-${w}.webp`,
   width: 1584,
   height: 672,
 } as const;
 
+const HERO_SRCSET = HERO_IMAGE.widths.map((w) => `${HERO_IMAGE.src(w)} ${w}w`).join(', ');
+
+/**
+ * The same photograph at 32 x 13 pixels, inline, as the image's own background.
+ *
+ * A webp paints as it arrives, so on a slow line the hero spent the better part of a second half
+ * drawn: a band of photograph at the top, the flat ground below it, and a hard horizontal edge
+ * crawling down the screen. Behind it there is now a blurred copy of the same frame, which is
+ * there at the first paint — it is 260 bytes of the document, so it costs nothing and waits for
+ * nothing — and the real photograph resolves over it instead of wiping in over an empty band.
+ *
+ * It sits on the <img> itself rather than on a layer of its own, so the filter that dims the
+ * photograph in dark mode dims the placeholder with it and the two never disagree.
+ */
+const HERO_LQIP =
+  'data:image/webp;base64,UklGRqgAAABXRUJQVlA4IJwAAACwAgCdASogAA0AAwBSJZwDA3CJsumDfXblUIYNtAAA/u2zXzA2p9jMMJuV97n8PxU781/8aw6l+7sqM+BgHf9QXPbh2sBTFn5dCTsZbjdyj7SEhXjzC03yB2YjX1yP51d9j8gOF0dAG9qvNHk+8q3+ieu5P1sY7yq5wkshXw8sJ+TYvYb+RW/IlLZ1eZF6RLkE5ft4d3y6NJToAAA=';
+
 export function Hero() {
   const d = useDict();
-  const theme = useTheme();
-  const dark = theme.palette.mode === 'dark';
 
   /**
    * The ground the section paints, as a colour the scrim can fade out of.
    *
    * `toneVars('base')` sets the same value as an opaque `backgroundColor`; the gradient has to
    * reach the identical colour at full opacity or the left edge of the photograph shows as a seam
-   * against the band above it.
+   * against the band above it. Taken from the same custom property rather than from the theme, so
+   * that the hero paints correctly in the prerendered HTML before React has decided anything — see
+   * `palette.css`.
    */
-  const ground = dark ? '14, 21, 19' : '245, 246, 243';
-  const scrim = (a: number) => `rgba(${ground}, ${a})`;
+  const scrim = (a: number | string) => `rgba(var(--c-base-rgb), ${a})`;
 
   // No id="top" on the hero. The wordmark linked to one, and jumping to an anchor that begins below
   // a 72px masthead and a 48px rail scrolled the page to 122px — so /#top loaded looking like the
@@ -43,7 +59,7 @@ export function Hero() {
     <Box
       component="div"
       sx={{
-        ...toneVars('base', dark),
+        ...toneVars('base'),
         position: 'relative',
         pt: { xs: 5, md: 9 },
         pb: { xs: 7, md: 10 },
@@ -56,8 +72,8 @@ export function Hero() {
           reading the proposition would be worse off than one that skipped it. */}
       <Box
         component="img"
-        src={HERO_IMAGE.large}
-        srcSet={`${HERO_IMAGE.small} 880w, ${HERO_IMAGE.large} 1584w`}
+        src={HERO_IMAGE.src(1584)}
+        srcSet={HERO_SRCSET}
         sizes="100vw"
         width={HERO_IMAGE.width}
         height={HERO_IMAGE.height}
@@ -74,17 +90,22 @@ export function Hero() {
           width: '100%',
           height: '100%',
           objectFit: 'cover',
+          backgroundImage: `url(${HERO_LQIP})`,
+          backgroundSize: 'cover',
           /* The frame is 2.36:1 and the hero is nearer square on a phone, so cover crops hard.
              Held to the right, the crop keeps the person and the register in frame and throws away
              the empty end of the counter, which is the half that carries nothing. */
           objectPosition: { xs: '72% 50%', md: '78% 50%' },
+          /* Kept in step with `objectPosition` above: the placeholder has to be cropped the way
+             the photograph is, or the picture jumps sideways as it resolves. */
+          backgroundPosition: { xs: '72% 50%', md: '78% 50%' },
           /* Dark mode darkens the photograph itself rather than piling more scrim on top of it.
              The room is a bright one — white counter, window, daylight — and a near-black wash over
              white does not give back a dark picture, it gives back an even grey haze with the
              contrast washed out of it. Taking the image down at the source keeps the blacks black,
              so what sits behind the copy still reads as a photograph and the scrim above only has
              to do the last part of the work. */
-          filter: dark ? 'brightness(0.52) contrast(1.08) saturate(0.85)' : 'none',
+          filter: 'var(--c-photo-dim)',
           zIndex: 0,
         }}
       />
@@ -107,7 +128,7 @@ export function Hero() {
           inset: 0,
           zIndex: 1,
           backgroundImage: {
-            xs: `linear-gradient(180deg, ${scrim(dark ? 0.86 : 0.93)} 0%, ${scrim(dark ? 0.78 : 0.88)} 55%, ${scrim(dark ? 0.86 : 0.93)} 100%)`,
+            xs: `linear-gradient(180deg, ${scrim('var(--c-photo-scrim-edge)')} 0%, ${scrim('var(--c-photo-scrim-mid)')} 55%, ${scrim('var(--c-photo-scrim-edge)')} 100%)`,
             md: `linear-gradient(180deg, ${scrim(0.55)} 0%, ${scrim(0)} 22%, ${scrim(0)} 68%, ${scrim(0.45)} 88%, ${scrim(0.96)} 100%),
                  linear-gradient(90deg, ${scrim(1)} 0%, ${scrim(1)} 42%, ${scrim(0.82)} 58%, ${scrim(0.3)} 78%, ${scrim(0.06)} 92%, ${scrim(0)} 100%)`,
           },
@@ -148,7 +169,7 @@ export function Hero() {
                   color: 'var(--fg)',
                   /* Opaque on hover, not `var(--surface)`: in dark mode that is a 4% white wash,
                      which over a photograph tints the picture instead of filling the button. */
-                  '&:hover': { borderColor: 'var(--fg)', backgroundColor: dark ? tokens.pitch : '#FFFFFF' },
+                  '&:hover': { borderColor: 'var(--fg)', backgroundColor: 'var(--c-solid)' },
                 }}
               >
                 {d.hero.secondary}

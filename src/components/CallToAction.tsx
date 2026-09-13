@@ -1,5 +1,4 @@
 import { Box, Button, Container, Stack, Typography } from '@mui/material';
-import { useTheme } from '@mui/material/styles';
 import { Eyebrow } from './Section';
 import { StartButton } from './StartButton';
 import { toneVars } from './tone';
@@ -24,13 +23,12 @@ import { useDict } from '../i18n/useDict';
  */
 export function CallToAction() {
   const d = useDict();
-  const dark = useTheme().palette.mode === 'dark';
 
   return (
     <Box
       component="section"
       sx={{
-        ...toneVars('base', dark),
+        ...toneVars('base'),
         borderTop: '1px solid var(--rule)',
         py: { xs: 6, md: 8 },
       }}

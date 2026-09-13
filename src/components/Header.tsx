@@ -114,7 +114,7 @@ export function Header({
     <Box
       component="header"
       sx={{
-        ...toneVars('base', dark),
+        ...toneVars('base'),
         position: 'sticky',
         top: 0,
         zIndex: 20,
@@ -239,7 +239,7 @@ export function Header({
         onClose={() => setOpen(false)}
         slotProps={{
           paper: {
-            sx: { ...toneVars('base', dark), width: 280, borderLeft: '1px solid var(--rule)' },
+            sx: { ...toneVars('base'), width: 280, borderLeft: '1px solid var(--rule)' },
           },
         }}
       >

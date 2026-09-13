@@ -1,5 +1,4 @@
 import { Box, Container, Typography } from '@mui/material';
-import { useTheme } from '@mui/material/styles';
 import { useTranslation } from 'react-i18next';
 import { Eyebrow } from '../components/Section';
 import { toneVars } from '../components/tone';
@@ -18,13 +17,12 @@ import type { Lang } from '../i18n';
  */
 export function GuideIndex() {
   const d = useDict();
-  const dark = useTheme().palette.mode === 'dark';
   const { i18n } = useTranslation();
   const lang: Lang = i18n.language.startsWith('am') ? 'am' : 'en';
   const guides = publishedGuides();
 
   return (
-    <Box sx={{ ...toneVars('base', dark), pt: { xs: 5, md: 8 }, pb: { xs: 8, md: 12 } }}>
+    <Box sx={{ ...toneVars('base'), pt: { xs: 5, md: 8 }, pb: { xs: 8, md: 12 } }}>
       <Container maxWidth="lg">
         <Box sx={{ maxWidth: '46rem' }}>
           <Eyebrow>{d.guides.eyebrow}</Eyebrow>

@@ -177,6 +177,10 @@ export function HowItWorks() {
             width={600}
             height={1184}
             loading="lazy"
+            /* Low, explicitly. It is lazy and a screen below the fold, and the browser still
+               started it ahead of the hero photograph and took a third of the first second's
+               bandwidth for a picture nobody had scrolled to yet. */
+            fetchPriority="low"
             decoding="async"
             sx={{
               display: 'block',

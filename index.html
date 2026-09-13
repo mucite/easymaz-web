@@ -209,11 +209,18 @@
       snippet appends an async <script>, so a failed load is a console warning
       and nothing else: no blocking, no layout shift, no bubble.
 
+      It waits for the window load event, and then for the first idle moment.
+      Async was already enough to keep it off the critical path in the sense
+      that nothing waits for it — but it was opening a connection to a third
+      party at 190ms, while the hero photograph and the bundle were still
+      queued behind a slow line, and taking its share of them. Nobody opens a
+      chat with a page they have not read yet, so it can have what is left.
+
       CRISP_WEBSITE_ID below is the only place the workspace id appears in the
       repo. It is public by design — it ships in the page to every visitor — so
       it lives here rather than in an environment variable. Change it here.
     -->
-    <script type="text/javascript">window.$crisp=[];window.CRISP_WEBSITE_ID="4653999b-c70f-40df-a39f-f56b9e77e99a";(function(){d=document;s=d.createElement("script");s.src="https://client.crisp.chat/l.js";s.async=1;d.getElementsByTagName("head")[0].appendChild(s);})();</script>
+    <script type="text/javascript">window.$crisp=[];window.CRISP_WEBSITE_ID="4653999b-c70f-40df-a39f-f56b9e77e99a";(function(){function load(){var d=document,s=d.createElement("script");s.src="https://client.crisp.chat/l.js";s.async=1;d.getElementsByTagName("head")[0].appendChild(s);}function queue(){"requestIdleCallback"in window?requestIdleCallback(load,{timeout:3000}):setTimeout(load,1200);}document.readyState==="complete"?queue():addEventListener("load",queue);})();</script>
   </head>
   <body>
     <div id="root"></div>

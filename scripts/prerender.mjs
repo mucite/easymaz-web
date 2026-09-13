@@ -16,7 +16,7 @@
  *
  * Run: node scripts/prerender.mjs   (wired into `npm run build`, after the SSR bundle is built)
  */
-import { readFile, writeFile, mkdir } from 'node:fs/promises';
+import { readFile, readdir, writeFile, mkdir } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -35,6 +35,41 @@ const { render, LANGS, ROUTES } = await import(
 );
 
 const template = await readFile(join(DIST, 'index.html'), 'utf8');
+
+/**
+ * The two faces the first screen is set in, preloaded by name.
+ *
+ * Every font on the page is declared in one stylesheet, which the browser does not read until it
+ * has fetched it — so the headline's face was being discovered a second into the load and arriving
+ * two seconds in, behind the hero photograph and the bundle. The page is set in a fallback until
+ * then and reflows when the real face lands, which is the shuffle that made the load look unfinished
+ * long after it had painted.
+ *
+ * Preloaded here rather than written into index.html because the filenames are content-hashed:
+ * they change whenever fontsource ships a new build of the face, and a preload pointing at a file
+ * that no longer exists is a wasted round trip that also warns in the console.
+ *
+ * Only the faces the first screen actually uses, and only for the language of the document being
+ * written. Preloading is a claim that the file is needed immediately; make it for seven files and
+ * the browser has no idea which of them to fetch first, which is the situation this is fixing.
+ */
+const FIRST_SCREEN_FACES = {
+  en: [/^manrope-latin-700-normal-.*\.woff2$/, /^manrope-latin-400-normal-.*\.woff2$/],
+  am: [/^noto-sans-ethiopic-ethiopic-700-normal-.*\.woff2$/],
+};
+
+const assets = await readdir(join(DIST, 'assets'));
+
+function fontPreloads(lang) {
+  return (FIRST_SCREEN_FACES[lang] ?? [])
+    .map((pattern) => assets.find((name) => pattern.test(name)))
+    .filter(Boolean)
+    .map(
+      (name) =>
+        `    <link rel="preload" as="font" type="font/woff2" crossorigin href="/assets/${name}" />`,
+    )
+    .join('\n');
+}
 
 /** Replace an attribute's value on the one tag that carries the given matcher. */
 function setTag(html, matcher, attr, value) {
@@ -101,7 +136,7 @@ for (const route of ROUTES) {
     );
   }
 
-  html = html.replace('</head>', `${page.styles}\n  </head>`);
+  html = html.replace('</head>', `${fontPreloads(page.lang)}\n${page.styles}\n  </head>`);
   html = html.replace('<div id="root"></div>', `<div id="root">${page.html}</div>`);
 
   const file = fileFor(route, lang);

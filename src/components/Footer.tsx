@@ -1,5 +1,4 @@
 import { Box, Container, Stack, Typography } from '@mui/material';
-import { useTheme } from '@mui/material/styles';
 import { useTranslation } from 'react-i18next';
 import { toneVars } from './tone';
 import { Logo } from './Wordmark';
@@ -10,12 +9,11 @@ import type { Lang } from '../i18n';
 
 export function Footer() {
   const d = useDict();
-  const dark = useTheme().palette.mode === 'dark';
   const { i18n } = useTranslation();
   const lang: Lang = i18n.language.startsWith('am') ? 'am' : 'en';
 
   return (
-    <Box component="footer" sx={{ ...toneVars('tint', dark), borderTop: '1px solid var(--rule)', py: 4 }}>
+    <Box component="footer" sx={{ ...toneVars('tint'), borderTop: '1px solid var(--rule)', py: 4 }}>
       <Container maxWidth="lg">
         <Stack sx={{ alignItems: { xs: 'flex-start', sm: 'center' }, justifyContent: 'space-between' }}
           direction={{ xs: 'column', sm: 'row' }}

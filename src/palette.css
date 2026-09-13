@@ -1,0 +1,98 @@
+/*
+ * The palette, as CSS rather than as JavaScript.
+ *
+ * The page is prerendered, and a prerender has to pick one theme: the HTML on disk was built in
+ * light mode, with every colour baked into an emotion class. A visitor whose device is dark
+ * therefore got the light page at first paint and watched it flip to dark when React hydrated —
+ * about two and a half seconds later on a throttled connection, and the whole document at once.
+ * With a photograph in the hero that flip went from a blemish to the first thing anybody saw.
+ *
+ * So the grounds and the ink are declared here, against `prefers-color-scheme`, and every
+ * component reads them through `toneVars()`. This file is imported from `main.tsx`, which means
+ * Vite hoists it into the stylesheet the prerendered HTML already links in its head — so it
+ * applies at the first paint, before a line of the bundle has run. The markup is then genuinely
+ * theme-agnostic: the same classes, the same custom properties, different values. Nothing flips,
+ * because nothing has to be told which theme it is in.
+ *
+ * `theme.ts` keeps its own copies of these values, because MUI's palette needs real colours in
+ * JavaScript for the handful of components that compute with them. The two must agree. If you
+ * change a value here, change `tokens` and `buildTheme` with it — tone.ts explains what each one
+ * is for and what contrast it was measured at, and none of that reasoning is repeated here.
+ *
+ * Dark is written twice on purpose: once for a device that asks for it, and once for the
+ * `data-mode` attribute the header's toggle sets and index.html replays before the first paint.
+ * A stored choice has to beat the device, and there is no way to say that once in plain CSS.
+ */
+
+:root {
+  --c-base: #F5F6F3;
+  --c-base-rgb: 245, 246, 243;
+  --c-tint: #DCE5E0;
+  --c-fg: #0E1513;
+  --c-fg-dim: rgba(14, 21, 19, 0.78);
+  --c-fg-faint: rgba(14, 21, 19, 0.62);
+  --c-rule: rgba(14, 21, 19, 0.13);
+  --c-surface: #FFFFFF;
+  --c-mat: transparent;
+  --c-mat-pad: 0px;
+  --c-accent: #386B4D;
+
+  /* An opaque fill for something that sits over the hero photograph: a translucent surface there
+     tints the picture instead of covering it. */
+  --c-solid: #FFFFFF;
+
+  /* The hero photograph is a bright room. On a light ground it is left alone. */
+  --c-photo-dim: none;
+  /* The scrim over it, where the copy runs the full width of a phone. */
+  --c-photo-scrim-edge: 0.93;
+  --c-photo-scrim-mid: 0.88;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-mode='light']) {
+    --c-base: #0E1513;
+    --c-base-rgb: 14, 21, 19;
+    --c-tint: #1A2623;
+    --c-fg: #E9EEEC;
+    --c-fg-dim: rgba(233, 238, 236, 0.80);
+    --c-fg-faint: rgba(233, 238, 236, 0.62);
+    --c-rule: rgba(233, 238, 236, 0.16);
+    --c-surface: rgba(255, 255, 255, 0.04);
+    --c-mat: rgba(233, 238, 236, 0.09);
+    --c-mat-pad: 10px;
+    --c-accent: #6AB187;
+    --c-solid: #1A2623;
+    --c-photo-dim: brightness(0.52) contrast(1.08) saturate(0.85);
+    --c-photo-scrim-edge: 0.86;
+    --c-photo-scrim-mid: 0.78;
+  }
+}
+
+:root[data-mode='dark'] {
+  --c-base: #0E1513;
+  --c-base-rgb: 14, 21, 19;
+  --c-tint: #1A2623;
+  --c-fg: #E9EEEC;
+  --c-fg-dim: rgba(233, 238, 236, 0.80);
+  --c-fg-faint: rgba(233, 238, 236, 0.62);
+  --c-rule: rgba(233, 238, 236, 0.16);
+  --c-surface: rgba(255, 255, 255, 0.04);
+  --c-mat: rgba(233, 238, 236, 0.09);
+  --c-mat-pad: 10px;
+  --c-accent: #6AB187;
+  --c-solid: #1A2623;
+  --c-photo-dim: brightness(0.52) contrast(1.08) saturate(0.85);
+  --c-photo-scrim-edge: 0.86;
+  --c-photo-scrim-mid: 0.78;
+}
+
+/*
+ * The ground behind everything, for the moment before MUI's CssBaseline paints it.
+ *
+ * Every band on the page paints its own ground, so this shows only where the document runs out:
+ * the overscroll at either end, and any gap while the bundle is still arriving. Baseline sets the
+ * same colour from the palette once it runs, and agrees with this one.
+ */
+body {
+  background-color: var(--c-base);
+}

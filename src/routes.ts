@@ -25,6 +25,19 @@ export type Route =
    * is the same offer written out in full.
    */
   | { kind: 'pricing' }
+  /**
+   * The QR menu, as a page rather than as step one of four.
+   *
+   * <p>It is the most searched thing this product does and the only part of it a dozen Ethiopian
+   * companies also sell — Zmenu, Menu.et, Menu Addis, QR Anbessa — mostly free, and all of them
+   * with a page of their own for the query. Easymaz answered it in a step label on the home page.
+   *
+   * <p>The page does not compete on the menu. It says what the menu is attached to: an order that
+   * reaches the kitchen and a sale that reaches the register. That is the argument the free
+   * products cannot make, and it is the reason this page links to the guide that draws the
+   * distinction rather than pretending the distinction is a feature list.
+   */
+  | { kind: 'qr-menu' }
   | { kind: 'guides' }
   | { kind: 'guide'; slug: string };
 
@@ -38,6 +51,8 @@ export function pathFor(route: Route, lang: Lang): string {
       return `${prefix}/`;
     case 'pricing':
       return `${prefix}/pricing/`;
+    case 'qr-menu':
+      return `${prefix}/qr-menu/`;
     case 'guides':
       return `${prefix}/guides/`;
     case 'guide':
@@ -63,6 +78,7 @@ export function resolve(pathname: string): { route: Route; lang: Lang } {
   }
 
   if (segments[0] === 'pricing') return { route: { kind: 'pricing' }, lang };
+  if (segments[0] === 'qr-menu') return { route: { kind: 'qr-menu' }, lang };
 
   if (segments[0] === 'guides') {
     return segments[1]

@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next';
 import { Section } from './Section';
 import { labelSx, mono, tokens } from '../theme';
 import { useDict } from '../i18n/useDict';
+import { pathFor } from '../routes';
 
 /** The kitchen display is on the higher plan; say so where it is claimed. */
 const PRO_STEP = 2;
@@ -220,6 +221,30 @@ export function HowItWorks() {
         >
           {d.how.shots.note}
         </Typography>
+
+        {/* Onward to the QR menu page, from the section that shows the menu working.
+            Step one is the most searched thing on this page and it has a document of its own now;
+            this is the path a reader takes when the four steps have made them want the first one
+            in detail, and it is how a crawler finds that document from the home page. */}
+        <Box sx={{ mt: 2, textAlign: 'center' }}>
+          <Box
+            component="a"
+            href={pathFor({ kind: 'qr-menu' }, lang)}
+            sx={{
+              ...labelSx({ track: '0.01em', size: '0.95rem', caps: false, weight: 500 }),
+              fontFamily: 'inherit',
+              color: 'var(--accent)',
+              textDecoration: 'underline',
+              textDecorationThickness: '1px',
+              textUnderlineOffset: '4px',
+              textDecorationColor: 'color-mix(in srgb, currentColor 40%, transparent)',
+              transition: 'text-decoration-color 120ms',
+              '&:hover': { textDecorationColor: 'currentColor' },
+            }}
+          >
+            {d.qrMenu.fromHome}
+          </Box>
+        </Box>
       </Box>
     </Section>
   );

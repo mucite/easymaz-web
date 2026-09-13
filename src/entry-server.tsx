@@ -77,14 +77,18 @@ export async function render(lang: Lang, route: Route = HOME): Promise<Rendered>
     text?.title ??
     (route.kind === 'pricing'
       ? `${dict.pricing.title} | Easymaz`
-      : route.kind === 'guides'
+      : route.kind === 'qr-menu'
+        ? `${dict.qrMenu.title} | Easymaz`
+        : route.kind === 'guides'
         ? dict.guides.indexTitle
         : dict.meta.title);
   const description =
     text?.description ??
     (route.kind === 'pricing'
       ? dict.pricing.lede
-      : route.kind === 'guides'
+      : route.kind === 'qr-menu'
+        ? dict.qrMenu.lede
+        : route.kind === 'guides'
         ? dict.guides.indexLede
         : dict.meta.description);
 
@@ -283,6 +287,52 @@ function schemaFor(lang: Lang, route: Route, dict: (typeof DICTS)[Lang]) {
     return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2);
   }
 
+  if (route.kind === 'qr-menu') {
+    const path = pathFor(route, lang);
+    graph.push(
+      {
+        '@type': 'WebPage',
+        '@id': `${SITE}${path}#page`,
+        url: SITE + path,
+        name: dict.qrMenu.title,
+        description: dict.qrMenu.lede,
+        inLanguage: lang,
+        isPartOf: { '@id': `${SITE}/#website` },
+        // The menu is a feature of the product, not a product of its own, and the graph says so
+        // rather than describing a second thing that happens to share a name with the first.
+        mainEntity: { '@id': `${SITE}/#software` },
+      },
+      {
+        // Named here as well as referred to, because an @id pointing at nothing in the same graph
+        // is a page asserting a subject and then declining to say what it is. No offers: the
+        // prices are not on this page, and a price in schema that a reader cannot see is the one
+        // kind of structured data Google withdraws rich results over.
+        '@type': 'SoftwareApplication',
+        '@id': `${SITE}/#software`,
+        name: 'Easymaz',
+        alternateName: 'ኢዚማዝ',
+        applicationCategory: 'BusinessApplication',
+        applicationSubCategory: 'Point of Sale',
+        url: `${SITE}/`,
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${SITE}${path}#faq`,
+        inLanguage: lang,
+        mainEntity: dict.qrMenu.faq.map((entry) => ({
+          '@type': 'Question',
+          name: entry.q,
+          acceptedAnswer: { '@type': 'Answer', text: entry.a },
+        })),
+      },
+      breadcrumbNode(lang, [
+        { name: 'Easymaz', route: HOME },
+        { name: dict.qrMenu.title, route },
+      ]),
+    );
+    return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2);
+  }
+
   if (route.kind !== 'guide') return null;
   const guide = guideBySlug(route.slug);
   const text = guide?.text[lang];
@@ -334,6 +384,7 @@ export const LANGS: Lang[] = ['en', 'am'];
 export const ROUTES: Route[] = [
   HOME,
   { kind: 'pricing' },
+  { kind: 'qr-menu' },
   { kind: 'guides' },
   ...publishedGuides().map((g) => ({ kind: 'guide' as const, slug: g.slug })),
 ];

@@ -699,6 +699,77 @@ const en = {
     /** The link from the home page's pricing section to this page. */
     fromHome: 'Every charge, in one table',
   },
+  /**
+   * The QR menu page.
+   *
+   * <p>Written against a market rather than against a feature list. The menu products in Addis are
+   * free or nearly free, and they are good at the thing they do, so a page claiming Easymaz has a
+   * better QR menu would be both unconvincing and beside the point. What it says instead is what
+   * the menu is wired to: the order reaches the kitchen and the sale reaches the register, which
+   * is the sentence none of them can write.
+   *
+   * <p>Nothing here is a new claim. The four steps, the photographed menu and the receipt are all
+   * on the home page already; this page is the one place they are told as a single story about the
+   * menu, for a reader who searched for a menu.
+   */
+  qrMenu: {
+    eyebrow: 'QR menu',
+    title: 'A QR menu that takes the order',
+    lede:
+      'A code on every table, the menu in Amharic and English, and the order goes straight to the kitchen and onto the register. The menu is part of the sales register, not a separate product with a separate bill.',
+    shotsLabel: 'What the diner holds',
+    shotsNote: 'Easymaz in use. The café on these screens is our demonstration restaurant.',
+    menuAlt:
+      'The QR menu on a phone: categories and dishes with prices, in the language the diner chose.',
+    orderAlt:
+      'An order on a phone: two shiro and a coffee for table 7, with the total before it is sent.',
+    kitchenAlt:
+      'The kitchen board: the order for table 7 on a ticket, with what is still to make beside it.',
+    dinerLabel: 'What the diner does',
+    diner: [
+      'Scans the code on the table.',
+      'Reads the menu in Amharic or English, whichever they choose.',
+      'Sends the order themselves, or gives it to a waiter who takes it on the register.',
+    ],
+    kitchenLabel: 'Where the order goes',
+    kitchen: [
+      'It prints in the kitchen and at the bar.',
+      'The board shows what is still to make.',
+      'The cashier settles it in cash or by mobile payment, and the receipt carries the TIN, the VAT number, the FS number and the machine registration code.',
+    ],
+    photoLabel: 'Your menu, from a photograph',
+    photoBody:
+      'Photograph the paper menu and Easymaz reads it back: categories, items and prices, in Amharic and English. Nobody spends an evening typing two hundred dishes into a machine.',
+    /**
+     * The distinction, on the page most likely to be read by somebody who has not made it.
+     *
+     * <p>It is the guide's argument in three sentences, with the guide linked rather than
+     * summarised away: a reader who wants the reasoning should get the page that has it, and a
+     * crawler should see the commercial page and the explainer pointing at each other.
+     */
+    notLabel: 'A menu is not a register',
+    notBody:
+      'A digital menu shows what you sell. A sales register records that you sold it, names who took the money and prints the receipt the law asks for. A restaurant that has digitised its menu has not, by doing so, done anything about Directive 1142/2026.',
+    notLink: 'Read why a QR menu is not a sales register',
+    faqLabel: 'What diners and owners ask',
+    faq: [
+      {
+        q: 'Does the diner need to install anything?',
+        a: 'No. The menu opens in the phone’s browser from the code on the table.',
+      },
+      {
+        q: 'Is the menu in Amharic?',
+        a: 'In Amharic and in English. The diner chooses, and the same menu serves both without a second version to keep up to date.',
+      },
+      {
+        q: 'Is the QR menu a separate monthly fee?',
+        a: 'No. It is part of the system, and the system is bought once rather than rented. There is no bill for the menu on its own.',
+      },
+    ],
+    /** The link from the home page's four steps to the page about step one. */
+    fromHome: 'What the QR menu does',
+    priceLink: 'What a sales register costs',
+  },
   guides: {
     eyebrow: 'Guide',
     updated: 'Updated',

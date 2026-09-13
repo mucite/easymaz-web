@@ -1,12 +1,17 @@
 import { Box, Chip, Typography } from '@mui/material';
+import { useTranslation } from 'react-i18next';
 import { Section } from './Section';
 import { labelSx } from '../theme';
 import { useDict } from '../i18n/useDict';
+import { pathFor } from '../routes';
+import type { Lang } from '../i18n';
 
 const KITCHEN_ROLE = 3;
 
 export function Roles() {
   const d = useDict();
+  const { i18n } = useTranslation();
+  const lang: Lang = i18n.language.startsWith('am') ? 'am' : 'en';
 
   // Close rhythm: who uses it follows from what it does, and reads as part of that answer.
   return (
@@ -47,6 +52,28 @@ export function Roles() {
         ))}
       </Box>
 
+      {/* Onward to the register's own page, from the section that says who works it.
+          A reader who has just read four job descriptions is the one asking what the machine is
+          and what arrives with it, and that is now a document rather than a paragraph. */}
+      <Box sx={{ mt: { xs: 3, md: 4 } }}>
+        <Box
+          component="a"
+          href={pathFor({ kind: 'register' }, lang)}
+          sx={{
+            ...labelSx({ track: '0.01em', size: '0.95rem', caps: false, weight: 500 }),
+            fontFamily: 'inherit',
+            color: 'var(--accent)',
+            textDecoration: 'underline',
+            textDecorationThickness: '1px',
+            textUnderlineOffset: '4px',
+            textDecorationColor: 'color-mix(in srgb, currentColor 40%, transparent)',
+            transition: 'text-decoration-color 120ms',
+            '&:hover': { textDecorationColor: 'currentColor' },
+          }}
+        >
+          {d.register.fromHome}
+        </Box>
+      </Box>
     </Section>
   );
 }

@@ -28,6 +28,7 @@ function fileFor(route, lang) {
   if (route.kind === 'home') return `${prefix}index.html`;
   if (route.kind === 'pricing') return `${prefix}pricing/index.html`;
   if (route.kind === 'qr-menu') return `${prefix}qr-menu/index.html`;
+  if (route.kind === 'register') return `${prefix}cash-register/index.html`;
   if (route.kind === 'guides') return `${prefix}guides/index.html`;
   if (route.kind === 'guide') return `${prefix}guides/${route.slug}/index.html`;
   // A route with no file here is a route that silently wrote itself to guides/undefined/ and went

@@ -201,16 +201,23 @@ export function Plans({ onPricingPage = false }: { onPricingPage?: boolean } = {
               </Box>
 
               <Box sx={{ flexGrow: 1, minHeight: 24 }} />
-              {/* A press here used to open a mail client with the plan name in the subject, which
-                  asked somebody who wants to buy something to compose an email first. Now it hands
-                  the plan to the callback form at the foot of the page and puts the cursor in it:
-                  the visitor types a name and a number, and we ring them. Still outlined rather than
-                  filled — Get Started keeps the one blue button on the page. */}
+              {/* Where the button goes depends on which page the card is on, because the reader is
+                  at a different point in the same decision.
+                  On the home page they have met the rate and not the terms, and asking them to
+                  request a callback there is asking for a phone number before the price is fully
+                  known — so it takes them to the page that finishes the sentence. On that page the
+                  terms are above the button and the callback is the next thing there is to do: it
+                  hands the plan to the form at the foot of the page and puts the cursor in it.
+                  Outlined either way — Get Started keeps the one filled button on the page. */}
               <Button
-                onClick={() => {
-                  askForCallback(plan.name);
-                  document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-                }}
+                {...(onPricingPage
+                  ? {
+                      onClick: () => {
+                        askForCallback(plan.name);
+                        document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+                      },
+                    }
+                  : { href: pathFor({ kind: 'pricing' }, lang) })}
                 variant="outlined"
                 fullWidth
                 sx={{
@@ -219,7 +226,7 @@ export function Plans({ onPricingPage = false }: { onPricingPage?: boolean } = {
                   '&:hover': { borderColor: 'var(--fg)', backgroundColor: 'var(--surface)' },
                 }}
               >
-                {t('plans.choose', { plan: plan.name })}
+                {onPricingPage ? t('plans.choose', { plan: plan.name }) : d.pricing.fromHome}
               </Button>
             </Stack>
           );
@@ -325,44 +332,13 @@ export function Plans({ onPricingPage = false }: { onPricingPage?: boolean } = {
           compute the wrong total. Set faint and small because it qualifies the prices rather than
           competing with them, but it is not a disclaimer to be missed: it is the last thing between
           the reader and a number they will otherwise hear first on the phone. */}
-      {/* Said once per document. On the price page the full table follows this section and carries
-          the note under itself, where it qualifies every figure rather than only these two. */}
-      {!onPricingPage && (
-        <Typography
-          component="p"
-          variant="body2"
-          sx={{ mt: { xs: 3, md: 4 }, color: 'var(--fg-faint)' }}
-        >
-          {d.plans.vatNote}
-        </Typography>
-      )}
+      {/* The VAT note is not here any more, on either page.
+          On the price page it sits under the table, where it qualifies every figure rather than
+          the two rates above it. On the home page it is gone with the rest of the conditions: the
+          section states three numbers and sends the reader to the document that carries the terms,
+          and the button in each card is the way there. `plans.vatNote` is still the one place the
+          sentence is written — see PricingPage. */}
 
-      {/* Onward to the price page, and only from here.
-          This section is the summary; that page is the whole list, the terms and the four
-          questions a caller asks. The link is what tells a crawler which of the two is the
-          document about the price — and it is the one a reader who is doing sums rather than
-          browsing actually wants. Hidden on the price page itself, where it would point at the
-          page it is on. */}
-      {!onPricingPage && (
-        <Box
-          component="a"
-          href={pathFor({ kind: 'pricing' }, lang)}
-          sx={{
-            display: 'inline-block',
-            mt: 2.5,
-            fontWeight: 500,
-            color: 'var(--accent)',
-            textDecoration: 'underline',
-            textDecorationThickness: '1px',
-            textUnderlineOffset: '4px',
-            textDecorationColor: 'color-mix(in srgb, currentColor 40%, transparent)',
-            transition: 'text-decoration-color 120ms',
-            '&:hover': { textDecorationColor: 'currentColor' },
-          }}
-        >
-          {d.pricing.fromHome}
-        </Box>
-      )}
     </Section>
   );
 }

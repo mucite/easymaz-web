@@ -16,6 +16,7 @@ import { Footer } from './components/Footer';
 import { GuidePage } from './pages/GuidePage';
 import { PricingPage } from './pages/PricingPage';
 import { QrMenuPage } from './pages/QrMenuPage';
+import { RegisterPage } from './pages/RegisterPage';
 import { GuideIndex } from './pages/GuideIndex';
 import { guideBySlug } from './content/guides';
 import { useDict } from './i18n/useDict';
@@ -62,6 +63,7 @@ function setMeta(attr: 'name' | 'property', key: string, content: string) {
 function titleFor(route: Route, d: ReturnType<typeof useDict>): string {
   if (route.kind === 'pricing') return `${d.pricing.title} | Easymaz`;
   if (route.kind === 'qr-menu') return `${d.qrMenu.title} | Easymaz`;
+  if (route.kind === 'register') return `${d.register.title} | Easymaz`;
   if (route.kind === 'guides') return d.guides.indexTitle;
   return d.meta.title;
 }
@@ -69,6 +71,7 @@ function titleFor(route: Route, d: ReturnType<typeof useDict>): string {
 function descriptionFor(route: Route, d: ReturnType<typeof useDict>): string {
   if (route.kind === 'pricing') return d.pricing.lede;
   if (route.kind === 'qr-menu') return d.qrMenu.lede;
+  if (route.kind === 'register') return d.register.lede;
   if (route.kind === 'guides') return d.guides.indexLede;
   return d.meta.description;
 }
@@ -187,6 +190,7 @@ export default function App({ route: given }: { route?: Route } = {}) {
         )}
         {route.kind === 'pricing' && <PricingPage />}
         {route.kind === 'qr-menu' && <QrMenuPage />}
+        {route.kind === 'register' && <RegisterPage />}
         {route.kind === 'guides' && <GuideIndex />}
         {guide && <GuidePage guide={guide} />}
       </Box>

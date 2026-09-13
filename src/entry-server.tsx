@@ -79,7 +79,9 @@ export async function render(lang: Lang, route: Route = HOME): Promise<Rendered>
       ? `${dict.pricing.title} | Easymaz`
       : route.kind === 'qr-menu'
         ? `${dict.qrMenu.title} | Easymaz`
-        : route.kind === 'guides'
+        : route.kind === 'register'
+          ? `${dict.register.title} | Easymaz`
+          : route.kind === 'guides'
         ? dict.guides.indexTitle
         : dict.meta.title);
   const description =
@@ -88,7 +90,9 @@ export async function render(lang: Lang, route: Route = HOME): Promise<Rendered>
       ? dict.pricing.lede
       : route.kind === 'qr-menu'
         ? dict.qrMenu.lede
-        : route.kind === 'guides'
+        : route.kind === 'register'
+          ? dict.register.lede
+          : route.kind === 'guides'
         ? dict.guides.indexLede
         : dict.meta.description);
 
@@ -287,15 +291,16 @@ function schemaFor(lang: Lang, route: Route, dict: (typeof DICTS)[Lang]) {
     return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2);
   }
 
-  if (route.kind === 'qr-menu') {
+  if (route.kind === 'qr-menu' || route.kind === 'register') {
+    const page = route.kind === 'qr-menu' ? dict.qrMenu : dict.register;
     const path = pathFor(route, lang);
     graph.push(
       {
         '@type': 'WebPage',
         '@id': `${SITE}${path}#page`,
         url: SITE + path,
-        name: dict.qrMenu.title,
-        description: dict.qrMenu.lede,
+        name: page.title,
+        description: page.lede,
         inLanguage: lang,
         isPartOf: { '@id': `${SITE}/#website` },
         // The menu is a feature of the product, not a product of its own, and the graph says so
@@ -319,7 +324,7 @@ function schemaFor(lang: Lang, route: Route, dict: (typeof DICTS)[Lang]) {
         '@type': 'FAQPage',
         '@id': `${SITE}${path}#faq`,
         inLanguage: lang,
-        mainEntity: dict.qrMenu.faq.map((entry) => ({
+        mainEntity: page.faq.map((entry) => ({
           '@type': 'Question',
           name: entry.q,
           acceptedAnswer: { '@type': 'Answer', text: entry.a },
@@ -327,7 +332,7 @@ function schemaFor(lang: Lang, route: Route, dict: (typeof DICTS)[Lang]) {
       },
       breadcrumbNode(lang, [
         { name: 'Easymaz', route: HOME },
-        { name: dict.qrMenu.title, route },
+        { name: page.title, route },
       ]),
     );
     return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2);
@@ -385,6 +390,7 @@ export const ROUTES: Route[] = [
   HOME,
   { kind: 'pricing' },
   { kind: 'qr-menu' },
+  { kind: 'register' },
   { kind: 'guides' },
   ...publishedGuides().map((g) => ({ kind: 'guide' as const, slug: g.slug })),
 ];

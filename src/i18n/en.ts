@@ -697,7 +697,7 @@ const en = {
       },
     ],
     /** The link from the home page's pricing section to this page. */
-    fromHome: 'Every charge, in one table',
+    fromHome: 'See the full price',
   },
   /**
    * The QR menu page.
@@ -769,6 +769,82 @@ const en = {
     /** The link from the home page's four steps to the page about step one. */
     fromHome: 'What the QR menu does',
     priceLink: 'What a sales register costs',
+  },
+  /**
+   * The register itself, as a page.
+   *
+   * <p>The second query this market types after the menu — "ካሽ ሬጅስተር", "cash register", "POS
+   * machine" — and the one the home page was answering by being the home page. That is a problem:
+   * a document answering a generic query with a brand argument competes with itself, and the
+   * reader typing the generic query has not heard of Easymaz yet.
+   *
+   * <p>So the home page keeps the argument — why counting every birr is worth 138,000 — and this
+   * page answers the question underneath it: what the thing is, what physically arrives, what each
+   * person in the restaurant sees, what it prints, and what it does on the evening the power goes.
+   * Facts, in the order somebody deciding would ask for them. Every one of them is already claimed
+   * somewhere on this site; nothing new is asserted here.
+   */
+  register: {
+    eyebrow: 'The register',
+    title: 'What a sales register is, and what arrives with it',
+    lede:
+      'A machine on the counter, an 80 mm receipt printer, a cash drawer and a UPS — surveyed for the room, installed and tested before anybody sells through it. What runs on them records every sale under the name of whoever took the money, and prints the receipt Directive 1142/2026 asks for.',
+    arrivesLabel: 'What arrives',
+    arrives: [
+      'The machine the register runs on.',
+      'An 80 mm receipt printer.',
+      'A cash drawer, which the printed receipt opens.',
+      'A UPS, so a power cut is not the end of the evening.',
+      'A survey of the room first, then installation, then a test with you before handover.',
+    ],
+    arrivesNote:
+      'Photograph the paper menu and Easymaz reads it back: categories, items and prices, in Amharic and English. One evening, not one week.',
+    rolesLabel: 'What each person sees',
+    roles: [
+      { name: 'Owner', body: 'Reports, the menu, prices and staff accounts.' },
+      { name: 'Cashier', body: 'Takes payment, prints receipts, closes the register.' },
+      { name: 'Waiter', body: 'Takes orders at the table and sees which seats are free.' },
+      { name: 'Kitchen', body: 'Works the kitchen screen and marks orders ready.' },
+    ],
+    rolesNote: 'Nobody shares a login, so nobody shares the blame.',
+    printsLabel: 'What it prints',
+    prints: [
+      'Your TIN, your VAT number, the FS number and the machine registration code, on the slip and on the customer’s phone.',
+      'The date in the Ethiopian calendar.',
+      '15% VAT on top of the subtotal, never inside it. A restaurant that is not VAT-registered charges nothing.',
+      'Every receipt, cancellation and refund into a log that exports for an inspection.',
+    ],
+    outageLabel: 'The evening the power goes',
+    outage: [
+      'It keeps selling. The UPS carries the machine and the printer.',
+      'Paper invoices are entered and tracked against the 72 hours the law gives you to file them.',
+      'A fault reported by telephone is answered within two hours, and that answer carries the confirmation under Article 22(1)(b)(1) — the one that lets you invoice on paper while the system is down.',
+    ],
+    closingLabel: 'What it tells you at closing time',
+    closing: [
+      'Orders taken, cash taken, mobile payment taken and what is still owed, per waiter and per cashier.',
+      'Top items, your busiest hours, the average order.',
+      'Any period exported to Excel, up to a year at a time, with your TIN and licence numbers on the sheet.',
+    ],
+    faqLabel: 'What owners ask',
+    faq: [
+      {
+        q: 'Is Easymaz a machine or software?',
+        a: 'Both, bought separately. The licence is the system and it is yours permanently. The machine, the printer, the drawer and the UPS are quoted as one commissioning charge, because they are surveyed, installed and tested together.',
+      },
+      {
+        q: 'Does it work without the internet?',
+        a: 'It goes on taking orders, printing receipts and recording sales. Sales are recorded on the register in the restaurant rather than in the cloud, and paper invoices raised during an outage are tracked against the 72 hours you have to file them afterwards.',
+      },
+      {
+        q: 'How long before staff can use it?',
+        a: 'The menu is built from a photograph of the paper one, and the roles are set up during the installation visit. One evening, not one week.',
+      },
+    ],
+    priceLink: 'What it costs',
+    menuLink: 'The QR menu it comes with',
+    /** The link from the home page's section about who uses the register. */
+    fromHome: 'What arrives, and what each person sees',
   },
   guides: {
     eyebrow: 'Guide',

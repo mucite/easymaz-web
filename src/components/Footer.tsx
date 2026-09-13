@@ -26,6 +26,8 @@ export function Footer() {
               at all. */}
           <Stack direction={{ xs: 'column', sm: 'row' }} spacing={{ xs: 1, sm: 3 }}>
             {[
+              { href: pathFor({ kind: 'register' }, lang), label: d.register.eyebrow },
+              { href: pathFor({ kind: 'qr-menu' }, lang), label: d.qrMenu.eyebrow },
               { href: pathFor({ kind: 'pricing' }, lang), label: d.pricing.eyebrow },
               { href: pathFor({ kind: 'guides' }, lang), label: d.guides.indexTitle },
             ].map((link) => (

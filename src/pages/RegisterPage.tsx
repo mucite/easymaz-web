@@ -1,0 +1,233 @@
+import { Box, Container, Stack, Typography } from '@mui/material';
+import { useTranslation } from 'react-i18next';
+import { Eyebrow } from '../components/Section';
+import { Contact } from '../components/Contact';
+import { toneVars } from '../components/tone';
+import { labelSx } from '../theme';
+import { useDict } from '../i18n/useDict';
+import { pathFor } from '../routes';
+import type { Lang } from '../i18n';
+
+/** Heading, then a run of plain statements. Four of these carry the page. */
+function List({ label, items, note }: { label: string; items: readonly string[]; note?: string }) {
+  return (
+    <Box>
+      <Typography component="h2" variant="h3">
+        {label}
+      </Typography>
+      <Box component="ul" sx={{ m: 0, mt: 2.5, p: 0, listStyle: 'none', display: 'grid', rowGap: 1.5 }}>
+        {items.map((item) => (
+          <Typography
+            component="li"
+            key={item}
+            sx={{
+              color: 'var(--fg-dim)',
+              lineHeight: 1.65,
+              pl: 2.5,
+              position: 'relative',
+              '&::before': {
+                content: '""',
+                position: 'absolute',
+                left: 0,
+                top: '0.7em',
+                width: 10,
+                height: '1px',
+                backgroundColor: 'var(--fg-faint)',
+              },
+            }}
+          >
+            {item}
+          </Typography>
+        ))}
+      </Box>
+      {note && (
+        <Typography variant="body2" sx={{ mt: 2.5, color: 'var(--fg-faint)' }}>
+          {note}
+        </Typography>
+      )}
+    </Box>
+  );
+}
+
+/**
+ * The register, as a page.
+ *
+ * <p>The home page argues why a restaurant should want one of these; nobody typing "ካሽ ሬጅስተር"
+ * into a phone has got as far as wanting anything yet. This page answers the question underneath
+ * the argument — what the thing is, what physically arrives, what each person in the shop sees,
+ * what it prints, and what happens on the evening the power goes — in the order somebody deciding
+ * asks for it.
+ *
+ * <p>It is a page of lists on purpose. A reader doing this job is checking, not reading, and a
+ * list of facts is also the form anything summarising the page can quote without rewriting it.
+ * Every fact on it is claimed elsewhere on this site already: nothing new is asserted here, and
+ * nothing may be, because this is the page most likely to be read as a specification.
+ */
+export function RegisterPage() {
+  const d = useDict();
+  const { i18n } = useTranslation();
+  const lang: Lang = i18n.language.startsWith('am') ? 'am' : 'en';
+
+  return (
+    <>
+      <Box sx={{ ...toneVars('base'), pt: { xs: 5, md: 8 }, pb: { xs: 6, md: 9 } }}>
+        <Container maxWidth="lg">
+          <Box sx={{ maxWidth: '46rem' }}>
+            <Eyebrow>{d.register.eyebrow}</Eyebrow>
+            <Typography variant="h1" sx={{ mt: 2.5, fontSize: 'clamp(2rem, 4.4vw, 3.1rem)' }}>
+              {d.register.title}
+            </Typography>
+            <Typography sx={{ mt: 3, color: 'var(--fg-dim)', fontSize: '1.125rem', lineHeight: 1.6 }}>
+              {d.register.lede}
+            </Typography>
+          </Box>
+
+          <Box
+            sx={{
+              mt: { xs: 6, md: 8 },
+              display: 'grid',
+              gridTemplateColumns: { md: 'repeat(2, minmax(0,1fr))' },
+              columnGap: { md: 7 },
+              rowGap: { xs: 6, md: 7 },
+              alignItems: 'start',
+            }}
+          >
+            <List label={d.register.arrivesLabel} items={d.register.arrives} note={d.register.arrivesNote} />
+
+            {/* The four roles, as a name and a line each rather than as another bullet list: the
+                distinction the page is making here is between people, not between facts. */}
+            <Box>
+              <Typography component="h2" variant="h3">
+                {d.register.rolesLabel}
+              </Typography>
+              <Box sx={{ mt: 2.5, display: 'grid', rowGap: 2 }}>
+                {d.register.roles.map((role) => (
+                  <Box key={role.name}>
+                    <Typography
+                      component="p"
+                      sx={{ ...labelSx({ track: '0.12em', size: '0.72rem' }), color: 'var(--fg)' }}
+                    >
+                      {role.name}
+                    </Typography>
+                    <Typography variant="body2" sx={{ mt: 0.5, color: 'var(--fg-dim)' }}>
+                      {role.body}
+                    </Typography>
+                  </Box>
+                ))}
+              </Box>
+              <Typography variant="body2" sx={{ mt: 2.5, color: 'var(--fg-faint)' }}>
+                {d.register.rolesNote}
+              </Typography>
+            </Box>
+          </Box>
+        </Container>
+      </Box>
+
+      <Box sx={{ ...toneVars('tint'), py: { xs: 7, md: 10 }, borderTop: '1px solid var(--rule)' }}>
+        <Container maxWidth="lg">
+          <Box
+            sx={{
+              display: 'grid',
+              gridTemplateColumns: { md: 'minmax(0,1fr) auto minmax(0,1fr)' },
+              columnGap: { md: 6 },
+              rowGap: { xs: 6, md: 0 },
+              alignItems: 'center',
+            }}
+          >
+            <List label={d.register.printsLabel} items={d.register.prints} />
+
+            {/* The receipt, between what it prints and what it does when the line drops, because it
+                is the object both sections are about. Sized by height like the one on the home
+                page: it is a paper slip, and a slip is about 265px across in the hand. */}
+            <Box
+              sx={{
+                order: { xs: 3, md: 0 },
+                mx: 'auto',
+                width: 'fit-content',
+                border: '1px solid var(--rule)',
+                borderRadius: '4px',
+                backgroundColor: 'var(--mat)',
+                padding: 'var(--mat-pad)',
+                overflow: 'hidden',
+              }}
+            >
+              <Box
+                component="img"
+                src={`/shots/receipt-${lang}.webp`}
+                alt={d.how.shots.receiptAlt}
+                width={600}
+                height={1184}
+                loading="lazy"
+                decoding="async"
+                sx={{ display: 'block', height: { xs: 360, md: 480 }, width: 'auto', maxWidth: '100%' }}
+              />
+            </Box>
+
+            <List label={d.register.outageLabel} items={d.register.outage} />
+          </Box>
+        </Container>
+      </Box>
+
+      <Box sx={{ ...toneVars('base'), py: { xs: 7, md: 10 }, borderTop: '1px solid var(--rule)' }}>
+        <Container maxWidth="lg">
+          <Box
+            sx={{
+              display: 'grid',
+              gridTemplateColumns: { md: 'repeat(2, minmax(0,1fr))' },
+              columnGap: { md: 7 },
+              rowGap: { xs: 6, md: 0 },
+              alignItems: 'start',
+            }}
+          >
+            <List label={d.register.closingLabel} items={d.register.closing} />
+
+            <Box>
+              <Typography component="h2" variant="h3">
+                {d.register.faqLabel}
+              </Typography>
+              {d.register.faq.map((entry) => (
+                <Box key={entry.q} sx={{ mt: 3.5 }}>
+                  <Typography component="h3" variant="h4" sx={{ color: 'var(--fg)' }}>
+                    {entry.q}
+                  </Typography>
+                  <Typography variant="body2" sx={{ mt: 1.25, color: 'var(--fg-dim)', lineHeight: 1.7 }}>
+                    {entry.a}
+                  </Typography>
+                </Box>
+              ))}
+            </Box>
+          </Box>
+
+          {/* The two questions this page raises and does not answer: what it costs, and what the
+              menu on it does. Both have documents of their own. */}
+          <Stack direction={{ xs: 'column', sm: 'row' }} spacing={{ xs: 1.25, sm: 4 }} sx={{ mt: { xs: 6, md: 8 } }}>
+            {[
+              { href: pathFor({ kind: 'pricing' }, lang), label: d.register.priceLink },
+              { href: pathFor({ kind: 'qr-menu' }, lang), label: d.register.menuLink },
+            ].map((link) => (
+              <Box
+                key={link.href}
+                component="a"
+                href={link.href}
+                sx={{
+                  fontWeight: 500,
+                  color: 'var(--accent)',
+                  textDecoration: 'underline',
+                  textDecorationThickness: '1px',
+                  textUnderlineOffset: '4px',
+                  textDecorationColor: 'color-mix(in srgb, currentColor 40%, transparent)',
+                  transition: 'text-decoration-color 120ms',
+                  '&:hover': { textDecorationColor: 'currentColor' },
+                }}
+              >
+                {link.label}
+              </Box>
+            ))}
+          </Stack>
+        </Container>
+      </Box>
+
+      <Contact />
+    </>
+  );
+}

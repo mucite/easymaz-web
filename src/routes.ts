@@ -38,6 +38,15 @@ export type Route =
    * distinction rather than pretending the distinction is a feature list.
    */
   | { kind: 'qr-menu' }
+  /**
+   * The register itself.
+   *
+   * <p>"ካሽ ሬጅስተር" is the second query this market types, and the home page was answering it by
+   * being the home page — a document that argues why a restaurant should want one, for a reader
+   * who has not got as far as wanting anything. This page answers what the thing is and what
+   * arrives with it, and leaves the argument where it was.
+   */
+  | { kind: 'register' }
   | { kind: 'guides' }
   | { kind: 'guide'; slug: string };
 
@@ -53,6 +62,8 @@ export function pathFor(route: Route, lang: Lang): string {
       return `${prefix}/pricing/`;
     case 'qr-menu':
       return `${prefix}/qr-menu/`;
+    case 'register':
+      return `${prefix}/cash-register/`;
     case 'guides':
       return `${prefix}/guides/`;
     case 'guide':
@@ -79,6 +90,9 @@ export function resolve(pathname: string): { route: Route; lang: Lang } {
 
   if (segments[0] === 'pricing') return { route: { kind: 'pricing' }, lang };
   if (segments[0] === 'qr-menu') return { route: { kind: 'qr-menu' }, lang };
+  // The slug is the search term, the route kind is the thing: nobody inside this codebase calls it
+  // a cash register, and nobody outside it calls it anything else.
+  if (segments[0] === 'cash-register') return { route: { kind: 'register' }, lang };
 
   if (segments[0] === 'guides') {
     return segments[1]

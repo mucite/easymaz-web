@@ -14,6 +14,7 @@ import { Plans } from './components/Plans';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { GuidePage } from './pages/GuidePage';
+import { PricingPage } from './pages/PricingPage';
 import { GuideIndex } from './pages/GuideIndex';
 import { guideBySlug } from './content/guides';
 import { useDict } from './i18n/useDict';
@@ -47,6 +48,26 @@ function setMeta(attr: 'name' | 'property', key: string, content: string) {
     document.head.appendChild(tag);
   }
   tag.content = content;
+}
+
+/**
+ * The title and description a document that is not a guide carries.
+ *
+ * <p>Every page needs its own pair. Two URLs sharing a title is one of the few on-page mistakes
+ * that reliably costs rankings rather than merely wasting an opportunity, and the price page is
+ * the one most likely to be found by a search that never mentions the brand — so its title leads
+ * on the thing and the country rather than on the name in the masthead.
+ */
+function titleFor(route: Route, d: ReturnType<typeof useDict>): string {
+  if (route.kind === 'pricing') return `${d.pricing.title} | Easymaz`;
+  if (route.kind === 'guides') return d.guides.indexTitle;
+  return d.meta.title;
+}
+
+function descriptionFor(route: Route, d: ReturnType<typeof useDict>): string {
+  if (route.kind === 'pricing') return d.pricing.lede;
+  if (route.kind === 'guides') return d.guides.indexLede;
+  return d.meta.description;
 }
 
 /** Keep the browser chrome — scrollbars, form controls, address bar — in step. */
@@ -96,8 +117,8 @@ export default function App({ route: given }: { route?: Route } = {}) {
     // description on every URL, which is one of the few on-page mistakes that reliably costs
     // rankings rather than merely wasting an opportunity.
     const text = guide?.text[lang];
-    const title = text?.title ?? (route.kind === 'guides' ? d.guides.indexTitle : d.meta.title);
-    const description = text?.description ?? (route.kind === 'guides' ? d.guides.indexLede : d.meta.description);
+    const title = text?.title ?? titleFor(route, d);
+    const description = text?.description ?? descriptionFor(route, d);
 
     document.documentElement.lang = lang;
     document.title = title;
@@ -161,6 +182,7 @@ export default function App({ route: given }: { route?: Route } = {}) {
             <Contact />
           </>
         )}
+        {route.kind === 'pricing' && <PricingPage />}
         {route.kind === 'guides' && <GuideIndex />}
         {guide && <GuidePage guide={guide} />}
       </Box>

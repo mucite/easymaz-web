@@ -14,6 +14,17 @@ import { LANGS, type Lang } from './i18n';
  */
 export type Route =
   | { kind: 'home' }
+  /**
+   * The price, at an address of its own.
+   *
+   * <p>It was a section of the home page and nothing else, which meant the one question a
+   * restaurant types into Google before any other — what does a register cost — had no page on
+   * this site to answer it. An anchor cannot rank: `/#plans` is the home page as far as search is
+   * concerned, competing with its own headline for a query it does not mention. The section stays
+   * where it is, because a brochure that will not say the price is a brochure nobody trusts; this
+   * is the same offer written out in full.
+   */
+  | { kind: 'pricing' }
   | { kind: 'guides' }
   | { kind: 'guide'; slug: string };
 
@@ -25,6 +36,8 @@ export function pathFor(route: Route, lang: Lang): string {
   switch (route.kind) {
     case 'home':
       return `${prefix}/`;
+    case 'pricing':
+      return `${prefix}/pricing/`;
     case 'guides':
       return `${prefix}/guides/`;
     case 'guide':
@@ -48,6 +61,8 @@ export function resolve(pathname: string): { route: Route; lang: Lang } {
     lang = 'am';
     segments.shift();
   }
+
+  if (segments[0] === 'pricing') return { route: { kind: 'pricing' }, lang };
 
   if (segments[0] === 'guides') {
     return segments[1]

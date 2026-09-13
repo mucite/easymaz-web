@@ -70,10 +70,23 @@ export async function render(lang: Lang, route: Route = HOME): Promise<Rendered>
   const guide = route.kind === 'guide' ? guideBySlug(route.slug) : undefined;
   const text = guide?.text[lang];
 
+  // Kept in step with titleFor()/descriptionFor() in App.tsx, which write the same values into the
+  // document after hydration. A prerendered title the client then replaces with a different one is
+  // a page that disagrees with itself between the crawl and the render.
   const title =
-    text?.title ?? (route.kind === 'guides' ? dict.guides.indexTitle : dict.meta.title);
+    text?.title ??
+    (route.kind === 'pricing'
+      ? `${dict.pricing.title} | Easymaz`
+      : route.kind === 'guides'
+        ? dict.guides.indexTitle
+        : dict.meta.title);
   const description =
-    text?.description ?? (route.kind === 'guides' ? dict.guides.indexLede : dict.meta.description);
+    text?.description ??
+    (route.kind === 'pricing'
+      ? dict.pricing.lede
+      : route.kind === 'guides'
+        ? dict.guides.indexLede
+        : dict.meta.description);
 
   return {
     lang,
@@ -96,6 +109,53 @@ export async function render(lang: Lang, route: Route = HOME): Promise<Rendered>
  * page asserts an author and then does not say who that is. This is the same organisation the home
  * page's graph declares, under the same `@id`, and the two have to agree — change one, change both.
  */
+/**
+ * The four things a restaurant is charged for, priced.
+ *
+ * <p>The same four the home page's graph carries, because they are the same offers — this is not a
+ * second price list, it is the price list on the page that is about the price. Every figure here
+ * is printed on that page in words a reader can see, which is the condition Google puts on
+ * structured prices and the only one worth caring about: schema that says something the page does
+ * not is a page that gets its rich result taken away.
+ */
+const OFFERS = [
+  {
+    '@type': 'Offer',
+    name: 'Licence',
+    price: '138000',
+    priceCurrency: 'ETB',
+    category: 'one-time',
+    description:
+      'Perpetual licence for one restaurant, bought outright, VAT included. 124,200 ETB if paid at signing, or twelve monthly instalments of 11,500.',
+  },
+  {
+    '@type': 'Offer',
+    name: 'Equipment and commissioning',
+    price: '119600',
+    priceCurrency: 'ETB',
+    category: 'one-time',
+    description:
+      'Machine, 80 mm receipt printer, cash drawer and UPS, surveyed, installed and tested before handover, VAT included. Quoted on the day and held thirty days.',
+  },
+  {
+    '@type': 'Offer',
+    name: 'Support, Professional',
+    price: '17250',
+    priceCurrency: 'ETB',
+    category: 'per month',
+    description:
+      'One restaurant, VAT included. Terms of three, six or twelve months paid up front, so the shortest is 51,750 ETB.',
+  },
+  {
+    '@type': 'Offer',
+    name: 'Support, Enterprise',
+    price: '15525',
+    priceCurrency: 'ETB',
+    category: 'per restaurant per month',
+    description: 'Two restaurants or more on one account, 15,525 ETB for each, VAT included.',
+  },
+];
+
 function orgNode() {
   return {
     '@type': 'Organization',
@@ -181,6 +241,49 @@ function schemaFor(lang: Lang, route: Route, dict: (typeof DICTS)[Lang]) {
     return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2);
   }
 
+  if (route.kind === 'pricing') {
+    const path = pathFor(route, lang);
+    graph.push(
+      {
+        '@type': 'WebPage',
+        '@id': `${SITE}${path}#page`,
+        url: SITE + path,
+        name: dict.pricing.title,
+        description: dict.pricing.lede,
+        inLanguage: lang,
+        isPartOf: { '@id': `${SITE}/#website` },
+        // The product this page prices, by the id the home page's graph gives it. One product,
+        // described twice, rather than two products that happen to cost the same.
+        mainEntity: { '@id': `${SITE}/#software` },
+      },
+      {
+        // The offers, on the page where the prices are visible: a price in schema that a reader
+        // cannot find on the page is the one kind of structured data Google treats as a lie.
+        '@type': 'SoftwareApplication',
+        '@id': `${SITE}/#software`,
+        name: 'Easymaz',
+        applicationCategory: 'BusinessApplication',
+        offers: OFFERS,
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${SITE}${path}#faq`,
+        inLanguage: lang,
+        mainEntity: dict.pricing.faq.map((entry) => ({
+          '@type': 'Question',
+          name: entry.q,
+          acceptedAnswer: { '@type': 'Answer', text: entry.a },
+        })),
+      },
+      breadcrumbNode(lang, [
+        { name: 'Easymaz', route: HOME },
+        { name: dict.pricing.title, route },
+      ]),
+    );
+    return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2);
+  }
+
+  if (route.kind !== 'guide') return null;
   const guide = guideBySlug(route.slug);
   const text = guide?.text[lang];
   if (!guide || !text) return null;
@@ -230,6 +333,7 @@ export const LANGS: Lang[] = ['en', 'am'];
 /** Every document the build writes. One per language per route. */
 export const ROUTES: Route[] = [
   HOME,
+  { kind: 'pricing' },
   { kind: 'guides' },
   ...publishedGuides().map((g) => ({ kind: 'guide' as const, slug: g.slug })),
 ];

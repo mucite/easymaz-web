@@ -610,6 +610,89 @@ const en = {
    * section headed with the number itself.
    */
   /** The guides section: its own chrome, in both languages. The articles live in content/guides.ts. */
+  /**
+   * The price page, which is not the pricing section.
+   *
+   * <p>The section on the home page is a summary a reader meets on the way past. This is the page
+   * somebody arrives at, having typed what a register costs into Google, and it has to answer that
+   * in the first line rather than after a paragraph about why owning beats renting.
+   *
+   * <p>Every figure here already exists in `plans` and in the schema on the home page. Nothing new
+   * is priced here and nothing may disagree: if a number changes it changes in all three places.
+   */
+  pricing: {
+    eyebrow: 'Pricing',
+    /**
+     * The h1, and the query it is for.
+     *
+     * <p>"What Easymaz costs" would be a heading about us. What a restaurant types is closer to
+     * "how much does a POS cost in Ethiopia", so the heading names the thing and the place, and the
+     * price itself is the first thing under it. The brand is in the masthead; it does not need to
+     * be in the headline of a page somebody reached by asking about money.
+     */
+    title: 'What a sales register costs in Ethiopia',
+    lede:
+      'Easymaz is bought, not rented: 138,000 ETB for the licence and 119,600 for the equipment and its installation, so 257,600 ETB to open one restaurant. Support is 17,250 a month and optional. Every figure includes VAT.',
+    /** The table: one line per thing a restaurant is actually charged for. */
+    tableLabel: 'Every charge, in one table',
+    tableHead: { item: 'What', price: 'Price', note: 'Terms' },
+    rows: [
+      {
+        item: 'Licence, one restaurant',
+        price: '138,000 ETB',
+        note: 'Once, permanent. 124,200 if paid at signing, or twelve instalments of 11,500.',
+      },
+      {
+        item: 'Equipment and commissioning',
+        price: '119,600 ETB',
+        note: 'Once. Machine, 80 mm receipt printer, cash drawer and UPS, surveyed, installed and tested. Imported, so a quote holds thirty days.',
+      },
+      {
+        item: 'What it costs to open',
+        price: '257,600 ETB',
+        note: 'The equipment and the licence together, for one restaurant. Support is not in this figure.',
+      },
+      {
+        item: 'Support, Professional',
+        price: '17,250 ETB',
+        note: 'A month, for one restaurant. Bought three, six or twelve months at a time in advance, so the shortest term is 51,750.',
+      },
+      {
+        item: 'Support, Enterprise',
+        price: '15,525 ETB',
+        note: 'A month for each restaurant, once you have two or more on one account.',
+      },
+    ],
+    faqLabel: 'What buyers ask',
+    /**
+     * Four questions, and every answer is a fact already on the page rather than a position.
+     *
+     * <p>They are the four a caller asks before anything else, in the order they ask them, and
+     * they are here rather than on the home page because they are questions about money. The
+     * schema on this page carries the same four, so a result that answers one of them in the
+     * search page itself is answering it in these words.
+     */
+    faq: [
+      {
+        q: 'Does Easymaz stop working if I stop paying for support?',
+        a: 'No. The licence is permanent and the system is yours: it goes on taking orders, printing receipts and registering sales whether or not a support term is running. Support buys the people, not the software.',
+      },
+      {
+        q: 'Can the licence be paid in instalments?',
+        a: 'Yes. It is 138,000 ETB, or 124,200 if you pay it at signing, or twelve monthly instalments of 11,500.',
+      },
+      {
+        q: 'Is VAT included in these prices?',
+        a: 'Yes. Every figure on this page includes 15% VAT. A VAT-registered restaurant reclaims it in the normal way.',
+      },
+      {
+        q: 'What does the equipment charge cover?',
+        a: 'The machine, an 80 mm receipt printer, a cash drawer and a UPS, surveyed for the room, installed and tested before handover. The equipment is imported, so a quote is held for thirty days.',
+      },
+    ],
+    /** The link from the home page's pricing section to this page. */
+    fromHome: 'Every charge, in one table',
+  },
   guides: {
     eyebrow: 'Guide',
     updated: 'Updated',

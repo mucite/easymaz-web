@@ -6,7 +6,12 @@ import { amTrack } from '../theme';
 type Props = {
   id: string;
   tone?: Tone;
-  eyebrow: string;
+  /**
+   * The label above the heading. Optional only because a section that is part of a larger document
+   * — the pricing section on the price page — has already been introduced by the page it is in,
+   * and a second label there reads as the start of something new.
+   */
+  eyebrow?: string;
   title?: string;
   lede?: string;
   children: ReactNode;
@@ -50,7 +55,7 @@ export function Section({ id, tone = 'base', eyebrow, title, lede, children, wid
     >
       <Container maxWidth="lg">
         <Box sx={{ maxWidth: wide ? 'none' : '44rem' }}>
-          <Eyebrow>{eyebrow}</Eyebrow>
+          {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
           {title && (
             <Typography variant="h2" sx={{ mt: 1.5, color: 'var(--fg)' }}>
               {title}

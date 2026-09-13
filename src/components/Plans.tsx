@@ -5,10 +5,13 @@ import { Section } from './Section';
 import { CheckIcon } from './Icons';
 import { labelSx, mono, tokens } from '../theme';
 import { useDict } from '../i18n/useDict';
+import { pathFor } from '../routes';
+import type { Lang } from '../i18n';
 
-export function Plans() {
-  const { t } = useTranslation();
+export function Plans({ onPricingPage = false }: { onPricingPage?: boolean } = {}) {
+  const { t, i18n } = useTranslation();
   const d = useDict();
+  const lang: Lang = i18n.language.startsWith('am') ? 'am' : 'en';
   // The plan most restaurants take, which is the first one. It used to be index 1 because there were
   // three tiers and the middle one was the recommendation; with two, index 1 is Enterprise, and
   // badging a chain plan "most restaurants" is both wrong and the opposite of the advice.
@@ -19,7 +22,16 @@ export function Plans() {
 
   // Major rhythm: the second thing anybody scrolls for.
   return (
-    <Section id="plans" eyebrow={d.plans.eyebrow} title={d.plans.title} lede={d.plans.body} rhythm="major">
+    <Section
+      id="plans"
+      /* On the price page the section is the second half of a document whose own eyebrow already
+         says Pricing, and whose h1 already said what this costs. Repeating the label 400px later
+         reads as the start of a new page rather than the continuation of one. */
+      eyebrow={onPricingPage ? undefined : d.plans.eyebrow}
+      title={d.plans.title}
+      lede={d.plans.body}
+      rhythm="major"
+    >
       {/* Columns from however many plans there are, not a hardcoded three.
           Three tiers were drawn as one bordered block divided by rules, which is the right shape for
           a row that fills its container. Two are not: the block left an empty third column, and once
@@ -308,13 +320,44 @@ export function Plans() {
           compute the wrong total. Set faint and small because it qualifies the prices rather than
           competing with them, but it is not a disclaimer to be missed: it is the last thing between
           the reader and a number they will otherwise hear first on the phone. */}
-      <Typography
-        component="p"
-        variant="body2"
-        sx={{ mt: { xs: 3, md: 4 }, color: 'var(--fg-faint)' }}
-      >
-        {d.plans.vatNote}
-      </Typography>
+      {/* Said once per document. On the price page the full table follows this section and carries
+          the note under itself, where it qualifies every figure rather than only these two. */}
+      {!onPricingPage && (
+        <Typography
+          component="p"
+          variant="body2"
+          sx={{ mt: { xs: 3, md: 4 }, color: 'var(--fg-faint)' }}
+        >
+          {d.plans.vatNote}
+        </Typography>
+      )}
+
+      {/* Onward to the price page, and only from here.
+          This section is the summary; that page is the whole list, the terms and the four
+          questions a caller asks. The link is what tells a crawler which of the two is the
+          document about the price — and it is the one a reader who is doing sums rather than
+          browsing actually wants. Hidden on the price page itself, where it would point at the
+          page it is on. */}
+      {!onPricingPage && (
+        <Box
+          component="a"
+          href={pathFor({ kind: 'pricing' }, lang)}
+          sx={{
+            display: 'inline-block',
+            mt: 2.5,
+            fontWeight: 500,
+            color: 'var(--accent)',
+            textDecoration: 'underline',
+            textDecorationThickness: '1px',
+            textUnderlineOffset: '4px',
+            textDecorationColor: 'color-mix(in srgb, currentColor 40%, transparent)',
+            transition: 'text-decoration-color 120ms',
+            '&:hover': { textDecorationColor: 'currentColor' },
+          }}
+        >
+          {d.pricing.fromHome}
+        </Box>
+      )}
     </Section>
   );
 }

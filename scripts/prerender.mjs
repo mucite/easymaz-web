@@ -26,8 +26,12 @@ const DIST = 'dist';
 function fileFor(route, lang) {
   const prefix = lang === 'am' ? 'am/' : '';
   if (route.kind === 'home') return `${prefix}index.html`;
+  if (route.kind === 'pricing') return `${prefix}pricing/index.html`;
   if (route.kind === 'guides') return `${prefix}guides/index.html`;
-  return `${prefix}guides/${route.slug}/index.html`;
+  if (route.kind === 'guide') return `${prefix}guides/${route.slug}/index.html`;
+  // A route with no file here is a route that silently wrote itself to guides/undefined/ and went
+  // into the sitemap as a URL the host answers with a 404. Fail the build instead.
+  throw new Error(`No output path for route kind "${route.kind}"`);
 }
 
 const { render, LANGS, ROUTES } = await import(

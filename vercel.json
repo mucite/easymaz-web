@@ -19,6 +19,16 @@
       "permanent": true
     },
     {
+      "source": "/am/pricing/index.html",
+      "destination": "/am/pricing/",
+      "permanent": true
+    },
+    {
+      "source": "/pricing/index.html",
+      "destination": "/pricing/",
+      "permanent": true
+    },
+    {
       "source": "/guides/:slug/index.html",
       "destination": "/guides/:slug/",
       "permanent": true

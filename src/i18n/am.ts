@@ -319,8 +319,9 @@ const am: Resources = {
    */
   pricing: {
     eyebrow: 'ዋጋ',
-    // "How much a sales register costs in Ethiopia" — the question, in the words it is asked in.
-    title: 'በኢትዮጵያ የሽያጭ መመዝገቢያ ስንት ያስከፍላል',
+    // "How much an Easymaz sales register costs in Ethiopia" — the question in the words it is
+    // asked in, with whose price it is said in the heading rather than left to the first line.
+    title: 'የኢዚማዝ የሽያጭ መመዝገቢያ በኢትዮጵያ ስንት ያስከፍላል',
     lede:
       'ኢዚማዝ የሚከራይ ሳይሆን የሚገዛ ነው፦ ፈቃዱ 138,000 ብር፣ መሣሪያውና ተከላው 119,600 ብር፤ ስለዚህ አንድ ሬስቶራንት ለመክፈት 257,600 ብር። ድጋፍ በወር 17,250 ብር ሲሆን በምርጫ ነው። ሁሉም ዋጋዎች ተጨማሪ እሴት ታክስን ያካትታሉ።',
     tableLabel: 'ሁሉም ክፍያዎች በአንድ ሠንጠረዥ',
@@ -438,6 +439,7 @@ const am: Resources = {
    */
   register: {
     eyebrow: 'መመዝገቢያው',
+    navLabel: 'መመዝገቢያ',
     title: 'የሽያጭ መመዝገቢያ ምንድን ነው፣ ከእሱ ጋርስ ምን ይመጣል',
     lede:
       'በካውንተሩ ላይ ማሽን፣ የ80 ሚሜ ደረሰኝ ማተሚያ፣ የገንዘብ ሳጥንና ዩፒኤስ — ለክፍሉ ተለክተው፣ ተተክለውና ማንም ከመሸጡ በፊት ተፈትነው። በእነሱ ላይ የሚሠራው ደግሞ እያንዳንዱን ሽያጭ ገንዘቡን በተቀበለው ሰው ስም ይመዘግባል፤ መመሪያ 1142/2026 የሚጠይቀውንም ደረሰኝ ያትማል።',
@@ -499,6 +501,7 @@ const am: Resources = {
   },
   guides: {
     eyebrow: 'መመሪያ',
+    navLabel: 'ማብራሪያዎች',
     updated: 'የተሻሻለው',
     indexTitle: 'ምግብ ቤት የሚሸጥባቸው ሕጎች ማብራሪያ',
     indexLede:

@@ -60,10 +60,23 @@ function setMeta(attr: 'name' | 'property', key: string, content: string) {
  * the one most likely to be found by a search that never mentions the brand — so its title leads
  * on the thing and the country rather than on the name in the masthead.
  */
+/**
+ * The brand, appended once or not at all.
+ *
+ * <p>A commercial page's title leads on the query and closes on the name, which is what puts the
+ * words somebody typed at the front of the result. But a heading that already names Easymaz — the
+ * price page does, because a page called "what a sales register costs" would be promising a market
+ * survey — would then say it twice, and "… | Easymaz" after "An Easymaz …" reads as a mistake in
+ * the one place a reader is deciding whether to click.
+ */
+function withBrand(title: string): string {
+  return /easymaz|ኢዚማዝ/i.test(title) ? title : `${title} | Easymaz`;
+}
+
 function titleFor(route: Route, d: ReturnType<typeof useDict>): string {
-  if (route.kind === 'pricing') return `${d.pricing.title} | Easymaz`;
-  if (route.kind === 'qr-menu') return `${d.qrMenu.title} | Easymaz`;
-  if (route.kind === 'register') return `${d.register.title} | Easymaz`;
+  if (route.kind === 'pricing') return withBrand(d.pricing.title);
+  if (route.kind === 'qr-menu') return withBrand(d.qrMenu.title);
+  if (route.kind === 'register') return withBrand(d.register.title);
   if (route.kind === 'guides') return d.guides.indexTitle;
   return d.meta.title;
 }

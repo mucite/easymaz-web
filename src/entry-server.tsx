@@ -54,6 +54,11 @@ export type Rendered = {
   lastmod: string | null;
 };
 
+/** Appends the brand unless the title already carries it — see the note in App.tsx. */
+function withBrand(title: string): string {
+  return /easymaz|ኢዚማዝ/i.test(title) ? title : `${title} | Easymaz`;
+}
+
 export async function render(lang: Lang, route: Route = HOME): Promise<Rendered> {
   await i18n.changeLanguage(lang);
 
@@ -76,11 +81,11 @@ export async function render(lang: Lang, route: Route = HOME): Promise<Rendered>
   const title =
     text?.title ??
     (route.kind === 'pricing'
-      ? `${dict.pricing.title} | Easymaz`
+      ? withBrand(dict.pricing.title)
       : route.kind === 'qr-menu'
-        ? `${dict.qrMenu.title} | Easymaz`
+        ? withBrand(dict.qrMenu.title)
         : route.kind === 'register'
-          ? `${dict.register.title} | Easymaz`
+          ? withBrand(dict.register.title)
           : route.kind === 'guides'
         ? dict.guides.indexTitle
         : dict.meta.title);

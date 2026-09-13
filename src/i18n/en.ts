@@ -631,12 +631,20 @@ const en = {
     /**
      * The h1, and the query it is for.
      *
-     * <p>"What Easymaz costs" would be a heading about us. What a restaurant types is closer to
-     * "how much does a POS cost in Ethiopia", so the heading names the thing and the place, and the
-     * price itself is the first thing under it. The brand is in the masthead; it does not need to
-     * be in the headline of a page somebody reached by asking about money.
+     * <p>What a restaurant types is close to "how much does a POS cost in Ethiopia", so the
+     * heading keeps the thing and the place. What it cannot do is stop there: "What a sales
+     * register costs in Ethiopia" is the headline of a market survey, and this page is one
+     * vendor's price list. A reader who came for the first and found the second has been
+     * answered, but not by the page they thought they were on.
+     *
+     * <p>So the brand goes in as the adjective rather than the subject. The query words survive
+     * intact, the promise matches what follows, and the heading is still about the price rather
+     * than about us — which is what "What Easymaz costs" would have made it.
+     *
+     * <p>If the market survey is ever worth writing, it is a guide and not this page, and it
+     * needs competitors' prices that somebody has actually verified.
      */
-    title: 'What a sales register costs in Ethiopia',
+    title: 'What an Easymaz sales register costs in Ethiopia',
     lede:
       'Easymaz is bought, not rented: 138,000 ETB for the licence and 119,600 for the equipment and its installation, so 257,600 ETB to open one restaurant. Support is 17,250 a month and optional. Every figure includes VAT.',
     /** The table: one line per thing a restaurant is actually charged for. */
@@ -786,6 +794,8 @@ const en = {
    */
   register: {
     eyebrow: 'The register',
+    /** The footer's label. A footer is a signpost, and a signpost is one or two words. */
+    navLabel: 'Register',
     title: 'What a sales register is, and what arrives with it',
     lede:
       'A machine on the counter, an 80 mm receipt printer, a cash drawer and a UPS — surveyed for the room, installed and tested before anybody sells through it. What runs on them records every sale under the name of whoever took the money, and prints the receipt Directive 1142/2026 asks for.',
@@ -848,6 +858,8 @@ const en = {
   },
   guides: {
     eyebrow: 'Guide',
+    /** The footer's label. `indexTitle` is a sentence and was being used as a link. */
+    navLabel: 'Guides',
     updated: 'Updated',
     indexTitle: 'Guides to the rules a restaurant sells under',
     indexLede:

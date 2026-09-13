@@ -616,6 +616,14 @@ const en = {
     indexTitle: 'Guides to the rules a restaurant sells under',
     indexLede:
       'Plain explanations of the directives and duties that apply to a café or restaurant in Ethiopia, written from the instruments themselves.',
+    /**
+     * The label over the other guides, at the foot of one.
+     *
+     * <p>A reader who finished a guide is the reader most likely to want the next one, and a
+     * crawler following the set learns that these three pages are about one subject rather than
+     * three unrelated pages that happen to share a folder.
+     */
+    related: 'The other guides',
     ctaLabel: 'Where this comes from',
     ctaBody:
       'Easymaz is a sales register built for these rules rather than adapted to them, in Amharic and English.',

@@ -114,10 +114,10 @@ for (const route of ROUTES) {
     // that sells it. A guide claiming them would be three pages asserting the same offers, which
     // Google reads as the same page.
     html = html.replace(/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/, '');
-    if (page.articleSchema) {
+    if (page.schema) {
       html = html.replace(
         '</head>',
-        `  <script type="application/ld+json">\n${page.articleSchema}\n    </script>\n  </head>`,
+        `  <script type="application/ld+json">\n${page.schema}\n    </script>\n  </head>`,
       );
     }
   } else if (lang !== 'en') {
@@ -143,7 +143,12 @@ for (const route of ROUTES) {
   const out = join(DIST, file);
   await mkdir(dirname(out), { recursive: true });
   await writeFile(out, html);
-  written.push({ loc: page.canonical, alternates: page.alternates, home: route.kind === 'home' });
+  written.push({
+    loc: page.canonical,
+    alternates: page.alternates,
+    home: route.kind === 'home',
+    lastmod: page.lastmod,
+  });
 
   const words = page.html.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
   console.log(`  ${file.padEnd(34)} lang=${page.lang}  ${words} words  ${page.title.slice(0, 42)}`);
@@ -158,7 +163,7 @@ for (const route of ROUTES) {
  * one is written from the same route list the documents are.
  */
 const urls = written
-  .map(({ loc, alternates, home }) => {
+  .map(({ loc, alternates, home, lastmod }) => {
     const links = alternates
       .map((a) => `    <xhtml:link rel="alternate" hreflang="${a.lang}" href="${a.href}" />`)
       .join('\n');
@@ -167,6 +172,10 @@ const urls = written
       `    <loc>${loc}</loc>`,
       links,
       `    <xhtml:link rel="alternate" hreflang="x-default" href="${alternates[0].href}" />`,
+      // Only where the date is real. A lastmod that moves every deploy teaches a crawler that this
+      // site's dates mean nothing, and it stops reading them — including on the page that has
+      // genuinely changed.
+      ...(lastmod ? [`    <lastmod>${lastmod}</lastmod>`] : []),
       '    <changefreq>monthly</changefreq>',
       `    <priority>${home ? '1.0' : '0.7'}</priority>`,
       '  </url>',

@@ -5,7 +5,7 @@ import { toneVars } from '../components/tone';
 import { labelSx } from '../theme';
 import { useDict } from '../i18n/useDict';
 import { pathFor } from '../routes';
-import type { Guide } from '../content/guides';
+import { publishedGuides, type Guide } from '../content/guides';
 import type { Lang } from '../i18n';
 
 /**
@@ -24,6 +24,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
   const { i18n } = useTranslation();
   const lang: Lang = i18n.language.startsWith('am') ? 'am' : 'en';
   const text = guide.text[lang];
+  const others = publishedGuides().filter((g) => g.slug !== guide.slug);
 
   return (
     <Box sx={{ ...toneVars('base'), pt: { xs: 5, md: 8 }, pb: { xs: 8, md: 12 } }}>
@@ -104,6 +105,45 @@ export function GuidePage({ guide }: { guide: Guide }) {
             );
           })}
         </Box>
+
+        {/* The rest of the set.
+            A guide reached from a search is an entry point, and until now it offered a reader one
+            way onward — the home page. The three explainers answer three halves of the same
+            question, so the one that was not searched for is usually the one that is wanted next.
+            It is also how a crawler sees that these pages belong together rather than sitting in a
+            folder by coincidence. */}
+        {others.length > 0 && (
+          <Box sx={{ mt: { xs: 6, md: 8 }, maxWidth: '34rem' }}>
+            <Typography
+              component="p"
+              sx={{ ...labelSx({ track: '0.14em' }), color: 'var(--fg-faint)' }}
+            >
+              {d.guides.related}
+            </Typography>
+            <Box component="ul" sx={{ m: 0, mt: 2, p: 0, listStyle: 'none', display: 'grid', rowGap: 1.5 }}>
+              {others.map((other) => (
+                <Box component="li" key={other.slug}>
+                  <Box
+                    component="a"
+                    href={pathFor({ kind: 'guide', slug: other.slug }, lang)}
+                    sx={{
+                      color: 'var(--fg)',
+                      fontWeight: 500,
+                      textDecoration: 'underline',
+                      textDecorationThickness: '1px',
+                      textUnderlineOffset: '4px',
+                      textDecorationColor: 'var(--rule)',
+                      transition: 'text-decoration-color 120ms',
+                      '&:hover': { textDecorationColor: 'currentColor' },
+                    }}
+                  >
+                    {other.text[lang].title}
+                  </Box>
+                </Box>
+              ))}
+            </Box>
+          </Box>
+        )}
 
         {/* Back into the funnel. A guide that ranks and then dead-ends has done half a job: the
             reader arrived with the question answered and no idea what this site sells. */}

@@ -24,7 +24,7 @@
     <link rel="alternate" hreflang="en" href="https://www.easymaz.app/" />
     <link rel="alternate" hreflang="am" href="https://www.easymaz.app/am/" />
     <link rel="alternate" hreflang="x-default" href="https://www.easymaz.app/" />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
+    <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="geo.region" content="ET" />
     <meta name="geo.placename" content="Addis Ababa" />
 
@@ -120,13 +120,24 @@
             "@type": "Organization",
             "@id": "https://www.easymaz.app/#org",
             "name": "Easymaz",
+            "alternateName": "ኢዚማዝ",
             "url": "https://www.easymaz.app/",
+            "logo": "https://www.easymaz.app/favicon.svg",
             "email": "info@easymaz.com",
             "address": {
               "@type": "PostalAddress",
               "addressCountry": "ET",
               "addressLocality": "Addis Ababa"
             }
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://www.easymaz.app/#website",
+            "url": "https://www.easymaz.app/",
+            "name": "Easymaz",
+            "alternateName": "ኢዚማዝ",
+            "inLanguage": ["en", "am"],
+            "publisher": { "@id": "https://www.easymaz.app/#org" }
           },
           {
             "@type": "FAQPage",

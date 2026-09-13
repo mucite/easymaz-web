@@ -315,6 +315,8 @@ const am: Resources = {
     indexTitle: 'ምግብ ቤት የሚሸጥባቸው ሕጎች ማብራሪያ',
     indexLede:
       'በኢትዮጵያ ካፌና ምግብ ቤት ላይ ተፈጻሚ የሆኑ መመሪያዎችና ግዴታዎች፣ ከሰነዶቹ ራሳቸው ተነስተው በቀላል ቋንቋ።',
+    // "The other guides" — the label over the links to the rest of the set.
+    related: 'ሌሎቹ ማብራሪያዎች',
     ctaLabel: 'ይህ ከየት መጣ',
     ctaBody:
       'ኢዚማዝ ለእነዚህ ሕጎች ተብሎ የተሠራ የሽያጭ መመዝገቢያ ነው፤ በአማርኛና በእንግሊዝኛ።',

@@ -8,6 +8,7 @@ import { Logo } from './Wordmark';
 import { StartButton } from './StartButton';
 import { toneVars } from './tone';
 import { HOME, pathFor } from '../routes';
+import { useDict } from '../i18n/useDict';
 import type { Lang } from '../i18n';
 import { tokens } from '../theme';
 
@@ -71,8 +72,9 @@ function useCurrentSection(ids: readonly string[]): string | null {
 }
 
 /**
- * @param sections whether this document has the sections the links point at. A guide does not, and
- *   four dead anchors on it would be four links that scroll nowhere.
+ * @param sections whether this document has the sections the anchors point at. A guide does not,
+ *   and four dead anchors on it would be four links that scroll nowhere — so that document's bar
+ *   names the other pages instead of the sections it hasn't got.
  */
 export function Header({
   onToggleMode,
@@ -89,7 +91,29 @@ export function Header({
   // The wordmark goes home, in the language being read: on /am/ it must not send a reader to the
   // English document.
   const { i18n } = useTranslation();
-  const home = pathFor(HOME, (i18n.language.startsWith('am') ? 'am' : 'en') as Lang);
+  const lang: Lang = i18n.language.startsWith('am') ? 'am' : 'en';
+  const home = pathFor(HOME, lang);
+  const d = useDict();
+
+  /**
+   * The other documents, named in the bar rather than only in the footer.
+   *
+   * <p>The bar carried section anchors and nothing else, which on a page that has no sections —
+   * a guide, the price, the register — meant an empty bar on a desktop and, in the phone drawer,
+   * five links that scrolled nowhere. It also meant the pages this site most wants read were
+   * linked from the footer alone. A footer link is the weakest link a page can be given: it is
+   * last in the document, it is repeated on every page, and a crawler that is rationing its
+   * attention on a new domain reads it as boilerplate. The same link in the masthead is not.
+   */
+  const pages = [
+    { href: pathFor({ kind: 'register' }, lang), label: d.register.navLabel },
+    { href: pathFor({ kind: 'qr-menu' }, lang), label: d.qrMenu.eyebrow },
+    { href: pathFor({ kind: 'pricing' }, lang), label: d.pricing.eyebrow },
+    { href: pathFor({ kind: 'guides' }, lang), label: d.guides.navLabel },
+  ];
+  // The home page keeps its anchors — they are how that document is read — and gains the one
+  // destination the anchors cannot stand in for.
+  const guides = pages[pages.length - 1];
 
   /**
    * Navigation is set in the page's own sans, not in the mono.
@@ -145,14 +169,14 @@ export function Header({
             component="nav"
             aria-label={t('nav.menuLabel')}
             sx={{
-              display: { xs: 'none', md: sections ? 'flex' : 'none' },
+              display: { xs: 'none', md: 'flex' },
               alignItems: 'center',
               alignSelf: 'stretch',
               gap: { md: 3, lg: 4 },
               ml: { md: 3.5, lg: 5 },
             }}
           >
-            {links.map((key) => (
+            {(sections ? links : []).map((key) => (
               <Box
                 key={key}
                 component="a"
@@ -181,6 +205,17 @@ export function Header({
                 }}
               >
                 {t(`nav.${key}`)}
+              </Box>
+            ))}
+
+            {(sections ? [guides] : pages).map((page) => (
+              <Box
+                key={page.href}
+                component="a"
+                href={page.href}
+                sx={{ ...navSx, display: 'flex', alignItems: 'center', alignSelf: 'stretch' }}
+              >
+                {page.label}
               </Box>
             ))}
           </Stack>
@@ -256,7 +291,7 @@ export function Header({
             </IconButton>
           </Stack>
           <Stack spacing={2}>
-            {[...links, 'contact' as const].map((key) => (
+            {(sections ? [...links, 'contact' as const] : []).map((key) => (
               <Box
                 key={key}
                 component="a"
@@ -265,6 +300,17 @@ export function Header({
                 sx={{ ...navSx, fontSize: '1.0625rem', color: 'var(--fg)' }}
               >
                 {t(`nav.${key}`)}
+              </Box>
+            ))}
+            {(sections ? [guides] : pages).map((page) => (
+              <Box
+                key={page.href}
+                component="a"
+                href={page.href}
+                onClick={() => setOpen(false)}
+                sx={{ ...navSx, fontSize: '1.0625rem', color: 'var(--fg)' }}
+              >
+                {page.label}
               </Box>
             ))}
           </Stack>

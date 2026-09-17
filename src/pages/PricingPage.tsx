@@ -1,10 +1,14 @@
-import { Box, Container, Typography } from '@mui/material';
+import { Box, Container, Stack, Typography } from '@mui/material';
+import { useTranslation } from 'react-i18next';
 import { Eyebrow } from '../components/Section';
 import { Plans } from '../components/Plans';
 import { Contact } from '../components/Contact';
 import { toneVars } from '../components/tone';
 import { labelSx, mono } from '../theme';
 import { useDict } from '../i18n/useDict';
+import { pathFor } from '../routes';
+import { guideBySlug } from '../content/guides';
+import type { Lang } from '../i18n';
 
 /**
  * The price, at its own address.
@@ -25,6 +29,9 @@ import { useDict } from '../i18n/useDict';
  */
 export function PricingPage() {
   const d = useDict();
+  const { i18n } = useTranslation();
+  const lang: Lang = i18n.language.startsWith('am') ? 'am' : 'en';
+  const accreditation = guideBySlug('accredited-sales-register-supplier');
 
   return (
     <>
@@ -167,6 +174,46 @@ export function PricingPage() {
               ))}
             </Box>
           </Box>
+          {/* What a reader who has read the price asks next: what the money buys, and whether the
+              supplier is one the Authority will accept. Both are documents, and until now the only
+              way to reach them from here was the footer — which is where a link goes to be
+              ignored, by a reader and by a crawler rationing its attention on a new domain. */}
+          <Stack
+            direction={{ xs: 'column', sm: 'row' }}
+            spacing={{ xs: 1.25, sm: 4 }}
+            sx={{ mt: { xs: 6, md: 8 }, flexWrap: 'wrap', rowGap: 1.25 }}
+          >
+            {[
+              { href: pathFor({ kind: 'register' }, lang), label: d.register.fromHome },
+              { href: pathFor({ kind: 'qr-menu' }, lang), label: d.qrMenu.fromHome },
+              ...(accreditation
+                ? [
+                    {
+                      href: pathFor({ kind: 'guide', slug: accreditation.slug }, lang),
+                      label: accreditation.text[lang].title,
+                    },
+                  ]
+                : []),
+            ].map((link) => (
+              <Box
+                key={link.href}
+                component="a"
+                href={link.href}
+                sx={{
+                  fontWeight: 500,
+                  color: 'var(--accent)',
+                  textDecoration: 'underline',
+                  textDecorationThickness: '1px',
+                  textUnderlineOffset: '4px',
+                  textDecorationColor: 'color-mix(in srgb, currentColor 40%, transparent)',
+                  transition: 'text-decoration-color 120ms',
+                  '&:hover': { textDecorationColor: 'currentColor' },
+                }}
+              >
+                {link.label}
+              </Box>
+            ))}
+          </Stack>
         </Container>
       </Box>
 

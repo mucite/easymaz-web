@@ -14,43 +14,8 @@
       "permanent": true
     },
     {
-      "source": "/am/index.html",
-      "destination": "/am/",
-      "permanent": true
-    },
-    {
-      "source": "/am/cash-register/index.html",
-      "destination": "/am/cash-register/",
-      "permanent": true
-    },
-    {
-      "source": "/cash-register/index.html",
-      "destination": "/cash-register/",
-      "permanent": true
-    },
-    {
-      "source": "/am/qr-menu/index.html",
-      "destination": "/am/qr-menu/",
-      "permanent": true
-    },
-    {
-      "source": "/qr-menu/index.html",
-      "destination": "/qr-menu/",
-      "permanent": true
-    },
-    {
-      "source": "/am/pricing/index.html",
-      "destination": "/am/pricing/",
-      "permanent": true
-    },
-    {
-      "source": "/pricing/index.html",
-      "destination": "/pricing/",
-      "permanent": true
-    },
-    {
-      "source": "/guides/:slug/index.html",
-      "destination": "/guides/:slug/",
+      "source": "/:path*/index.html",
+      "destination": "/:path*/",
       "permanent": true
     }
   ],

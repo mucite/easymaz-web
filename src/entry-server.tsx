@@ -385,8 +385,24 @@ function lastmodFor(route: Route): string | null {
     const dates = publishedGuides().map((g) => g.updated).sort();
     return dates.at(-1) ?? null;
   }
-  return null;
+  return PAGE_UPDATED[route.kind] ?? null;
 }
+
+/**
+ * The day each standing page last said something new, kept by hand.
+ *
+ * <p>A guide carries its own date and the index takes the newest guide's. These three had nothing,
+ * so they went into the sitemap without a `lastmod` at all — and a `lastmod` is the one thing in a
+ * sitemap Google still reads when it is deciding which of a new domain's URLs to spend a crawl on.
+ * Typed here rather than taken from the deploy for the reason the sitemap gives: a date that moves
+ * whenever the build runs is a date that means nothing, and a crawler that learns that about one
+ * URL stops believing the rest. Move it when the copy on the page moves.
+ */
+const PAGE_UPDATED: Partial<Record<Route['kind'], string>> = {
+  pricing: '2026-09-13',
+  'qr-menu': '2026-09-13',
+  register: '2026-09-13',
+};
 
 export const LANGS: Lang[] = ['en', 'am'];
 

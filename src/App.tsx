@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Box, CssBaseline, ThemeProvider, useMediaQuery } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { SpeedInsights } from '@vercel/speed-insights/react';
+import { Analytics } from '@vercel/analytics/react';
 import { buildTheme, tokens } from './theme';
 import { Header } from './components/Header';
 import { Hero } from './components/Hero';
@@ -167,6 +168,7 @@ export default function App({ route: given }: { route?: Route } = {}) {
     <ThemeProvider theme={theme}>
       <CssBaseline />
       <SpeedInsights />
+      <Analytics />
       <Box
         component="a"
         href="#main"

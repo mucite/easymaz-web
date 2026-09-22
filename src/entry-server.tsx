@@ -161,11 +161,11 @@ const OFFERS = [
   {
     '@type': 'Offer',
     name: 'Equipment and commissioning',
-    price: '119600',
+    price: '172500',
     priceCurrency: 'ETB',
     category: 'one-time',
     description:
-      'Machine, 80 mm receipt printer, cash drawer and UPS, surveyed, installed and tested before handover, VAT included. Quoted on the day and held thirty days.',
+      'Mini PC, tablet stand, 80 mm thermal receipt printer, cash drawer and UPS, surveyed, installed and tested before handover, VAT included. The tablet itself is not included. Quoted on the day and held thirty days.',
   },
   {
     '@type': 'Offer',
@@ -607,7 +607,7 @@ function lastmodFor(route: Route): string | null {
  * URL stops believing the rest. Move it when the copy on the page moves.
  */
 const PAGE_UPDATED: Partial<Record<Route['kind'], string>> = {
-  pricing: '2026-09-13',
+  pricing: '2026-09-22',
   'qr-menu': '2026-09-13',
   register: '2026-09-22',
   addis: '2026-09-22',

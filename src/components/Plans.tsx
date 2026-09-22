@@ -237,9 +237,10 @@ export function Plans({ onPricingPage = false }: { onPricingPage?: boolean } = {
           The licence first: it is the whole difference between this and every subscription in
           Addis, it is why the monthly figure is a third of what it was, and it is the one thing a
           competitor cannot match without giving up their own licensing category.
-          Then the day-one total, 171,350, which is the number that decides whether the conversation
-          continues — and it is lower than the 198,950 the subscription asked, which is worth a
-          reader working out for themselves rather than being told.
+          Then the day-one total — `setupFigure`: the equipment and the licence and nothing else —
+          which is the number that decides whether the conversation continues. It is named there
+          and not here, because this note went on saying 171,350 long after the copy had stopped
+          showing it, which is what a figure typed into a comment does.
           Every figure on this page is VAT-inclusive: it is what the restaurant hands over, which is
           the only number they can check against their own bank. The net figures and the tax shown
           separately belong on the invoice and in Schedule 2 of the supply agreement, not here.
@@ -327,7 +328,7 @@ export function Plans({ onPricingPage = false }: { onPricingPage?: boolean } = {
       </Box>
 
       {/* VAT, once, under all three notes rather than repeated against each figure.
-          Every number above it already includes the tax — 119,600 is 104,000 and the fifteen per
+          Every number above it already includes the tax — 172,500 is 150,000 and the fifteen per
           cent — and a page quoting six-figure sums without saying which it is invites the reader to
           compute the wrong total. Set faint and small because it qualifies the prices rather than
           competing with them, but it is not a disclaimer to be missed: it is the last thing between

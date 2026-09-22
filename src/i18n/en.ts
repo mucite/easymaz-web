@@ -445,7 +445,7 @@ const en = {
       'Take none, or stop later. Easymaz goes on registering sales either way.',
     ],
     setupLabel: 'What it costs to open',
-    setupFigure: '257,600 ETB',
+    setupFigure: '310,500 ETB',
     setupFigureNote: 'Once, for one restaurant',
     /*
      * What it takes to open, and support is not in it.
@@ -457,7 +457,7 @@ const en = {
      * with a deposit, and that is the thing this model exists not to be.
      */
     setupLines: [
-      '119,600 — machine, 80 mm receipt printer, cash drawer, UPS. Surveyed, installed and tested.',
+      '172,500 — mini PC, tablet stand, 80 mm thermal printer, cash drawer, UPS. Surveyed, installed and tested. The tablet is yours to buy.',
       '138,000 — the licence, yours permanently. After this nobody can take the system back.',
       'The licence is 124,200 if you pay it at signing, or twelve instalments of 11,500.',
       'The equipment is imported, so a quote holds for thirty days.',
@@ -654,7 +654,7 @@ const en = {
      */
     title: 'What an Easymaz sales register costs in Ethiopia',
     lede:
-      'Easymaz is bought, not rented: 138,000 ETB for the licence and 119,600 for the equipment and its installation, so 257,600 ETB to open one restaurant. Support is 17,250 a month and optional. Every figure includes VAT.',
+      'Easymaz is bought, not rented: 138,000 ETB for the licence and 172,500 for the equipment and its installation, so 310,500 ETB to open one restaurant. Support is 17,250 a month and optional. Every figure includes VAT.',
     /** The table: one line per thing a restaurant is actually charged for. */
     tableLabel: 'Every charge, in one table',
     tableHead: { item: 'What', price: 'Price', note: 'Terms' },
@@ -666,12 +666,12 @@ const en = {
       },
       {
         item: 'Equipment and commissioning',
-        price: '119,600 ETB',
-        note: 'Once. Machine, 80 mm receipt printer, cash drawer and UPS, surveyed, installed and tested. Imported, so a quote holds thirty days.',
+        price: '172,500 ETB',
+        note: 'Once. Mini PC, tablet stand, 80 mm thermal printer, cash drawer and UPS, surveyed, installed and tested. The tablet is not included. Imported, so a quote holds thirty days.',
       },
       {
         item: 'What it costs to open',
-        price: '257,600 ETB',
+        price: '310,500 ETB',
         note: 'The equipment and the licence together, for one restaurant. Support is not in this figure.',
       },
       {
@@ -708,8 +708,14 @@ const en = {
         a: 'Yes. Every figure on this page includes 15% VAT. A VAT-registered restaurant reclaims it in the normal way.',
       },
       {
+        // The one thing in the package a buyer finds out about late unless it is asked and answered
+        // here. A cost that appears after a quote is the cost a customer remembers.
+        q: 'Is the tablet included?',
+        a: 'No. The stand that holds it is, and so are the mini PC, the printer, the drawer and the UPS — but the tablet the cashier works on you buy yourself. Almost every restaurant already has one, and the ones that do not can buy it anywhere, which is why we do not mark it up. Tell us at the survey what you have and we will say whether it will do the job.',
+      },
+      {
         q: 'What does the equipment charge cover?',
-        a: 'The machine, an 80 mm receipt printer, a cash drawer and a UPS, surveyed for the room, installed and tested before handover. The equipment is imported, so a quote is held for thirty days.',
+        a: 'A mini PC, a stand over the drawer, an 80 mm thermal receipt printer, a cash drawer and a UPS, surveyed for the room, installed and tested before handover. It does not cover the tablet the cashier works on — that one you buy yourself. The equipment is imported, so a quote is held for thirty days.',
       },
     ],
     /** The link from the home page's pricing section to this page. */
@@ -806,11 +812,12 @@ const en = {
     navLabel: 'Register',
     title: 'What a sales register is, and what arrives with it',
     lede:
-      'A machine on the counter, an 80 mm receipt printer, a cash drawer and a UPS — surveyed for the room, installed and tested before anybody sells through it. What runs on them records every sale under the name of whoever took the money, and prints the receipt Directive 1142/2026 asks for.',
+      'A mini PC on the counter, a stand over the drawer for your own tablet, an 80 mm thermal receipt printer, a cash drawer and a UPS — surveyed for the room, installed and tested before anybody sells through it. What runs on them records every sale under the name of whoever took the money, and prints the receipt Directive 1142/2026 asks for.',
     arrivesLabel: 'What arrives',
     arrives: [
-      'The machine the register runs on.',
-      'An 80 mm receipt printer.',
+      'A mini PC, which the register runs on.',
+      'A stand over the cash drawer, for the tablet the cashier works on. The tablet is not in this charge — you buy that one yourself.',
+      'An 80 mm thermal receipt printer.',
       'A cash drawer, which the printed receipt opens.',
       'A UPS, so a power cut is not the end of the evening.',
       'A survey of the room first, then installation, then a test with you before handover.',
@@ -848,7 +855,7 @@ const en = {
     faq: [
       {
         q: 'Is Easymaz a machine or software?',
-        a: 'Both, bought separately. The licence is the system and it is yours permanently. The machine, the printer, the drawer and the UPS are quoted as one commissioning charge, because they are surveyed, installed and tested together.',
+        a: 'Both, bought separately. The licence is the system and it is yours permanently. The mini PC, the stand, the printer, the drawer and the UPS are quoted as one commissioning charge, because they are surveyed, installed and tested together.',
       },
       {
         q: 'Does it work without the internet?',
@@ -909,7 +916,7 @@ const en = {
       'A fault reported by telephone afterwards is answered within two hours, and that answer carries the confirmation under Article 22(1)(b)(1) — the one that lets you invoice on paper while the system is down.',
     localLabel: 'What being in the city changes',
     local: [
-      'The survey, the installation and the test are inside the 119,600 ETB commissioning charge. There is no separate call-out fee inside Addis.',
+      'The survey, the installation and the test are inside the 172,500 ETB commissioning charge. There is no separate call-out fee inside Addis.',
       'Where a fault needs a person rather than a telephone call, a person comes.',
       'The menu, the register, the receipts and the reports are in Amharic and English, and receipts are dated in the Ethiopian calendar.',
       'Payment is cash and Chapa, which settles cards and the mobile money your customers are already using.',
@@ -930,7 +937,7 @@ const en = {
       },
       {
         q: 'Is there a charge for the visit inside Addis?',
-        a: 'No. The survey, the installation and the test are inside the 119,600 ETB commissioning charge, and there is no call-out fee inside the city. Outside Addis, travel is quoted on top and told to you before you commit.',
+        a: 'No. The survey, the installation and the test are inside the 172,500 ETB commissioning charge, and there is no call-out fee inside the city. Outside Addis, travel is quoted on top and told to you before you commit.',
       },
     ],
     registerLink: 'What arrives, and what each person sees',
@@ -1015,7 +1022,7 @@ const en = {
       },
       {
         q: 'How much does a restaurant POS cost in Ethiopia?',
-        a: 'You buy Easymaz rather than rent it. The licence is 138,000 ETB once per restaurant — 124,200 if paid at signing, or twelve instalments of 11,500 — and it is permanent, so Easymaz keeps working whether or not you are paying for support. The equipment and its commissioning are a separate one-off charge of 119,600 ETB, so what it takes to open is 257,600 ETB. Support is 17,250 ETB a month for one restaurant and optional. Every figure includes 15% VAT, which a VAT-registered restaurant reclaims in the normal way.',
+        a: 'You buy Easymaz rather than rent it. The licence is 138,000 ETB once per restaurant — 124,200 if paid at signing, or twelve instalments of 11,500 — and it is permanent, so Easymaz keeps working whether or not you are paying for support. The equipment and its commissioning are a separate one-off charge of 172,500 ETB, so what it takes to open is 310,500 ETB. Support is 17,250 ETB a month for one restaurant and optional. Every figure includes 15% VAT, which a VAT-registered restaurant reclaims in the normal way.',
       },
     ],
   },

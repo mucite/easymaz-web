@@ -221,7 +221,7 @@ export const VENUES: Venue[] = [
           { h: 'What more than one outlet costs' },
           {
             p: [
-              'Each outlet is a restaurant as far as the price list is concerned: its own permanent licence at 138,000 ETB, and its own equipment and commissioning at 119,600. What changes with the second one is support, which moves to the Enterprise rate of 15,525 ETB per restaurant per month. Nothing about the licence is per-user or per-seat, and none of it expires — a hotel that stops paying for support keeps selling through every register it bought.',
+              'Each outlet is a restaurant as far as the price list is concerned: its own permanent licence at 138,000 ETB, and its own equipment and commissioning at 172,500. What changes with the second one is support, which moves to the Enterprise rate of 15,525 ETB per restaurant per month. Nothing about the licence is per-user or per-seat, and none of it expires — a hotel that stops paying for support keeps selling through every register it bought.',
             ],
           },
         ],
@@ -279,7 +279,7 @@ export const VENUES: Venue[] = [
           { h: 'ከአንድ በላይ ክፍል ስንት ያስከፍላል' },
           {
             p: [
-              'በዋጋ ዝርዝሩ ውስጥ እያንዳንዱ ክፍል እንደ አንድ ምግብ ቤት ይቆጠራል፦ የራሱ ዘላቂ ፈቃድ በ138,000 ብር፣ የራሱ መሣሪያና ተከላ በ119,600 ብር። በሁለተኛው ክፍል የሚለወጠው ድጋፉ ነው፤ ወደ ኢንተርፕራይዝ ታሪፍ ወርዶ ለእያንዳንዱ ምግብ ቤት በወር 15,525 ብር ይሆናል። ፈቃዱ በተጠቃሚ ወይም በወንበር አይቆጠርም፤ ጊዜም አይገደብም — ድጋፍ መክፈል ያቆመ ሆቴል በገዛቸው ሬጅስተሮች ሁሉ መሸጡን ይቀጥላል።',
+              'በዋጋ ዝርዝሩ ውስጥ እያንዳንዱ ክፍል እንደ አንድ ምግብ ቤት ይቆጠራል፦ የራሱ ዘላቂ ፈቃድ በ138,000 ብር፣ የራሱ መሣሪያና ተከላ በ172,500 ብር። በሁለተኛው ክፍል የሚለወጠው ድጋፉ ነው፤ ወደ ኢንተርፕራይዝ ታሪፍ ወርዶ ለእያንዳንዱ ምግብ ቤት በወር 15,525 ብር ይሆናል። ፈቃዱ በተጠቃሚ ወይም በወንበር አይቆጠርም፤ ጊዜም አይገደብም — ድጋፍ መክፈል ያቆመ ሆቴል በገዛቸው ሬጅስተሮች ሁሉ መሸጡን ይቀጥላል።',
             ],
           },
         ],

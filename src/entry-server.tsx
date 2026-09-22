@@ -156,7 +156,7 @@ const OFFERS = [
     priceCurrency: 'ETB',
     category: 'one-time',
     description:
-      'Perpetual licence for one restaurant, bought outright, VAT included. 124,200 ETB if paid at signing, or twelve monthly instalments of 11,500.',
+      'Perpetual licence for one restaurant, bought outright, VAT included. 124,200 ETB if paid at signing, or by instalments falling with the support term: four of 34,500 or two of 69,000.',
   },
   {
     '@type': 'Offer',

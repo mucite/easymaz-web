@@ -459,7 +459,7 @@ const en = {
     setupLines: [
       '172,500 — mini PC with 16GB and 500GB, tablet stand, 80 mm thermal printer, cash drawer, UPS. Surveyed, installed and tested. The tablet is yours to buy.',
       '138,000 — the licence, yours permanently. After this nobody can take the system back.',
-      'The licence is 124,200 if you pay it at signing, or twelve instalments of 11,500.',
+      'The licence is 124,200 at signing, or paid alongside your support term: four of 34,500, or two of 69,000.',
       'The equipment is imported, so a quote holds for thirty days.',
     ],
     /*
@@ -480,7 +480,7 @@ const en = {
     roiFigure: 'Under 975 ETB',
     roiFigureNote: 'A day, in the first year',
     roiLines: [
-      'Year one is 28,750 a month: an 11,500 licence instalment, and 17,250 of support.',
+      'Year one is 28,750 a month: the licence spread across twelve, and 17,250 of support.',
       'Over thirty days that is the figure above. After year one only support is left: under 600.',
       'Three 400 ETB tables an evening that never reach the register is 36,000 a month.',
       'Arithmetic, not a promise.',
@@ -662,7 +662,7 @@ const en = {
       {
         item: 'Licence, one restaurant',
         price: '138,000 ETB',
-        note: 'Once, permanent. 124,200 if paid at signing, or twelve instalments of 11,500.',
+        note: 'Once, permanent. 124,200 if paid at signing, or by instalments falling with your support term — four of 34,500, or two of 69,000.',
       },
       {
         item: 'Equipment and commissioning',
@@ -713,7 +713,7 @@ const en = {
       },
       {
         q: 'Can the licence be paid in instalments?',
-        a: 'Yes. It is 138,000 ETB, or 124,200 if you pay it at signing, or twelve monthly instalments of 11,500.',
+        a: 'Yes. It is 138,000 ETB, or 124,200 if you pay it at signing. Instalments fall on the same dates as your support term rather than on a clock of their own — four of 34,500 a quarter, or two of 69,000 at six months, 138,000 in all either way. That way one invoice covers both, so a restaurant on six-month support hears from us twice a year instead of fourteen times. The licence is perpetual from the first day whichever you choose.'
       },
       {
         q: 'Is VAT included in these prices?',
@@ -1034,7 +1034,7 @@ const en = {
       },
       {
         q: 'How much does a restaurant POS cost in Ethiopia?',
-        a: 'You buy Easymaz rather than rent it. The licence is 138,000 ETB once per restaurant — 124,200 if paid at signing, or twelve instalments of 11,500 — and it is permanent, so Easymaz keeps working whether or not you are paying for support. The equipment and its commissioning are a separate one-off charge of 172,500 ETB, so what it takes to open is 310,500 ETB. Support is 17,250 ETB a month for one restaurant and optional. Every figure includes 15% VAT, which a VAT-registered restaurant reclaims in the normal way.',
+        a: 'You buy Easymaz rather than rent it. The licence is 138,000 ETB once per restaurant — 124,200 if paid at signing, or by instalments falling with your support term — and it is permanent, so Easymaz keeps working whether or not you are paying for support. The equipment and its commissioning are a separate one-off charge of 172,500 ETB, so what it takes to open is 310,500 ETB. Support is 17,250 ETB a month for one restaurant and optional. Every figure includes 15% VAT, which a VAT-registered restaurant reclaims in the normal way.',
       },
     ],
   },

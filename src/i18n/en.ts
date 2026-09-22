@@ -457,7 +457,7 @@ const en = {
      * with a deposit, and that is the thing this model exists not to be.
      */
     setupLines: [
-      '172,500 — mini PC, tablet stand, 80 mm thermal printer, cash drawer, UPS. Surveyed, installed and tested. The tablet is yours to buy.',
+      '172,500 — mini PC with 16GB and 500GB, tablet stand, 80 mm thermal printer, cash drawer, UPS. Surveyed, installed and tested. The tablet is yours to buy.',
       '138,000 — the licence, yours permanently. After this nobody can take the system back.',
       'The licence is 124,200 if you pay it at signing, or twelve instalments of 11,500.',
       'The equipment is imported, so a quote holds for thirty days.',
@@ -667,7 +667,7 @@ const en = {
       {
         item: 'Equipment and commissioning',
         price: '172,500 ETB',
-        note: 'Once. Mini PC, tablet stand, 80 mm thermal printer, cash drawer and UPS, surveyed, installed and tested. The tablet is not included. Imported, so a quote holds thirty days.',
+        note: 'Once. Mini PC with 16GB and a 500GB SSD, tablet stand, 80 mm thermal printer, cash drawer and UPS, surveyed, installed and tested. The tablet is not included. Imported, so a quote holds thirty days.',
       },
       {
         item: 'What it costs to open',
@@ -715,7 +715,7 @@ const en = {
       },
       {
         q: 'What does the equipment charge cover?',
-        a: 'A mini PC, a stand over the drawer, an 80 mm thermal receipt printer, a cash drawer and a UPS, surveyed for the room, installed and tested before handover. It does not cover the tablet the cashier works on — that one you buy yourself. The equipment is imported, so a quote is held for thirty days.',
+        a: 'A mini PC with 16GB of memory and a 500GB SSD, a stand over the drawer, an 80 mm thermal receipt printer, a cash drawer and a UPS, surveyed for the room, installed and tested before handover. It does not cover the tablet the cashier works on — that one you buy yourself. The equipment is imported, so a quote is held for thirty days.',
       },
     ],
     /** The link from the home page's pricing section to this page. */
@@ -815,7 +815,7 @@ const en = {
       'A mini PC on the counter, a stand over the drawer for your own tablet, an 80 mm thermal receipt printer, a cash drawer and a UPS — surveyed for the room, installed and tested before anybody sells through it. What runs on them records every sale under the name of whoever took the money, and prints the receipt Directive 1142/2026 asks for.',
     arrivesLabel: 'What arrives',
     arrives: [
-      'A mini PC, which the register runs on.',
+      'A mini PC with 16GB of memory and a 500GB SSD, which the register runs on. The memory is what keeps it quick in its fourth year, with the register running and the tablets served off it.',
       'A stand over the cash drawer, for the tablet the cashier works on. The tablet is not in this charge — you buy that one yourself.',
       'An 80 mm thermal receipt printer.',
       'A cash drawer, which the printed receipt opens.',

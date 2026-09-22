@@ -165,7 +165,7 @@ const OFFERS = [
     priceCurrency: 'ETB',
     category: 'one-time',
     description:
-      'Mini PC, tablet stand, 80 mm thermal receipt printer, cash drawer and UPS, surveyed, installed and tested before handover, VAT included. The tablet itself is not included. Quoted on the day and held thirty days.',
+      'Mini PC with 16GB of memory and a 500GB SSD, tablet stand, 80 mm thermal receipt printer, cash drawer and UPS, surveyed, installed and tested before handover, VAT included. The tablet itself is not included. Quoted on the day and held thirty days.',
   },
   {
     '@type': 'Offer',

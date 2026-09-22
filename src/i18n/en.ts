@@ -458,7 +458,7 @@ const en = {
      */
     setupLines: [
       '172,500 — mini PC with 16GB and 500GB, tablet stand, 80 mm thermal printer, cash drawer, UPS. Surveyed, installed and tested. The tablet is yours to buy.',
-      '138,000 — the licence, yours permanently. After this nobody can take the system back.',
+      '138,000 — the licence. Paid in full it is permanently yours, and after that nobody can take the system back.',
       'The licence is 124,200 if you pay it at signing, or twelve instalments of 11,500.',
       'The equipment is imported, so a quote holds for thirty days.',
     ],
@@ -662,7 +662,7 @@ const en = {
       {
         item: 'Licence, one restaurant',
         price: '138,000 ETB',
-        note: 'Once, permanent. 124,200 if paid at signing, or twelve instalments of 11,500.',
+        note: 'Once. Permanent from the day it is paid in full. 124,200 if paid at signing, or twelve instalments of 11,500.',
       },
       {
         item: 'Equipment and commissioning',
@@ -713,7 +713,7 @@ const en = {
       },
       {
         q: 'Can the licence be paid in instalments?',
-        a: 'Yes. It is 138,000 ETB, or 124,200 if you pay it at signing, or twelve monthly instalments of 11,500.',
+        a: 'Yes. It is 138,000 ETB, or 124,200 if you pay it at signing, or twelve monthly instalments of 11,500. The licence becomes permanently yours on the last instalment; until then it is a licence to use, and the only thing that ends it is not paying for it. Support is a separate matter and always optional — a paid-up licence goes on working whether or not a support term is running.'
       },
       {
         q: 'Is VAT included in these prices?',
@@ -1034,7 +1034,7 @@ const en = {
       },
       {
         q: 'How much does a restaurant POS cost in Ethiopia?',
-        a: 'You buy Easymaz rather than rent it. The licence is 138,000 ETB once per restaurant — 124,200 if paid at signing, or twelve instalments of 11,500 — and it is permanent, so Easymaz keeps working whether or not you are paying for support. The equipment and its commissioning are a separate one-off charge of 172,500 ETB, so what it takes to open is 310,500 ETB. Support is 17,250 ETB a month for one restaurant and optional. Every figure includes 15% VAT, which a VAT-registered restaurant reclaims in the normal way.',
+        a: 'You buy Easymaz rather than rent it. The licence is 138,000 ETB once per restaurant — 124,200 if paid at signing, or twelve instalments of 11,500 — and once it is paid in full it is permanent, so Easymaz keeps working whether or not you are paying for support. The equipment and its commissioning are a separate one-off charge of 172,500 ETB, so what it takes to open is 310,500 ETB. Support is 17,250 ETB a month for one restaurant and optional. Every figure includes 15% VAT, which a VAT-registered restaurant reclaims in the normal way.',
       },
     ],
   },

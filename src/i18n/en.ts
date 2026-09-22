@@ -700,6 +700,18 @@ const en = {
         a: 'No. The licence is permanent and the system is yours: it goes on taking orders, printing receipts and registering sales whether or not a support term is running. Support buys the people, not the software.',
       },
       {
+        /*
+         * The charge with the weakest stated justification, answered where it is being decided.
+         *
+         * The directive's part in this was written on the register page and in the support line,
+         * which is to say on two documents nobody reads while comparing prices. A monthly fee with
+         * no argument attached reads as a subscription by another name — and that is the one thing
+         * this pricing exists not to be.
+         */
+        q: 'What is the support fee actually for?',
+        a: 'Two things the directive puts on it, and one it does not. Article 14(1)(e) of Directive 1142/2026 requires an accredited supplier to run an organised support centre reachable by website and telephone: no desk, no accreditation, and a system nobody may lawfully register a sale through. Article 22(1)(b)(1) is the one you will meet in an outage — a fault reported by telephone is answered within two hours, and that answer carries the confirmation that lets you invoice on paper while the system is down. The third thing is not law, it is arithmetic: the line is answered every day from 8:00 to 22:00 when a restaurant cannot sell, which is ninety-eight hours a week and more people than one. That is what 17,250 a month pays for, and it is why the figure is what it is rather than a number chosen to look small.',
+      },
+      {
         q: 'Can the licence be paid in instalments?',
         a: 'Yes. It is 138,000 ETB, or 124,200 if you pay it at signing, or twelve monthly instalments of 11,500.',
       },

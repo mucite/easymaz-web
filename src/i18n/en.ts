@@ -662,7 +662,7 @@ const en = {
       {
         item: 'Licence, one restaurant',
         price: '138,000 ETB',
-        note: 'Once. Permanent from the day it is paid in full. 124,200 if paid at signing, or twelve instalments of 11,500.',
+        note: 'Once. Permanent from the day it is paid in full. 124,200 if paid at signing, or twelve instalments of 11,500, each invoiced as it falls due.',
       },
       {
         item: 'Equipment and commissioning',
@@ -713,7 +713,7 @@ const en = {
       },
       {
         q: 'Can the licence be paid in instalments?',
-        a: 'Yes. It is 138,000 ETB, or 124,200 if you pay it at signing, or twelve monthly instalments of 11,500. The licence becomes permanently yours on the last instalment; until then it is a licence to use, and the only thing that ends it is not paying for it. Support is a separate matter and always optional — a paid-up licence goes on working whether or not a support term is running.'
+        a: 'Yes. It is 138,000 ETB, or 124,200 if you pay it at signing, or twelve monthly instalments of 11,500. The licence becomes permanently yours on the last instalment; until then it is a licence to use, and the only thing that ends it is not paying for it. Support is a separate matter and always optional — a paid-up licence goes on working whether or not a support term is running. Each instalment is invoiced as it falls due rather than the whole licence at signing, so a VAT-registered restaurant reclaims the tax month by month as it pays rather than all of it in the first quarter.'
       },
       {
         q: 'Is VAT included in these prices?',

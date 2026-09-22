@@ -459,7 +459,7 @@ const en = {
     setupLines: [
       '172,500 — mini PC with 16GB and 500GB, tablet stand, 80 mm thermal printer, cash drawer, UPS. Surveyed, installed and tested. The tablet is yours to buy.',
       '138,000 — the licence, yours permanently. After this nobody can take the system back.',
-      'The licence is 124,200 at signing, or paid alongside your support term: four of 34,500, or two of 69,000.',
+      'The licence is 124,200 at signing, or in instalments: four of 34,500 a quarter, or two of 69,000.',
       'The equipment is imported, so a quote holds for thirty days.',
     ],
     /*
@@ -662,7 +662,7 @@ const en = {
       {
         item: 'Licence, one restaurant',
         price: '138,000 ETB',
-        note: 'Once, permanent. 124,200 if paid at signing, or by instalments falling with your support term — four of 34,500, or two of 69,000.',
+        note: 'Once, permanent. 124,200 if paid at signing, or in instalments — four of 34,500 a quarter, or two of 69,000.',
       },
       {
         item: 'Equipment and commissioning',
@@ -709,11 +709,11 @@ const en = {
          * this pricing exists not to be.
          */
         q: 'What is the support fee actually for?',
-        a: 'Two things the directive puts on it, and one it does not. Article 14(1)(e) of Directive 1142/2026 requires an accredited supplier to run an organised support centre reachable by website and telephone: no desk, no accreditation, and a system nobody may lawfully register a sale through. Article 22(1)(b)(1) is the one you will meet in an outage: a fault reported by telephone is answered within two hours, and where it cannot be fixed in that time our confirmation that it cannot is what lets you invoice on paper until the system is back. The third thing is not law, it is arithmetic: the line is answered every day from 8:00 to 22:00 when a restaurant cannot sell, which is ninety-eight hours a week and more people than one. That is what 17,250 a month pays for, and it is why the figure is what it is rather than a number chosen to look small.',
+        a: 'Two things the directive puts on it, and one it does not. Article 14(1)(e) of Directive 1142/2026 requires an accredited supplier to run an organised support centre reachable by website and telephone: no desk, no accreditation, and a system nobody may lawfully register a sale through. Article 22(1)(b)(1) is the one you will meet in an outage: where a fault cannot be fixed within two hours, our written confirmation that it cannot is what lets you invoice on paper until the system is back. That confirmation is not part of what the support fee buys and never was — it is your cover under the directive, and you get it whether or not a support term is running. What the fee buys is how fast the answer comes and the hours it comes in. The third thing is not law, it is arithmetic: the line is answered every day from 8:00 to 22:00 when a restaurant cannot sell, which is ninety-eight hours a week and more people than one. That is what 17,250 a month pays for, and it is why the figure is what it is rather than a number chosen to look small.',
       },
       {
         q: 'Can the licence be paid in instalments?',
-        a: 'Yes. It is 138,000 ETB, or 124,200 if you pay it at signing. Instalments fall on the same dates as your support term rather than on a clock of their own — four of 34,500 a quarter, or two of 69,000 at six months, 138,000 in all either way. That way one invoice covers both, so a restaurant on six-month support hears from us twice a year instead of fourteen times. The licence is perpetual from the first day whichever you choose.'
+        a: 'Yes. Four of 34,500 a quarter, or two of 69,000 at six months — 138,000 in all either way, and 124,200 if you pay it at signing instead. Whichever you choose, the licence is perpetual from the first day. If you also buy support on the same cycle the two arrive on one invoice, but the instalments do not depend on that and carry on if you take no support at all.'
       },
       {
         q: 'Is VAT included in these prices?',
@@ -1034,7 +1034,7 @@ const en = {
       },
       {
         q: 'How much does a restaurant POS cost in Ethiopia?',
-        a: 'You buy Easymaz rather than rent it. The licence is 138,000 ETB once per restaurant — 124,200 if paid at signing, or by instalments falling with your support term — and it is permanent, so Easymaz keeps working whether or not you are paying for support. The equipment and its commissioning are a separate one-off charge of 172,500 ETB, so what it takes to open is 310,500 ETB. Support is 17,250 ETB a month for one restaurant and optional. Every figure includes 15% VAT, which a VAT-registered restaurant reclaims in the normal way.',
+        a: 'You buy Easymaz rather than rent it. The licence is 138,000 ETB once per restaurant — 124,200 if paid at signing, or four quarterly instalments of 34,500 — and it is permanent, so Easymaz keeps working whether or not you are paying for support. The equipment and its commissioning are a separate one-off charge of 172,500 ETB, so what it takes to open is 310,500 ETB. Support is 17,250 ETB a month for one restaurant and optional. Every figure includes 15% VAT, which a VAT-registered restaurant reclaims in the normal way.',
       },
     ],
   },

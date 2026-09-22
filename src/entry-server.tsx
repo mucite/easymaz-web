@@ -609,7 +609,7 @@ function lastmodFor(route: Route): string | null {
 const PAGE_UPDATED: Partial<Record<Route['kind'], string>> = {
   pricing: '2026-09-13',
   'qr-menu': '2026-09-13',
-  register: '2026-09-13',
+  register: '2026-09-22',
   addis: '2026-09-22',
 };
 

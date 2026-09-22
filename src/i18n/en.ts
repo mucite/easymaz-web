@@ -6,7 +6,15 @@ const en = {
   meta: {
     langName: 'English',
     langShort: 'EN',
-    title: 'Easymaz — Sales Register and POS for Cafés and Restaurants in Ethiopia',
+    /**
+     * Seventy characters, which is ten past where a result truncates — and the word it was losing
+     * was "Ethiopia", on the one page that has to carry the country. Now fifty-four: the query
+     * first, because a domain with no authority ranks on the words somebody typed rather than on a
+     * name nobody has searched for yet, and the brand last, which is the shape the price page
+     * already uses. "Cafés" comes out because "restaurant" is the larger query and the description
+     * directly below still says both.
+     */
+    title: 'Restaurant POS and Sales Register in Ethiopia | Easymaz',
     /**
      * What a search result gets, so the first clause has to be the reason rather than the feature.
      *

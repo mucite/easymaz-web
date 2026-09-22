@@ -105,15 +105,22 @@ export function Header({
    * last in the document, it is repeated on every page, and a crawler that is rationing its
    * attention on a new domain reads it as boilerplate. The same link in the masthead is not.
    */
+  // The home page keeps its anchors — they are how that document is read — and gains the one
+  // destination the anchors cannot stand in for. Named rather than taken from the end of the list
+  // below: `pages[pages.length - 1]` meant that adding a page to the bar silently changed which
+  // link the home page got, which is exactly what happened when Addis Ababa was added.
+  const guides = { href: pathFor({ kind: 'guides' }, lang), label: d.guides.navLabel };
+
   const pages = [
     { href: pathFor({ kind: 'register' }, lang), label: d.register.navLabel },
     { href: pathFor({ kind: 'qr-menu' }, lang), label: d.qrMenu.eyebrow },
     { href: pathFor({ kind: 'pricing' }, lang), label: d.pricing.eyebrow },
-    { href: pathFor({ kind: 'guides' }, lang), label: d.guides.navLabel },
+    // The city, in the masthead rather than in the footer alone. It went in the footer when it was
+    // written, which contradicts the note above this list: a footer link is the weakest link a
+    // page can be given, and "will you come to me" is the question with the most intent behind it.
+    { href: pathFor({ kind: 'addis' }, lang), label: d.addis.navLabel },
+    guides,
   ];
-  // The home page keeps its anchors — they are how that document is read — and gains the one
-  // destination the anchors cannot stand in for.
-  const guides = pages[pages.length - 1];
 
   /**
    * Navigation is set in the page's own sans, not in the mono.

@@ -40,6 +40,7 @@ export function Footer() {
               { href: pathFor({ kind: 'qr-menu' }, lang), label: d.qrMenu.eyebrow },
               { href: pathFor({ kind: 'pricing' }, lang), label: d.pricing.eyebrow },
               { href: pathFor({ kind: 'guides' }, lang), label: d.guides.navLabel },
+              { href: pathFor({ kind: 'addis' }, lang), label: d.addis.navLabel },
             ].map((link) => (
               <Box
                 key={link.href}

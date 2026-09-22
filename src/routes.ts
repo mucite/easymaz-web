@@ -47,6 +47,35 @@ export type Route =
    * arrives with it, and leaves the argument where it was.
    */
   | { kind: 'register' }
+  /**
+   * The register, qualified by the room it stands in.
+   *
+   * <p>A bar, a hotel restaurant and a juice house are not three names for one customer. What a
+   * bar loses is drink poured and never rung up; what a hotel needs is three outlets reporting
+   * separately into one account; what a counter needs is a queue that moves. The home page argues
+   * one of those and implies the other two, which is how a page ranks for a query and then answers
+   * somebody else's question.
+   *
+   * <p>They live under `/cash-register/` rather than at the root, because that is the page they
+   * qualify and a crawler reads a directory as a statement about what is in it. The set is small
+   * and stays small: a venue page exists where there is something true to say that the register
+   * page cannot say, and nowhere else. Three near-identical pages with a noun swapped are the
+   * definition of a doorway, and Google's penalty for those lands on the whole site.
+   */
+  | { kind: 'venue'; slug: string }
+  /**
+   * Addis Ababa, where the survey, the installation and the support actually happen.
+   *
+   * <p>"ካሽ ሬጅስተር አዲስ አበባ" and "POS system Addis Ababa" are the two highest-intent searches this
+   * business can answer, and the honest answer is specific: somebody drives to the restaurant,
+   * measures the room, installs the machine and comes back when it breaks. That is a claim about a
+   * place, and no page on this site was making it.
+   *
+   * <p>There is one of these and there will be one more only when there is a second city where
+   * that sentence is true without a footnote. A city page that says "we serve Bahir Dar too" and
+   * nothing else is a doorway with a place name on it.
+   */
+  | { kind: 'addis' }
   | { kind: 'guides' }
   | { kind: 'guide'; slug: string };
 
@@ -64,6 +93,10 @@ export function pathFor(route: Route, lang: Lang): string {
       return `${prefix}/qr-menu/`;
     case 'register':
       return `${prefix}/cash-register/`;
+    case 'venue':
+      return `${prefix}/cash-register/${route.slug}/`;
+    case 'addis':
+      return `${prefix}/addis-ababa/`;
     case 'guides':
       return `${prefix}/guides/`;
     case 'guide':
@@ -92,7 +125,12 @@ export function resolve(pathname: string): { route: Route; lang: Lang } {
   if (segments[0] === 'qr-menu') return { route: { kind: 'qr-menu' }, lang };
   // The slug is the search term, the route kind is the thing: nobody inside this codebase calls it
   // a cash register, and nobody outside it calls it anything else.
-  if (segments[0] === 'cash-register') return { route: { kind: 'register' }, lang };
+  if (segments[0] === 'cash-register') {
+    return segments[1]
+      ? { route: { kind: 'venue', slug: segments[1] }, lang }
+      : { route: { kind: 'register' }, lang };
+  }
+  if (segments[0] === 'addis-ababa') return { route: { kind: 'addis' }, lang };
 
   if (segments[0] === 'guides') {
     return segments[1]

@@ -5,6 +5,7 @@ import { Contact } from '../components/Contact';
 import { toneVars } from '../components/tone';
 import { labelSx } from '../theme';
 import { useDict } from '../i18n/useDict';
+import { publishedVenues } from '../content/venues';
 import { pathFor } from '../routes';
 import type { Lang } from '../i18n';
 
@@ -193,6 +194,41 @@ export function RegisterPage() {
                   <Typography variant="body2" sx={{ mt: 1.25, color: 'var(--fg-dim)', lineHeight: 1.7 }}>
                     {entry.a}
                   </Typography>
+                </Box>
+              ))}
+            </Box>
+          </Box>
+
+          {/* The same register, in the three rooms it is bought for.
+              A reader who has got this far knows what arrives and is now deciding whether it fits
+              a bar, a hotel or a counter — which are three different questions, and the register
+              page cannot answer any of them without becoming three pages. */}
+          <Box sx={{ mt: { xs: 7, md: 9 }, maxWidth: '40rem' }}>
+            <Typography component="h2" variant="h3">
+              {d.venues.fromRegister}
+            </Typography>
+            <Typography sx={{ mt: 2, color: 'var(--fg-dim)', lineHeight: 1.7 }}>
+              {d.venues.fromRegisterNote}
+            </Typography>
+            <Box component="ul" sx={{ m: 0, mt: 3, p: 0, listStyle: 'none', display: 'grid', rowGap: 1.5 }}>
+              {publishedVenues().map((venue) => (
+                <Box component="li" key={venue.slug}>
+                  <Box
+                    component="a"
+                    href={pathFor({ kind: 'venue', slug: venue.slug }, lang)}
+                    sx={{
+                      color: 'var(--fg)',
+                      fontWeight: 500,
+                      textDecoration: 'underline',
+                      textDecorationThickness: '1px',
+                      textUnderlineOffset: '4px',
+                      textDecorationColor: 'var(--rule)',
+                      transition: 'text-decoration-color 120ms',
+                      '&:hover': { textDecorationColor: 'currentColor' },
+                    }}
+                  >
+                    {venue.text[lang].title}
+                  </Box>
                 </Box>
               ))}
             </Box>

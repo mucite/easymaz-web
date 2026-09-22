@@ -19,8 +19,11 @@ import { GuidePage } from './pages/GuidePage';
 import { PricingPage } from './pages/PricingPage';
 import { QrMenuPage } from './pages/QrMenuPage';
 import { RegisterPage } from './pages/RegisterPage';
+import { VenuePage } from './pages/VenuePage';
+import { AddisPage } from './pages/AddisPage';
 import { GuideIndex } from './pages/GuideIndex';
 import { guideBySlug } from './content/guides';
+import { venueBySlug } from './content/venues';
 import { useDict } from './i18n/useDict';
 import { HOME, pathFor, resolve, type Route } from './routes';
 import type { Lang } from './i18n';
@@ -85,6 +88,7 @@ function titleFor(route: Route, d: ReturnType<typeof useDict>, lang: Lang): stri
   if (route.kind === 'pricing') return withBrand(d.pricing.title, lang);
   if (route.kind === 'qr-menu') return withBrand(d.qrMenu.title, lang);
   if (route.kind === 'register') return withBrand(d.register.title, lang);
+  if (route.kind === 'addis') return withBrand(d.addis.title, lang);
   if (route.kind === 'guides') return d.guides.indexTitle;
   return d.meta.title;
 }
@@ -93,6 +97,7 @@ function descriptionFor(route: Route, d: ReturnType<typeof useDict>): string {
   if (route.kind === 'pricing') return d.pricing.lede;
   if (route.kind === 'qr-menu') return d.qrMenu.lede;
   if (route.kind === 'register') return d.register.lede;
+  if (route.kind === 'addis') return d.addis.lede;
   if (route.kind === 'guides') return d.guides.indexLede;
   return d.meta.description;
 }
@@ -128,6 +133,7 @@ export default function App({ route: given }: { route?: Route } = {}) {
   const route: Route =
     given ?? (typeof window === 'undefined' ? HOME : resolve(window.location.pathname).route);
   const guide = route.kind === 'guide' ? guideBySlug(route.slug) : undefined;
+  const venue = route.kind === 'venue' ? venueBySlug(route.slug) : undefined;
 
   useEffect(() => {
     paintChrome(mode);
@@ -143,7 +149,7 @@ export default function App({ route: given }: { route?: Route } = {}) {
     // A guide describes itself. Leaving the home page's title on it would put the same title and
     // description on every URL, which is one of the few on-page mistakes that reliably costs
     // rankings rather than merely wasting an opportunity.
-    const text = guide?.text[lang];
+    const text = guide?.text[lang] ?? venue?.text[lang];
     const title = text?.title ?? titleFor(route, d, lang);
     const description = text?.description ?? descriptionFor(route, d);
 
@@ -159,7 +165,7 @@ export default function App({ route: given }: { route?: Route } = {}) {
     setMeta('name', 'twitter:title', title);
     setMeta('name', 'twitter:description', description);
     document.querySelector('link[rel="canonical"]')?.setAttribute('href', href);
-  }, [i18n.language, d, route, guide]);
+  }, [i18n.language, d, route, guide, venue]);
 
   function toggleMode() {
     const next: Mode = mode === 'dark' ? 'light' : 'dark';
@@ -214,6 +220,8 @@ export default function App({ route: given }: { route?: Route } = {}) {
         {route.kind === 'pricing' && <PricingPage />}
         {route.kind === 'qr-menu' && <QrMenuPage />}
         {route.kind === 'register' && <RegisterPage />}
+        {venue && <VenuePage venue={venue} />}
+        {route.kind === 'addis' && <AddisPage />}
         {route.kind === 'guides' && <GuideIndex />}
         {guide && <GuidePage guide={guide} />}
       </Box>

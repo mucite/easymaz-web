@@ -856,6 +856,78 @@ const en = {
     /** The link from the home page's section about who uses the register. */
     fromHome: 'What arrives, and what each person sees',
   },
+  /**
+   * The labels a venue page is framed with. The argument itself lives in src/content/venues.ts,
+   * because it differs per room; these are the parts that do not.
+   */
+  venues: {
+    eyebrow: 'The register, by the room',
+    faqLabel: 'What owners ask',
+    otherLabel: 'Other rooms',
+    registerLink: 'What arrives, and what each person sees',
+    priceLink: 'What it costs',
+    /** The label over the set, on the register page that the set hangs under. */
+    fromRegister: 'What it looks like in your room',
+    fromRegisterNote:
+      'A bar, a hotel and a counter buy this for three different reasons. Each has a page that says which one, and what the register does not do there.',
+  },
+  /**
+   * Addis Ababa, where the survey and the installation actually happen.
+   *
+   * <p>"ካሽ ሬጅስተር አዲስ አበባ" and "POS system Addis Ababa" are the two highest-intent searches this
+   * business can answer, and until this page every answer the site gave was national: a product
+   * sold in Ethiopia, by nobody in particular, from nowhere in particular. What closes a sale here
+   * is that somebody drives to the restaurant. That is a claim about a place and it needed a page.
+   *
+   * <p>Nothing on it is new. Every fact is one the price page, the register page or the contact
+   * section already carries — this page's work is to say them in the order somebody asks them when
+   * the question is "will you come to me".
+   */
+  addis: {
+    eyebrow: 'Addis Ababa',
+    navLabel: 'Addis Ababa',
+    title: 'A sales register installed in Addis Ababa',
+    lede:
+      'Somebody drives to your restaurant, measures the room, installs the machine and tests it with you before anybody sells through it — then comes back when it breaks. That is what buying a register in this city should mean, and it is why the first question we ask is where you are.',
+    visitLabel: 'What happens, in order',
+    visit: [
+      'You tell us where the restaurant is and what you sell. We call back Monday to Saturday, 8:30 to 18:30.',
+      'We come and look at the room: where the counter goes, where the kitchen and the bar print, what the power does in the evening.',
+      'We quote the equipment on the day, and the quote is held for thirty days.',
+      'We photograph your paper menu and Easymaz reads it back — categories, items and prices, in Amharic and English.',
+      'We install it, test it with you, and set up an account for every person who will use it. One evening, not one week.',
+    ],
+    visitNote:
+      'A fault reported by telephone afterwards is answered within two hours, and that answer carries the confirmation under Article 22(1)(b)(1) — the one that lets you invoice on paper while the system is down.',
+    localLabel: 'What being in the city changes',
+    local: [
+      'The survey, the installation and the test are inside the 119,600 ETB commissioning charge. There is no separate call-out fee inside Addis.',
+      'Where a fault needs a person rather than a telephone call, a person comes.',
+      'The menu, the register, the receipts and the reports are in Amharic and English, and receipts are dated in the Ethiopian calendar.',
+      'Payment is cash and Chapa, which settles cards and the mobile money your customers are already using.',
+      'Nothing has a start date yet. Article 29 leaves commencement to a schedule the Authority has not published for this sector, so no café in Addis is late for anything today — which is the whole argument for choosing once rather than quickly.',
+    ],
+    outsideLabel: 'Outside Addis',
+    outside:
+      'We install outside the city too. The difference is travel: it is quoted on top of the commissioning charge, on the day, and what it comes to depends on the city and on how long the room takes. Tell us where you are and we will say what it adds before you commit to anything.',
+    faqLabel: 'What owners here ask',
+    faq: [
+      {
+        q: 'Do you install in Addis yourselves, or through a reseller?',
+        a: 'Ourselves. The people who survey the room are the people who install the machine and the people who answer the telephone when it stops working.',
+      },
+      {
+        q: 'How long does the installation take?',
+        a: 'One evening for a single restaurant. That includes building the menu from a photograph of the paper one and setting up an account for each person who will use it, so staff can work the next service rather than train for a week.',
+      },
+      {
+        q: 'Is there a charge for the visit inside Addis?',
+        a: 'No. The survey, the installation and the test are inside the 119,600 ETB commissioning charge, and there is no call-out fee inside the city. Outside Addis, travel is quoted on top and told to you before you commit.',
+      },
+    ],
+    registerLink: 'What arrives, and what each person sees',
+    priceLink: 'What it costs',
+  },
   guides: {
     eyebrow: 'Guide',
     /** The footer's label. `indexTitle` is a sentence and was being used as a link. */

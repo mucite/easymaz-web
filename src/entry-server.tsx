@@ -25,6 +25,7 @@ import en from './i18n/en';
 import am from './i18n/am';
 import { HOME, pathFor, type Route } from './routes';
 import { guideBySlug, publishedGuides } from './content/guides';
+import { venueBySlug, publishedVenues } from './content/venues';
 
 const DICTS = { en, am } as const;
 const SITE = 'https://www.easymaz.app';
@@ -82,7 +83,10 @@ export async function render(lang: Lang, route: Route = HOME): Promise<Rendered>
 
   const dict = DICTS[lang];
   const guide = route.kind === 'guide' ? guideBySlug(route.slug) : undefined;
-  const text = guide?.text[lang];
+  const venue = route.kind === 'venue' ? venueBySlug(route.slug) : undefined;
+  // A guide and a venue page each carry their own title and description, because each is about a
+  // subject rather than about the product. Everything else takes the dictionary's.
+  const text = guide?.text[lang] ?? venue?.text[lang];
 
   // Kept in step with titleFor()/descriptionFor() in App.tsx, which write the same values into the
   // document after hydration. A prerendered title the client then replaces with a different one is
@@ -95,7 +99,9 @@ export async function render(lang: Lang, route: Route = HOME): Promise<Rendered>
         ? withBrand(dict.qrMenu.title, lang)
         : route.kind === 'register'
           ? withBrand(dict.register.title, lang)
-          : route.kind === 'guides'
+          : route.kind === 'addis'
+            ? withBrand(dict.addis.title, lang)
+            : route.kind === 'guides'
         ? dict.guides.indexTitle
         : dict.meta.title);
   const description =
@@ -106,7 +112,9 @@ export async function render(lang: Lang, route: Route = HOME): Promise<Rendered>
         ? dict.qrMenu.lede
         : route.kind === 'register'
           ? dict.register.lede
-          : route.kind === 'guides'
+          : route.kind === 'addis'
+            ? dict.addis.lede
+            : route.kind === 'guides'
         ? dict.guides.indexLede
         : dict.meta.description);
 
@@ -211,6 +219,26 @@ const FEATURES: Record<Lang, string[]> = {
     'በአማርኛና በእንግሊዝኛ',
   ],
 };
+
+/**
+ * The product, named without being re-described.
+ *
+ * <p>Three page kinds refer to `#software` and have to say what it is, because an `@id` pointing at
+ * nothing in the same graph is a page asserting a subject and then declining to name it. No offers
+ * and no feature list: those belong on the documents that print them, and a price in schema that a
+ * reader cannot see on the page is the one kind of structured data Google withdraws a result over.
+ */
+function softwareNode() {
+  return {
+    '@type': 'SoftwareApplication',
+    '@id': `${SITE}/#software`,
+    name: 'Easymaz',
+    alternateName: 'ኢዚማዝ',
+    applicationCategory: 'BusinessApplication',
+    applicationSubCategory: 'Point of Sale',
+    url: `${SITE}/`,
+  };
+}
 
 function orgNode() {
   return {
@@ -417,19 +445,7 @@ function schemaFor(lang: Lang, route: Route, dict: (typeof DICTS)[Lang]) {
         // rather than describing a second thing that happens to share a name with the first.
         mainEntity: { '@id': `${SITE}/#software` },
       },
-      {
-        // Named here as well as referred to, because an @id pointing at nothing in the same graph
-        // is a page asserting a subject and then declining to say what it is. No offers: the
-        // prices are not on this page, and a price in schema that a reader cannot see is the one
-        // kind of structured data Google withdraws rich results over.
-        '@type': 'SoftwareApplication',
-        '@id': `${SITE}/#software`,
-        name: 'Easymaz',
-        alternateName: 'ኢዚማዝ',
-        applicationCategory: 'BusinessApplication',
-        applicationSubCategory: 'Point of Sale',
-        url: `${SITE}/`,
-      },
+      softwareNode(),
       {
         '@type': 'FAQPage',
         '@id': `${SITE}${path}#faq`,
@@ -443,6 +459,92 @@ function schemaFor(lang: Lang, route: Route, dict: (typeof DICTS)[Lang]) {
       breadcrumbNode(lang, [
         { name: 'Easymaz', route: HOME },
         { name: page.title, route },
+      ]),
+    );
+    return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2);
+  }
+
+  if (route.kind === 'venue') {
+    const venue = venueBySlug(route.slug);
+    const venueText = venue?.text[lang];
+    if (!venue || !venueText) return null;
+    const path = pathFor(route, lang);
+    graph.push(
+      {
+        '@type': 'WebPage',
+        '@id': `${SITE}${path}#page`,
+        url: SITE + path,
+        name: venueText.title,
+        description: venueText.description,
+        inLanguage: lang,
+        isPartOf: { '@id': `${SITE}/#website` },
+        // The product, by the id the home page's graph gives it. One register described for a
+        // different room, not a second product that happens to cost the same.
+        mainEntity: { '@id': `${SITE}/#software` },
+        // Who the page is for. It is the only thing that distinguishes these pages from each other
+        // in the graph, and it is the distinction the page is about.
+        audience: { '@type': 'BusinessAudience', name: venueText.title },
+      },
+      softwareNode(),
+      {
+        '@type': 'FAQPage',
+        '@id': `${SITE}${path}#faq`,
+        inLanguage: lang,
+        mainEntity: venueText.faq.map((entry) => ({
+          '@type': 'Question',
+          name: entry.q,
+          acceptedAnswer: { '@type': 'Answer', text: entry.a },
+        })),
+      },
+      breadcrumbNode(lang, [
+        { name: 'Easymaz', route: HOME },
+        { name: dict.register.navLabel, route: { kind: 'register' } },
+        { name: venue.navLabel[lang], route },
+      ]),
+    );
+    return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2);
+  }
+
+  if (route.kind === 'addis') {
+    const path = pathFor(route, lang);
+    graph.push(
+      {
+        '@type': 'WebPage',
+        '@id': `${SITE}${path}#page`,
+        url: SITE + path,
+        name: dict.addis.title,
+        description: dict.addis.lede,
+        inLanguage: lang,
+        isPartOf: { '@id': `${SITE}/#website` },
+        mainEntity: { '@id': `${SITE}${path}#service` },
+      },
+      {
+        // A Service rather than a LocalBusiness. LocalBusiness wants a street address and opening
+        // hours for a place the public walks into, and this is a company that drives to you — a
+        // node claiming a storefront it has not got is a node that fails its own validation the
+        // first time somebody checks it.
+        '@type': 'Service',
+        '@id': `${SITE}${path}#service`,
+        name: dict.addis.title,
+        description: dict.addis.lede,
+        serviceType: 'Point of sale installation and support',
+        provider: { '@id': `${SITE}/#org` },
+        areaServed: { '@type': 'City', name: 'Addis Ababa', containedInPlace: { '@type': 'Country', name: 'Ethiopia' } },
+        availableLanguage: ['am', 'en'],
+      },
+      {
+        '@type': 'FAQPage',
+        '@id': `${SITE}${path}#faq`,
+        inLanguage: lang,
+        mainEntity: dict.addis.faq.map((entry) => ({
+          '@type': 'Question',
+          name: entry.q,
+          acceptedAnswer: { '@type': 'Answer', text: entry.a },
+        })),
+      },
+      breadcrumbNode(lang, [
+        { name: 'Easymaz', route: HOME },
+        { name: dict.addis.navLabel, route },
       ]),
     );
     return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2);
@@ -486,6 +588,7 @@ function schemaFor(lang: Lang, route: Route, dict: (typeof DICTS)[Lang]) {
  */
 function lastmodFor(route: Route): string | null {
   if (route.kind === 'guide') return guideBySlug(route.slug)?.updated ?? null;
+  if (route.kind === 'venue') return venueBySlug(route.slug)?.updated ?? null;
   if (route.kind === 'guides') {
     const dates = publishedGuides().map((g) => g.updated).sort();
     return dates.at(-1) ?? null;
@@ -507,6 +610,7 @@ const PAGE_UPDATED: Partial<Record<Route['kind'], string>> = {
   pricing: '2026-09-13',
   'qr-menu': '2026-09-13',
   register: '2026-09-13',
+  addis: '2026-09-22',
 };
 
 export const LANGS: Lang[] = ['en', 'am'];
@@ -517,6 +621,8 @@ export const ROUTES: Route[] = [
   { kind: 'pricing' },
   { kind: 'qr-menu' },
   { kind: 'register' },
+  ...publishedVenues().map((v) => ({ kind: 'venue' as const, slug: v.slug })),
+  { kind: 'addis' },
   { kind: 'guides' },
   ...publishedGuides().map((g) => ({ kind: 'guide' as const, slug: g.slug })),
 ];

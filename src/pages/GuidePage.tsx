@@ -1,6 +1,7 @@
 import { Box, Container, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { Eyebrow } from '../components/Section';
+import { Prose } from '../components/Prose';
 import { toneVars } from '../components/tone';
 import { labelSx } from '../theme';
 import { useDict } from '../i18n/useDict';
@@ -45,66 +46,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
           </Typography>
         </Box>
 
-        {/* The article. One column at a reading measure, and the only place on this site where a
-            heading and its paragraphs are the entire layout. */}
-        <Box component="article" sx={{ mt: { xs: 5, md: 7 }, maxWidth: '34rem' }}>
-          {text.blocks.map((block, i) => {
-            if ('h' in block) {
-              return (
-                <Typography
-                  key={i}
-                  component="h2"
-                  variant="h3"
-                  sx={{ mt: i === 0 ? 0 : { xs: 5, md: 6.5 }, color: 'var(--fg)' }}
-                >
-                  {block.h}
-                </Typography>
-              );
-            }
-            if ('list' in block) {
-              return (
-                <Box
-                  key={i}
-                  component="ul"
-                  sx={{ m: 0, mt: 2.5, pl: 0, listStyle: 'none', display: 'grid', rowGap: 1.5 }}
-                >
-                  {block.list.map((item) => (
-                    <Typography
-                      key={item}
-                      component="li"
-                      sx={{
-                        color: 'var(--fg-dim)',
-                        lineHeight: 1.65,
-                        pl: 2.5,
-                        position: 'relative',
-                        '&::before': {
-                          content: '""',
-                          position: 'absolute',
-                          left: 0,
-                          top: '0.7em',
-                          width: 10,
-                          height: '1px',
-                          backgroundColor: 'var(--fg-faint)',
-                        },
-                      }}
-                    >
-                      {item}
-                    </Typography>
-                  ))}
-                </Box>
-              );
-            }
-            return (
-              <Box key={i}>
-                {block.p.map((paragraph) => (
-                  <Typography key={paragraph} sx={{ mt: 2.5, color: 'var(--fg-dim)', lineHeight: 1.75 }}>
-                    {paragraph}
-                  </Typography>
-                ))}
-              </Box>
-            );
-          })}
-        </Box>
+        <Prose blocks={text.blocks} />
 
         {/* The rest of the set.
             A guide reached from a search is an entry point, and until now it offered a reader one

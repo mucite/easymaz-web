@@ -572,7 +572,7 @@ const en = {
      * Article 22(1)(b)(1) turns on", which asks somebody to hold a clause number in their head
      * before being told what it buys them — and what it buys them is the whole point of the line.
      */
-    answerWithinNote: 'That answer carries the confirmation under Article 22(1)(b)(1) of Directive 1142/2026 — the one that lets you invoice on paper while the system is down.',
+    answerWithinNote: 'Where we cannot fix it in that time, what you get is a confirmation saying so — and under Article 22(1)(b)(1) of Directive 1142/2026 that confirmation is what lets you invoice on paper until the system is back.',
   },
   contact: {
     eyebrow: 'Next step',
@@ -709,7 +709,7 @@ const en = {
          * this pricing exists not to be.
          */
         q: 'What is the support fee actually for?',
-        a: 'Two things the directive puts on it, and one it does not. Article 14(1)(e) of Directive 1142/2026 requires an accredited supplier to run an organised support centre reachable by website and telephone: no desk, no accreditation, and a system nobody may lawfully register a sale through. Article 22(1)(b)(1) is the one you will meet in an outage — a fault reported by telephone is answered within two hours, and that answer carries the confirmation that lets you invoice on paper while the system is down. The third thing is not law, it is arithmetic: the line is answered every day from 8:00 to 22:00 when a restaurant cannot sell, which is ninety-eight hours a week and more people than one. That is what 17,250 a month pays for, and it is why the figure is what it is rather than a number chosen to look small.',
+        a: 'Two things the directive puts on it, and one it does not. Article 14(1)(e) of Directive 1142/2026 requires an accredited supplier to run an organised support centre reachable by website and telephone: no desk, no accreditation, and a system nobody may lawfully register a sale through. Article 22(1)(b)(1) is the one you will meet in an outage: a fault reported by telephone is answered within two hours, and where it cannot be fixed in that time our confirmation that it cannot is what lets you invoice on paper until the system is back. The third thing is not law, it is arithmetic: the line is answered every day from 8:00 to 22:00 when a restaurant cannot sell, which is ninety-eight hours a week and more people than one. That is what 17,250 a month pays for, and it is why the figure is what it is rather than a number chosen to look small.',
       },
       {
         q: 'Can the licence be paid in instalments?',
@@ -855,7 +855,7 @@ const en = {
     outage: [
       'It keeps selling. The UPS carries the machine and the printer.',
       'Paper invoices are entered and tracked against the 72 hours the law gives you to file them.',
-      'A fault reported by telephone is answered within two hours, and that answer carries the confirmation under Article 22(1)(b)(1) — the one that lets you invoice on paper while the system is down.',
+      'A fault reported by telephone is answered within two hours. Where it cannot be fixed in that time we confirm as much, and Article 22(1)(b)(1) makes that confirmation what lets you invoice on paper until the system is back.',
     ],
     closingLabel: 'What it tells you at closing time',
     closing: [
@@ -925,7 +925,7 @@ const en = {
       'We install it, test it with you, and set up an account for every person who will use it. One evening, not one week.',
     ],
     visitNote:
-      'A fault reported by telephone afterwards is answered within two hours, and that answer carries the confirmation under Article 22(1)(b)(1) — the one that lets you invoice on paper while the system is down.',
+      'A fault reported by telephone afterwards is answered within two hours. Where it cannot be fixed in that time we confirm as much, and Article 22(1)(b)(1) makes that confirmation what lets you invoice on paper until the system is back.',
     localLabel: 'What being in the city changes',
     local: [
       'The survey, the installation and the test are inside the 172,500 ETB commissioning charge. There is no separate call-out fee inside Addis.',

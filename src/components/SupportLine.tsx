@@ -96,7 +96,10 @@ export function SupportLine() {
           {band}
         </Typography>
       ))}
-      {/* The two hours are not a service level we chose. Article 22(1)(b)(1) makes the answer a
+      {/* The two hours are not a service level we chose, and the clause is narrower than it looks:
+          what Article 22(1)(b)(1) turns on is not the call being answered but the supplier
+          confirming the fault CANNOT be resolved within two hours. That confirmation is the
+          restaurant's cover for invoicing on paper. Article 22(1)(b)(1) makes the answer a
           condition of the restaurant's own cover for invoicing on paper, so it belongs beside the
           number rather than in a document they read once — and it is two sentences, because what
           the answer gets them has to land before the clause number does. */}

@@ -894,10 +894,68 @@ const en = {
    * "One evening, not one week" is the whole claim, and it is the one a competitor cannot copy by
    * writing it down.
    */
+  /**
+   * The questions a restaurant asks before it asks anything else, answered on the page.
+   *
+   * <p>The home page has carried a FAQPage graph since it was written and not one of its answers
+   * appeared on the page. Structured data that a reader cannot find is the one kind Google takes
+   * a result away over, and an Amharic visitor got no graph at all, because the graph was English
+   * prose typed into index.html and the build stripped it rather than serve English answers to an
+   * Amharic query. Both problems have the same fix: the answers live here, in both languages, the
+   * page renders them, and the graph is built from the same list.
+   *
+   * <p>Every question is a query. What the thing does, whether it satisfies the directive, which
+   * payments it takes, whether it speaks Amharic, what it costs and whether it survives an outage
+   * are what an owner types before they have a brand to type, and this is the document with the
+   * standing to answer them.
+   */
+  faq: {
+    eyebrow: 'Questions',
+    title: 'What a restaurant asks first.',
+    items: [
+      {
+        q: 'What does Easymaz do?',
+        a: 'Easymaz is a complete sales register for a café or restaurant in Ethiopia. Customers order from a QR menu at the table or a waiter takes the order; it prints in the kitchen and at the bar, settles in cash or by mobile payment through Chapa, prints a receipt, and reports what every member of staff took.',
+      },
+      {
+        q: 'Are Easymaz receipts compliant with Directive 1142/2026?',
+        a: 'Easymaz is built to the Directive rather than adapted to it. Every receipt carries the taxpayer’s identifiers — TIN, VAT registration, FS and MRC — on paper and on the customer’s phone, dated in the Ethiopian calendar, and every receipt, cancellation and refund is kept in an audit log that exports for an inspector. Sales are recorded on the register in the restaurant, not in the cloud.',
+      },
+      {
+        q: 'Does Easymaz keep working when the power or the line goes down?',
+        a: 'Yes. The register is in the restaurant, so a sale rings up and a receipt prints with the network unreachable, and the UPS in the equipment package carries the machine and the printer through a cut. What the outage changes is paperwork rather than trading: Article 22 gives you 72 hours from the moment registration is available again to file what was invoiced in the meantime, and Easymaz keeps the list so nothing is filed from memory.',
+      },
+      {
+        q: 'Which payments does Easymaz support?',
+        a: 'Cash, with change calculated and the drawer opened on the printed receipt, and Chapa, which settles both cards and mobile money.',
+      },
+      {
+        q: 'Is Easymaz available in Amharic?',
+        a: 'Yes. The customer QR menu, the register, the receipts and the reports are all available in Amharic and English, and receipts are dated in the Ethiopian calendar.',
+      },
+      {
+        q: 'How much does a restaurant POS cost in Ethiopia?',
+        a: 'You buy Easymaz rather than rent it. The licence is 138,000 ETB once per restaurant — 124,200 if paid at signing, or twelve instalments of 11,500 — and it is permanent, so Easymaz keeps working whether or not you are paying for support. The equipment and its commissioning are a separate one-off charge of 119,600 ETB, so what it takes to open is 257,600 ETB. Support is 17,250 ETB a month for one restaurant and optional. Every figure includes 15% VAT, which a VAT-registered restaurant reclaims in the normal way.',
+      },
+    ],
+  },
   cta: {
     eyebrow: 'What happens next',
     title: 'Your menu, from a photograph.',
     body: 'Photograph the paper menu and Easymaz reads it back: categories, items and prices, in Amharic and English. Then somebody comes, measures the room, installs the machine and tests it with you. One evening, not one week.',
+  },
+  /**
+   * The page a mistyped or retired URL lands on.
+   *
+   * <p>Vercel answered those with its own 404 — a correct status code and a dead end. A visitor who
+   * followed a stale link to this site left it, and a crawler that found one learned nothing about
+   * what else is here. This is the same status code with the four documents named on it.
+   */
+  notFound: {
+    code: '404',
+    title: 'That page is not here.',
+    body: 'The address may have changed, or it may never have existed. Everything this site publishes is below.',
+    home: 'Home',
   },
   footer: {
     rights: '© 2026 Easymaz. Sales register for cafés and restaurants in Ethiopia.',

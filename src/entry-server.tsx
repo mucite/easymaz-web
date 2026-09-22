@@ -41,9 +41,10 @@ export type Rendered = {
   /**
    * The structured data for this document, as a JSON-LD graph.
    *
-   * <p>Null on the home page, which carries its own graph in index.html — SoftwareApplication,
-   * Organization, WebSite and the FAQ, all written by hand because they describe the product
-   * rather than the document. Every other page gets one built here.
+   * <p>Every document gets one, the home page included. It used to be the exception: its graph was
+   * hand-written English inside index.html, so the Amharic home page was served a product
+   * description in the wrong language and had its FAQ deleted at build time rather than translated.
+   * Null only where a route has nothing honest to claim.
    */
   schema: string | null;
   /**
@@ -54,9 +55,17 @@ export type Rendered = {
   lastmod: string | null;
 };
 
-/** Appends the brand unless the title already carries it — see the note in App.tsx. */
-function withBrand(title: string): string {
-  return /easymaz|ኢዚማዝ/i.test(title) ? title : `${title} | Easymaz`;
+/**
+ * Appends the brand unless the title already carries it.
+ *
+ * <p>In the script the reader is being served. An Amharic result for "ትእዛዝ የሚቀበል የQR ሜኑ" was
+ * closing on the Latin "Easymaz", which is a word in the wrong alphabet at the one moment somebody
+ * is deciding whether the result is for them — and it spends the brand's recognition in a script
+ * this market does not search in.
+ */
+function withBrand(title: string, lang: Lang): string {
+  if (/easymaz|ኢዚማዝ/i.test(title)) return title;
+  return `${title} | ${lang === 'am' ? 'ኢዚማዝ' : 'Easymaz'}`;
 }
 
 export async function render(lang: Lang, route: Route = HOME): Promise<Rendered> {
@@ -81,11 +90,11 @@ export async function render(lang: Lang, route: Route = HOME): Promise<Rendered>
   const title =
     text?.title ??
     (route.kind === 'pricing'
-      ? withBrand(dict.pricing.title)
+      ? withBrand(dict.pricing.title, lang)
       : route.kind === 'qr-menu'
-        ? withBrand(dict.qrMenu.title)
+        ? withBrand(dict.qrMenu.title, lang)
         : route.kind === 'register'
-          ? withBrand(dict.register.title)
+          ? withBrand(dict.register.title, lang)
           : route.kind === 'guides'
         ? dict.guides.indexTitle
         : dict.meta.title);
@@ -169,6 +178,40 @@ const OFFERS = [
   },
 ];
 
+/**
+ * What the product does, listed in the language of the document listing it.
+ *
+ * <p>`featureList` is one of the few fields a model summarising this page will read verbatim, and
+ * the Amharic home page was being handed the English one — a page that answers an Amharic query
+ * with an English feature list is a page that gets summarised in English. Each line is a thing a
+ * restaurant can check on the page it is claimed on; nothing here is a capability the site does
+ * not also describe in prose.
+ */
+const FEATURES: Record<Lang, string[]> = {
+  en: [
+    'QR code menu ordering',
+    'Table and seat management',
+    'Kitchen display system',
+    'Multi-station kitchen and bar ticket printing',
+    'Cash and Chapa card and mobile money payments',
+    'Directive 1142/2026 receipts carrying TIN, FS and MRC',
+    'Per-waiter and per-cashier sales reports',
+    'Records sales with the power and the network down',
+    'Amharic and English interface',
+  ],
+  am: [
+    'በQR ኮድ ሜኑ ኦርደር መቀበል',
+    'የጠረጴዛና የወንበር አያያዝ',
+    'የኩሽና ስክሪን',
+    'በኩሽናና በባር የተለያየ ትኬት ማተም',
+    'በጥሬ ገንዘብ፣ በካርድና በሞባይል ገንዘብ (ቻፓ) ክፍያ',
+    'ቲን፣ FS እና MRC የያዘ የመመሪያ ቁጥር 1142/2026 ደረሰኝ',
+    'በአስተናጋጅና በካሸር የተለየ የሽያጭ ሪፖርት',
+    'መብራትና ኔትወርክ ሲቋረጡም ሽያጭ ይመዘግባል',
+    'በአማርኛና በእንግሊዝኛ',
+  ],
+};
+
 function orgNode() {
   return {
     '@type': 'Organization',
@@ -178,13 +221,38 @@ function orgNode() {
     url: `${SITE}/`,
     logo: `${SITE}/favicon.svg`,
     email: 'info@easymaz.com',
+    // The number the site already publishes, in the form the rest of the world dials it. A local
+    // 07 number is unreadable to anything outside Ethiopia, and an entity Google cannot place is
+    // an entity it will not show a knowledge panel for.
+    telephone: PHONE,
     address: {
       '@type': 'PostalAddress',
       addressCountry: 'ET',
       addressLocality: 'Addis Ababa',
     },
+    areaServed: { '@type': 'Country', name: 'Ethiopia' },
+    // Article 14(1)(e) requires a support centre reachable by website and telephone. This is the
+    // machine-readable half of the same claim SupportLine makes on the page.
+    contactPoint: {
+      '@type': 'ContactPoint',
+      contactType: 'customer support',
+      telephone: PHONE,
+      email: 'info@easymaz.com',
+      areaServed: 'ET',
+      availableLanguage: ['am', 'en'],
+    },
   };
 }
+
+/**
+ * The support line, in E.164.
+ *
+ * <p>The page shows what a caller in Addis dials and this shows what the number is. It is the
+ * fallback in the dictionary rather than the live figure from the API, because a build has no
+ * network and a schema built from a fetch would be a schema that differs between deploys. Keep it
+ * in step with `support.fallbackPhone`.
+ */
+const PHONE = '+251712689272';
 
 function siteNode(lang: Lang) {
   return {
@@ -219,9 +287,46 @@ function breadcrumbNode(lang: Lang, trail: { name: string; route: Route }[]) {
 }
 
 function schemaFor(lang: Lang, route: Route, dict: (typeof DICTS)[Lang]) {
-  if (route.kind === 'home') return null;
-
   const graph: unknown[] = [orgNode(), siteNode(lang)];
+
+  if (route.kind === 'home') {
+    graph.push(
+      {
+        // The product, described in the language of the document describing it. This used to be
+        // hand-written English in index.html, which meant the Amharic home page told a crawler
+        // about a product in a language its reader had not asked for — and the FAQ attached to it
+        // was dropped at build time rather than translated. Both come from the dictionary now.
+        '@type': 'SoftwareApplication',
+        '@id': `${SITE}/#software`,
+        name: 'Easymaz',
+        alternateName: 'ኢዚማዝ',
+        url: `${SITE}/`,
+        applicationCategory: 'BusinessApplication',
+        applicationSubCategory: 'Point of Sale',
+        operatingSystem: 'Web, Android, on-premise appliance',
+        inLanguage: ['am', 'en'],
+        description: dict.meta.description,
+        areaServed: { '@type': 'Country', name: 'Ethiopia' },
+        featureList: FEATURES[lang],
+        offers: OFFERS,
+        publisher: { '@id': `${SITE}/#org` },
+      },
+      {
+        // Six answers that are now printed on the page — see components/Faq.tsx. A FAQPage whose
+        // answers a reader cannot find is the one kind of structured data Google withdraws a
+        // result over, and for four months this page had exactly that.
+        '@type': 'FAQPage',
+        '@id': `${SITE}/#faq`,
+        inLanguage: lang,
+        mainEntity: dict.faq.items.map((entry) => ({
+          '@type': 'Question',
+          name: entry.q,
+          acceptedAnswer: { '@type': 'Answer', text: entry.a },
+        })),
+      },
+    );
+    return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2);
+  }
 
   if (route.kind === 'guides') {
     graph.push(
@@ -415,3 +520,13 @@ export const ROUTES: Route[] = [
   { kind: 'guides' },
   ...publishedGuides().map((g) => ({ kind: 'guide' as const, slug: g.slug })),
 ];
+
+/**
+ * The copy the 404 document is built from, in both languages.
+ *
+ * <p>A 404 is the one page here that has no language of its own: the host serves the same file
+ * whatever address was asked for, so it says both rather than guessing. See the tail of
+ * scripts/prerender.mjs, which assembles it from this and from the list of pages it has just
+ * written.
+ */
+export const NOT_FOUND = { en: en.notFound, am: am.notFound };

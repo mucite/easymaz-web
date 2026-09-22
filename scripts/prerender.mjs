@@ -36,7 +36,7 @@ function fileFor(route, lang) {
   throw new Error(`No output path for route kind "${route.kind}"`);
 }
 
-const { render, LANGS, ROUTES } = await import(
+const { render, LANGS, ROUTES, NOT_FOUND } = await import(
   pathToFileURL(join(process.cwd(), 'dist-ssr/entry-server.js')).href
 );
 
@@ -111,34 +111,12 @@ for (const route of ROUTES) {
   }
   html = setTag(html, 'rel="alternate" hreflang="x-default"', 'href', page.alternates[0].href);
 
-  // The structured data is written once, in English. SoftwareApplication and Organization describe
-  // the same product and company whichever language asks, so they stand on both documents. The FAQ
-  // does not: its prose is English, and leaving it on the Amharic page invites English rich results
-  // for an Amharic query. Until it is translated, that page simply does not claim one.
-  if (route.kind !== 'home') {
-    // SoftwareApplication, Organization and the FAQ describe the product and belong on the document
-    // that sells it. A guide claiming them would be three pages asserting the same offers, which
-    // Google reads as the same page.
-    html = html.replace(/\s*<script type="application\/ld\+json">[\s\S]*?<\/script>/, '');
-    if (page.schema) {
-      html = html.replace(
-        '</head>',
-        `  <script type="application/ld+json">\n${page.schema}\n    </script>\n  </head>`,
-      );
-    }
-  } else if (lang !== 'en') {
+  // The graph comes from entry-server.tsx, per route and per language. index.html carries none:
+  // see the note where the hand-written one used to be.
+  if (page.schema) {
     html = html.replace(
-      /(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/,
-      (whole, open, body, close) => {
-        try {
-          const data = JSON.parse(body);
-          if (!Array.isArray(data['@graph'])) return whole;
-          data['@graph'] = data['@graph'].filter((n) => n['@type'] !== 'FAQPage');
-          return `${open}\n${JSON.stringify(data, null, 2)}\n${close}`;
-        } catch {
-          return whole;
-        }
-      },
+      '</head>',
+      `  <script type="application/ld+json">\n${page.schema}\n    </script>\n  </head>`,
     );
   }
 
@@ -154,6 +132,8 @@ for (const route of ROUTES) {
     alternates: page.alternates,
     home: route.kind === 'home',
     lastmod: page.lastmod,
+    lang: page.lang,
+    title: page.title,
   });
 
   const words = page.html.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
@@ -194,3 +174,77 @@ await writeFile(
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset\n  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n  xmlns:xhtml="http://www.w3.org/1999/xhtml"\n>\n${urls}\n</urlset>\n`,
 );
 console.log(`  sitemap.xml                        ${written.length} urls`);
+
+
+/**
+ * The page a wrong address gets.
+ *
+ * Vercel already answered an unmatched path with a 404, which was correct and useless: a reader
+ * who followed a stale link left the site, and a crawler that found one learned nothing about what
+ * else is published here. This is the same status code with every document on it.
+ *
+ * Assembled rather than rendered through App, because a 404 has no language — the host serves this
+ * one file whatever was asked for — so it says both, each list in its own script and marked with
+ * its own `lang` so a screen reader and a crawler both know which is which.
+ *
+ * It inherits the built template's head, so the fonts, the theme and the favicon are the shipped
+ * ones. What changes: `noindex`, because a page that answers at every address that does not exist
+ * is the one page on this site that must never be indexed, and no canonical, which on a 404 would
+ * be pointing a crawler at a page that is not this one.
+ */
+function notFoundSection(lang) {
+  const copy = NOT_FOUND[lang];
+  const items = written
+    .filter((w) => w.lang === lang)
+    // The brand off the end of each label. A title closes on the name because a search result
+    // needs it there; a list of links on this site's own 404 does not, and nine of them repeating
+    // it is nine links whose first words are the only part that distinguishes them.
+    .map(
+      (w) =>
+        `          <li><a href="${new URL(w.loc).pathname}">${escapeText(w.title.replace(/\s*\|\s*(Easymaz|ኢዚማዝ)$/, ''))}</a></li>`,
+    )
+    .join('\n');
+  return [
+    `      <section lang="${lang}">`,
+    `        <p class="code">${copy.code}</p>`,
+    `        <h1>${escapeText(copy.title)}</h1>`,
+    `        <p>${escapeText(copy.body)}</p>`,
+    '        <ul>',
+    items,
+    '        </ul>',
+    '      </section>',
+  ].join('\n');
+}
+
+let notFound = template;
+notFound = notFound.replace(/<title>[\s\S]*?<\/title>/, '<title>404 — Easymaz</title>');
+notFound = setTag(notFound, 'name="robots"', 'content', 'noindex, follow');
+notFound = notFound.replace(/\s*<link rel="canonical"[^>]*>/, '');
+notFound = notFound.replace(/\s*<link rel="alternate"[^>]*>/g, '');
+// No bundle: this document is a list of links and nothing on it needs React. Loading it would
+// mount the home page over the list, because there is no route for the address that was asked for.
+notFound = notFound.replace(/\s*<script type="module"[^>]*><\/script>/, '');
+notFound = notFound.replace(
+  '</head>',
+  `    <style>
+      body { margin: 0; font-family: Manrope, system-ui, sans-serif; color: #0E1513; }
+      body:lang(am), [lang='am'] { font-family: 'Noto Sans Ethiopic', system-ui, sans-serif; }
+      main { max-width: 42rem; margin: 0 auto; padding: 4rem 1.5rem 5rem; }
+      section + section { margin-top: 4rem; padding-top: 3rem; border-top: 1px solid #0002; }
+      .code { font-family: 'Noto Sans Mono', ui-monospace, monospace; font-size: 0.8rem; letter-spacing: 0.14em; opacity: 0.6; margin: 0; }
+      h1 { font-size: 1.6rem; margin: 0.5rem 0 1rem; }
+      ul { padding-left: 1.1rem; line-height: 2; }
+      a { color: inherit; }
+      @media (prefers-color-scheme: dark) {
+        body { color: #F5F6F3; }
+        section + section { border-color: #FFF3; }
+      }
+    </style>
+  </head>`,
+);
+notFound = notFound.replace(
+  '<div id="root"></div>',
+  `<main>\n${LANGS.map(notFoundSection).join('\n')}\n    </main>`,
+);
+await writeFile(join(DIST, '404.html'), notFound);
+console.log(`  404.html                           ${written.length} links, ${LANGS.length} languages`);

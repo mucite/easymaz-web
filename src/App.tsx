@@ -12,6 +12,7 @@ import { Compliance } from './components/Compliance';
 import { CallToAction } from './components/CallToAction';
 import { Roles } from './components/Roles';
 import { Plans } from './components/Plans';
+import { Faq } from './components/Faq';
 import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { GuidePage } from './pages/GuidePage';
@@ -22,6 +23,7 @@ import { GuideIndex } from './pages/GuideIndex';
 import { guideBySlug } from './content/guides';
 import { useDict } from './i18n/useDict';
 import { HOME, pathFor, resolve, type Route } from './routes';
+import type { Lang } from './i18n';
 
 const MODE_KEY = 'easymaz.mode';
 type Mode = 'light' | 'dark';
@@ -62,22 +64,27 @@ function setMeta(attr: 'name' | 'property', key: string, content: string) {
  * on the thing and the country rather than on the name in the masthead.
  */
 /**
- * The brand, appended once or not at all.
+ * The brand, appended once or not at all, in the script being read.
  *
  * <p>A commercial page's title leads on the query and closes on the name, which is what puts the
  * words somebody typed at the front of the result. But a heading that already names Easymaz — the
  * price page does, because a page called "what a sales register costs" would be promising a market
  * survey — would then say it twice, and "… | Easymaz" after "An Easymaz …" reads as a mistake in
  * the one place a reader is deciding whether to click.
+ *
+ * <p>And the name is written in the alphabet the title is. An Amharic result closing on a Latin
+ * "Easymaz" spends the brand's recognition in a script this market does not search in. Kept in
+ * step with the copy of this function in entry-server.tsx, which writes the prerendered title.
  */
-function withBrand(title: string): string {
-  return /easymaz|ኢዚማዝ/i.test(title) ? title : `${title} | Easymaz`;
+function withBrand(title: string, lang: Lang): string {
+  if (/easymaz|ኢዚማዝ/i.test(title)) return title;
+  return `${title} | ${lang === 'am' ? 'ኢዚማዝ' : 'Easymaz'}`;
 }
 
-function titleFor(route: Route, d: ReturnType<typeof useDict>): string {
-  if (route.kind === 'pricing') return withBrand(d.pricing.title);
-  if (route.kind === 'qr-menu') return withBrand(d.qrMenu.title);
-  if (route.kind === 'register') return withBrand(d.register.title);
+function titleFor(route: Route, d: ReturnType<typeof useDict>, lang: Lang): string {
+  if (route.kind === 'pricing') return withBrand(d.pricing.title, lang);
+  if (route.kind === 'qr-menu') return withBrand(d.qrMenu.title, lang);
+  if (route.kind === 'register') return withBrand(d.register.title, lang);
   if (route.kind === 'guides') return d.guides.indexTitle;
   return d.meta.title;
 }
@@ -137,7 +144,7 @@ export default function App({ route: given }: { route?: Route } = {}) {
     // description on every URL, which is one of the few on-page mistakes that reliably costs
     // rankings rather than merely wasting an opportunity.
     const text = guide?.text[lang];
-    const title = text?.title ?? titleFor(route, d);
+    const title = text?.title ?? titleFor(route, d, lang);
     const description = text?.description ?? descriptionFor(route, d);
 
     document.documentElement.lang = lang;
@@ -200,6 +207,7 @@ export default function App({ route: given }: { route?: Route } = {}) {
             <CallToAction />
             <Roles />
             <Plans />
+            <Faq />
             <Contact />
           </>
         )}

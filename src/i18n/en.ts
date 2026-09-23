@@ -542,13 +542,18 @@ const en = {
       { item: 'Equipment and installation, Turnkey', price: 'Quoted', note: 'On the day, installed and tested. Not in the licence.' },
       { item: 'Support, one restaurant', price: '17,250 ETB', note: 'A month. Optional. Paid 3, 6 or 12 months ahead.' },
       { item: 'Support, two or more', price: '15,525 ETB', note: 'A month, each restaurant. Optional.' },
+      { item: 'Updates', price: 'Free', note: 'Tax Authority changes, security fixes and bug fixes, for as long as you have Easymaz. No renewal fee.' },
     ],
     faqLabel: 'Questions',
-    /** Four questions a first-time buyer asks, one or two sentences each. The schema carries them. */
+    /** The questions a first-time buyer asks, one or two sentences each. The schema carries them. */
     faq: [
       {
         q: 'What is the licence?',
         a: 'Your right to use Easymaz. You pay once and it is yours for good.',
+      },
+      {
+        q: 'Do I pay again to renew the licence or get updates?',
+        a: 'No. There is no renewal fee. Tax Authority changes, security fixes and bug fixes are free for as long as you have Easymaz, with or without support. New features may be offered later for a one-off price; you can say no and keep everything you have.',
       },
       {
         q: 'What if I stop paying for support?',

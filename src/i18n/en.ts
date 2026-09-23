@@ -665,7 +665,7 @@ const en = {
       'Bought, not rented. Two packages: Core if you have your own printer, drawer and UPS, Turnkey if you want everything installed. Equipment is imported, so we quote it on the day. All prices include VAT.',
     /**
      * The two packages. Core first: it is the recommendation, since most restaurants already own a
-     * printer and a drawer. Equipment has no fixed price; the "about" figures are indicative only.
+     * printer and a drawer. Equipment has no fixed price and no estimate: it is quoted on the day.
      */
     packagesLabel: 'Two packages',
     packagesRecommended: 'Recommended',
@@ -684,7 +684,7 @@ const en = {
           'Installation, quoted with the mini PC',
         ],
         you: ['Tablet and stand', '80 mm thermal printer', 'Cash drawer', 'UPS'],
-        pay: ['Licence: 124,200 at signing, or 2 × 69,000', 'Mini PC: about 75,000 today, paid before we order it'],
+        pay: ['Licence: 124,200 at signing, or 2 × 69,000', 'Mini PC: quoted on the day, paid before we order it'],
       },
       {
         name: 'Turnkey',
@@ -697,7 +697,7 @@ const en = {
           'Survey, installation and test',
         ],
         you: ['Tablet'],
-        pay: ['Licence: 138,000 at signing, or 2 × 69,000', 'Equipment: about 172,500 today, paid before we order it'],
+        pay: ['Licence: 138,000 at signing, or 2 × 69,000', 'Equipment: quoted on the day, paid before we order it'],
       },
     ],
     packagesSpec: 'Mini PC: Intel N100 or N150, 16GB, 512GB NVMe, 2.5GbE. Quotes hold 30 days.',
@@ -718,7 +718,7 @@ const en = {
       {
         item: 'Equipment',
         price: 'Quoted',
-        note: 'Core: mini PC and installation, about 75,000. Turnkey: everything installed, about 172,500. Paid before we order it.',
+        note: 'Core: mini PC and installation. Turnkey: everything installed. Paid before we order it.',
       },
       {
         item: 'Support, Professional',

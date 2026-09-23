@@ -151,21 +151,21 @@ export async function render(lang: Lang, route: Route = HOME): Promise<Rendered>
 const OFFERS = [
   {
     '@type': 'Offer',
-    name: 'Licence',
+    name: 'Licence, Core',
+    price: '124200',
+    priceCurrency: 'ETB',
+    category: 'one-time',
+    description:
+      'Perpetual licence for one restaurant, paid at signing, VAT included. Or two payments of 69,000 six months apart. Mini PC quoted on the day.',
+  },
+  {
+    '@type': 'Offer',
+    name: 'Licence, Turnkey',
     price: '138000',
     priceCurrency: 'ETB',
     category: 'one-time',
     description:
-      'Perpetual licence for one restaurant, bought outright, VAT included. 124,200 ETB if paid at signing, or in instalments: four of 34,500 a quarter or two of 69,000.',
-  },
-  {
-    '@type': 'Offer',
-    name: 'Equipment and commissioning',
-    price: '172500',
-    priceCurrency: 'ETB',
-    category: 'one-time',
-    description:
-      'Mini PC with 16GB of memory and a 500GB SSD, tablet stand, 80 mm thermal receipt printer, cash drawer and UPS, surveyed, installed and tested before handover, VAT included. The tablet itself is not included. Quoted on the day and held thirty days.',
+      'Perpetual licence for one restaurant, VAT included. At signing, or two payments of 69,000 six months apart. Equipment and installation quoted on the day.',
   },
   {
     '@type': 'Offer',

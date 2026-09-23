@@ -515,7 +515,7 @@ const en = {
         summary: 'We bring the mini PC. You bring the terminal, printer, drawer and UPS.',
         we: ['Easymaz licence, yours for good', 'Mini PC with Easymaz set up', 'Installation, quoted on the day'],
         you: ['POS terminal, 15-inch', 'Receipt printer, 80 mm', 'Cash drawer', 'UPS'],
-        pay: ['Licence: 124,200, or 2 × 69,000 six months apart', 'Mini PC: 75,000, before we order it'],
+        pay: ['Licence: 124,200, paid in full at signing', 'Mini PC: 75,000, before we order it'],
       },
       {
         name: 'Turnkey',
@@ -525,14 +525,14 @@ const en = {
         summary: 'We bring and install all the equipment.',
         we: ['Easymaz licence, yours for good', 'Mini PC, 15-inch POS terminal, receipt printer, cash drawer, UPS', 'Room survey, installation and test'],
         you: ['Nothing but the counter'],
-        pay: ['Licence: 138,000, or 2 × 69,000 six months apart', 'Equipment: quoted on the day, before we order it'],
+        pay: ['Licence: 138,000 at signing, or 2 × 69,000 six months apart', 'Equipment: quoted on the day, before we order it'],
       },
     ],
     packagesSpec: 'Mini PC: Intel N100 or N150, 16GB, 512GB NVMe, 2.5GbE. Price valid until 31 January 2027.',
     tableLabel: 'All prices',
     tableHead: { item: 'What', price: 'Price', note: 'Terms' },
     rows: [
-      { item: 'Licence, Core', price: '124,200 ETB', note: 'Once. Or 2 × 69,000 six months apart.' },
+      { item: 'Licence, Core', price: '124,200 ETB', note: 'Once, paid in full at signing.' },
       { item: 'Licence, Turnkey', price: '138,000 ETB', note: 'Once. Or 2 × 69,000 six months apart.' },
       { item: 'Mini PC, Core', price: '75,000 ETB', note: 'Once. Valid until 31 January 2027.' },
       { item: 'Installation, Core', price: 'Quoted', note: 'On the day.' },
@@ -553,7 +553,7 @@ const en = {
       },
       {
         q: 'Can I pay in parts?',
-        a: 'The licence, yes: 2 × 69,000, six months apart. Equipment is paid before we order it.',
+        a: 'With Turnkey, yes: the licence in 2 × 69,000, six months apart. Core is paid in full at signing. Equipment is always paid before we order it.',
       },
       {
         q: 'Is the POS terminal included?',

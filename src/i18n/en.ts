@@ -583,30 +583,31 @@ const en = {
     description:
       'A code on every table, the menu in Amharic and English, the order straight to the kitchen and the register. Part of the register, not a separate bill.',
     lede:
-      'A code on every table, the menu in Amharic and English, and the order goes straight to the kitchen and onto the register. The menu is part of the sales register, not a separate product with a separate bill.',
+      'Diners scan the code on the table, order in Amharic or English, and the order goes straight to the kitchen and the register. Included, not a separate bill.',
     shotsLabel: 'What the diner holds',
     shotsNote: 'Easymaz in use. The café on these screens is our demonstration restaurant.',
     menuAlt:
       'The QR menu on a phone: categories and dishes with prices, in the language the diner chose.',
     orderAlt:
       'An order on a phone: two shiro and a coffee for table 7, with the total before it is sent.',
+    receiptAlt: 'The receipt for table 7: TIN, VAT, FS and MRC at the top, VAT on top of the subtotal, total 621.00.',
     kitchenAlt:
       'The kitchen board: the order for table 7 on a ticket, with what is still to make beside it.',
     dinerLabel: 'What the diner does',
     diner: [
       'Scans the code on the table.',
-      'Reads the menu in Amharic or English, whichever they choose.',
-      'Sends the order themselves, or gives it to a waiter who takes it on the register.',
+      'Reads the menu in Amharic or English.',
+      'Sends the order, or gives it to a waiter.',
     ],
     kitchenLabel: 'Where the order goes',
     kitchen: [
       'It prints in the kitchen and at the bar.',
       'The board shows what is still to make.',
-      'The cashier settles it in cash or by mobile payment, and the receipt carries the TIN, the VAT number, the FS number and the machine registration code.',
+      'The cashier takes cash or mobile payment and prints a legal receipt.',
     ],
     photoLabel: 'Your menu, from a photograph',
     photoBody:
-      'Photograph the paper menu and Easymaz reads it back: categories, items and prices, in Amharic and English. Nobody spends an evening typing two hundred dishes into a machine.',
+      'Photograph the paper menu and Easymaz reads in the categories, items and prices, in Amharic and English. No typing.',
     /**
      * The distinction, on the page most likely to be read by somebody who has not made it.
      *
@@ -616,7 +617,7 @@ const en = {
      */
     notLabel: 'A menu is not a register',
     notBody:
-      'A digital menu shows what you sell. A sales register records that you sold it, names who took the money and prints the receipt the law asks for. A restaurant that has digitised its menu has not, by doing so, done anything about Directive 1142/2026.',
+      'A digital menu shows what you sell. A sales register records the sale, shows who took the money and prints the receipt the law asks for. A menu alone does not meet Directive 1142/2026.',
     notLink: 'Read why a QR menu is not a sales register',
     faqLabel: 'What diners and owners ask',
     faq: [
@@ -626,11 +627,11 @@ const en = {
       },
       {
         q: 'Is the menu in Amharic?',
-        a: 'In Amharic and in English. The diner chooses, and the same menu serves both without a second version to keep up to date.',
+        a: 'Amharic and English. The diner chooses; you keep one menu.',
       },
       {
         q: 'Is the QR menu a separate monthly fee?',
-        a: 'No. It is part of the system, and the system is bought once rather than rented. There is no bill for the menu on its own.',
+        a: 'No. It comes with Easymaz, which you buy once.',
       },
     ],
     /** The link from the home page's four steps to the page about step one. */

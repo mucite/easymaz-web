@@ -179,7 +179,7 @@ const OFFERS = [
   },
   {
     '@type': 'Offer',
-    name: 'Support, Professional',
+    name: 'Support, one restaurant',
     price: '17250',
     priceCurrency: 'ETB',
     category: 'per month',
@@ -188,7 +188,7 @@ const OFFERS = [
   },
   {
     '@type': 'Offer',
-    name: 'Support, Enterprise',
+    name: 'Support, two or more restaurants',
     price: '15525',
     priceCurrency: 'ETB',
     category: 'per restaurant per month',

@@ -59,7 +59,8 @@ export function QrMenuPage() {
             </Typography>
           </Box>
 
-          {/* The two phone screens, side by side: what a diner reads, and what they send. */}
+          {/* The three phone screens, side by side: what a diner reads, what they send, and the
+              receipt they get back. Three fill the row that two left half empty. */}
           <Box sx={{ mt: { xs: 5, md: 7 } }}>
             <Typography component="h2" sx={{ ...labelSx({ track: '0.14em' }), color: 'var(--fg-faint)' }}>
               {d.qrMenu.shotsLabel}
@@ -70,16 +71,17 @@ export function QrMenuPage() {
               sx={{ mt: 2.5, overflowX: 'auto', pb: 1, alignItems: 'flex-start' }}
             >
               {[
-                { src: `/shots/menu-${lang}.webp`, alt: d.qrMenu.menuAlt },
-                { src: `/shots/order-${lang}.webp`, alt: d.qrMenu.orderAlt },
+                { src: `/shots/menu-${lang}.webp`, alt: d.qrMenu.menuAlt, width: phoneShot.width, height: phoneShot.height },
+                { src: `/shots/order-${lang}.webp`, alt: d.qrMenu.orderAlt, width: phoneShot.width, height: phoneShot.height },
+                { src: `/shots/receipt-${lang}.webp`, alt: d.qrMenu.receiptAlt, width: 600, height: 1184 },
               ].map((shot) => (
                 <Box
                   key={shot.src}
                   component="img"
                   src={shot.src}
                   alt={shot.alt}
-                  width={phoneShot.width}
-                  height={phoneShot.height}
+                  width={shot.width}
+                  height={shot.height}
                   loading="lazy"
                   decoding="async"
                   sx={phoneShot.sx}

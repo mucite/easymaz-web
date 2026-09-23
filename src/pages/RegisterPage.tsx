@@ -2,6 +2,7 @@ import { Box, Container, Stack, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { Eyebrow } from '../components/Section';
 import { Contact } from '../components/Contact';
+import { SetupDiagram } from '../components/SetupDiagram';
 import { toneVars } from '../components/tone';
 import { labelSx } from '../theme';
 import { useDict } from '../i18n/useDict';
@@ -83,25 +84,27 @@ export function RegisterPage() {
             </Typography>
           </Box>
 
+          {/* What arrives, drawn: the same counter the price page shows, so the two pages cannot
+              describe different equipment. */}
+          <Box sx={{ mt: { xs: 6, md: 8 } }}>
+            <SetupDiagram />
+            <Typography variant="body2" sx={{ mt: 3, color: 'var(--fg-faint)', textAlign: { md: 'center' } }}>
+              {d.register.arrivesNote}
+            </Typography>
+          </Box>
+
           <Box
             sx={{
               mt: { xs: 6, md: 8 },
-              display: 'grid',
-              gridTemplateColumns: { md: 'repeat(2, minmax(0,1fr))' },
-              columnGap: { md: 7 },
-              rowGap: { xs: 6, md: 7 },
-              alignItems: 'start',
             }}
           >
-            <List label={d.register.arrivesLabel} items={d.register.arrives} note={d.register.arrivesNote} />
-
             {/* The four roles, as a name and a line each rather than as another bullet list: the
                 distinction the page is making here is between people, not between facts. */}
             <Box>
               <Typography component="h2" variant="h3">
                 {d.register.rolesLabel}
               </Typography>
-              <Box sx={{ mt: 2.5, display: 'grid', rowGap: 2 }}>
+              <Box sx={{ mt: 2.5, display: 'grid', rowGap: 2, columnGap: 4, gridTemplateColumns: { sm: 'repeat(2, minmax(0,1fr))', md: 'repeat(4, minmax(0,1fr))' } }}>
                 {d.register.roles.map((role) => (
                   <Box key={role.name}>
                     <Typography

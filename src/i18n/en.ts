@@ -659,18 +659,9 @@ const en = {
     description:
       'Cash register machine for restaurants in Ethiopia: records cash and mobile payment under the cashier’s name, prints Directive 1142/2026 receipts.',
     lede:
-      'A mini PC on the counter, a 15-inch POS terminal, an 80 mm thermal receipt printer, a cash drawer and a UPS — surveyed for the room, installed and tested before anybody sells through it. What runs on them records every sale under the name of whoever took the money, and prints the receipt Directive 1142/2026 asks for.',
-    arrivesLabel: 'What arrives',
-    arrives: [
-      'A mini PC (Intel N100 or N150, 16GB, 512GB NVMe, 2.5GbE), which the register runs on.',
-      'A 15-inch touchscreen POS terminal, which the cashier works on.',
-      'An 80 mm thermal receipt printer.',
-      'A cash drawer, which the printed receipt opens.',
-      'A UPS, so a power cut is not the end of the evening.',
-      'A survey of the room first, then installation, then a test with you before handover.',
-    ],
+      'Five pieces on your counter, installed and tested with you. It records every sale under the name of whoever took the money, and prints the receipt Directive 1142/2026 asks for.',
     arrivesNote:
-      'That is Turnkey. With Core, only the mini PC arrives. Photograph the paper menu and Easymaz reads it back: categories, items and prices, in Amharic and English. One evening, not one week.',
+      'Mini PC: Intel N100 or N150, 16GB, 512GB NVMe, 2.5GbE. We build your menu from a photo of the paper one, and install in one evening.',
     rolesLabel: 'What each person sees',
     roles: [
       { name: 'Owner', body: 'Reports, the menu, prices and staff accounts.' },
@@ -690,7 +681,7 @@ const en = {
     outage: [
       'It keeps selling. The UPS carries the machine and the printer.',
       'Paper invoices are entered and tracked against the 72 hours the law gives you to file them.',
-      'A fault reported by telephone is answered within two hours. Where it cannot be fixed in that time we confirm as much, and Article 22(1)(b)(1) makes that confirmation what lets you invoice on paper until the system is back.',
+      'A fault reported by phone is answered within two hours.',
     ],
     closingLabel: 'What it tells you at closing time',
     closing: [
@@ -706,11 +697,11 @@ const en = {
       },
       {
         q: 'Does it work without the internet?',
-        a: 'It goes on taking orders, printing receipts and recording sales. Sales are recorded on the register in the restaurant rather than in the cloud, and paper invoices raised during an outage are tracked against the 72 hours you have to file them afterwards.',
+        a: 'Yes. Sales are recorded in the restaurant, not in the cloud, so it keeps taking orders and printing receipts.',
       },
       {
         q: 'How long before staff can use it?',
-        a: 'The menu is built from a photograph of the paper one, and the roles are set up during the installation visit. One evening, not one week.',
+        a: 'One evening. We build the menu from a photo and set up every account while we install.',
       },
     ],
     priceLink: 'What it costs',

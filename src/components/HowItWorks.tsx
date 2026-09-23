@@ -1,22 +1,17 @@
-import { Box, Chip, Typography } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { Section } from './Section';
 import { labelSx, mono, tokens } from '../theme';
 import { useDict } from '../i18n/useDict';
 import { pathFor } from '../routes';
 
-/** The kitchen display is on the higher plan; say so where it is claimed. */
-const PRO_STEP = 2;
-
 /** One step of the four: the rail, its number, its label and its line. */
 function Step({
   step,
   i,
-  proLabel,
 }: {
   step: { label: string; body: string };
   i: number;
-  proLabel: string;
 }) {
   return (
     <Box sx={{ position: 'relative', pt: 3, minWidth: 0 }}>
@@ -44,20 +39,6 @@ function Step({
         <Typography component="span" sx={{ ...labelSx({ track: '0.14em' }), color: 'var(--fg)' }}>
           {step.label}
         </Typography>
-        {i === PRO_STEP && (
-          <Chip
-            label={proLabel}
-            size="small"
-            sx={{
-              height: 19,
-              borderRadius: '2px',
-              ...labelSx({ track: '0.06em', size: '0.6rem', caps: false }),
-              backgroundColor: 'transparent',
-              border: '1px solid var(--rule)',
-              color: 'var(--fg-faint)',
-            }}
-          />
-        )}
       </Box>
 
       <Typography variant="body2" sx={{ mt: 1.5, color: 'var(--fg-dim)', maxWidth: '22rem' }}>
@@ -144,7 +125,7 @@ export function HowItWorks() {
           }}
         >
           {steps.slice(0, 2).map((step, i) => (
-            <Step key={step.label} step={step} i={i} proLabel={d.plans.proOnly} />
+            <Step key={step.label} step={step} i={i} />
           ))}
         </Box>
 
@@ -201,7 +182,7 @@ export function HowItWorks() {
           }}
         >
           {steps.slice(2).map((step, i) => (
-            <Step key={step.label} step={step} i={i + 2} proLabel={d.plans.proOnly} />
+            <Step key={step.label} step={step} i={i + 2} />
           ))}
         </Box>
       </Box>

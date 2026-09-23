@@ -1,12 +1,10 @@
-import { Box, Chip, Typography } from '@mui/material';
+import { Box, Typography } from '@mui/material';
 import { useTranslation } from 'react-i18next';
 import { Section } from './Section';
 import { labelSx } from '../theme';
 import { useDict } from '../i18n/useDict';
 import { pathFor } from '../routes';
 import type { Lang } from '../i18n';
-
-const KITCHEN_ROLE = 3;
 
 export function Roles() {
   const d = useDict();
@@ -23,7 +21,7 @@ export function Roles() {
           gap: { xs: 2, md: 2.5 },
         }}
       >
-        {d.roles.items.map((role, i) => (
+        {d.roles.items.map((role) => (
           <Box
             key={role.name}
             sx={{
@@ -37,13 +35,6 @@ export function Roles() {
               <Typography component="h3" sx={{ ...labelSx({ track: '0.14em', size: '0.74rem' }), color: 'var(--fg)' }}>
                 {role.name}
               </Typography>
-              {i === KITCHEN_ROLE && (
-                <Chip
-                  label={d.plans.proOnly}
-                  size="small"
-                  sx={{ height: 19, borderRadius: '2px', ...labelSx({ track: '0.04em', size: '0.6rem', caps: false }), backgroundColor: 'transparent', border: '1px solid var(--rule)', color: 'var(--fg-faint)' }}
-                />
-              )}
             </Box>
             <Typography variant="body2" sx={{ mt: 1.25, color: 'var(--fg-dim)' }}>
               {role.body}

@@ -15,7 +15,8 @@ import type { Lang } from '../i18n';
  * ways to buy it, and what support costs after that. It used to be two support tiers with feature
  * lists, three notes and an earn-back sum, which put the same figures in front of the reader four
  * times and read as four products to choose between. The same section serves the home page and the
- * price page; only the button differs.
+ * price page. The home page gets the short form: the two packages in a line each, support, and one
+ * way through to the full price. The drawing and the lists live on the price page only.
  */
 export function Plans({ onPricingPage = false }: { onPricingPage?: boolean } = {}) {
   const { t, i18n } = useTranslation();
@@ -33,14 +34,16 @@ export function Plans({ onPricingPage = false }: { onPricingPage?: boolean } = {
       lede={onPricingPage ? undefined : d.plans.body}
       rhythm={onPricingPage ? 'close' : 'major'}
     >
-      <SetupDiagram />
+      {onPricingPage && <SetupDiagram />}
 
-      <Typography component="h2" variant="h3" sx={{ mt: { xs: 7, md: 9 } }}>
-        {p.packagesLabel}
-      </Typography>
+      {onPricingPage && (
+        <Typography component="h2" variant="h3" sx={{ mt: { xs: 7, md: 9 } }}>
+          {p.packagesLabel}
+        </Typography>
+      )}
       <Box
         sx={{
-          mt: { xs: 3, md: 4 },
+          mt: onPricingPage ? { xs: 3, md: 4 } : 0,
           display: 'grid',
           gridTemplateColumns: { xs: '1fr', md: 'repeat(2, minmax(0,1fr))' },
           gap: { xs: 2.5, md: 3 },
@@ -80,7 +83,12 @@ export function Plans({ onPricingPage = false }: { onPricingPage?: boolean } = {
             <Typography component="p" sx={{ mt: 0.75, ...labelSx({ track: '0.08em', size: '0.66rem' }), color: 'var(--fg-faint)' }}>
               {pkg.priceNote}
             </Typography>
-            {[
+            {!onPricingPage && (
+              <Typography variant="body2" sx={{ mt: 2.5, pt: 2, borderTop: '1px solid var(--rule)', color: 'var(--fg-dim)' }}>
+                {pkg.summary}
+              </Typography>
+            )}
+            {onPricingPage && [
               { label: p.packagesWeLabel, lines: pkg.we },
               { label: p.packagesYouLabel, lines: pkg.you },
               { label: p.packagesPayLabel, lines: pkg.pay },
@@ -98,34 +106,35 @@ export function Plans({ onPricingPage = false }: { onPricingPage?: boolean } = {
                 </Box>
               </Box>
             ))}
-            <Box sx={{ flexGrow: 1, minHeight: 24 }} />
-            {/* On the home page the reader has not seen the terms yet, so the button leads to them.
-                On the price page it hands the package to the callback form below. */}
-            <Button
-              {...(onPricingPage
-                ? {
-                    onClick: () => {
-                      askForCallback(pkg.name);
-                      document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
-                    },
-                  }
-                : { href: pathFor({ kind: 'pricing' }, lang) })}
-              variant="outlined"
-              fullWidth
-              sx={{
-                borderColor: i === 0 ? 'var(--fg)' : 'var(--fg-faint)',
-                color: 'var(--fg)',
-                '&:hover': { borderColor: 'var(--fg)', backgroundColor: 'var(--surface)' },
-              }}
-            >
-              {onPricingPage ? t('plans.choose', { plan: pkg.name }) : p.fromHome}
-            </Button>
+            {/* On the price page each card hands its package to the callback form below. */}
+            {onPricingPage && (
+              <>
+                <Box sx={{ flexGrow: 1, minHeight: 24 }} />
+                <Button
+                  onClick={() => {
+                    askForCallback(pkg.name);
+                    document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
+                  }}
+                  variant="outlined"
+                  fullWidth
+                  sx={{
+                    borderColor: i === 0 ? 'var(--fg)' : 'var(--fg-faint)',
+                    color: 'var(--fg)',
+                    '&:hover': { borderColor: 'var(--fg)', backgroundColor: 'var(--surface)' },
+                  }}
+                >
+                  {t('plans.choose', { plan: pkg.name })}
+                </Button>
+              </>
+            )}
           </Stack>
         ))}
       </Box>
-      <Typography variant="body2" sx={{ mt: 2.5, color: 'var(--fg-faint)' }}>
-        {p.packagesSpec}
-      </Typography>
+      {onPricingPage && (
+        <Typography variant="body2" sx={{ mt: 2.5, color: 'var(--fg-faint)' }}>
+          {p.packagesSpec}
+        </Typography>
+      )}
 
       {/* Support, after the purchase and visibly separate from it: one line, two rates. */}
       <Box
@@ -168,10 +177,20 @@ export function Plans({ onPricingPage = false }: { onPricingPage?: boolean } = {
         ))}
       </Box>
 
+      {/* The home page's one way through to the full price, once rather than once per card. */}
       {!onPricingPage && (
-        <Typography variant="body2" sx={{ mt: 2.5, color: 'var(--fg-faint)' }}>
-          {d.plans.vatNote}
-        </Typography>
+        <Stack direction={{ xs: 'column', sm: 'row' }} sx={{ mt: 3, gap: 2, alignItems: { sm: 'center' }, justifyContent: 'space-between' }}>
+          <Typography variant="body2" sx={{ color: 'var(--fg-faint)' }}>
+            {d.plans.vatNote}
+          </Typography>
+          <Button
+            href={pathFor({ kind: 'pricing' }, lang)}
+            variant="outlined"
+            sx={{ borderColor: 'var(--fg)', color: 'var(--fg)', '&:hover': { borderColor: 'var(--fg)', backgroundColor: 'var(--surface)' } }}
+          >
+            {p.fromHome}
+          </Button>
+        </Stack>
       )}
     </Section>
   );

@@ -529,7 +529,7 @@ const en = {
         summary: 'We bring and install all the equipment.',
         we: ['Easymaz licence, yours for good', 'Mini PC, 15-inch POS terminal, receipt printer, cash drawer, UPS', 'Room survey, installation and test'],
         you: ['Nothing but the counter'],
-        pay: ['Licence: 138,000 at signing, or 2 × 69,000 six months apart', 'Equipment: quoted on the day, before we order it'],
+        pay: ['Licence: 138,000, paid in full at signing', 'Equipment: quoted on the day, before we order it'],
       },
     ],
     packagesSpec: 'Mini PC: Intel N100 or N150, 16GB, 512GB NVMe, 2.5GbE. Price valid until 31 January 2027. With Core, we check your printer and drawer before we quote.',
@@ -537,7 +537,7 @@ const en = {
     tableHead: { item: 'What', price: 'Price', note: 'Terms' },
     rows: [
       { item: 'Licence, Core', price: '124,200 ETB', note: 'Once, paid in full at signing.' },
-      { item: 'Licence, Turnkey', price: '138,000 ETB', note: 'Once. Or 2 × 69,000 six months apart.' },
+      { item: 'Licence, Turnkey', price: '138,000 ETB', note: 'Once, paid in full at signing.' },
       { item: 'Mini PC, Core', price: '100,000 ETB', note: 'Once. Valid until 31 January 2027.' },
       { item: 'Installation, Core', price: 'Quoted', note: 'On the day.' },
       { item: 'Equipment, Turnkey', price: 'Quoted', note: 'On the day, installed and tested.' },
@@ -557,7 +557,7 @@ const en = {
       },
       {
         q: 'Can I pay in parts?',
-        a: 'With Turnkey, yes: the licence in 2 × 69,000, six months apart. Core is paid in full at signing. Equipment is always paid before we order it.',
+        a: 'No. The licence is paid once, in full, at signing, under both Core and Turnkey. Equipment is always paid before we order it. Support is paid a term ahead, and is optional.',
       },
       {
         q: 'What if my printer is not supported?',

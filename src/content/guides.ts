@@ -114,7 +114,7 @@ export const GUIDES: Guide[] = [
           {
             list: [
               'Core: the licence, 124,200 ETB, and a mini PC with Easymaz installed, 100,000 ETB. 224,200 ETB in all, paid in full at signing. You bring the POS terminal, an 80 mm ESC/POS printer on USB or Ethernet, a cash drawer that opens through it, and a UPS.',
-              'Turnkey: the licence, 138,000 ETB, at signing or in two payments of 69,000 six months apart. All the equipment, a 15-inch POS terminal included, surveyed, installed and tested, quoted on the day.',
+              'Turnkey: the licence, 138,000 ETB, paid in full at signing. All the equipment, a 15-inch POS terminal included, surveyed, installed and tested, quoted on the day.',
               'Equipment is paid in full before it is ordered.',
               'Support: 17,250 ETB a month and optional, bought three, six or twelve months at a time. Over three years it adds 621,000 ETB. The register keeps selling without it.',
               'Every figure includes VAT.',
@@ -177,7 +177,7 @@ export const GUIDES: Guide[] = [
           {
             list: [
               'መሠረታዊ፦ ፈቃዱ 124,200 ብር እና ኢዚማዝ የተጫነበት ሚኒ ፒሲ 100,000 ብር። በአጠቃላይ 224,200 ብር፣ ሲፈረም ሙሉ በሙሉ። የPOS ተርሚናል፣ በUSB ወይም በEthernet የሚገናኝ 80 ሚሜ ESC/POS ማተሚያ፣ በማተሚያው የሚከፈት የገንዘብ ሳጥንና ዩፒኤስ የእርስዎ ናቸው።',
-              'ሙሉ ተከላ፦ ፈቃዱ 138,000 ብር፣ ሲፈረም ወይም በስድስት ወር ልዩነት በሁለት 69,000 ብር ክፍያ። 15 ኢንች የPOS ተርሚናልን ጨምሮ ሁሉም መሣሪያ ተለክቶ፣ ተተክሎና ተፈትኖ፤ ዋጋው በዕለቱ ይሰጣል።',
+              'ሙሉ ተከላ፦ ፈቃዱ 138,000 ብር፣ ሲፈረም ሙሉ በሙሉ። 15 ኢንች የPOS ተርሚናልን ጨምሮ ሁሉም መሣሪያ ተለክቶ፣ ተተክሎና ተፈትኖ፤ ዋጋው በዕለቱ ይሰጣል።',
               'መሣሪያ ከመታዘዙ በፊት ሙሉ በሙሉ ይከፈላል።',
               'ድጋፍ፦ በወር 17,250 ብር፣ በምርጫ፤ ለሦስት፣ ለስድስት ወይም ለአሥራ ሁለት ወር በአንድ ጊዜ ይገዛል። በሦስት ዓመት 621,000 ብር ይጨምራል። ካሽ ሬጅስተሩ ያለ ድጋፍም መሸጡን ይቀጥላል።',
               'ሁሉም ዋጋዎች ተ.እ.ታ.ን ያካትታሉ።',

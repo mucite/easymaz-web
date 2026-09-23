@@ -165,7 +165,7 @@ const OFFERS = [
     priceCurrency: 'ETB',
     category: 'one-time',
     description:
-      'Perpetual licence for one restaurant, VAT included. At signing, or two payments of 69,000 six months apart. Equipment and installation quoted on the day.',
+      'Perpetual licence for one restaurant, VAT included, paid in full at signing. Equipment and installation quoted on the day.',
   },
   {
     '@type': 'Offer',

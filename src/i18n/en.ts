@@ -361,200 +361,25 @@ const en = {
     eyebrow: 'Pricing',
     title: 'You buy it. You own it.',
     /*
-     * The page used to open on "the monthly rate" because the product was a subscription. It is a
-     * sale now — the system is sold outright and the fee buys support — and the heading has to say
-     * so before the reader meets a figure with "per month" under it, or they will read the monthly
-     * number as the whole price.
-     *
-     * This said the change followed from Easymaz being "licensed under Directive 1142/2026 as a
-     * supplier". It does not, and Easymaz is not: a submission is being prepared. The sentence was
-     * in a comment rather than in copy, which is the only reason it never shipped — and a comment
-     * is where next year's copy gets written from. See the accreditation section in the README for
-     * what may be said and when.
+     * Written for somebody who has never bought a register. The price section used to carry two
+     * support tiers with feature lists, three notes and an earn-back sum, which repeated the same
+     * figures four times. It now says three things: what goes on the counter, the two ways to buy
+     * it, and what support costs after that.
      */
-    /*
-     * The word "till" is the one thing on this page allowed to say it, because it is the rule:
-     * British, technical, and it names one thing in a product that also takes mobile
-     * money, cards and QR orders. The sentence also buried its own point in a subordinate clause:
-     * what a reader needs is that stopping the fee does not stop the system, said in that order.
-     */
-    body: 'The system is yours outright for one payment. The monthly fee is support — stop paying it and Easymaz keeps working.',
-    perMonth: 'per month, support',
-    perMonthPerLocation: 'per branch, per month, support',
-    /*
-     * This line sits under the rate on every card and it is not optional.
-     *
-     * A card reading "15,000 / per month" beside a competitor's subscription is a card that has
-     * quietly hidden a 138,000 licence, and a buyer who finds it on the phone call has been sold
-     * to. The rate and the thing the rate does not include are one thought, so they are printed as
-     * one.
-     */
-    licenceNote: 'plus the licence once, from 124,200 ETB',
-    /*
-     * The same sentence is wrong on the Enterprise card, which is why there are two.
-     *
-     * The licence is per premises: each branch is its own Box, its own FS number and machine
-     * registration code, its own installation. A chain buying three branches buys three systems.
-     * "Plus 138,000 once" beside a per-branch rate reads as one licence covering the whole chain,
-     * which understates a three-branch purchase by 276,000 — the largest number on the page, wrong,
-     * on the card belonging to the customer who spends the most.
-     */
-    licenceNotePerLocation: 'plus a licence once per branch, from 124,200 ETB',
-    /*
-     * VAT, said once and said plainly.
-     *
-     * Every figure on this page is exclusive of it, and a page that quotes six-figure sums without
-     * saying so is inviting the reader to work out the wrong total — the same omission the licence
-     * note above exists to close. It carries the answer to the objection with it: nearly every
-     * restaurant the Directive reaches is VAT-registered, and a registered buyer recovers the tax,
-     * so the fifteen per cent is a cash-flow question for them rather than a cost.
-     */
-    vatNote: 'Every figure on this page includes 15% VAT. If you are VAT-registered you reclaim it in the normal way.',
-    /**
-     * A figure and then the short lines that qualify it, rather than a paragraph. A price is
-     * scanned before it is read, so each note leads with its figure and the sentences are cut to
-     * one clause each. Keep the em dashes out of these: a dash inside a sentence about money makes
-     * a reader stop to work out whether what follows is an aside or a condition.
-     */
-    /*
-     * Three numbers, in the order a buyer meets them.
-     *
-     * The licence leads, because it is the whole difference between this and every subscription in
-     * Addis and it is the reason the monthly figure is low. Then what they actually hand over on
-     * day one, which is the number that decides whether the conversation continues. Then what it
-     * has to earn back.
-     *
-     * No invented statistic anywhere here. What is offered is multiplication the reader can do on a
-     * figure they supply themselves: 15,000 / 30 is 500 a day, and 400 x 2 x 30 is 24,000. Both
-     * sums are true; neither is a claim about their restaurant.
-     */
-    termsLabel: 'Support, if you want it',
-    termsFigure: '17,250 ETB',
-    termsFigureNote: 'A month, and optional',
-    /*
-     * One price, and a discount described as one.
-     *
-     * This read "Pay it at signing for 108,000, or spread it over twelve months at 10,000", which
-     * puts two numbers in front of a reader without saying which is the price. The answer is that
-     * 138,000 is the price and 13,800 is what comes off for paying at signing, so the line says
-     * that in that order.
-     */
-    termsLines: [
-      '15,525 a month for each restaurant, once you have two or more.',
-      'Bought three, six or twelve months at a time, paid in advance.',
-      'Take none, or stop later. Easymaz goes on registering sales either way.',
-    ],
-    setupLabel: 'What it costs to open',
-    setupFigure: 'From 199,200 ETB',
-    setupFigureNote: 'Core: licence and mini PC',
-    /*
-     * What it takes to open, and support is not in it.
-     *
-     * This led with 171,350 — equipment plus a first quarter of support — which quietly made support
-     * part of the price of starting. It is not: the equipment and the licence are what commission a
-     * restaurant, and a customer may take no support at all and still trade, which is the whole
-     * meaning of a perpetual licence. Quoting a figure that bundles support describes a subscription
-     * with a deposit, and that is the thing this model exists not to be.
-     *
-     * The figure is the licence, not a total: equipment is imported, so it is quoted on the day.
-     */
-    setupLines: [
-      'Core: licence 124,200 and mini PC 75,000. You bring the rest.',
-      'Turnkey: licence 138,000 and all equipment, installed.',
-      'Licence in full, or two payments of 69,000 six months apart.',
-      'Turnkey equipment quoted on the day. Equipment is paid before we order it.',
-    ],
-    /*
-     * The earn-back, set against what they actually pay rather than the smallest part of it.
-     *
-     * This said "under 500 a day, on 15,000 a month" and offered two 400 ETB tables an evening —
-     * 24,000 a month, 800 a day — as the thing that covers it. The comparison was true of the old
-     * 23,000 subscription and is not true of the first year here: licence instalment and support
-     * together are 25,000 a month, which is 833 a day, and 800 does not cover 833. Quoting the
-     * support fee alone would have hidden that behind the smallest of the three sums a restaurant
-     * pays, on the one note whose whole purpose is to be checkable.
-     *
-     * So both figures are given, and the tables go from two to three: 400 x 3 x 30 is 36,000 a
-     * month, which covers the first year and the years after it. Still multiplication the reader
-     * can do on a number they supply themselves, and still no leakage statistic anywhere.
-     */
-    roiLabel: 'What it has to earn back',
-    roiFigure: 'Under 975 ETB',
-    roiFigureNote: 'A day, in the first year',
-    roiLines: [
-      'Year one is 28,750 a month: the licence spread across twelve, and 17,250 of support.',
-      'Over thirty days that is the figure above. After year one only support is left: under 600.',
-      'Three 400 ETB tables an evening that never reach the register is 36,000 a month.',
-      'Arithmetic, not a promise.',
-    ],
+    body: 'Pay once and Easymaz is yours. Pick the package that fits your counter.',
+    vatNote: 'All prices include 15% VAT. If you are VAT-registered you reclaim it.',
     currency: 'ETB',
-    includesLabel: 'Everything in {{plan}}, plus',
-    limitUsers: 'staff',
-    // Restaurants, not tables. With no cap on tables or staff the only figure that separates the
-    // two plans is how many restaurants each covers, and a stat that reads the same on both cards
-    // tells a reader nothing about which to choose.
-    limitLocations: 'restaurants',
-    popular: 'Most restaurants',
     choose: 'Request a callback',
     proOnly: 'Professional',
-    items: [
-      {
-        name: 'Professional',
-        price: '17,250',
-        // Explicit rather than absent: the dictionary's type is inferred from this
-        // literal, and a field on only one plan makes the two plans different shapes.
-        perLocation: false,
-        forWho: 'A restaurant with a kitchen.',
-        // The whole list, not the difference. It used to name only what it added to Starter,
-        // which was right while Starter sat above it on the page and is a half-described
-        // product now that it is the first thing a buyer reads.
-        /*
-         * Ordered by what a menu app cannot do, not by what is easiest to say.
-         *
-         * This opened on "QR menu for customers" and "Unlimited menu items" — the two lines every
-         * free competitor in Addis also prints. A reader comparing lists met the commodity first
-         * and the register second. The register, the named accounts and the printed receipt lead now;
-         * the menu is last, where an included extra belongs.
-         */
-        features: [
-          'Order taking on the register',
-          'Waiter and cashier accounts',
-          'Receipt printing',
-          'Sales reports',
-          'Kitchen screen',
-          'Kitchen staff accounts',
-          'Table assignment',
-          'Late order alerts',
-          'Mobile payments',
-          'Unlimited tables and staff',
-          'QR menu for customers',
-          'Unlimited menu items',
-        ],
-        users: 'Unlimited',
-        locations: '1',
-      },
-      {
-        name: 'Enterprise',
-        price: '15,525',
-        perLocation: true,
-        forWho: 'A chain, on one account.',
-        // Not "unlimited staff" and "unlimited tables" — those are the two figures printed
-        // directly above, and a card that lists its own stats back as features reads as padding.
-        // What the tier adds is the branches and how they are run.
-        features: [
-          'Every branch on one account, however many',
-          'Switch between branches from one login',
-          'Each branch keeps its own register, menu and staff',
-          'One payment for all of them, priced per restaurant',
-          'Add a branch without opening a new account',
-        ],
-        users: 'Unlimited',
-        // Two at least, and no most: each restaurant pays for itself, so a ceiling would only
-        // refuse a chain that arrives with its own costs covered. The floor is the part that has to
-        // be said, or the cheaper per-location rate is the cheap way to run one restaurant.
-        locations: '2+',
-      },
-    ],
+    support: {
+      label: 'Support after you open',
+      tag: 'Optional',
+      items: [
+        { price: '17,250 ETB', unit: 'a month', who: 'One restaurant' },
+        { price: '15,525 ETB', unit: 'a month, each', who: 'Two or more restaurants' },
+      ],
+      note: 'Phone help every day, 8:00 to 22:00. Stop any time: Easymaz keeps working.',
+    },
   },
   support: {
     label: 'Support',
@@ -661,11 +486,29 @@ const en = {
      */
     description:
       'Cash register price in Ethiopia: Core from 199,200 ETB, bought not rented. Turnkey equipment quoted on the day. VAT included.',
-    lede:
-      'Bought, not rented. Two packages: Core if you have your own printer, drawer and UPS, Turnkey if you want everything installed. Core is 199,200 with the mini PC. Turnkey equipment is quoted on the day. All prices include VAT.',
+    lede: 'Pay once and Easymaz is yours. Choose Core or Turnkey. All prices include VAT.',
+    /**
+     * The counter, drawn, with a line to each thing on it. The switch shows which of them we bring
+     * and which the restaurant brings, because that is the only difference between the packages.
+     */
+    setup: {
+      label: 'What goes on your counter',
+      switchLabel: 'Package',
+      we: 'We provide',
+      you: 'You provide',
+      items: {
+        tablet: 'Tablet',
+        stand: 'Tablet stand',
+        minipc: 'Mini PC, runs Easymaz',
+        drawer: 'Cash drawer',
+        printer: 'Receipt printer, 80 mm',
+        ups: 'UPS, backup power',
+      },
+    },
     /**
      * The two packages. Core first: it is the recommendation, since most restaurants already own a
-     * printer and a drawer. The Core mini PC is one model, so it has a fixed price with a validity date; Turnkey equipment varies by room and is quoted on the day.
+     * printer and a drawer. The Core mini PC is one model, so it has a fixed price with a validity
+     * date; Turnkey equipment varies by room and is quoted on the day.
      */
     packagesLabel: 'Two packages',
     packagesRecommended: 'Recommended',
@@ -675,114 +518,53 @@ const en = {
     packages: [
       {
         name: 'Core',
-        forWho: 'You have a printer, drawer and UPS, or will buy them.',
+        forWho: 'Already have a receipt printer, cash drawer and UPS? Take Core.',
         price: '199,200 ETB',
-        priceNote: 'Licence and mini PC, at signing',
-        we: [
-          'Licence, permanent',
-          'Mini PC with Easymaz installed',
-          'Installation, quoted on the day',
-        ],
-        you: ['Tablet and stand', '80 mm thermal printer', 'Cash drawer', 'UPS'],
-        pay: ['Licence: 124,200 at signing, or 2 × 69,000', 'Mini PC: 75,000, paid before we order it'],
+        priceNote: 'Licence and mini PC, paid once',
+        we: ['Easymaz licence, yours for good', 'Mini PC with Easymaz set up', 'Installation, quoted on the day'],
+        you: ['Tablet and stand', 'Receipt printer, 80 mm', 'Cash drawer', 'UPS'],
+        pay: ['Licence: 124,200, or 2 × 69,000 six months apart', 'Mini PC: 75,000, before we order it'],
       },
       {
         name: 'Turnkey',
-        forWho: 'We survey, import, install and test everything.',
+        forWho: 'Starting from nothing? We bring and install everything.',
         price: '138,000 ETB',
-        priceNote: 'Licence, plus equipment quoted on the day',
-        we: [
-          'Licence, permanent',
-          'Mini PC, tablet stand, 80 mm thermal printer, cash drawer, UPS',
-          'Survey, installation and test',
-        ],
+        priceNote: 'Licence. Equipment quoted on the day',
+        we: ['Easymaz licence, yours for good', 'Mini PC, tablet stand, receipt printer, cash drawer, UPS', 'Room survey, installation and test'],
         you: ['Tablet'],
-        pay: ['Licence: 138,000 at signing, or 2 × 69,000', 'Equipment: quoted on the day, paid before we order it'],
+        pay: ['Licence: 138,000, or 2 × 69,000 six months apart', 'Equipment: quoted on the day, before we order it'],
       },
     ],
-    packagesSpec: 'Mini PC: Intel N100 or N150, 16GB, 512GB NVMe, 2.5GbE. Mini PC price valid until 31 January 2027. Quotes hold 30 days.',
-    /** The table: one line per thing a restaurant is actually charged for. */
-    tableLabel: 'Every charge, in one table',
+    packagesSpec: 'Mini PC: Intel N100 or N150, 16GB, 512GB NVMe, 2.5GbE. Price valid until 31 January 2027.',
+    tableLabel: 'All prices',
     tableHead: { item: 'What', price: 'Price', note: 'Terms' },
     rows: [
-      {
-        item: 'Licence, Core',
-        price: '124,200 ETB',
-        note: 'Once, permanent. At signing, or 2 × 69,000 six months apart.',
-      },
-      {
-        item: 'Licence, Turnkey',
-        price: '138,000 ETB',
-        note: 'Once, permanent. At signing, or 2 × 69,000 six months apart.',
-      },
-      {
-        item: 'Mini PC, Core',
-        price: '75,000 ETB',
-        note: 'Once. Valid until 31 January 2027. Paid before we order it.',
-      },
-      {
-        item: 'Other equipment',
-        price: 'Quoted',
-        note: 'Core: installation. Turnkey: everything installed. Paid before we order it.',
-      },
-      {
-        item: 'Support, Professional',
-        price: '17,250 ETB',
-        note: 'A month, for one restaurant. Bought three, six or twelve months at a time in advance, so the shortest term is 51,750.',
-      },
-      {
-        item: 'Support, Enterprise',
-        price: '15,525 ETB',
-        note: 'A month for each restaurant, once you have two or more on one account.',
-      },
+      { item: 'Licence, Core', price: '124,200 ETB', note: 'Once. Or 2 × 69,000 six months apart.' },
+      { item: 'Licence, Turnkey', price: '138,000 ETB', note: 'Once. Or 2 × 69,000 six months apart.' },
+      { item: 'Mini PC, Core', price: '75,000 ETB', note: 'Once. Valid until 31 January 2027.' },
+      { item: 'Installation, Core', price: 'Quoted', note: 'On the day.' },
+      { item: 'Equipment, Turnkey', price: 'Quoted', note: 'On the day, installed and tested.' },
+      { item: 'Support, one restaurant', price: '17,250 ETB', note: 'A month. Optional. Paid 3, 6 or 12 months ahead.' },
+      { item: 'Support, two or more', price: '15,525 ETB', note: 'A month, each restaurant. Optional.' },
     ],
-    faqLabel: 'What buyers ask',
-    /**
-     * Four questions, and every answer is a fact already on the page rather than a position.
-     *
-     * <p>They are the four a caller asks before anything else, in the order they ask them, and
-     * they are here rather than on the home page because they are questions about money. The
-     * schema on this page carries the same four, so a result that answers one of them in the
-     * search page itself is answering it in these words.
-     */
+    faqLabel: 'Questions',
+    /** Four questions a first-time buyer asks, one or two sentences each. The schema carries them. */
     faq: [
       {
-        q: 'Does Easymaz stop working if I stop paying for support?',
-        a: 'No. The licence is permanent and the system is yours: it goes on taking orders, printing receipts and registering sales whether or not a support term is running. Support buys the people, not the software.',
+        q: 'What is the licence?',
+        a: 'Your right to use Easymaz. You pay once and it is yours for good.',
       },
       {
-        /*
-         * The charge with the weakest stated justification, answered where it is being decided.
-         *
-         * The directive's part in this was written on the register page and in the support line,
-         * which is to say on two documents nobody reads while comparing prices. A monthly fee with
-         * no argument attached reads as a subscription by another name — and that is the one thing
-         * this pricing exists not to be.
-         */
-        q: 'What is the support fee actually for?',
-        a: 'Two things the directive puts on it, and one it does not. Article 14(1)(e) of Directive 1142/2026 requires an accredited supplier to run an organised support centre reachable by website and telephone: no desk, no accreditation, and a system nobody may lawfully register a sale through. Article 22(1)(b)(1) is the one you will meet in an outage: where a fault cannot be fixed within two hours, our written confirmation that it cannot is what lets you invoice on paper until the system is back. That confirmation is not part of what the support fee buys and never was — it is your cover under the directive, and you get it whether or not a support term is running. What the fee buys is how fast the answer comes and the hours it comes in. The third thing is not law, it is arithmetic: the line is answered every day from 8:00 to 22:00 when a restaurant cannot sell, which is ninety-eight hours a week and more people than one. That is what 17,250 a month pays for, and it is why the figure is what it is rather than a number chosen to look small.',
+        q: 'What if I stop paying for support?',
+        a: 'Easymaz keeps working. Support is phone and on-site help, not the software.',
       },
       {
-        q: 'Can the licence be paid in instalments?',
-        a: 'Yes: two payments of 69,000, six months apart. Equipment is paid in full before we order it.'
+        q: 'Can I pay in parts?',
+        a: 'The licence, yes: 2 × 69,000, six months apart. Equipment is paid before we order it.',
       },
       {
-        q: 'Why is Turnkey equipment quoted on the day?',
-        a: 'It is imported and fitted to the room, so its cost moves. The Core mini PC is one model, so it has a fixed price until 31 January 2027.',
-      },
-      {
-        q: 'Is VAT included in these prices?',
-        a: 'Yes. Every figure on this page includes 15% VAT. A VAT-registered restaurant reclaims it in the normal way.',
-      },
-      {
-        // The one thing in the package a buyer finds out about late unless it is asked and answered
-        // here. A cost that appears after a quote is the cost a customer remembers.
         q: 'Is the tablet included?',
-        a: 'No. The stand that holds it is, and so are the mini PC, the printer, the drawer and the UPS — but the tablet the cashier works on you buy yourself. Almost every restaurant already has one, and the ones that do not can buy it anywhere, which is why we do not mark it up. Tell us at the survey what you have and we will say whether it will do the job.',
-      },
-      {
-        q: 'What does the equipment charge cover?',
-        a: 'Core: the mini PC (75,000) and installation. Turnkey: mini PC, tablet stand, 80 mm thermal printer, cash drawer and UPS, surveyed, installed and tested. The tablet is never included.',
+        a: 'No. Use your own; most restaurants have one. We check it before we install.',
       },
     ],
     /** The link from the home page's pricing section to this page. */

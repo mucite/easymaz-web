@@ -67,7 +67,8 @@ export function Section({ id, tone = 'base', eyebrow, title, lede, children, wid
             </Typography>
           )}
         </Box>
-        <Box sx={{ mt: { xs: 4.5, md: 6.5 } }}>{children}</Box>
+        {/* No heading, no gap for one: a headless section continues the block above it. */}
+        <Box sx={{ mt: eyebrow || title || lede ? { xs: 4.5, md: 6.5 } : 0 }}>{children}</Box>
       </Container>
     </Box>
   );

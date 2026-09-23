@@ -161,6 +161,7 @@ export function AddisPage() {
               deciding two different things. */}
           <Stack
             direction={{ xs: 'column', sm: 'row' }}
+            useFlexGap
             spacing={{ xs: 1.25, sm: 4 }}
             sx={{ mt: { xs: 6, md: 8 }, flexWrap: 'wrap', rowGap: 1.25 }}
           >

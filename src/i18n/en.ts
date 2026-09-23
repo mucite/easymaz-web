@@ -743,41 +743,38 @@ const en = {
     description:
       'Cash register for cash and mobile payment, installed at your restaurant in Addis Ababa: we survey, install, test with you and come back when it breaks.',
     lede:
-      'Somebody drives to your restaurant, measures the room, installs the machine and tests it with you before anybody sells through it — then comes back when it breaks. That is what buying a register in this city should mean, and it is why the first question we ask is where you are.',
+      'We come to your restaurant, measure the room, install and test with you, and come back when something breaks.',
     visitLabel: 'What happens, in order',
     visit: [
-      'You tell us where the restaurant is and what you sell. We call back Monday to Saturday, 8:30 to 18:30.',
-      'We come and look at the room: where the counter goes, where the kitchen and the bar print, what the power does in the evening.',
-      'We quote the equipment on the day, and the quote is held for thirty days.',
-      'We photograph your paper menu and Easymaz reads it back — categories, items and prices, in Amharic and English.',
-      'We install it, test it with you, and set up an account for every person who will use it. One evening, not one week.',
+      'Tell us where you are and what you sell. We call back Monday to Saturday, 8:30 to 18:30.',
+      'We visit and look at the counter, the kitchen and the power.',
+      'We quote the equipment on the day. The quote holds 30 days.',
+      'We build your menu from a photo of the paper one, in Amharic and English.',
+      'We install, test with you and set up an account for each person. One evening.',
     ],
-    visitNote:
-      'A fault reported by telephone afterwards is answered within two hours. Where it cannot be fixed in that time we confirm as much, and Article 22(1)(b)(1) makes that confirmation what lets you invoice on paper until the system is back.',
+    visitNote: 'A fault reported by phone is answered within two hours.',
     localLabel: 'What being in the city changes',
     local: [
-      'No call-out fee inside Addis. Survey and installation are in the equipment quote.',
-      'Where a fault needs a person rather than a telephone call, a person comes.',
-      'The menu, the register, the receipts and the reports are in Amharic and English, and receipts are dated in the Ethiopian calendar.',
-      'Payment is cash and Chapa, which settles cards and the mobile money your customers are already using.',
-      'Nothing has a start date yet. Article 29 leaves commencement to a schedule the Authority has not published for this sector, so no café in Addis is late for anything today — which is the whole argument for choosing once rather than quickly.',
+      'No call-out fee inside Addis.',
+      'If a fault needs a person, a person comes.',
+      'Menu, register, receipts and reports in Amharic and English.',
+      'Payment in cash, and Chapa for cards and mobile money.',
     ],
     outsideLabel: 'Outside Addis',
-    outside:
-      'We install outside the city too. The difference is travel: it is quoted on top of the commissioning charge, on the day, and what it comes to depends on the city and on how long the room takes. Tell us where you are and we will say what it adds before you commit to anything.',
+    outside: 'We install outside the city too. Travel is quoted on top, and we tell you the cost before you commit.',
     faqLabel: 'What owners here ask',
     faq: [
       {
         q: 'Do you install in Addis yourselves, or through a reseller?',
-        a: 'Ourselves. The people who survey the room are the people who install the machine and the people who answer the telephone when it stops working.',
+        a: 'Ourselves. The same people survey, install and answer the phone.',
       },
       {
         q: 'How long does the installation take?',
-        a: 'One evening for a single restaurant. That includes building the menu from a photograph of the paper one and setting up an account for each person who will use it, so staff can work the next service rather than train for a week.',
+        a: 'One evening for one restaurant, menu and staff accounts included.',
       },
       {
         q: 'Is there a charge for the visit inside Addis?',
-        a: 'No. Survey and installation are in the equipment quote. Outside Addis, travel is quoted on top.',
+        a: 'No. Outside Addis, travel is quoted on top.',
       },
     ],
     registerLink: 'What arrives, and what each person sees',

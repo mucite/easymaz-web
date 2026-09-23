@@ -69,7 +69,7 @@ const am: Resources = {
     // Four short sentences, matching the English beat for beat — see the note there. Declarative,
     // not imperative: "know", "print", "buy once" is ordinary English marketing and is not
     // idiomatic Amharic, which is the same reason the headline above is not an imperative.
-    body: 'ገንዘቡን ማን እንደተቀበለ ያሳያል። ሕጉ የሚጠይቀውን ደረሰኝ በአማርኛ ያትማል። መብራትና መስመር ሲቋረጡም ይሸጣል። የእርስዎ ንብረት ነው — ወርሃዊ ኪራይ የለም።',
+    body: 'ገንዘቡን ማን እንደተቀበለ ያሳያል። ሕጉ የሚጠይቀውን ደረሰኝ ያትማል። መብራትና መስመር ሲቋረጡም ይሸጣል። የእርስዎ ንብረት ነው — ወርሃዊ ኪራይ የለም።',
     // "Have Easymaz installed", not "start now" — see the note in en.ts. ያስገጥሙ
     // is the polite imperative of "to have something fitted", which is what a
     // commissioning visit is; nav.getStarted keeps አሁን ይጀምሩ for the header.
@@ -474,7 +474,7 @@ const am: Resources = {
     local: [
       'በአዲስ አበባ ውስጥ የመጥሪያ ክፍያ የለም።',
       'ብልሽቱ ሰው የሚፈልግ ከሆነ ሰው ይመጣል።',
-      'ሜኑ፣ ሬጅስተር፣ ደረሰኝና ሪፖርት በአማርኛና በእንግሊዝኛ።',
+      'ሜኑ፣ ሬጅስተርና ሪፖርት በአማርኛና በእንግሊዝኛ።',
       'ክፍያ በጥሬ ገንዘብ፣ ለካርድና ለሞባይል ገንዘብ ደግሞ በቻፓ።',
     ],
     outsideLabel: 'ከአዲስ አበባ ውጭ',
@@ -541,7 +541,7 @@ const am: Resources = {
       },
       {
         q: 'ኢዚማዝ በአማርኛ አለ?',
-        a: 'አዎ። ሜኑው፣ መመዝገቢያው፣ ደረሰኞቹና ሪፖርቶቹ በአማርኛና በእንግሊዝኛ ናቸው።',
+        a: 'አዎ። ሜኑው፣ መመዝገቢያውና ሪፖርቶቹ በአማርኛና በእንግሊዝኛ ናቸው። የደረሰኝ ማተሚያዎች የአማርኛ ፊደል ስለሌላቸው፣ በታተመው ደረሰኝ ላይ የአማርኛ የምግብ ስሞች በላቲን ፊደል ይጻፋሉ።',
       },
       {
         q: 'በኢትዮጵያ የምግብ ቤት ካሽ ሬጅስተር (POS) ስንት ያስከፍላል?',

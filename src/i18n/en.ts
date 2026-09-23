@@ -128,14 +128,16 @@ const en = {
      *  1. Cash, with a name against it. What a QR menu app cannot touch, and most of the takings.
      *     "The money", not "every birr": the headline one line above already spends that word, and
      *     hearing it twice in two lines reads as a slogan rather than a sentence.
-     *  2. A receipt that is right here, in Amharic. The detail — TIN, VAT number, Ethiopian date —
-     *     belongs further down the page where there is room to be believed; up here it is enough
-     *     that it is the receipt the law asks for and it is not in English only.
+     *  2. A receipt that is right. The detail — TIN, VAT number, Ethiopian date — belongs further
+     *     down the page where there is room to be believed; up here it is enough that it is the
+     *     receipt the law asks for. It used to add "in Amharic", which the printed receipt is not:
+     *     receipt printers have no Amharic characters, so easymaz-print spells item names in Latin
+     *     letters. The menu, the register and the reports are in Amharic, and say so elsewhere.
      *  3. Power and internet both fail, routinely. A register that stops is a shop that stops.
      *  4. Yours outright. Every competing register here is rented by the month, and this is the
      *     fact that most changes what a buyer thinks they are comparing.
      */
-    body: 'Shows who took the money. Prints the receipt the law asks for, in Amharic. Keeps selling when the power and the internet go. Yours outright — no monthly rent.',
+    body: 'Shows who took the money. Prints the receipt the law asks for. Keeps selling when the power and the internet go. Yours outright — no monthly rent.',
     /**
      * Install-framed, not signup-framed.
      *
@@ -762,7 +764,7 @@ const en = {
     local: [
       'No call-out fee inside Addis.',
       'If a fault needs a person, a person comes.',
-      'Menu, register, receipts and reports in Amharic and English.',
+      'Menu, register and reports in Amharic and English.',
       'Payment in cash, and Chapa for cards and mobile money.',
     ],
     outsideLabel: 'Outside Addis',
@@ -861,7 +863,7 @@ const en = {
       },
       {
         q: 'Is Easymaz available in Amharic?',
-        a: 'Yes. The menu, the register, the receipts and the reports are in Amharic and English.',
+        a: 'Yes. The menu, the register and the reports are in Amharic and English. Receipt printers have no Amharic letters, so the printed receipt spells Amharic item names in Latin letters.',
       },
       {
         q: 'How much does a restaurant POS cost in Ethiopia?',

@@ -90,7 +90,7 @@ export const GUIDES: Guide[] = [
           },
           {
             p: [
-              'A charge the quote does not name is a charge you learn about later. The usual ones are the tablet or screen the cashier works on, and somebody entering the menu.',
+              'A charge the quote does not name is a charge you learn about later. The usual ones are the POS terminal or screen the cashier works on, and somebody entering the menu.',
             ],
           },
           { h: 'Compare over three years, not on the first day' },
@@ -109,9 +109,19 @@ export const GUIDES: Guide[] = [
           },
           { h: 'What Easymaz costs' },
           {
+            p: ['Our own price, laid out the way this guide says every quote should be.'],
+          },
+          {
+            list: [
+              'Core: the licence, 124,200 ETB, and a mini PC with Easymaz installed, 75,000 ETB. 199,200 ETB in all, paid in full at signing. You bring the POS terminal, an 80 mm ESC/POS printer on USB or Ethernet, a cash drawer that opens through it, and a UPS.',
+              'Turnkey: the licence, 138,000 ETB, at signing or in two payments of 69,000 six months apart. All the equipment, a 15-inch POS terminal included, surveyed, installed and tested, quoted on the day.',
+              'Equipment is paid in full before it is ordered.',
+              'Support: 17,250 ETB a month and optional, bought three, six or twelve months at a time. Over three years it adds 621,000 ETB. The register keeps selling without it.',
+              'Every figure includes VAT.',
+            ],
+          },
+          {
             p: [
-              'Our own price, laid out the way this guide says every quote should be. Two packages. Core: the licence, 124,200 ETB at signing, and a mini PC with Easymaz installed, 75,000 ETB, so 199,200 in all; you bring the POS terminal, printer, drawer and UPS. Turnkey: the licence, 138,000 ETB, and all the equipment, a 15-inch POS terminal included, surveyed, installed and tested. The Turnkey licence can be paid as two payments of 69,000 six months apart; Core is paid in full at signing. Turnkey equipment is quoted on the day. Equipment is paid before it is ordered.',
-              'Support is 17,250 ETB a month and optional, bought three, six or twelve months at a time. Over three years it adds 621,000 ETB. The register keeps selling without it, because the licence does not depend on support. Every figure includes VAT.',
               'Prices are Easymaz’s as of September 2026. This is a guide for restaurant owners comparing quotes, not legal or tax advice; your accountant or the Ministry of Revenues is the authority on how the directive applies to your business.',
             ],
           },
@@ -143,7 +153,7 @@ export const GUIDES: Guide[] = [
           },
           {
             p: [
-              'ዋጋ ማቅረቢያው ያልጠቀሰው ክፍያ በኋላ የሚያውቁት ክፍያ ነው። የተለመዱት ካሸሩ የሚሠራበት ታብሌት ወይም ስክሪን፣ እና ሜኑውን የሚያስገባ ሰው ናቸው።',
+              'ዋጋ ማቅረቢያው ያልጠቀሰው ክፍያ በኋላ የሚያውቁት ክፍያ ነው። የተለመዱት ካሸሩ የሚሠራበት የPOS ተርሚናል ወይም ስክሪን፣ እና ሜኑውን የሚያስገባ ሰው ናቸው።',
             ],
           },
           { h: 'በመጀመሪያው ቀን ሳይሆን በሦስት ዓመት ያወዳድሩ' },
@@ -162,9 +172,19 @@ export const GUIDES: Guide[] = [
           },
           { h: 'ኢዚማዝ ስንት ያስከፍላል' },
           {
+            p: ['የራሳችን ዋጋ፣ ይህ ማብራሪያ ማንኛውም ዋጋ ማቅረቢያ መሆን አለበት በሚለው መልኩ።'],
+          },
+          {
+            list: [
+              'መሠረታዊ፦ ፈቃዱ 124,200 ብር እና ኢዚማዝ የተጫነበት ሚኒ ፒሲ 75,000 ብር። በአጠቃላይ 199,200 ብር፣ ሲፈረም ሙሉ በሙሉ። የPOS ተርሚናል፣ በUSB ወይም በEthernet የሚገናኝ 80 ሚሜ ESC/POS ማተሚያ፣ በማተሚያው የሚከፈት የገንዘብ ሳጥንና ዩፒኤስ የእርስዎ ናቸው።',
+              'ሙሉ ተከላ፦ ፈቃዱ 138,000 ብር፣ ሲፈረም ወይም በስድስት ወር ልዩነት በሁለት 69,000 ብር ክፍያ። 15 ኢንች የPOS ተርሚናልን ጨምሮ ሁሉም መሣሪያ ተለክቶ፣ ተተክሎና ተፈትኖ፤ ዋጋው በዕለቱ ይሰጣል።',
+              'መሣሪያ ከመታዘዙ በፊት ሙሉ በሙሉ ይከፈላል።',
+              'ድጋፍ፦ በወር 17,250 ብር፣ በምርጫ፤ ለሦስት፣ ለስድስት ወይም ለአሥራ ሁለት ወር በአንድ ጊዜ ይገዛል። በሦስት ዓመት 621,000 ብር ይጨምራል። ካሽ ሬጅስተሩ ያለ ድጋፍም መሸጡን ይቀጥላል።',
+              'ሁሉም ዋጋዎች ተ.እ.ታ.ን ያካትታሉ።',
+            ],
+          },
+          {
             p: [
-              'የራሳችን ዋጋ፣ ይህ ማብራሪያ ማንኛውም ዋጋ ማቅረቢያ መሆን አለበት በሚለው መልኩ። ሁለት ጥቅሎች አሉ። መሠረታዊ፦ ፈቃዱ ሲፈረም 124,200 ብር እና ኢዚማዝ የተጫነበት ሚኒ ፒሲ 75,000 ብር፣ በአጠቃላይ 199,200 ብር፤ የPOS ተርሚናል፣ ማተሚያ፣ የገንዘብ ሳጥንና ዩፒኤስ የእርስዎ ናቸው። ሙሉ ተከላ፦ ፈቃዱ 138,000 ብር እና 15 ኢንች የPOS ተርሚናልን ጨምሮ ሁሉም መሣሪያ ተለክቶ፣ ተተክሎና ተፈትኖ። የሙሉ ተከላ ፈቃድ በስድስት ወር ልዩነት በሁለት 69,000 ብር ክፍያ ሊከፈል ይችላል፤ መሠረታዊ ሲፈረም ሙሉ በሙሉ ይከፈላል። የሙሉ ተከላ መሣሪያ ዋጋ በዕለቱ ይሰጣል። መሣሪያ ከመታዘዙ በፊት ይከፈላል።',
-              'ድጋፍ በወር 17,250 ብር ሲሆን በምርጫ ነው፤ ለሦስት፣ ለስድስት ወይም ለአሥራ ሁለት ወር በአንድ ጊዜ ይገዛል። በሦስት ዓመት 621,000 ብር ይጨምራል። ፈቃዱ በድጋፍ ላይ ስለማይመሠረት ካሽ ሬጅስተሩ ያለ ድጋፍም መሸጡን ይቀጥላል። ሁሉም ዋጋዎች ተ.እ.ታ.ን ያካትታሉ።',
               'ዋጋዎቹ የኢዚማዝ የሴፕቴምበር 2026 ዋጋዎች ናቸው። ይህ ዋጋ ለሚያወዳድሩ ምግብ ቤት ባለቤቶች የተጻፈ ማብራሪያ ነው እንጂ የሕግ ወይም የታክስ ምክር አይደለም፤ መመሪያው በንግድዎ ላይ እንዴት ተፈጻሚ እንደሚሆን የሂሳብ ባለሙያዎ ወይም የገቢዎች ሚኒስቴር ነው የሚያውቀው።',
             ],
           },

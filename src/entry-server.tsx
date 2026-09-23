@@ -156,7 +156,7 @@ const OFFERS = [
     priceCurrency: 'ETB',
     category: 'one-time',
     description:
-      'Perpetual licence for one restaurant, paid in full at signing, VAT included. With the 75,000 ETB mini PC, Core is 199,200 ETB.',
+      'Perpetual licence for one restaurant, paid in full at signing, VAT included. With the 100,000 ETB mini PC, Core is 224,200 ETB.',
   },
   {
     '@type': 'Offer',
@@ -170,7 +170,7 @@ const OFFERS = [
   {
     '@type': 'Offer',
     name: 'Mini PC, Core',
-    price: '75000',
+    price: '100000',
     priceCurrency: 'ETB',
     priceValidUntil: '2027-01-31',
     category: 'one-time',

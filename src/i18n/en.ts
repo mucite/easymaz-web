@@ -479,7 +479,7 @@ const en = {
      * and a result would cut it mid-price, so the result gets its own sentence.
      */
     description:
-      'Cash register price in Ethiopia: Core from 199,200 ETB, bought not rented. Turnkey equipment quoted on the day. VAT included.',
+      'Cash register price in Ethiopia: Core from 224,200 ETB, bought not rented. Turnkey equipment quoted on the day. VAT included.',
     lede: 'Pay once and Easymaz is yours. Choose Core or Turnkey. All prices include VAT.',
     /**
      * The counter, drawn, with a line to each thing on it. The switch shows which of them we bring
@@ -512,12 +512,12 @@ const en = {
       {
         name: 'Core',
         forWho: 'Already have a receipt printer, cash drawer and UPS? Take Core.',
-        price: '199,200 ETB',
+        price: '224,200 ETB',
         priceNote: 'Licence and mini PC, paid once',
         summary: 'We bring the mini PC. You bring the terminal, printer, drawer and UPS.',
         we: ['Easymaz licence, yours for good', 'Mini PC with Easymaz set up', 'Installation, quoted on the day'],
         you: ['POS terminal, 15-inch', 'Receipt printer: 80 mm, ESC/POS, USB or Ethernet', 'Cash drawer that plugs into the printer (RJ11)', 'UPS'],
-        pay: ['Licence: 124,200, paid in full at signing', 'Mini PC: 75,000, before we order it'],
+        pay: ['Licence: 124,200, paid in full at signing', 'Mini PC: 100,000, before we order it'],
       },
       {
         name: 'Turnkey',
@@ -536,7 +536,7 @@ const en = {
     rows: [
       { item: 'Licence, Core', price: '124,200 ETB', note: 'Once, paid in full at signing.' },
       { item: 'Licence, Turnkey', price: '138,000 ETB', note: 'Once. Or 2 × 69,000 six months apart.' },
-      { item: 'Mini PC, Core', price: '75,000 ETB', note: 'Once. Valid until 31 January 2027.' },
+      { item: 'Mini PC, Core', price: '100,000 ETB', note: 'Once. Valid until 31 January 2027.' },
       { item: 'Installation, Core', price: 'Quoted', note: 'On the day.' },
       { item: 'Equipment, Turnkey', price: 'Quoted', note: 'On the day, installed and tested.' },
       { item: 'Support, one restaurant', price: '17,250 ETB', note: 'A month. Optional. Paid 3, 6 or 12 months ahead.' },
@@ -867,7 +867,7 @@ const en = {
       },
       {
         q: 'How much does a restaurant POS cost in Ethiopia?',
-        a: 'Easymaz Core is 199,200 ETB for the licence and mini PC. Turnkey is 138,000 ETB for the licence, plus equipment quoted on the day. VAT included.',
+        a: 'Easymaz Core is 224,200 ETB for the licence and mini PC. Turnkey is 138,000 ETB for the licence, plus equipment quoted on the day. VAT included.',
       },
     ],
   },

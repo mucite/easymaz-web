@@ -96,6 +96,7 @@ export function VenuePage({ venue }: { venue: Venue }) {
 
           <Stack
             direction={{ xs: 'column', sm: 'row' }}
+            useFlexGap
             spacing={{ xs: 1.25, sm: 4 }}
             sx={{ mt: { xs: 5, md: 7 }, flexWrap: 'wrap', rowGap: 1.25 }}
           >

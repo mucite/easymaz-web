@@ -182,6 +182,7 @@ export function PricingPage() {
               ignored, by a reader and by a crawler rationing its attention on a new domain. */}
           <Stack
             direction={{ xs: 'column', sm: 'row' }}
+            useFlexGap
             spacing={{ xs: 1.25, sm: 4 }}
             sx={{ mt: { xs: 6, md: 8 }, flexWrap: 'wrap', rowGap: 1.25 }}
           >

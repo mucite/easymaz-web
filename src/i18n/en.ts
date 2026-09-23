@@ -445,8 +445,8 @@ const en = {
       'Take none, or stop later. Easymaz goes on registering sales either way.',
     ],
     setupLabel: 'What it costs to open',
-    setupFigure: 'From 124,200 ETB',
-    setupFigureNote: 'Licence, plus equipment quoted on the day',
+    setupFigure: 'From 199,200 ETB',
+    setupFigureNote: 'Core: licence and mini PC',
     /*
      * What it takes to open, and support is not in it.
      *
@@ -459,10 +459,10 @@ const en = {
      * The figure is the licence, not a total: equipment is imported, so it is quoted on the day.
      */
     setupLines: [
-      'Core: licence 124,200 and a mini PC. You bring the rest.',
+      'Core: licence 124,200 and mini PC 75,000. You bring the rest.',
       'Turnkey: licence 138,000 and all equipment, installed.',
       'Licence in full, or two payments of 69,000 six months apart.',
-      'Equipment quoted on the day, paid before we order it.',
+      'Turnkey equipment quoted on the day. Equipment is paid before we order it.',
     ],
     /*
      * The earn-back, set against what they actually pay rather than the smallest part of it.
@@ -660,12 +660,12 @@ const en = {
      * and a result would cut it mid-price, so the result gets its own sentence.
      */
     description:
-      'Cash register price in Ethiopia: licence from 124,200 ETB, bought not rented. Equipment quoted on the day. VAT included.',
+      'Cash register price in Ethiopia: Core from 199,200 ETB, bought not rented. Turnkey equipment quoted on the day. VAT included.',
     lede:
-      'Bought, not rented. Two packages: Core if you have your own printer, drawer and UPS, Turnkey if you want everything installed. Equipment is imported, so we quote it on the day. All prices include VAT.',
+      'Bought, not rented. Two packages: Core if you have your own printer, drawer and UPS, Turnkey if you want everything installed. Core is 199,200 with the mini PC. Turnkey equipment is quoted on the day. All prices include VAT.',
     /**
      * The two packages. Core first: it is the recommendation, since most restaurants already own a
-     * printer and a drawer. Equipment has no fixed price and no estimate: it is quoted on the day.
+     * printer and a drawer. The Core mini PC is one model, so it has a fixed price with a validity date; Turnkey equipment varies by room and is quoted on the day.
      */
     packagesLabel: 'Two packages',
     packagesRecommended: 'Recommended',
@@ -676,15 +676,15 @@ const en = {
       {
         name: 'Core',
         forWho: 'You have a printer, drawer and UPS, or will buy them.',
-        price: '124,200 ETB',
-        priceNote: 'Licence, plus mini PC quoted on the day',
+        price: '199,200 ETB',
+        priceNote: 'Licence and mini PC, at signing',
         we: [
           'Licence, permanent',
           'Mini PC with Easymaz installed',
-          'Installation, quoted with the mini PC',
+          'Installation, quoted on the day',
         ],
         you: ['Tablet and stand', '80 mm thermal printer', 'Cash drawer', 'UPS'],
-        pay: ['Licence: 124,200 at signing, or 2 × 69,000', 'Mini PC: quoted on the day, paid before we order it'],
+        pay: ['Licence: 124,200 at signing, or 2 × 69,000', 'Mini PC: 75,000, paid before we order it'],
       },
       {
         name: 'Turnkey',
@@ -700,7 +700,7 @@ const en = {
         pay: ['Licence: 138,000 at signing, or 2 × 69,000', 'Equipment: quoted on the day, paid before we order it'],
       },
     ],
-    packagesSpec: 'Mini PC: Intel N100 or N150, 16GB, 512GB NVMe, 2.5GbE. Quotes hold 30 days.',
+    packagesSpec: 'Mini PC: Intel N100 or N150, 16GB, 512GB NVMe, 2.5GbE. Mini PC price valid until 31 January 2027. Quotes hold 30 days.',
     /** The table: one line per thing a restaurant is actually charged for. */
     tableLabel: 'Every charge, in one table',
     tableHead: { item: 'What', price: 'Price', note: 'Terms' },
@@ -716,9 +716,14 @@ const en = {
         note: 'Once, permanent. At signing, or 2 × 69,000 six months apart.',
       },
       {
-        item: 'Equipment',
+        item: 'Mini PC, Core',
+        price: '75,000 ETB',
+        note: 'Once. Valid until 31 January 2027. Paid before we order it.',
+      },
+      {
+        item: 'Other equipment',
         price: 'Quoted',
-        note: 'Core: mini PC and installation. Turnkey: everything installed. Paid before we order it.',
+        note: 'Core: installation. Turnkey: everything installed. Paid before we order it.',
       },
       {
         item: 'Support, Professional',
@@ -762,8 +767,8 @@ const en = {
         a: 'Yes: two payments of 69,000, six months apart. Equipment is paid in full before we order it.'
       },
       {
-        q: 'Why is equipment not a fixed price?',
-        a: 'It is imported, and its cost moves with the exchange rate. We quote it on the day and the quote holds 30 days.',
+        q: 'Why is Turnkey equipment quoted on the day?',
+        a: 'It is imported and fitted to the room, so its cost moves. The Core mini PC is one model, so it has a fixed price until 31 January 2027.',
       },
       {
         q: 'Is VAT included in these prices?',
@@ -777,7 +782,7 @@ const en = {
       },
       {
         q: 'What does the equipment charge cover?',
-        a: 'Core: the mini PC and installation. Turnkey: mini PC, tablet stand, 80 mm thermal printer, cash drawer and UPS, surveyed, installed and tested. The tablet is never included.',
+        a: 'Core: the mini PC (75,000) and installation. Turnkey: mini PC, tablet stand, 80 mm thermal printer, cash drawer and UPS, surveyed, installed and tested. The tablet is never included.',
       },
     ],
     /** The link from the home page's pricing section to this page. */
@@ -1091,7 +1096,7 @@ const en = {
       },
       {
         q: 'How much does a restaurant POS cost in Ethiopia?',
-        a: 'You buy it, not rent it. Licence: 124,200 ETB with Core, 138,000 with Turnkey, or 2 × 69,000. Equipment is quoted on the day. Support is 17,250 a month and optional. VAT included.',
+        a: 'You buy it, not rent it. Core: 199,200 ETB, licence and mini PC. Turnkey: licence 138,000 plus equipment quoted on the day. Either licence can be 2 × 69,000. Support is 17,250 a month and optional. VAT included.',
       },
     ],
   },

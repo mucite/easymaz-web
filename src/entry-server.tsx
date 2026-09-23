@@ -156,7 +156,7 @@ const OFFERS = [
     priceCurrency: 'ETB',
     category: 'one-time',
     description:
-      'Perpetual licence for one restaurant, paid at signing, VAT included. Or two payments of 69,000 six months apart. Mini PC quoted on the day.',
+      'Perpetual licence for one restaurant, paid at signing, VAT included. Or two payments of 69,000 six months apart. With the 75,000 ETB mini PC, Core is 199,200 ETB.',
   },
   {
     '@type': 'Offer',
@@ -166,6 +166,16 @@ const OFFERS = [
     category: 'one-time',
     description:
       'Perpetual licence for one restaurant, VAT included. At signing, or two payments of 69,000 six months apart. Equipment and installation quoted on the day.',
+  },
+  {
+    '@type': 'Offer',
+    name: 'Mini PC, Core',
+    price: '75000',
+    priceCurrency: 'ETB',
+    priceValidUntil: '2027-01-31',
+    category: 'one-time',
+    description:
+      'Intel N100 or N150, 16GB, 512GB NVMe SSD, 2.5GbE, with Easymaz installed, VAT included. Paid before it is ordered.',
   },
   {
     '@type': 'Offer',

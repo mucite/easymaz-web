@@ -52,65 +52,65 @@ export const VENUES: Venue[] = [
     slug: 'bars',
     navLabel: { en: 'Bars', am: 'ባርና ቡና ቤት' },
     published: true,
-    updated: '2026-09-22',
+    updated: '2026-09-23',
     text: {
       en: {
         title: 'What a bar needs from a sales register',
         description:
           'A bar loses money between the bottle and the till. What a sales register can name — who poured it, who rang it, what closed the evening — and what it cannot.',
         standfirst:
-          'The argument for a register in a restaurant is the kitchen: an order that reaches the cook and a bill that matches it. A bar has no kitchen in that sense. Drink goes from a shelf to a glass in four seconds, and whether it was recorded is a decision somebody made inside those four seconds. That is the whole problem, and it is worth being exact about which half of it software solves.',
+          'In a bar, drink goes from shelf to glass in seconds, and whether it is rung up is decided in those seconds. Here is what a register fixes, and what it does not.',
         blocks: [
-          { h: 'Where the money actually goes' },
+          { h: 'Where the money goes' },
           {
             p: [
-              'Almost none of it leaves as theft in the dramatic sense. It leaves as a round poured for a friend of the house, a tab that stayed open until the customer had gone, a cash sale rung as nothing because the queue was three deep, and a bottle that finishes a week earlier than the till says it should have. Each one is small. A bar working six nights has a few hundred of them a month.',
-              'None of it shows in a day’s total, because a day’s total is whatever was rung. It becomes visible only when the figure rung is attached to a person and an hour, and that is the one thing a paper pad and a drawer full of cash cannot do.',
+              'Rarely theft. A round for a friend, a tab left open, a cash sale not rung because the queue was long. Small each time, hundreds a month.',
+              'A day’s total cannot show it. A sale tied to a person and an hour can.',
             ],
           },
-          { h: 'What the register can name' },
+          { h: 'What the register records' },
           {
             list: [
-              'Every drink, under the name of whoever rang it. Nobody shares a login, so nobody shares the blame.',
-              'Drinks printing at the bar and food printing in the kitchen as separate tickets, so the bar is not reading a docket for a plate of tibs.',
-              'What each bartender and each cashier took by the end of the night, split into cash, mobile payment and what is still owed on a table nobody closed.',
-              'The hours the bar actually earns in — usually two of them — which is what the rota should follow.',
-              'A receipt carrying your TIN, your VAT number, the FS number and the machine registration code, dated in the Ethiopian calendar: the same slip Directive 1142/2026 asks for anywhere else.',
+              'Every drink, under the name of whoever rang it.',
+              'Drinks print at the bar, food in the kitchen.',
+              'What each bartender and cashier took: cash, mobile payment and what is still owed.',
+              'Your busiest hours, so the rota can follow them.',
+              'The receipt Directive 1142/2026 asks for, with your TIN, VAT number, FS and MRC.',
             ],
           },
-          { h: 'What it cannot do, plainly' },
+          { h: 'What it does not do' },
           {
             p: [
-              'Easymaz does not count what is left in the bottle. There is no stock control in it, no pour measurement, and no variance report between what went out and what was sold. If a bottle leaves the shelf and nothing is rung, the register records nothing, because as far as it is concerned nothing happened.',
-              'What changes is that the gap stops being a suspicion and becomes arithmetic. The till says exactly what was sold, by whom, at what hour. You count the shelf. The difference between those two numbers is a fact about a particular person on a particular night, and a bar where that number is read out on Monday morning is a different bar within a month. Anyone selling you software that promises to close the gap by itself is selling you a stock system, and should be asked what it does when the count is taken by the same hand that poured.',
+              'Easymaz does not count bottles or measure pours. If nothing is rung, nothing is recorded.',
+              'What changes: the till says exactly what was sold, by whom and when. Count the shelf against it, and the gap becomes a fact instead of a suspicion.',
             ],
           },
-          { h: 'The night the power goes' },
+          { h: 'When the power goes' },
           {
             p: [
-              'A bar trades in the evening, which is when the line is worst and a cut is most likely. The register sits in the room rather than in the cloud, and the UPS in the equipment package carries the machine and the printer, so a cut does not end the night: drinks go on being rung and receipts go on printing.',
-              'What the outage changes is paperwork. Article 22 of the directive permits manual invoices while registration is unavailable and gives you 72 hours from the moment it returns to file every one of them. Easymaz keeps that list, so what gets filed is what happened rather than what somebody remembers.',
+              'The register runs in the bar, not in the cloud, and the UPS keeps it going, so drinks are still rung and receipts still print.',
+              'Paper invoices written during an outage are listed for filing within the 72 hours the directive allows.',
             ],
           },
-          { h: 'A bar and a restaurant on one account' },
+          { h: 'A bar and a restaurant together' },
           {
             p: [
-              'A bar that is also a kitchen, or a bar and a restaurant under one owner, is two registers reporting separately into one set of numbers. Each room counts as a restaurant on the price list — its own licence, its own equipment — and support moves to the Enterprise rate once there are two of them.',
+              'Each room has its own register and licence. With two or more, support is 15,525 ETB per restaurant a month.',
             ],
           },
         ],
         faq: [
           {
             q: 'Does Easymaz track liquor stock or pour sizes?',
-            a: 'No. It records what was sold and who sold it. It does not count bottles, measure pours or report variance. The count stays yours; what the register adds is an exact figure to count against, attached to a name and an hour.',
+            a: 'No. It records what was sold and who sold it. The stock count stays yours.',
           },
           {
             q: 'Can drinks print at the bar and food print in the kitchen?',
-            a: 'Yes. Tickets are routed by station, so one order prints its drinks at the bar and its food in the kitchen, each on its own printer.',
+            a: 'Yes. Each order splits by station, each on its own printer.',
           },
           {
             q: 'Can a table stay open across the evening?',
-            a: 'Yes. A table holds its orders until it is settled, and anything still open appears in the closing report as owed rather than taken, under the name of whoever opened it.',
+            a: 'Yes. It stays open until it is settled, and shows as owed in the closing report.',
           },
         ],
       },
@@ -119,58 +119,58 @@ export const VENUES: Venue[] = [
         description:
           'ባር ገንዘብ የሚያጣው በሜኑ ላይ ሳይሆን ከጠርሙሱ እስከ ካሽ ሬጅስተሩ ባለው መንገድ ነው። ሬጅስተሩ ማን እንደሸጠ፣ ማን እንደተቀበለ፣ ምሽቱም በስንት እንደተዘጋ ይሰይማል፤ ማድረግ የማይችለውንም እንናገራለን።',
         standfirst:
-          'ለምግብ ቤት የሚቀርበው ምክንያት ኩሽናው ነው፦ ኦርደሩ አብሳዩ ዘንድ ይደርሳል፤ ሂሳቡም ከዚያ ጋር ይመሳሰላል። ባር ግን በዚያ አነጋገር ኩሽና የለውም። መጠጥ ከመደርደሪያው ወደ ብርጭቆው በአራት ሰከንድ ይወርዳል፤ ተመዘገበም አልተመዘገበም በዚያ አራት ሰከንድ ውስጥ የሚወሰን ውሳኔ ነው። ችግሩ ይኸው ነው፤ ከዚህ ውስጥ ሶፍትዌር የትኛውን ግማሽ እንደሚፈታ በግልጽ መናገር ይገባል።',
+          'በባር መጠጥ ከመደርደሪያ ወደ ብርጭቆ በሰከንዶች ይሄዳል፤ ይመዘገብ አይመዘገብም የሚወሰነውም በእነዚያ ሰከንዶች ነው። ሬጅስተሩ የሚያስተካክለውና የማያስተካክለው ይኸው።',
         blocks: [
-          { h: 'ገንዘቡ በእውነት የሚወጣበት' },
+          { h: 'ገንዘቡ የሚወጣበት' },
           {
             p: [
-              'አብዛኛው በስርቆት መልክ አይደለም። ለወዳጅ የተጠጣ አንድ ዙር፣ ደንበኛው እስኪሄድ ድረስ ያልተዘጋ ጠረጴዛ፣ ተራው ሦስት ሰው ስለሆነ ብር ተቀብሎ ያልተመዘገበ ሽያጭ፣ እና በስሌቱ ከሚያልቅበት ቀን በአንድ ሳምንት ቀድሞ ያለቀ ጠርሙስ ነው። እያንዳንዱ ትንሽ ነው። በሳምንት ስድስት ቀን የሚሠራ ባር ግን በወር መቶዎች አሉት።',
-              'ይህ ሁሉ በቀኑ ድምር ውስጥ አይታይም፤ ምክንያቱም የቀኑ ድምር የተመዘገበውን ብቻ ስለሚይዝ ነው። የሚታየው የተመዘገበው ቁጥር ከሰውና ከሰዓት ጋር ሲገናኝ ብቻ ነው፤ ይህን ደግሞ የወረቀት ቢልም በገንዘብ የተሞላ ሳጥንም ሊሰጥዎ አይችልም።',
+              'ብዙውን ጊዜ ስርቆት አይደለም። ለወዳጅ የተቀዳ መጠጥ፣ ክፍት የቀረ ሂሳብ፣ ሰልፉ ረጅም ስለነበረ ያልተመዘገበ የጥሬ ገንዘብ ሽያጭ። እያንዳንዱ ትንሽ ነው፤ በወር ግን በመቶዎች ይሆናሉ።',
+              'የቀን ድምር ይህን አያሳይም። ከሰውና ከሰዓት ጋር የተያያዘ ሽያጭ ግን ያሳያል።',
             ],
           },
-          { h: 'ሬጅስተሩ የሚሰይመው' },
+          { h: 'ሬጅስተሩ የሚመዘግበው' },
           {
             list: [
-              'እያንዳንዱ መጠጥ፣ የመዘገበውን ሰው ስም ይዞ። ማንም መለያ አይጋራም፤ ስለዚህ ኃላፊነትም አይጋራም።',
-              'መጠጥ በባር፣ ምግብ በኩሽና በተለያየ ቲኬት ይታተማል፤ ስለዚህ በባሩ ያለው ሰው የጥብስ ዶኬት አያነብም።',
-              'የምሽቱ መጨረሻ እያንዳንዱ ባርተንደርና ካሸር ስንት እንደተቀበለ፤ በጥሬ ገንዘብ፣ በሞባይል ክፍያ፣ እና ገና ባልተዘጋ ጠረጴዛ ላይ የቀረው ተለይቶ።',
-              'ባሩ በእውነት የሚያገኝባቸው ሰዓታት — ብዙውን ጊዜ ሁለት ናቸው — የሠራተኛ ተረኛነት ሊከተል የሚገባው እነሱን ነው።',
-              'ቲንዎን፣ የተእታ ቁጥርዎን፣ FS እና MRC ይዞ በኢትዮጵያ ዘመን አቆጣጠር የተቀመጠ ደረሰኝ፤ መመሪያ ቁጥር 1142/2026 በሌላም ቦታ የሚጠይቀው ያው ወረቀት።',
+              'እያንዳንዱን መጠጥ፣ በመዘገበው ሰው ስም።',
+              'መጠጥ በባር፣ ምግብ በኩሽና ይታተማል።',
+              'እያንዳንዱ ባርቴንደርና ካሸር የተቀበለው፦ ጥሬ ገንዘብ፣ የሞባይል ክፍያና ገና ያልተከፈለው።',
+              'በጣም የሚጨናነቁ ሰዓቶችዎ፣ የሥራ ፈረቃ እንዲከተላቸው።',
+              'መመሪያ 1142/2026 የሚጠይቀው ደረሰኝ፣ ቲን፣ የተ.እ.ታ. ቁጥር፣ FS እና MRC ይዞ።',
             ],
           },
-          { h: 'ማድረግ የማይችለው፣ በግልጽ' },
+          { h: 'የማያደርገው' },
           {
             p: [
-              'ኢዚማዝ በጠርሙሱ ውስጥ የቀረውን አይቆጥርም። የዕቃ ክምችት አያያዝ የለውም፣ የመጠጥ ልክ መለኪያ የለውም፣ በወጣውና በተሸጠው መካከል ያለውን ልዩነት የሚያሳይ ሪፖርትም የለውም። ጠርሙስ ከመደርደሪያው ወጥቶ ምንም ካልተመዘገበ ሬጅስተሩ ምንም አያውቅም፤ ለእሱ ምንም አልተፈጸመም።',
-              'የሚቀይረው ነገር አለ፦ ልዩነቱ ከጥርጣሬ ወደ ሒሳብ ይወርዳል። ሬጅስተሩ ምን ያህል እንደተሸጠ፣ በማን፣ በስንት ሰዓት በትክክል ይናገራል። መደርደሪያውን እርስዎ ይቆጥራሉ። በሁለቱ ቁጥሮች መካከል ያለው ልዩነት ስለ አንድ ሰውና ስለ አንድ ምሽት የሚናገር ተጨባጭ ሐቅ ነው፤ ይህ ቁጥር ሰኞ ጠዋት የሚነበብበት ባር በአንድ ወር ውስጥ ሌላ ባር ይሆናል። ይህን ልዩነት ራሱ የሚዘጋ ሶፍትዌር የሚሸጥልዎ ሰው የክምችት ሥርዓት እየሸጠልዎ ነው፤ ቆጠራው በዚያው በሚያፈስሰው ሰው ሲደረግ ምን እንደሚሆን ይጠይቁት።',
+              'ኢዚማዝ ጠርሙስ አይቆጥርም፤ የተቀዳውንም አይለካም። ምንም ካልተመዘገበ ምንም አይመዘገብም።',
+              'የሚለወጠው፦ ካሽ ሬጅስተሩ ምን እንደተሸጠ፣ በማንና መቼ በትክክል ይነግራል። መደርደሪያውን ከዚያ ጋር ይቁጠሩ፤ ልዩነቱ ጥርጣሬ ሳይሆን እውነታ ይሆናል።',
             ],
           },
-          { h: 'መብራት በሚጠፋበት ምሽት' },
+          { h: 'መብራት ሲጠፋ' },
           {
             p: [
-              'ባር የሚሠራው ምሽት ነው፤ ያ ደግሞ መስመሩም መብራቱም የሚከዳበት ሰዓት ነው። ሬጅስተሩ በክላውድ ሳይሆን በእርስዎ ክፍል ውስጥ ስለሆነ፣ ከመሣሪያው ጋር የሚመጣው ዩፒኤስም ማሽኑንና ማተሚያውን ስለሚይዝ፣ መቋረጡ ምሽቱን አያቆምም፦ መጠጥ መመዝገቡን፣ ደረሰኝም መታተሙን ይቀጥላል።',
-              'የሚለወጠው ወረቀቱ ነው። የመመሪያው አንቀጽ 22 ምዝገባው በማይሠራበት ጊዜ የወረቀት ደረሰኝ ይፈቅዳል፤ ከተመለሰ ደግሞ በ72 ሰዓት ውስጥ ሁሉም እንዲቀርቡ ይጠይቃል። ኢዚማዝ ይህን ዝርዝር ስለሚይዝ የሚቀርበው የሆነው ነገር እንጂ የማስታወስ አይደለም።',
+              'ሬጅስተሩ የሚሠራው በክላውድ ሳይሆን በባሩ ውስጥ ነው፤ ዩፒኤሱም ያስቀጥለዋል። ስለዚህ መጠጥ መመዝገቡን፣ ደረሰኝም መታተሙን ይቀጥላል።',
+              'በመቋረጥ ጊዜ የተጻፉ የወረቀት ደረሰኞች መመሪያው በሚፈቅደው 72 ሰዓት ውስጥ ለማስገባት ተዘርዝረው ይቀመጣሉ።',
             ],
           },
-          { h: 'ባርና ምግብ ቤት በአንድ ሒሳብ' },
+          { h: 'ባርና ምግብ ቤት በአንድ ላይ' },
           {
             p: [
-              'ባርም ኩሽናም ያለው፣ ወይም በአንድ ባለቤት ሥር ያሉ ባርና ምግብ ቤት፣ ሁለት ሬጅስተር ሆነው ለያይተው ይመዘግባሉ፤ ቁጥራቸው ግን አንድ ላይ ይነበባል። በዋጋ ዝርዝሩ ውስጥ እያንዳንዱ ክፍል እንደ አንድ ምግብ ቤት ይቆጠራል — የራሱ ፈቃድ፣ የራሱ መሣሪያ — ሁለት እና ከዚያ በላይ ሲሆኑም ድጋፉ ወደ ኢንተርፕራይዝ ታሪፍ ይሄዳል።',
+              'እያንዳንዱ ክፍል የራሱ ሬጅስተርና ፈቃድ አለው። ሁለትና ከዚያ በላይ ሲሆኑ ድጋፍ ለእያንዳንዱ ምግብ ቤት በወር 15,525 ብር ነው።',
             ],
           },
         ],
         faq: [
           {
             q: 'ኢዚማዝ የመጠጥ ክምችት ወይም የመጠጥ ልክ ይቆጣጠራል?',
-            a: 'አይቆጣጠርም። የተሸጠውንና ማን እንደሸጠው ይመዘግባል። ጠርሙስ አይቆጥርም፣ የመጠጥ ልክ አይለካም፣ የልዩነት ሪፖርትም አያወጣም። ቆጠራው የእርስዎ ነው፤ ሬጅስተሩ የሚጨምረው ከስምና ከሰዓት ጋር የተያያዘ የሚቆጠርበት ትክክለኛ ቁጥር ነው።',
+            a: 'አይቆጣጠርም። የተሸጠውንና ማን እንደሸጠ ይመዘግባል። ክምችቱን መቁጠር የእርስዎ ነው።',
           },
           {
             q: 'መጠጥ በባር፣ ምግብ በኩሽና መታተም ይችላል?',
-            a: 'ይችላል። ቲኬቱ በክፍል ይላካል፤ ስለዚህ ከአንድ ኦርደር ውስጥ መጠጡ በባሩ፣ ምግቡ በኩሽናው፣ የየራሳቸው ማተሚያ ላይ ይታተማሉ።',
+            a: 'ይችላል። እያንዳንዱ ትእዛዝ በየጣቢያው ይከፈላል፤ እያንዳንዱም በራሱ ማተሚያ ይታተማል።',
           },
           {
             q: 'ጠረጴዛ ምሽቱን ሙሉ ክፍት መቆየት ይችላል?',
-            a: 'ይችላል። ጠረጴዛው እስኪከፈል ድረስ ኦርደሮቹን ይይዛል፤ ያልተከፈለውም በመዘጋት ሪፖርት ላይ እንደ ተቀበለ ሳይሆን እንደሚፈለግ፣ ከከፈተው ሰው ስም ጋር ይታያል።',
+            a: 'ይችላል። እስኪከፈል ክፍት ይቆያል፤ በመዝጊያ ሪፖርቱም ያልተከፈለ ሆኖ ይታያል።',
           },
         ],
       },
@@ -187,56 +187,56 @@ export const VENUES: Venue[] = [
         description:
           'Three outlets, three registers, one owner’s report — and a straight answer about the room folio, which Easymaz does not post to.',
         standfirst:
-          'A hotel is not one restaurant. It is a dining room, a bar, often a terrace or a lobby café, each with its own staff, its own hours and its own way of losing money. What a hotel usually ends up with is one system with three names typed into it, and a month-end that cannot say which room earned what.',
+          'A hotel is a dining room, a bar and often a café, each with its own staff and hours. Easymaz gives each its own register, and you one report across them.',
         blocks: [
-          { h: 'A hotel is several restaurants' },
+          { h: 'Several restaurants under one roof' },
           {
             p: [
-              'The dining room serves two sittings and closes. The bar earns most of what it earns after the dining room has closed. The terrace is seasonal and staffed by whoever is free. They share an owner, a taxpayer identification number and a kitchen, and they share nothing else — not the hours, not the staff, not the margin, and not the reason money goes missing.',
-              'Reporting them as one business hides exactly the thing an owner needs. A weak month in the dining room and a strong one at the bar net out to an ordinary month, and nobody looks again until the ordinary months have been going on for a while.',
+              'The dining room, the bar and the terrace share an owner and a TIN, and little else.',
+              'Reported as one total, a weak dining room hides behind a strong bar.',
             ],
           },
           { h: 'What one account gives you' },
           {
             list: [
-              'Each outlet its own register, its own staff accounts and its own closing report.',
-              'One owner’s view across all of them, so the dining room and the bar are two lines rather than one total.',
-              'Tickets routed by station — the kitchen prints food for whichever outlet ordered it, the bar prints its own drinks.',
-              'Enterprise support, which is what two or more restaurants on one account are charged at: 15,525 ETB for each, per month, VAT included.',
+              'Each outlet its own register, staff accounts and closing report.',
+              'One owner’s view across all of them.',
+              'Food prints in the kitchen for whichever outlet ordered it; the bar prints its own drinks.',
+              'Support at 15,525 ETB per outlet a month once you have two or more.',
             ],
           },
           { h: 'The room folio, plainly' },
           {
             p: [
-              'Easymaz does not post a charge to a guest’s room account. There is no link to a property management system, no folio, and no way to settle a restaurant bill at reception on checkout. A guest settles at the outlet, in cash or by mobile payment through Chapa, and takes a receipt.',
-              'For a hotel whose restaurant mostly serves people off the street, that is the normal way the bill is paid anyway, and the register is the right machine. For a hotel running half board on a package, it is not, and it is worth saying that before anybody buys rather than after: if charging to the room is the thing you need, say so at the survey and we will tell you honestly whether this is the wrong product for that part of your business.',
+              'Easymaz does not charge meals to a guest’s room and does not connect to a hotel system. Guests pay at the outlet, in cash or by mobile payment.',
+              'If charging to the room is essential for you, tell us at the survey and we will say honestly whether Easymaz fits.',
             ],
           },
-          { h: 'Receipts, under one taxpayer' },
+          { h: 'Receipts under one taxpayer' },
           {
             p: [
-              'The hotel is the taxpayer, so every outlet prints the same TIN and the same VAT registration. What differs per outlet is the machine: the machine registration code on a slip is the code of the machine that printed it, which is what lets an inspection tell the bar’s sales from the dining room’s. Every receipt, cancellation and refund goes into a log that exports, per outlet or across all of them.',
+              'Every outlet prints the hotel’s TIN and VAT number. Each machine has its own registration code, so an inspector can tell the bar’s sales from the dining room’s.',
             ],
           },
-          { h: 'What more than one outlet costs' },
+          { h: 'What more outlets cost' },
           {
             p: [
-              'Each outlet is a restaurant as far as the price list is concerned: its own permanent licence, from 124,200 ETB, and its own equipment, quoted on the day. What changes with the second one is support, which moves to the Enterprise rate of 15,525 ETB per restaurant per month. Nothing about the licence is per-user or per-seat, and none of it expires — a hotel that stops paying for support keeps selling through every register it bought.',
+              'Each outlet has its own licence and equipment. From the second outlet, support is 15,525 ETB per outlet a month. The licence never expires, with or without support.',
             ],
           },
         ],
         faq: [
           {
             q: 'Can a guest charge a meal to their room?',
-            a: 'No. Easymaz does not post to a room folio and does not connect to a property management system. A bill is settled at the outlet in cash or by mobile payment. If charging to the room is essential to how your restaurant works, tell us at the survey rather than after the installation.',
+            a: 'No. Bills are settled at the outlet, in cash or by mobile payment.',
           },
           {
             q: 'Can one manager see every outlet?',
-            a: 'Yes. Each outlet reports separately — its own staff, its own takings, its own closing — and the owner’s view reads across all of them, so a weak dining room is not hidden by a strong bar.',
+            a: 'Yes. Each outlet reports on its own, and the owner sees them all together.',
           },
           {
             q: 'Is each outlet priced separately?',
-            a: 'The licence and the equipment are, because each outlet is its own register with its own machine. Support is not: two or more restaurants on one account are charged the Enterprise rate of 15,525 ETB each per month rather than 17,250.',
+            a: 'The licence and the equipment are. Support is 15,525 ETB per outlet a month once you have two or more.',
           },
         ],
       },
@@ -245,56 +245,56 @@ export const VENUES: Venue[] = [
         description:
           'ሦስት ክፍል፣ ሦስት ሬጅስተር፣ አንድ የባለቤት ሪፖርት — እና ስለ ክፍል ሒሳብ (room folio) ግልጽ መልስ፦ ኢዚማዝ ወደ ክፍል ሒሳብ አያስተላልፍም።',
         standfirst:
-          'ሆቴል አንድ ምግብ ቤት አይደለም። የመመገቢያ አዳራሽ፣ ባር፣ ብዙ ጊዜም እርከን ወይም የሎቢ ካፌ ነው፤ እያንዳንዱም የራሱ ሠራተኛ፣ የራሱ ሰዓትና ገንዘብ የሚያጣበት የራሱ መንገድ አለው። ሆቴሎች ብዙ ጊዜ የሚይዙት ግን ሦስት ስም የተጻፈበት አንድ ሥርዓት ነው፤ በወር መጨረሻም የትኛው ክፍል ስንት እንዳመጣ መናገር አይችልም።',
+          'ሆቴል የምግብ አዳራሽ፣ ባርና ብዙ ጊዜ ካፌ ነው፤ እያንዳንዱ የራሱ ሠራተኛና ሰዓት አለው። ኢዚማዝ ለእያንዳንዱ የራሱን ሬጅስተር፣ ለእርስዎ ደግሞ ሁሉንም የሚያሳይ አንድ ሪፖርት ይሰጣል።',
         blocks: [
-          { h: 'ሆቴል በርካታ ምግብ ቤቶች ነው' },
+          { h: 'በአንድ ጣሪያ ሥር በርካታ ምግብ ቤቶች' },
           {
             p: [
-              'የመመገቢያ አዳራሹ ሁለት ዙር አስተናግዶ ይዘጋል። ባሩ አብዛኛውን የሚያገኘው አዳራሹ ከተዘጋ በኋላ ነው። እርከኑ በወቅት የሚሠራ ሲሆን በተገኘው ሠራተኛ ይያዛል። ባለቤት፣ ቲንና ኩሽና ይጋራሉ፤ ከዚያ ውጭ ግን ሰዓቱንም፣ ሠራተኛውንም፣ ትርፉንም፣ ገንዘብ የሚጠፋበትንም ምክንያት አይጋሩም።',
-              'እንደ አንድ ንግድ ማስላት ባለቤቱ ማየት የሚያስፈልገውን ነገር በትክክል ይሸፍናል። በአዳራሹ የደከመ ወርና በባሩ የጠነከረ ወር ተቻችለው ተራ ወር ይመስላሉ፤ ተራ ወሮቹ ተደጋግመው እስኪቆዩ ድረስም ማንም ዞር ብሎ አያይም።',
+              'የምግብ አዳራሹ፣ ባሩና ቴራሱ ባለቤትና ቲን ይጋራሉ፤ ሌላ ብዙ አይጋሩም።',
+              'እንደ አንድ ድምር ሲቀርቡ ደካማው የምግብ አዳራሽ ከጠንካራው ባር ጀርባ ይደበቃል።',
             ],
           },
           { h: 'አንድ ሒሳብ የሚሰጠው' },
           {
             list: [
-              'እያንዳንዱ ክፍል የራሱ ሬጅስተር፣ የራሱ የሠራተኛ አካውንትና የራሱ የመዘጋት ሪፖርት ይኖረዋል።',
-              'ባለቤቱ ሁሉንም በአንድ ላይ ያያል፤ ስለዚህ አዳራሹና ባሩ አንድ ድምር ሳይሆኑ ሁለት መስመር ይሆናሉ።',
-              'ቲኬቱ በክፍል ይላካል — ኩሽናው ያዘዘው ክፍል ማንም ይሁን ምግቡን ያትማል፣ ባሩ የራሱን መጠጥ ያትማል።',
-              'የኢንተርፕራይዝ ድጋፍ፤ ሁለትና ከዚያ በላይ ምግብ ቤቶች በአንድ ሒሳብ ሲሆኑ የሚከፈለው ይህ ነው፦ ለእያንዳንዱ በወር 15,525 ብር፣ ተእታን ጨምሮ።',
+              'ለእያንዳንዱ ክፍል የራሱ ሬጅስተር፣ የሠራተኛ አካውንቶችና የመዝጊያ ሪፖርት።',
+              'ሁሉንም በአንድ ላይ የሚያሳይ የባለቤት እይታ።',
+              'ምግብ ላዘዘው ክፍል በኩሽና ይታተማል፤ ባሩ የራሱን መጠጥ ያትማል።',
+              'ሁለትና ከዚያ በላይ ሲሆኑ ድጋፍ ለእያንዳንዱ ክፍል በወር 15,525 ብር።',
             ],
           },
           { h: 'ስለ ክፍል ሒሳብ፣ በግልጽ' },
           {
             p: [
-              'ኢዚማዝ ወደ እንግዳው የክፍል ሒሳብ ክፍያ አያስተላልፍም። ከሆቴል አስተዳደር ሥርዓት (PMS) ጋር ግንኙነት የለውም፣ ፎሊዮ የለውም፣ የምግብ ሂሳብን እንግዳው ሲወጣ በአቀባበል ላይ የሚከፍልበትም መንገድ የለም። እንግዳው በክፍሉ ውስጥ ይከፍላል — በጥሬ ገንዘብ ወይም በቻፓ በኩል በሞባይል — ደረሰኙንም ይወስዳል።',
-              'ምግብ ቤቱ አብዛኛውን ጊዜ ከውጭ የሚመጣ ደንበኛ የሚያስተናግድ ከሆነ ሂሳቡ የሚከፈለው በዚያው መንገድ ነው፤ ሬጅስተሩም ትክክለኛው ማሽን ነው። በጥቅል (half board) የሚሠራ ሆቴል ከሆነ ግን አይደለም፤ ይህንም ከግዢ በኋላ ሳይሆን ከግዢ በፊት መናገር ይሻላል፦ ወደ ክፍል ማስተላለፍ የግድ የሚያስፈልግዎ ከሆነ በዳሰሳው ቀን ይንገሩን፤ ለዚያ የንግድዎ ክፍል ይህ ምርት ተስማሚ አለመሆኑን በግልጽ እንነግርዎታለን።',
+              'ኢዚማዝ ምግብን ወደ እንግዳው ክፍል ሒሳብ አያስተላልፍም፤ ከሆቴል ሥርዓትም ጋር አይገናኝም። እንግዶች በክፍሉ ላይ በጥሬ ገንዘብ ወይም በሞባይል ክፍያ ይከፍላሉ።',
+              'ወደ ክፍል ሒሳብ ማስተላለፍ ለእርስዎ ግዴታ ከሆነ በዳሰሳው ቀን ይንገሩን፤ ኢዚማዝ ይስማማ እንደሆነ በግልጽ እንነግርዎታለን።',
             ],
           },
           { h: 'ደረሰኝ፣ በአንድ ግብር ከፋይ ስም' },
           {
             p: [
-              'ግብር ከፋዩ ሆቴሉ ነው፤ ስለዚህ እያንዳንዱ ክፍል ያንኑ ቲንና ያንኑ የተእታ ምዝገባ ያትማል። በክፍል የሚለያየው ማሽኑ ነው፦ በደረሰኙ ላይ ያለው MRC ያተመው ማሽን ኮድ ነው፤ ይህም ተቆጣጣሪ የባሩን ሽያጭ ከአዳራሹ ለይቶ እንዲያይ ያደርጋል። እያንዳንዱ ደረሰኝ፣ ስረዛና ተመላሽ በመዝገብ ይቀመጣል፤ በክፍል ወይም ሁሉንም አንድ ላይ ማውጣትም ይቻላል።',
+              'እያንዳንዱ ክፍል የሆቴሉን ቲንና የተ.እ.ታ. ቁጥር ያትማል። እያንዳንዱ ማሽን የራሱ የምዝገባ ኮድ ስላለው ተቆጣጣሪው የባሩን ሽያጭ ከምግብ አዳራሹ መለየት ይችላል።',
             ],
           },
-          { h: 'ከአንድ በላይ ክፍል ስንት ያስከፍላል' },
+          { h: 'ተጨማሪ ክፍሎች ስንት ያስከፍላሉ' },
           {
             p: [
-              'በዋጋ ዝርዝሩ ውስጥ እያንዳንዱ ክፍል እንደ አንድ ምግብ ቤት ይቆጠራል፦ የራሱ ዘላቂ ፈቃድ ከ124,200 ብር ጀምሮ፣ የራሱ መሣሪያም በዕለቱ በሚሰጥ ዋጋ። በሁለተኛው ክፍል የሚለወጠው ድጋፉ ነው፤ ወደ ኢንተርፕራይዝ ታሪፍ ወርዶ ለእያንዳንዱ ምግብ ቤት በወር 15,525 ብር ይሆናል። ፈቃዱ በተጠቃሚ ወይም በወንበር አይቆጠርም፤ ጊዜም አይገደብም — ድጋፍ መክፈል ያቆመ ሆቴል በገዛቸው ሬጅስተሮች ሁሉ መሸጡን ይቀጥላል።',
+              'እያንዳንዱ ክፍል የራሱ ፈቃድና መሣሪያ አለው። ከሁለተኛው ክፍል ጀምሮ ድጋፍ ለእያንዳንዱ በወር 15,525 ብር ነው። ፈቃዱ ድጋፍ ቢኖርም ባይኖርም ጊዜው አያልፍም።',
             ],
           },
         ],
         faq: [
           {
             q: 'እንግዳ የተመገበውን ወደ ክፍሉ ሒሳብ ማስተላለፍ ይችላል?',
-            a: 'አይችልም። ኢዚማዝ ወደ ክፍል ሒሳብ አያስተላልፍም፤ ከሆቴል አስተዳደር ሥርዓት ጋርም አይገናኝም። ሂሳቡ በክፍሉ ውስጥ በጥሬ ገንዘብ ወይም በሞባይል ክፍያ ይከፈላል። ወደ ክፍል ማስተላለፍ ለምግብ ቤትዎ አሠራር የግድ ከሆነ ከተከላ በኋላ ሳይሆን በዳሰሳው ቀን ይንገሩን።',
+            a: 'አይችልም። ሂሳብ በክፍሉ ላይ በጥሬ ገንዘብ ወይም በሞባይል ክፍያ ይከፈላል።',
           },
           {
             q: 'አንድ ኃላፊ ሁሉንም ክፍሎች ማየት ይችላል?',
-            a: 'ይችላል። እያንዳንዱ ክፍል ለብቻው ይመዘግባል — የራሱ ሠራተኛ፣ የራሱ ገቢ፣ የራሱ መዘጋት — የባለቤቱ እይታ ግን ሁሉንም አንድ ላይ ያነባል፤ ስለዚህ የደከመ አዳራሽ በጠነከረ ባር አይሸፈንም።',
+            a: 'ይችላል። እያንዳንዱ ክፍል ለብቻው ሪፖርት ያደርጋል፤ ባለቤቱም ሁሉንም በአንድ ላይ ያያል።',
           },
           {
             q: 'እያንዳንዱ ክፍል ለብቻው ነው የሚከፈለው?',
-            a: 'ፈቃዱና መሣሪያው አዎ፤ እያንዳንዱ ክፍል የራሱ ማሽን ያለው የራሱ ሬጅስተር ስለሆነ። ድጋፉ ግን አይደለም፦ ሁለትና ከዚያ በላይ ምግብ ቤቶች በአንድ ሒሳብ ሲሆኑ ከ17,250 ብር ይልቅ ለእያንዳንዱ በወር 15,525 ብር የኢንተርፕራይዝ ታሪፍ ይከፈላል።',
+            a: 'ፈቃዱና መሣሪያው አዎ። ሁለትና ከዚያ በላይ ሲሆኑ ድጋፍ ለእያንዳንዱ ክፍል በወር 15,525 ብር ነው።',
           },
         ],
       },
@@ -304,65 +304,63 @@ export const VENUES: Venue[] = [
     slug: 'fast-food',
     navLabel: { en: 'Counters', am: 'ፈጣን ምግብና ጭማቂ ቤት' },
     published: true,
-    updated: '2026-09-22',
+    updated: '2026-09-23',
     text: {
       en: {
         title: 'A sales register for fast food and juice houses',
         description:
           'No tables, no waiters, a queue that has to keep moving — and a drawer that has to add up at the end of a shift. What changes when the dining room is a counter.',
         standfirst:
-          'Most of what a register is sold on assumes a dining room: a code on the table, a waiter with a tablet, a bill that arrives when the meal is finished. A juice house has none of that. One person takes the money, makes the order and hands it over, forty times an hour, almost all of it in cash. The machine that suits that room is the same machine set up for a different problem.',
+          'At a counter, one person takes the money, makes the order and hands it over, forty times an hour, mostly in cash. The same register, set up for speed.',
         blocks: [
-          { h: 'No tables, and that changes what matters' },
+          { h: 'No tables, so speed matters' },
           {
             p: [
-              'At a counter the order, the payment and the handover happen in one movement, so nothing about table service applies and the QR menu is not the argument. Speed is. Every second the register costs is a second in a queue that somebody can see from the door, and a queue that is visible from the door is the reason the next customer keeps walking.',
-              'The second thing that changes is that the money is almost entirely cash, in small amounts, passing through one pair of hands per shift. That is the easiest configuration in this trade to lose money in, and the easiest to account for exactly — if the till knows whose shift it was.',
+              'Order, payment and handover happen in one go. Every second at the register is a second added to the queue.',
+              'The money is mostly small cash through one pair of hands per shift: easy to lose, and easy to account for if the till knows whose shift it was.',
             ],
           },
-          { h: 'What a counter actually needs' },
+          { h: 'What a counter needs' },
           {
             list: [
-              'An order rung in a few taps, from a menu that is a grid of the twenty things you actually sell rather than a list of everything.',
-              'One cashier named on every sale of a shift, so the drawer is counted against a person rather than against a day.',
-              'The drawer opening on the printed receipt, and change worked out rather than done in the head at speed.',
-              'The hours the queue is actually long, which is what tells you whether the second person on at four o’clock is earning their shift.',
-              'The receipt Directive 1142/2026 asks for, printed as fast as the sale: TIN, VAT number, FS number and machine registration code, dated in the Ethiopian calendar.',
+              'An order in a few taps, from a grid of the things you actually sell.',
+              'The cashier named on every sale of the shift.',
+              'The drawer opening on the receipt, with change worked out.',
+              'Your busy hours, so you know when a second person pays for themselves.',
+              'The receipt Directive 1142/2026 asks for, printed as fast as the sale.',
             ],
           },
           { h: 'What it is not' },
           {
             p: [
-              'There is no barcode scanner, no weighing scale and no stock count in Easymaz. A shop selling packaged goods by barcode, or anything by weight, is buying the wrong machine, and it is cheaper for everyone to know that now. This is a register for things that are made to order and sold by the item.',
-              'It also does not do table service in a room with no tables, which sounds obvious and is worth saying: nothing on the counter configuration depends on the QR menu, and a juice house that never puts a code on the wall loses nothing it paid for.',
+              'No barcode scanner, no scale, no stock count. For packaged goods or anything sold by weight, it is the wrong machine.',
             ],
           },
-          { h: 'The code on the wall, if you want it' },
+          { h: 'A code on the wall, if you want it' },
           {
             p: [
-              'The QR menu comes with the register whether or not the room has tables, and at a counter it is worth one thing: a customer reading the menu and deciding while they are still in the queue rather than at the front of it. A code on the wall by the door does that. It is a small gain and it is included, which is the only reason to mention it — it is not what this page is arguing for.',
+              'The QR menu is included. At a counter, a code by the door lets people choose while they queue. Useful, not required.',
             ],
           },
-          { h: 'The shift, not the day' },
+          { h: 'Close the shift, not the day' },
           {
             p: [
-              'A restaurant closes its register once, at the end of the night. A counter that runs from seven in the morning to nine at night does not have a night — it has two or three shifts, each with a different person on the drawer, and a day’s total that tells the owner nothing about any of them.',
-              'Easymaz reports what was taken per cashier, split into cash, mobile payment and anything still owed, so a shift can be closed and counted when it ends rather than at midnight by somebody who was not there for it.',
+              'A counter open from seven to nine has two or three shifts. Easymaz reports each cashier’s takings, in cash, mobile payment and owed, so each shift is counted when it ends.',
             ],
           },
         ],
         faq: [
           {
             q: 'Does Easymaz scan barcodes or weigh anything?',
-            a: 'No. There is no barcode scanner, no scale and no stock count. It is a register for items made to order and sold by the item. A shop selling packaged goods by barcode or produce by weight needs a different machine, and we would rather say so before a survey than after one.',
+            a: 'No. It is for items made to order and sold by the item.',
           },
           {
             q: 'Do we need the QR menu if we have no tables?',
-            a: 'No. Nothing about a counter setup depends on it, and it is included either way. Some counters put a code on the wall so the queue can read the menu before reaching the till; plenty never use it at all.',
+            a: 'No. It is included, and some counters put a code on the wall for the queue.',
           },
           {
             q: 'Can two cashiers share one register across a day?',
-            a: 'Yes, and that is the point of naming them. Each sale is recorded under whoever rang it, and takings are reported per cashier, so a drawer is counted against the shift that filled it.',
+            a: 'Yes. Each sale is recorded under whoever rang it, and takings are reported per cashier.',
           },
         ],
       },
@@ -371,58 +369,56 @@ export const VENUES: Venue[] = [
         description:
           'ጠረጴዛ የለም፣ አስተናጋጅ የለም፣ ተራው መንቀሳቀስ አለበት — የገንዘብ ሳጥኑም በፈረቃው መጨረሻ ልክ መሆን አለበት። መመገቢያው ክፍል ቆጣሪ ሲሆን የሚለወጠው ነገር።',
         standfirst:
-          'ካሽ ሬጅስተር የሚሸጥበት አብዛኛው ምክንያት አዳራሽ እንዳለ ይገምታል፦ በጠረጴዛው ላይ ኮድ፣ ታብሌት የያዘ አስተናጋጅ፣ ምግቡ ሲያልቅ የሚመጣ ሂሳብ። ጭማቂ ቤት ከእነዚህ አንዱም የለውም። አንድ ሰው ብሩን ይቀበላል፣ ኦርደሩን ያዘጋጃል፣ ያስረክባል፤ በሰዓት አርባ ጊዜ፣ ከዚያም አብዛኛው በጥሬ ገንዘብ። ለዚህ ክፍል የሚሆነው ማሽን ያው ማሽን ነው፤ ለተለየ ችግር ተዘጋጅቶ እንጂ።',
+          'በቆጣሪ ላይ አንድ ሰው ገንዘቡን ይቀበላል፣ ትእዛዙን ያዘጋጃል፣ ያስረክባል፤ በሰዓት አርባ ጊዜ፣ በአብዛኛው በጥሬ ገንዘብ። ያው ሬጅስተር፣ ለፍጥነት የተዘጋጀ።',
         blocks: [
-          { h: 'ጠረጴዛ የለም፤ ይህም የሚያስፈልገውን ይለውጣል' },
+          { h: 'ጠረጴዛ የለም፤ ስለዚህ ፍጥነት ወሳኝ ነው' },
           {
             p: [
-              'በቆጣሪ ላይ ኦርደሩ፣ ክፍያውና ርክክቡ በአንድ እንቅስቃሴ ይፈጸማሉ፤ ስለዚህ የጠረጴዛ አገልግሎት ነገር አይሠራም፤ የQR ሜኑም ዋናው ምክንያት አይደለም። ዋናው ፍጥነት ነው። ሬጅስተሩ የሚወስደው እያንዳንዱ ሰከንድ ከበሩ ላይ በሚታይ ተራ ውስጥ የሚጨመር ሰከንድ ነው፤ ከበሩ የሚታይ ተራ ደግሞ ቀጣዩ ደንበኛ ሳይገባ የሚያልፍበት ምክንያት ነው።',
-              'ሁለተኛው የሚለወጠው ገንዘቡ ነው፦ ሁሉም ማለት ይቻላል ጥሬ ገንዘብ ነው፣ በትንሽ መጠን፣ በአንድ ፈረቃ በአንድ ሰው እጅ ውስጥ የሚያልፍ። በዚህ ንግድ ውስጥ ገንዘብ ለማጣት ከሁሉ የሚቀል አቀማመጥ ይህ ነው፤ ሬጅስተሩ የማን ፈረቃ እንደሆነ ካወቀ ደግሞ በትክክል ለማስላትም ከሁሉ የሚቀል ይህ ነው።',
+              'ትእዛዝ፣ ክፍያና ርክክብ በአንድ ጊዜ ይሆናሉ። በሬጅስተሩ ላይ የሚጠፋ እያንዳንዱ ሰከንድ በሰልፉ ላይ ይጨመራል።',
+              'ገንዘቡ በአብዛኛው በፈረቃ በአንድ ሰው እጅ የሚያልፍ ትንሽ ጥሬ ገንዘብ ነው፤ ለማጣት ቀላል፣ ካሽ ሬጅስተሩ የማን ፈረቃ እንደሆነ ካወቀ ደግሞ ለመቆጣጠር ቀላል።',
             ],
           },
-          { h: 'ቆጣሪ በእውነት የሚያስፈልገው' },
+          { h: 'ቆጣሪ የሚያስፈልገው' },
           {
             list: [
-              'በጥቂት ነካ ነካ የሚመዘገብ ኦርደር፤ ሜኑውም ሁሉንም የዘረዘረ ሳይሆን በእውነት የሚሸጡትን ሃያ ነገር የያዘ ፍርግርግ ሆኖ።',
-              'በአንድ ፈረቃ ውስጥ በእያንዳንዱ ሽያጭ ላይ የሚሰየም አንድ ካሸር፤ ስለዚህ ሳጥኑ ከቀን ጋር ሳይሆን ከሰው ጋር ይቆጠራል።',
-              'ደረሰኙ ሲታተም የሚከፈት የገንዘብ ሳጥን፣ እና በፍጥነት በጭንቅላት ሳይሆን ተሰልቶ የሚወጣ መልስ።',
-              'ተራው በእውነት የሚረዝምባቸው ሰዓታት፤ ይህም በአሥር ሰዓት የሚገባው ሁለተኛ ሰው ፈረቃውን እያወጣ መሆኑን የሚነግርዎ ነው።',
-              'መመሪያ ቁጥር 1142/2026 የሚጠይቀው ደረሰኝ፣ ሽያጩ በሚፈጸምበት ፍጥነት ታትሞ፦ ቲን፣ የተእታ ቁጥር፣ FS እና MRC፣ በኢትዮጵያ ዘመን አቆጣጠር ተቀምጦ።',
+              'በጥቂት ንክኪ የሚመዘገብ ትእዛዝ፣ በእውነት ከሚሸጧቸው ነገሮች ሰሌዳ።',
+              'በፈረቃው እያንዳንዱ ሽያጭ ላይ የካሸሩ ስም።',
+              'ደረሰኙ ሲታተም የሚከፈት የገንዘብ ሳጥን፣ መልሱም ተሰልቶ።',
+              'የሚጨናነቁ ሰዓቶችዎ፣ ሁለተኛ ሰው መቼ እንደሚያስፈልግ እንዲያውቁ።',
+              'መመሪያ 1142/2026 የሚጠይቀው ደረሰኝ፣ እንደ ሽያጩ ፍጥነት የሚታተም።',
             ],
           },
           { h: 'ምን እንዳልሆነ' },
           {
             p: [
-              'በኢዚማዝ ውስጥ የባርኮድ አንባቢ የለም፣ ሚዛን የለም፣ የክምችት ቆጠራም የለም። በባርኮድ የታሸገ ዕቃ የሚሸጥ ወይም በሚዛን የሚሸጥ ሱቅ ትክክል ያልሆነ ማሽን እየገዛ ነው፤ ይህን አሁን ማወቅ ለሁሉም ይቀላል። ይህ በኦርደር ተሠርተው በቁጥር ለሚሸጡ ነገሮች የሚሆን ሬጅስተር ነው።',
-              'እንዲሁም ጠረጴዛ በሌለበት ክፍል የጠረጴዛ አገልግሎት አይሠራም። ግልጽ ቢመስልም መባል አለበት፦ የቆጣሪው አቀማመጥ በQR ሜኑ ላይ የተመሠረተ አይደለም፤ ኮድ ግድግዳ ላይ የማይለጥፍ ጭማቂ ቤትም የከፈለበትን ምንም አያጣም።',
+              'ባርኮድ ስካነር፣ ሚዛንና የክምችት ቆጠራ የለውም። የታሸጉ ዕቃዎችን ወይም በሚዛን የሚሸጥ ነገር ለሚሸጥ ሱቅ ትክክለኛው ማሽን አይደለም።',
             ],
           },
-          { h: 'ግድግዳ ላይ ያለው ኮድ፣ ከፈለጉት' },
+          { h: 'በግድግዳ ላይ ኮድ፣ ከፈለጉ' },
           {
             p: [
-              'የQR ሜኑው ክፍሉ ጠረጴዛ ይኑረው አይኑረው ከሬጅስተሩ ጋር ይመጣል፤ በቆጣሪ ላይ ደግሞ አንድ ጥቅም አለው፦ ደንበኛው ተራው ፊት ለፊት ሲደርስ ሳይሆን ገና በተራው ውስጥ እያለ አንብቦ እንዲወስን ያደርጋል። በበሩ አጠገብ ግድግዳ ላይ የተለጠፈ ኮድ ይህን ይሠራል። ትንሽ ትርፍ ነው፤ የተካተተም ስለሆነ ነው የተጠቀሰው — ይህ ገጽ የሚከራከርለት ነገር አይደለም።',
+              'የQR ሜኑ ተካትቷል። በቆጣሪ ላይ በበሩ አጠገብ ያለ ኮድ ሰዎች ሰልፍ ላይ እያሉ እንዲመርጡ ያደርጋል። ይጠቅማል፤ ግዴታ ግን አይደለም።',
             ],
           },
-          { h: 'ፈረቃው እንጂ ቀኑ አይደለም' },
+          { h: 'ቀኑን ሳይሆን ፈረቃውን ይዝጉ' },
           {
             p: [
-              'ምግብ ቤት ሬጅስተሩን የሚዘጋው በምሽቱ መጨረሻ አንድ ጊዜ ነው። ከጠዋቱ አንድ ሰዓት እስከ ማታ ሦስት ሰዓት የሚሠራ ቆጣሪ ግን ምሽት የለውም — ሁለት ወይም ሦስት ፈረቃ አለው፣ በየፈረቃውም በሳጥኑ ላይ ሌላ ሰው አለ፤ የቀኑ ድምር ስለ አንዳቸውም ለባለቤቱ ምንም አይነግረውም።',
-              'ኢዚማዝ በየካሸሩ ስንት እንደተቀበለ ይመዘግባል — በጥሬ ገንዘብ፣ በሞባይል ክፍያ፣ እና ገና የሚፈለገው ተለይቶ — ስለዚህ ፈረቃው ሲያልቅ ተዘግቶ ይቆጠራል እንጂ እኩለ ሌሊት ላይ ባልነበረ ሰው አይደለም።',
+              'ከጠዋት አንድ እስከ ማታ ሦስት የሚሠራ ቆጣሪ ሁለት ወይም ሦስት ፈረቃ አለው። ኢዚማዝ የእያንዳንዱን ካሸር ገቢ፣ ጥሬ ገንዘብ፣ ሞባይልና ያልተከፈለውን ያሳያል፤ ስለዚህ እያንዳንዱ ፈረቃ ሲያልቅ ይቆጠራል።',
             ],
           },
         ],
         faq: [
           {
-            q: 'ኢዚማዝ ባርኮድ ያነባል ወይስ ይመዝናል?',
-            a: 'አያደርግም። የባርኮድ አንባቢ የለም፣ ሚዛን የለም፣ የክምችት ቆጠራም የለም። በኦርደር ተሠርተው በቁጥር ለሚሸጡ ነገሮች የሚሆን ሬጅስተር ነው። በባርኮድ የታሸገ ዕቃ ወይም በሚዛን የሚሸጥ ሱቅ ሌላ ማሽን ያስፈልገዋል፤ ይህንም ከዳሰሳ በኋላ ሳይሆን ከዳሰሳ በፊት መናገር እንመርጣለን።',
+            q: 'ኢዚማዝ ባርኮድ ይቃኛል ወይም ይመዝናል?',
+            a: 'አይቃኝም፣ አይመዝንም። ለሚዘጋጁና በቁጥር ለሚሸጡ ነገሮች ነው።',
           },
           {
             q: 'ጠረጴዛ ከሌለን የQR ሜኑ ያስፈልገናል?',
-            a: 'አያስፈልግም። የቆጣሪ አቀማመጥ በእሱ ላይ የተመሠረተ አይደለም፤ ያም ሆኖ ተካትቷል። አንዳንድ ቆጣሪዎች ተራው ላይ ያሉ ሰዎች ሜኑውን አስቀድመው እንዲያነቡ ግድግዳ ላይ ኮድ ይለጥፋሉ፤ ብዙዎቹ ደግሞ ጨርሰው አይጠቀሙበትም።',
+            a: 'አያስፈልግም። ተካትቷል፤ አንዳንድ ቆጣሪዎች ለሰልፉ ግድግዳ ላይ ኮድ ያደርጋሉ።',
           },
           {
-            q: 'ሁለት ካሸር በአንድ ቀን አንድ ሬጅስተር መጋራት ይችላሉ?',
-            a: 'ይችላሉ፤ የመሰየሙ ዓላማም ይኸው ነው። እያንዳንዱ ሽያጭ የመዘገበውን ሰው ስም ይዞ ይቀመጣል፤ ገቢውም በየካሸሩ ይመዘገባል፤ ስለዚህ ሳጥኑ የሞላውን ፈረቃ ይዞ ይቆጠራል።',
+            q: 'ሁለት ካሸሮች በቀን አንድ ሬጅስተር መጋራት ይችላሉ?',
+            a: 'ይችላሉ። እያንዳንዱ ሽያጭ በመዘገበው ሰው ስም ይመዘገባል፤ ገቢውም በየካሸሩ ይቀርባል።',
           },
         ],
       },

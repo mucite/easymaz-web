@@ -524,23 +524,22 @@ const en = {
       {
         name: 'Turnkey',
         forWho: 'Starting from nothing? We bring and install everything.',
-        price: '138,000 ETB',
-        priceNote: 'Licence. Equipment quoted on the day',
+        price: '124,200 ETB',
+        priceNote: 'The same licence. Equipment and installation quoted on the day',
         summary: 'We bring and install all the equipment.',
         we: ['Easymaz licence, yours for good', 'Mini PC, 15-inch POS terminal, receipt printer, cash drawer, UPS', 'Room survey, installation and test'],
         you: ['Nothing but the counter'],
-        pay: ['Licence: 138,000, paid in full at signing', 'Equipment: quoted on the day, before we order it'],
+        pay: ['Licence: 124,200, paid in full at signing', 'Equipment and installation: quoted on the day, before we order it'],
       },
     ],
     packagesSpec: 'Mini PC: Intel N100 or N150, 16GB, 512GB NVMe, 2.5GbE. Price valid until 31 January 2027. With Core, we check your printer and drawer before we quote.',
     tableLabel: 'All prices',
     tableHead: { item: 'What', price: 'Price', note: 'Terms' },
     rows: [
-      { item: 'Licence, Core', price: '124,200 ETB', note: 'Once, paid in full at signing.' },
-      { item: 'Licence, Turnkey', price: '138,000 ETB', note: 'Once, paid in full at signing.' },
+      { item: 'Licence, Core or Turnkey', price: '124,200 ETB', note: 'Once, paid in full at signing. The same licence either way.' },
       { item: 'Mini PC, Core', price: '100,000 ETB', note: 'Once. Valid until 31 January 2027.' },
-      { item: 'Installation, Core', price: 'Quoted', note: 'On the day.' },
-      { item: 'Equipment, Turnkey', price: 'Quoted', note: 'On the day, installed and tested.' },
+      { item: 'Installation, Core', price: 'Quoted', note: 'On the day. Not in the licence.' },
+      { item: 'Equipment and installation, Turnkey', price: 'Quoted', note: 'On the day, installed and tested. Not in the licence.' },
       { item: 'Support, one restaurant', price: '17,250 ETB', note: 'A month. Optional. Paid 3, 6 or 12 months ahead.' },
       { item: 'Support, two or more', price: '15,525 ETB', note: 'A month, each restaurant. Optional.' },
     ],
@@ -654,7 +653,7 @@ const en = {
    * a document answering a generic query with a brand argument competes with itself, and the
    * reader typing the generic query has not heard of Easymaz yet.
    *
-   * <p>So the home page keeps the argument — why counting every birr is worth 138,000 — and this
+   * <p>So the home page keeps the argument — why counting every birr is worth 124,200 — and this
    * page answers the question underneath it: what the thing is, what physically arrives, what each
    * person in the restaurant sees, what it prints, and what it does on the evening the power goes.
    * Facts, in the order somebody deciding would ask for them. Every one of them is already claimed
@@ -869,7 +868,7 @@ const en = {
       },
       {
         q: 'How much does a restaurant POS cost in Ethiopia?',
-        a: 'Easymaz Core is 224,200 ETB for the licence and mini PC. Turnkey is 138,000 ETB for the licence, plus equipment quoted on the day. VAT included.',
+        a: 'Easymaz Core is 224,200 ETB for the licence and mini PC. Turnkey is the same licence, 124,200 ETB, plus equipment and installation quoted on the day. VAT included.',
       },
     ],
   },

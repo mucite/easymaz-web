@@ -161,7 +161,7 @@ const OFFERS = [
   {
     '@type': 'Offer',
     name: 'Licence, Turnkey',
-    price: '138000',
+    price: '124200',
     priceCurrency: 'ETB',
     category: 'one-time',
     description:

@@ -49,6 +49,130 @@ export type Guide = {
 
 export const GUIDES: Guide[] = [
   {
+    /**
+     * The query Search Console shows arriving — "cash register machine price in ethiopia" — and the
+     * one the price page can only half answer, because it is one vendor's list.
+     *
+     * <p>This is not the market survey the price page's notes describe. That needs competitors'
+     * prices somebody has verified, and a guide that guesses them is a guide that is wrong in a way
+     * a competitor can point at. So it answers the question underneath the query instead: why three
+     * quotes do not compare, what each one has to name, and how to add them up over three years.
+     * Then it does that arithmetic on our own price, support included, so the figure it arrives at
+     * is the unflattering one.
+     */
+    slug: 'cash-register-price-ethiopia',
+    published: true,
+    updated: '2026-09-23',
+    text: {
+      en: {
+        title: 'Cash register price in Ethiopia: what a quote includes',
+        description:
+          'What a cash register costs an Ethiopian restaurant: the five charges a quote should list, how to compare buying with renting, and our own full price.',
+        standfirst:
+          'Ask three suppliers in Addis what a cash register costs and you will get three numbers that do not describe the same thing. One is a machine, one is a monthly fee, one is a licence with the hardware quoted separately. The price that matters is what the restaurant has paid by the end of its third year, and a quote only tells you that if it names every charge.',
+        blocks: [
+          { h: 'Why the numbers do not compare' },
+          {
+            p: [
+              'A cash register in Ethiopia is sold in one of three shapes. A stand-alone machine is bought once and does the one job of printing a fiscal receipt. A rented system costs little on the first day and a fee every month for as long as the restaurant trades, usually with the hardware on top. A bought system charges for the licence and the equipment once, and makes support a separate choice.',
+              'Any of those can be the right answer. What they cannot be is compared on the first number in the quote, because that number is a different share of the total in each case.',
+            ],
+          },
+          { h: 'The five charges a quote should name' },
+          {
+            list: [
+              'The equipment: the computer or terminal, the receipt printer, the cash drawer, and whatever keeps it running through a power cut. Ask which of these are in the price and which you buy yourself.',
+              'The software: a one-off licence, or a fee by the month or the year. If it is a fee, ask what stops working when you stop paying it.',
+              'Installation: whether somebody comes to the restaurant, sets it up and tests it with you, or whether the box is delivered.',
+              'Support: what it costs, how it is billed, and whether it is optional.',
+              'VAT: whether the figures include it. A quote with VAT and a quote without it differ by 15%.',
+            ],
+          },
+          {
+            p: [
+              'A charge the quote does not name is a charge you learn about later. The usual ones are the tablet or screen the cashier works on, and somebody entering the menu.',
+            ],
+          },
+          { h: 'Compare over three years, not on the first day' },
+          {
+            p: [
+              'Add every one-off charge to thirty-six months of every monthly one. For a rented system that is the fee times thirty-six, plus the hardware. For a bought one it is the licence and the equipment, plus whatever support you choose to take. Three years is long enough for a monthly fee to show what it adds up to, and short enough that the hardware is still the hardware you bought.',
+              'Then ask the question the arithmetic cannot answer: what you own at the end of it. A licence you have paid for keeps working. A subscription you stop paying does not, and the sales records may go with it.',
+            ],
+          },
+          { h: 'The cheapest register is the one you buy once' },
+          {
+            p: [
+              'Directive 1142/2026 approves sales register systems and the suppliers behind them, and Article 19(1) puts the duty to issue a valid invoice on the restaurant rather than on the company that sold it the machine. A register that cannot be accredited is not a saving. It is a second purchase, with the menu entered again and the staff retrained.',
+              'Article 29 leaves the start date to a schedule the Authority has not yet published for restaurants, so nobody is late today. That is an argument for choosing carefully, not for choosing cheaply. Our guide to checking a supplier’s accreditation lists the six questions to put to anyone quoting you.',
+            ],
+          },
+          { h: 'What Easymaz costs' },
+          {
+            p: [
+              'Our own price, in full, laid out the way this guide says every quote should be. The licence for one restaurant is 138,000 ETB, once and permanent: 124,200 if paid at signing, or four quarterly instalments of 34,500, or two of 69,000. The equipment and its installation are 172,500 ETB: a mini PC with 16GB of memory and a 500GB SSD, a tablet stand, an 80 mm thermal receipt printer, a cash drawer and a UPS, surveyed for the room, installed and tested. The equipment is imported, so a quote holds thirty days. That is 310,500 ETB to open one restaurant. The tablet is not included.',
+              'Support is 17,250 ETB a month and optional, bought three, six or twelve months at a time. Over three years that makes 310,500 ETB with no support, or 931,500 with support throughout. The register keeps selling either way, because the licence does not depend on support. Every figure includes VAT, and the register records cash and mobile payment alike.',
+              'Prices are Easymaz’s as of September 2026. This is a guide for restaurant owners comparing quotes, not legal or tax advice; your accountant or the Ministry of Revenues is the authority on how the directive applies to your business.',
+            ],
+          },
+        ],
+      },
+      am: {
+        title: 'የካሽ ሬጅስተር ዋጋ በኢትዮጵያ፦ ዋጋ ማቅረቢያው ምን ያካትታል',
+        description:
+          'ለኢትዮጵያ ምግብ ቤት ካሽ ሬጅስተር ስንት ያስከፍላል፦ ዋጋ ማቅረቢያ መዘርዘር ያለባቸው አምስት ክፍያዎች፣ መግዛትን ከመከራየት ጋር እንዴት ማወዳደር እንደሚቻል፣ እና የእኛ ሙሉ ዋጋ።',
+        standfirst:
+          'በአዲስ አበባ ሦስት አቅራቢዎችን ካሽ ሬጅስተር ስንት ነው ብለው ቢጠይቁ አንድ ዓይነት ነገር የማይገልጹ ሦስት ቁጥሮች ያገኛሉ። አንዱ ማሽን ነው፣ አንዱ ወርሃዊ ክፍያ ነው፣ አንዱ ደግሞ መሣሪያው ለብቻው የተጠቀሰበት ፈቃድ ነው። የሚያስፈልገው ዋጋ ምግብ ቤቱ በሦስተኛው ዓመት መጨረሻ የከፈለው ጠቅላላ ገንዘብ ነው፤ ዋጋ ማቅረቢያ ይህን የሚነግርዎት ሁሉንም ክፍያ ከጠቀሰ ብቻ ነው።',
+        blocks: [
+          { h: 'ቁጥሮቹ ለምን አይወዳደሩም' },
+          {
+            p: [
+              'በኢትዮጵያ ካሽ ሬጅስተር ከሦስት መንገዶች በአንዱ ይሸጣል። ለብቻው የሚቆም ማሽን አንድ ጊዜ ይገዛል፤ ሥራውም የታክስ ደረሰኝ ማተም ብቻ ነው። የሚከራይ ሥርዓት በመጀመሪያው ቀን ትንሽ ያስከፍላል፤ ምግብ ቤቱ እስከሠራ ድረስ ግን በየወሩ ክፍያ አለው፤ ብዙውን ጊዜ መሣሪያው ተጨማሪ ነው። የሚገዛ ሥርዓት ለፈቃዱና ለመሣሪያው አንድ ጊዜ ያስከፍላል፤ ድጋፍን ደግሞ የተለየ ምርጫ ያደርገዋል።',
+              'ከእነዚህ ማንኛውም ትክክለኛ መልስ ሊሆን ይችላል። ሊሆን የማይችለው በዋጋ ማቅረቢያው ላይ ባለው የመጀመሪያ ቁጥር ማወዳደር ነው፤ ምክንያቱም ያ ቁጥር በእያንዳንዱ ላይ ከጠቅላላው የተለየ ድርሻ ነው።',
+            ],
+          },
+          { h: 'ዋጋ ማቅረቢያ መጥቀስ ያለባቸው አምስት ክፍያዎች' },
+          {
+            list: [
+              'መሣሪያው፦ ኮምፒውተሩ ወይም ተርሚናሉ፣ የደረሰኝ ማተሚያው፣ የገንዘብ ሳጥኑ፣ እና መብራት ሲጠፋ እንዲሠራ የሚያደርገው ማንኛውም ነገር። ከእነዚህ የትኞቹ በዋጋው ውስጥ እንዳሉ፣ የትኞቹን ራስዎ እንደሚገዙ ይጠይቁ።',
+              'ሶፍትዌሩ፦ የአንድ ጊዜ ፈቃድ፣ ወይም በወር ወይም በዓመት የሚከፈል ክፍያ። ክፍያ ከሆነ፣ መክፈል ሲያቆሙ ምን መሥራት እንደሚያቆም ይጠይቁ።',
+              'ተከላው፦ ሰው ወደ ምግብ ቤቱ መጥቶ ይተክለዋል፣ ከእርስዎ ጋርም ይፈትነዋል፤ ወይስ ማሽኑ ብቻ ይላካል።',
+              'ድጋፉ፦ ስንት እንደሚያስከፍል፣ እንዴት እንደሚከፈል፣ እና በምርጫ መሆኑን።',
+              'ተ.እ.ታ.፦ ቁጥሮቹ ታክሱን ያካትቱ እንደሆነ። ተ.እ.ታ. ያለውና የሌለው ዋጋ ማቅረቢያ በ15% ይለያያሉ።',
+            ],
+          },
+          {
+            p: [
+              'ዋጋ ማቅረቢያው ያልጠቀሰው ክፍያ በኋላ የሚያውቁት ክፍያ ነው። የተለመዱት ካሸሩ የሚሠራበት ታብሌት ወይም ስክሪን፣ እና ሜኑውን የሚያስገባ ሰው ናቸው።',
+            ],
+          },
+          { h: 'በመጀመሪያው ቀን ሳይሆን በሦስት ዓመት ያወዳድሩ' },
+          {
+            p: [
+              'የአንድ ጊዜ ክፍያዎችን ሁሉ ከወርሃዊ ክፍያዎች የሠላሳ ስድስት ወር ድምር ጋር ይደምሩ። ለሚከራይ ሥርዓት ይህ ወርሃዊ ክፍያው በሠላሳ ስድስት ተባዝቶ ከመሣሪያው ጋር ነው። ለሚገዛ ሥርዓት ፈቃዱና መሣሪያው፣ ከሚመርጡት ድጋፍ ጋር ነው። ሦስት ዓመት ወርሃዊ ክፍያ ምን ያህል እንደሚደርስ ለማሳየት በቂ ነው፤ መሣሪያውም አሁንም የገዙት መሣሪያ ነው።',
+              'ከዚያም ሂሳቡ የማይመልሰውን ጥያቄ ይጠይቁ፦ በመጨረሻ የእርስዎ የሆነው ምንድን ነው? የከፈሉበት ፈቃድ መሥራቱን ይቀጥላል። መክፈል ያቆሙት ደንበኝነት ግን አይቀጥልም፤ የሽያጭ መዝገቦቹም አብረው ሊሄዱ ይችላሉ።',
+            ],
+          },
+          { h: 'ርካሹ ካሽ ሬጅስተር አንድ ጊዜ የሚገዙት ነው' },
+          {
+            p: [
+              'መመሪያ 1142/2026 የሽያጭ መመዝገቢያ ሥርዓቶችንና ከኋላቸው ያሉትን አቅራቢዎች ያጸድቃል፤ አንቀጽ 19(1) ደግሞ ተስማሚ ደረሰኝ የመስጠትን ግዴታ ማሽኑን በሸጠው ኩባንያ ላይ ሳይሆን በምግብ ቤቱ ላይ ይጥላል። እውቅና ሊያገኝ የማይችል ካሽ ሬጅስተር ቁጠባ አይደለም። ሁለተኛ ግዢ ነው፤ ሜኑው እንደገና ይገባል፣ ሠራተኛውም እንደገና ይሠለጥናል።',
+              'አንቀጽ 29 መጀመሪያውን ባለስልጣኑ ለምግብ ቤቶች ገና ላላወጣው መርሐ ግብር ይተዋል፤ ስለዚህ ዛሬ ማንም አልዘገየም። ይህ በጥንቃቄ ለመምረጥ ምክንያት ነው እንጂ በርካሽ ለመምረጥ አይደለም። የአቅራቢን እውቅና ስለማረጋገጥ ያዘጋጀነው ማብራሪያ ዋጋ ለሚሰጥዎት ማንኛውም ሰው የሚጠይቋቸውን ስድስት ጥያቄዎች ይዘረዝራል።',
+            ],
+          },
+          { h: 'ኢዚማዝ ስንት ያስከፍላል' },
+          {
+            p: [
+              'የራሳችን ዋጋ፣ ሙሉ በሙሉ፣ ይህ ማብራሪያ ማንኛውም ዋጋ ማቅረቢያ መሆን አለበት በሚለው መልኩ። የአንድ ምግብ ቤት ፈቃድ 138,000 ብር ነው፤ አንድ ጊዜና ለዘለቄታው። ሲፈረም ከተከፈለ 124,200፣ ወይም በሩብ ዓመት 34,500 በአራት ክፍያ፣ ወይም 69,000 በሁለት ክፍያ። መሣሪያውና ተከላው 172,500 ብር ናቸው፦ 16 ጂቢ ራምና 500 ጂቢ ኤስኤስዲ ያለው ሚኒ ፒሲ፣ የታብሌት ስታንድ፣ የ80 ሚሜ ቴርማል ደረሰኝ ማተሚያ፣ የገንዘብ ሳጥንና ዩፒኤስ — ለክፍሉ ተለክተው፣ ተተክለውና ተፈትነው። መሣሪያው ከውጭ ስለሚገባ ዋጋ ማቅረቢያው ለሠላሳ ቀን ይቆያል። አንድ ምግብ ቤት ለመክፈት 310,500 ብር ነው። ታብሌቱ አልተካተተም።',
+              'ድጋፍ በወር 17,250 ብር ሲሆን በምርጫ ነው፤ ለሦስት፣ ለስድስት ወይም ለአሥራ ሁለት ወር በአንድ ጊዜ ይገዛል። በሦስት ዓመት ይህ ያለ ድጋፍ 310,500 ብር፣ ሙሉ ጊዜውን ከድጋፍ ጋር ደግሞ 931,500 ብር ይሆናል። ፈቃዱ በድጋፍ ላይ ስለማይመሠረት ካሽ ሬጅስተሩ በሁለቱም መንገድ መሸጡን ይቀጥላል። ሁሉም ዋጋዎች ተ.እ.ታ.ን ያካትታሉ፤ ካሽ ሬጅስተሩም ጥሬ ገንዘብንም ሞባይል ክፍያንም ይመዘግባል።',
+              'ዋጋዎቹ የኢዚማዝ የሴፕቴምበር 2026 ዋጋዎች ናቸው። ይህ ዋጋ ለሚያወዳድሩ ምግብ ቤት ባለቤቶች የተጻፈ ማብራሪያ ነው እንጂ የሕግ ወይም የታክስ ምክር አይደለም፤ መመሪያው በንግድዎ ላይ እንዴት ተፈጻሚ እንደሚሆን የሂሳብ ባለሙያዎ ወይም የገቢዎች ሚኒስቴር ነው የሚያውቀው።',
+            ],
+          },
+        ],
+      },
+    },
+  },
+  {
     slug: 'directive-1142-2026',
     published: true,
     updated: '2026-09-09',

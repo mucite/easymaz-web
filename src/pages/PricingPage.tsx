@@ -32,6 +32,8 @@ export function PricingPage() {
   const { i18n } = useTranslation();
   const lang: Lang = i18n.language.startsWith('am') ? 'am' : 'en';
   const accreditation = guideBySlug('accredited-sales-register-supplier');
+  // The market-level question this page, being one vendor's list, cannot answer on its own.
+  const comparing = guideBySlug('cash-register-price-ethiopia');
 
   return (
     <>
@@ -186,6 +188,14 @@ export function PricingPage() {
             {[
               { href: pathFor({ kind: 'register' }, lang), label: d.register.fromHome },
               { href: pathFor({ kind: 'qr-menu' }, lang), label: d.qrMenu.fromHome },
+              ...(comparing
+                ? [
+                    {
+                      href: pathFor({ kind: 'guide', slug: comparing.slug }, lang),
+                      label: comparing.text[lang].title,
+                    },
+                  ]
+                : []),
               ...(accreditation
                 ? [
                     {

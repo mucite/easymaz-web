@@ -514,7 +514,7 @@ const en = {
         priceNote: 'Licence and mini PC, paid once',
         summary: 'We bring the mini PC. You bring the terminal, printer, drawer and UPS.',
         we: ['Easymaz licence, yours for good', 'Mini PC with Easymaz set up', 'Installation, quoted on the day'],
-        you: ['POS terminal, 15-inch', 'Receipt printer, 80 mm', 'Cash drawer', 'UPS'],
+        you: ['POS terminal, 15-inch', 'Receipt printer: 80 mm, ESC/POS, USB or Ethernet', 'Cash drawer that plugs into the printer (RJ11)', 'UPS'],
         pay: ['Licence: 124,200, paid in full at signing', 'Mini PC: 75,000, before we order it'],
       },
       {
@@ -528,7 +528,7 @@ const en = {
         pay: ['Licence: 138,000 at signing, or 2 × 69,000 six months apart', 'Equipment: quoted on the day, before we order it'],
       },
     ],
-    packagesSpec: 'Mini PC: Intel N100 or N150, 16GB, 512GB NVMe, 2.5GbE. Price valid until 31 January 2027.',
+    packagesSpec: 'Mini PC: Intel N100 or N150, 16GB, 512GB NVMe, 2.5GbE. Price valid until 31 January 2027. With Core, we check your printer and drawer before we quote.',
     tableLabel: 'All prices',
     tableHead: { item: 'What', price: 'Price', note: 'Terms' },
     rows: [
@@ -554,6 +554,10 @@ const en = {
       {
         q: 'Can I pay in parts?',
         a: 'With Turnkey, yes: the licence in 2 × 69,000, six months apart. Core is paid in full at signing. Equipment is always paid before we order it.',
+      },
+      {
+        q: 'What if my printer is not supported?',
+        a: 'We check it before we quote. Easymaz prints to 80 mm ESC/POS printers over USB or Ethernet, and the drawer opens through the printer. If yours will not work, we quote a supported one.',
       },
       {
         q: 'Is the POS terminal included?',

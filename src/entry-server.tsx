@@ -107,13 +107,13 @@ export async function render(lang: Lang, route: Route = HOME): Promise<Rendered>
   const description =
     text?.description ??
     (route.kind === 'pricing'
-      ? dict.pricing.lede
+      ? dict.pricing.description
       : route.kind === 'qr-menu'
         ? dict.qrMenu.lede
         : route.kind === 'register'
-          ? dict.register.lede
+          ? dict.register.description
           : route.kind === 'addis'
-            ? dict.addis.lede
+            ? dict.addis.description
             : route.kind === 'guides'
         ? dict.guides.indexLede
         : dict.meta.description);

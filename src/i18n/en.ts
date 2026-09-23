@@ -14,7 +14,7 @@ const en = {
      * already uses. "Cafés" comes out because "restaurant" is the larger query and the description
      * directly below still says both.
      */
-    title: 'Restaurant POS and Sales Register in Ethiopia | Easymaz',
+    title: 'Restaurant POS and Cash Register in Ethiopia | Easymaz',
     /**
      * What a search result gets, so the first clause has to be the reason rather than the feature.
      *
@@ -652,7 +652,13 @@ const en = {
      * <p>If the market survey is ever worth writing, it is a guide and not this page, and it
      * needs competitors' prices that somebody has actually verified.
      */
-    title: 'What an Easymaz sales register costs in Ethiopia',
+    title: 'Easymaz cash register price in Ethiopia',
+    /**
+     * The search result's snippet, in the words the query uses. The lede runs past 155 characters
+     * and a result would cut it mid-price, so the result gets its own sentence.
+     */
+    description:
+      'Cash register price in Ethiopia: 310,500 ETB for one restaurant. Takes cash and mobile payment. Bought, not rented. VAT included.',
     lede:
       'Easymaz is bought, not rented: 138,000 ETB for the licence and 172,500 for the equipment and its installation, so 310,500 ETB to open one restaurant. Support is 17,250 a month and optional. Every figure includes VAT.',
     /** The table: one line per thing a restaurant is actually charged for. */
@@ -822,7 +828,9 @@ const en = {
     eyebrow: 'The register',
     /** The footer's label. A footer is a signpost, and a signpost is one or two words. */
     navLabel: 'Register',
-    title: 'What a sales register is, and what arrives with it',
+    title: 'Cash register machine in Ethiopia: what arrives',
+    description:
+      'Cash register machine for restaurants in Ethiopia: records cash and mobile payment under the cashier’s name, prints Directive 1142/2026 receipts.',
     lede:
       'A mini PC on the counter, a stand over the drawer for your own tablet, an 80 mm thermal receipt printer, a cash drawer and a UPS — surveyed for the room, installed and tested before anybody sells through it. What runs on them records every sale under the name of whoever took the money, and prints the receipt Directive 1142/2026 asks for.',
     arrivesLabel: 'What arrives',
@@ -913,7 +921,9 @@ const en = {
   addis: {
     eyebrow: 'Addis Ababa',
     navLabel: 'Addis Ababa',
-    title: 'A sales register installed in Addis Ababa',
+    title: 'Cash register installed in Addis Ababa',
+    description:
+      'Cash register for cash and mobile payment, installed at your restaurant in Addis Ababa: we survey, install, test with you and come back when it breaks.',
     lede:
       'Somebody drives to your restaurant, measures the room, installs the machine and tests it with you before anybody sells through it — then comes back when it breaks. That is what buying a register in this city should mean, and it is why the first question we ask is where you are.',
     visitLabel: 'What happens, in order',

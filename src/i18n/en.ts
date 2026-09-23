@@ -389,7 +389,7 @@ const en = {
      * to. The rate and the thing the rate does not include are one thought, so they are printed as
      * one.
      */
-    licenceNote: 'plus 138,000 ETB once, and the system is yours',
+    licenceNote: 'plus the licence once, from 124,200 ETB',
     /*
      * The same sentence is wrong on the Enterprise card, which is why there are two.
      *
@@ -399,7 +399,7 @@ const en = {
      * which understates a three-branch purchase by 276,000 — the largest number on the page, wrong,
      * on the card belonging to the customer who spends the most.
      */
-    licenceNotePerLocation: 'plus 138,000 ETB once per branch, and the systems are yours',
+    licenceNotePerLocation: 'plus a licence once per branch, from 124,200 ETB',
     /*
      * VAT, said once and said plainly.
      *
@@ -445,8 +445,8 @@ const en = {
       'Take none, or stop later. Easymaz goes on registering sales either way.',
     ],
     setupLabel: 'What it costs to open',
-    setupFigure: '310,500 ETB',
-    setupFigureNote: 'Once, for one restaurant',
+    setupFigure: 'From 124,200 ETB',
+    setupFigureNote: 'Licence, plus equipment quoted on the day',
     /*
      * What it takes to open, and support is not in it.
      *
@@ -455,12 +455,14 @@ const en = {
      * restaurant, and a customer may take no support at all and still trade, which is the whole
      * meaning of a perpetual licence. Quoting a figure that bundles support describes a subscription
      * with a deposit, and that is the thing this model exists not to be.
+     *
+     * The figure is the licence, not a total: equipment is imported, so it is quoted on the day.
      */
     setupLines: [
-      '172,500 — mini PC with 16GB and 500GB, tablet stand, 80 mm thermal printer, cash drawer, UPS. Surveyed, installed and tested. The tablet is yours to buy.',
-      '138,000 — the licence, yours permanently. After this nobody can take the system back.',
-      'The licence is 124,200 at signing, or in instalments: four of 34,500 a quarter, or two of 69,000.',
-      'The equipment is imported, so a quote holds for thirty days.',
+      'Core: licence 124,200 and a mini PC. You bring the rest.',
+      'Turnkey: licence 138,000 and all equipment, installed.',
+      'Licence in full, or two payments of 69,000 six months apart.',
+      'Equipment quoted on the day, paid before we order it.',
     ],
     /*
      * The earn-back, set against what they actually pay rather than the smallest part of it.
@@ -658,27 +660,65 @@ const en = {
      * and a result would cut it mid-price, so the result gets its own sentence.
      */
     description:
-      'Cash register price in Ethiopia: 310,500 ETB for one restaurant. Takes cash and mobile payment. Bought, not rented. VAT included.',
+      'Cash register price in Ethiopia: licence from 124,200 ETB, bought not rented. Equipment quoted on the day. VAT included.',
     lede:
-      'Easymaz is bought, not rented: 138,000 ETB for the licence and 172,500 for the equipment and its installation, so 310,500 ETB to open one restaurant. Support is 17,250 a month and optional. Every figure includes VAT.',
+      'Bought, not rented. Two packages: Core if you have your own printer, drawer and UPS, Turnkey if you want everything installed. Equipment is imported, so we quote it on the day. All prices include VAT.',
+    /**
+     * The two packages. Core first: it is the recommendation, since most restaurants already own a
+     * printer and a drawer. Equipment has no fixed price and no estimate: it is quoted on the day.
+     */
+    packagesLabel: 'Two packages',
+    packagesRecommended: 'Recommended',
+    packagesWeLabel: 'We provide',
+    packagesYouLabel: 'You provide',
+    packagesPayLabel: 'Payment',
+    packages: [
+      {
+        name: 'Core',
+        forWho: 'You have a printer, drawer and UPS, or will buy them.',
+        price: '124,200 ETB',
+        priceNote: 'Licence, plus mini PC quoted on the day',
+        we: [
+          'Licence, permanent',
+          'Mini PC with Easymaz installed',
+          'Installation, quoted with the mini PC',
+        ],
+        you: ['Tablet and stand', '80 mm thermal printer', 'Cash drawer', 'UPS'],
+        pay: ['Licence: 124,200 at signing, or 2 × 69,000', 'Mini PC: quoted on the day, paid before we order it'],
+      },
+      {
+        name: 'Turnkey',
+        forWho: 'We survey, import, install and test everything.',
+        price: '138,000 ETB',
+        priceNote: 'Licence, plus equipment quoted on the day',
+        we: [
+          'Licence, permanent',
+          'Mini PC, tablet stand, 80 mm thermal printer, cash drawer, UPS',
+          'Survey, installation and test',
+        ],
+        you: ['Tablet'],
+        pay: ['Licence: 138,000 at signing, or 2 × 69,000', 'Equipment: quoted on the day, paid before we order it'],
+      },
+    ],
+    packagesSpec: 'Mini PC: Intel N100 or N150, 16GB, 512GB NVMe, 2.5GbE. Quotes hold 30 days.',
     /** The table: one line per thing a restaurant is actually charged for. */
     tableLabel: 'Every charge, in one table',
     tableHead: { item: 'What', price: 'Price', note: 'Terms' },
     rows: [
       {
-        item: 'Licence, one restaurant',
+        item: 'Licence, Core',
+        price: '124,200 ETB',
+        note: 'Once, permanent. At signing, or 2 × 69,000 six months apart.',
+      },
+      {
+        item: 'Licence, Turnkey',
         price: '138,000 ETB',
-        note: 'Once, permanent. 124,200 if paid at signing, or in instalments — four of 34,500 a quarter, or two of 69,000.',
+        note: 'Once, permanent. At signing, or 2 × 69,000 six months apart.',
       },
       {
-        item: 'Equipment and commissioning',
-        price: '172,500 ETB',
-        note: 'Once. Mini PC with 16GB and a 500GB SSD, tablet stand, 80 mm thermal printer, cash drawer and UPS, surveyed, installed and tested. The tablet is not included. Imported, so a quote holds thirty days.',
-      },
-      {
-        item: 'What it costs to open',
-        price: '310,500 ETB',
-        note: 'The equipment and the licence together, for one restaurant. Support is not in this figure.',
+        item: 'Equipment',
+        price: 'Quoted',
+        note: 'Core: mini PC and installation. Turnkey: everything installed. Paid before we order it.',
       },
       {
         item: 'Support, Professional',
@@ -719,7 +759,11 @@ const en = {
       },
       {
         q: 'Can the licence be paid in instalments?',
-        a: 'Yes. Four of 34,500 a quarter, or two of 69,000 at six months — 138,000 in all either way, and 124,200 if you pay it at signing instead. Whichever you choose, the licence is perpetual from the first day. If you also buy support on the same cycle the two arrive on one invoice, but the instalments do not depend on that and carry on if you take no support at all.'
+        a: 'Yes: two payments of 69,000, six months apart. Equipment is paid in full before we order it.'
+      },
+      {
+        q: 'Why is equipment not a fixed price?',
+        a: 'It is imported, and its cost moves with the exchange rate. We quote it on the day and the quote holds 30 days.',
       },
       {
         q: 'Is VAT included in these prices?',
@@ -733,7 +777,7 @@ const en = {
       },
       {
         q: 'What does the equipment charge cover?',
-        a: 'A mini PC with 16GB of memory and a 500GB SSD, a stand over the drawer, an 80 mm thermal receipt printer, a cash drawer and a UPS, surveyed for the room, installed and tested before handover. It does not cover the tablet the cashier works on — that one you buy yourself. The equipment is imported, so a quote is held for thirty days.',
+        a: 'Core: the mini PC and installation. Turnkey: mini PC, tablet stand, 80 mm thermal printer, cash drawer and UPS, surveyed, installed and tested. The tablet is never included.',
       },
     ],
     /** The link from the home page's pricing section to this page. */
@@ -838,7 +882,7 @@ const en = {
       'A mini PC on the counter, a stand over the drawer for your own tablet, an 80 mm thermal receipt printer, a cash drawer and a UPS — surveyed for the room, installed and tested before anybody sells through it. What runs on them records every sale under the name of whoever took the money, and prints the receipt Directive 1142/2026 asks for.',
     arrivesLabel: 'What arrives',
     arrives: [
-      'A mini PC with 16GB of memory and a 500GB SSD, which the register runs on. The memory is what keeps it quick in its fourth year, with the register running and the tablets served off it.',
+      'A mini PC (Intel N100 or N150, 16GB, 512GB NVMe, 2.5GbE), which the register runs on.',
       'A stand over the cash drawer, for the tablet the cashier works on. The tablet is not in this charge — you buy that one yourself.',
       'An 80 mm thermal receipt printer.',
       'A cash drawer, which the printed receipt opens.',
@@ -846,7 +890,7 @@ const en = {
       'A survey of the room first, then installation, then a test with you before handover.',
     ],
     arrivesNote:
-      'Photograph the paper menu and Easymaz reads it back: categories, items and prices, in Amharic and English. One evening, not one week.',
+      'That is Turnkey. With Core, only the mini PC arrives. Photograph the paper menu and Easymaz reads it back: categories, items and prices, in Amharic and English. One evening, not one week.',
     rolesLabel: 'What each person sees',
     roles: [
       { name: 'Owner', body: 'Reports, the menu, prices and staff accounts.' },
@@ -878,7 +922,7 @@ const en = {
     faq: [
       {
         q: 'Is Easymaz a machine or software?',
-        a: 'Both, bought separately. The licence is the system and it is yours permanently. The mini PC, the stand, the printer, the drawer and the UPS are quoted as one commissioning charge, because they are surveyed, installed and tested together.',
+        a: 'Both, bought separately. The licence is permanent. The equipment is quoted on the day: the mini PC alone with Core, everything with Turnkey.',
       },
       {
         q: 'Does it work without the internet?',
@@ -941,7 +985,7 @@ const en = {
       'A fault reported by telephone afterwards is answered within two hours. Where it cannot be fixed in that time we confirm as much, and Article 22(1)(b)(1) makes that confirmation what lets you invoice on paper until the system is back.',
     localLabel: 'What being in the city changes',
     local: [
-      'The survey, the installation and the test are inside the 172,500 ETB commissioning charge. There is no separate call-out fee inside Addis.',
+      'No call-out fee inside Addis. Survey and installation are in the equipment quote.',
       'Where a fault needs a person rather than a telephone call, a person comes.',
       'The menu, the register, the receipts and the reports are in Amharic and English, and receipts are dated in the Ethiopian calendar.',
       'Payment is cash and Chapa, which settles cards and the mobile money your customers are already using.',
@@ -962,7 +1006,7 @@ const en = {
       },
       {
         q: 'Is there a charge for the visit inside Addis?',
-        a: 'No. The survey, the installation and the test are inside the 172,500 ETB commissioning charge, and there is no call-out fee inside the city. Outside Addis, travel is quoted on top and told to you before you commit.',
+        a: 'No. Survey and installation are in the equipment quote. Outside Addis, travel is quoted on top.',
       },
     ],
     registerLink: 'What arrives, and what each person sees',
@@ -1047,7 +1091,7 @@ const en = {
       },
       {
         q: 'How much does a restaurant POS cost in Ethiopia?',
-        a: 'You buy Easymaz rather than rent it. The licence is 138,000 ETB once per restaurant — 124,200 if paid at signing, or four quarterly instalments of 34,500 — and it is permanent, so Easymaz keeps working whether or not you are paying for support. The equipment and its commissioning are a separate one-off charge of 172,500 ETB, so what it takes to open is 310,500 ETB. Support is 17,250 ETB a month for one restaurant and optional. Every figure includes 15% VAT, which a VAT-registered restaurant reclaims in the normal way.',
+        a: 'You buy it, not rent it. Licence: 124,200 ETB with Core, 138,000 with Turnkey, or 2 × 69,000. Equipment is quoted on the day. Support is 17,250 a month and optional. VAT included.',
       },
     ],
   },

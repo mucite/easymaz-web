@@ -328,7 +328,7 @@ export function Plans({ onPricingPage = false }: { onPricingPage?: boolean } = {
       </Box>
 
       {/* VAT, once, under all three notes rather than repeated against each figure.
-          Every number above it already includes the tax — 172,500 is 150,000 and the fifteen per
+          Every number above it already includes the tax — 138,000 is 120,000 and the fifteen per
           cent — and a page quoting six-figure sums without saying which it is invites the reader to
           compute the wrong total. Set faint and small because it qualifies the prices rather than
           competing with them, but it is not a disclaimer to be missed: it is the last thing between

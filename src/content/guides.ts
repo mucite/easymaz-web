@@ -110,8 +110,8 @@ export const GUIDES: Guide[] = [
           { h: 'What Easymaz costs' },
           {
             p: [
-              'Our own price, in full, laid out the way this guide says every quote should be. The licence for one restaurant is 138,000 ETB, once and permanent: 124,200 if paid at signing, or four quarterly instalments of 34,500, or two of 69,000. The equipment and its installation are 172,500 ETB: a mini PC with 16GB of memory and a 500GB SSD, a tablet stand, an 80 mm thermal receipt printer, a cash drawer and a UPS, surveyed for the room, installed and tested. The equipment is imported, so a quote holds thirty days. That is 310,500 ETB to open one restaurant. The tablet is not included.',
-              'Support is 17,250 ETB a month and optional, bought three, six or twelve months at a time. Over three years that makes 310,500 ETB with no support, or 931,500 with support throughout. The register keeps selling either way, because the licence does not depend on support. Every figure includes VAT, and the register records cash and mobile payment alike.',
+              'Our own price, laid out the way this guide says every quote should be. Two packages. Core: the licence, 124,200 ETB at signing, and a mini PC with Easymaz installed; you bring the tablet, printer, drawer and UPS. Turnkey: the licence, 138,000 ETB, and all the equipment surveyed, installed and tested; the tablet is not included. Either licence can be paid as two payments of 69,000 six months apart. Equipment is imported, so it is quoted on the day and paid before it is ordered.',
+              'Support is 17,250 ETB a month and optional, bought three, six or twelve months at a time. Over three years it adds 621,000 ETB. The register keeps selling without it, because the licence does not depend on support. Every figure includes VAT.',
               'Prices are Easymaz’s as of September 2026. This is a guide for restaurant owners comparing quotes, not legal or tax advice; your accountant or the Ministry of Revenues is the authority on how the directive applies to your business.',
             ],
           },
@@ -163,8 +163,8 @@ export const GUIDES: Guide[] = [
           { h: 'ኢዚማዝ ስንት ያስከፍላል' },
           {
             p: [
-              'የራሳችን ዋጋ፣ ሙሉ በሙሉ፣ ይህ ማብራሪያ ማንኛውም ዋጋ ማቅረቢያ መሆን አለበት በሚለው መልኩ። የአንድ ምግብ ቤት ፈቃድ 138,000 ብር ነው፤ አንድ ጊዜና ለዘለቄታው። ሲፈረም ከተከፈለ 124,200፣ ወይም በሩብ ዓመት 34,500 በአራት ክፍያ፣ ወይም 69,000 በሁለት ክፍያ። መሣሪያውና ተከላው 172,500 ብር ናቸው፦ 16 ጂቢ ራምና 500 ጂቢ ኤስኤስዲ ያለው ሚኒ ፒሲ፣ የታብሌት ስታንድ፣ የ80 ሚሜ ቴርማል ደረሰኝ ማተሚያ፣ የገንዘብ ሳጥንና ዩፒኤስ — ለክፍሉ ተለክተው፣ ተተክለውና ተፈትነው። መሣሪያው ከውጭ ስለሚገባ ዋጋ ማቅረቢያው ለሠላሳ ቀን ይቆያል። አንድ ምግብ ቤት ለመክፈት 310,500 ብር ነው። ታብሌቱ አልተካተተም።',
-              'ድጋፍ በወር 17,250 ብር ሲሆን በምርጫ ነው፤ ለሦስት፣ ለስድስት ወይም ለአሥራ ሁለት ወር በአንድ ጊዜ ይገዛል። በሦስት ዓመት ይህ ያለ ድጋፍ 310,500 ብር፣ ሙሉ ጊዜውን ከድጋፍ ጋር ደግሞ 931,500 ብር ይሆናል። ፈቃዱ በድጋፍ ላይ ስለማይመሠረት ካሽ ሬጅስተሩ በሁለቱም መንገድ መሸጡን ይቀጥላል። ሁሉም ዋጋዎች ተ.እ.ታ.ን ያካትታሉ፤ ካሽ ሬጅስተሩም ጥሬ ገንዘብንም ሞባይል ክፍያንም ይመዘግባል።',
+              'የራሳችን ዋጋ፣ ይህ ማብራሪያ ማንኛውም ዋጋ ማቅረቢያ መሆን አለበት በሚለው መልኩ። ሁለት ጥቅሎች አሉ። መሠረታዊ፦ ፈቃዱ ሲፈረም 124,200 ብር እና ኢዚማዝ የተጫነበት ሚኒ ፒሲ፤ ታብሌት፣ ማተሚያ፣ የገንዘብ ሳጥንና ዩፒኤስ የእርስዎ ናቸው። ሙሉ ተከላ፦ ፈቃዱ 138,000 ብር እና ሁሉም መሣሪያ ተለክቶ፣ ተተክሎና ተፈትኖ፤ ታብሌቱ አልተካተተም። ሁለቱም ፈቃዶች በስድስት ወር ልዩነት በሁለት 69,000 ብር ክፍያ ሊከፈሉ ይችላሉ። መሣሪያው ከውጭ ስለሚገባ ዋጋው በዕለቱ ይሰጣል፤ ከመታዘዙ በፊትም ይከፈላል።',
+              'ድጋፍ በወር 17,250 ብር ሲሆን በምርጫ ነው፤ ለሦስት፣ ለስድስት ወይም ለአሥራ ሁለት ወር በአንድ ጊዜ ይገዛል። በሦስት ዓመት 621,000 ብር ይጨምራል። ፈቃዱ በድጋፍ ላይ ስለማይመሠረት ካሽ ሬጅስተሩ ያለ ድጋፍም መሸጡን ይቀጥላል። ሁሉም ዋጋዎች ተ.እ.ታ.ን ያካትታሉ።',
               'ዋጋዎቹ የኢዚማዝ የሴፕቴምበር 2026 ዋጋዎች ናቸው። ይህ ዋጋ ለሚያወዳድሩ ምግብ ቤት ባለቤቶች የተጻፈ ማብራሪያ ነው እንጂ የሕግ ወይም የታክስ ምክር አይደለም፤ መመሪያው በንግድዎ ላይ እንዴት ተፈጻሚ እንደሚሆን የሂሳብ ባለሙያዎ ወይም የገቢዎች ሚኒስቴር ነው የሚያውቀው።',
             ],
           },

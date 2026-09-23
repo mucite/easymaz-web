@@ -27,7 +27,7 @@ const en = {
      * 155 characters, which is all most results display, carry all three arguments.
      */
     description:
-      'Cash register for cafés and restaurants in Ethiopia. Shows who took every birr, prints Directive 1142/2026 receipts, runs through outages. Bought, not rented.',
+      'Cash register for cafés and restaurants in Ethiopia. Shows who took every birr, prints your TIN, VAT, FS and MRC on receipts, runs through outages. Bought, not rented. Directive 1142/2026 registration built in for when the Ministry opens it.',
   },
   /**
    * Five labels, each a short noun phrase, so the bar scans as one row rather
@@ -78,7 +78,8 @@ const en = {
     /*
      * Tightened from "Every order recorded. Every birr counted." Same shape — two clauses, one
      * pass — but both halves now name a reason to buy rather than a mechanism. "Order recorded" is
-     * what the software does; "receipt legal" is what the owner is exposed on. Two mechanisms in a
+     * what the software does; "receipt on record" is what the owner is exposed on. (It said "receipt
+     * legal", which no register can promise until the Ministry opens Directive 1142/2026 registration.) Two mechanisms in a
      * headline leaves the reader to work out the consequence, and a headline is the one line on a
      * page that cannot afford to be worked out.
      *
@@ -86,7 +87,7 @@ const en = {
      * imperative — "Take the money. Keep the record." — does not: imperative marketing copy is not
      * idiomatic Amharic, and half of this audience reads the Amharic document.
      */
-    title: 'Every birr counted. Every receipt legal.',
+    title: 'Every birr counted. Every receipt on record.',
     /**
      * Three sentences, in the order an Ethiopian restaurant owner decides.
      *
@@ -129,15 +130,16 @@ const en = {
      *     "The money", not "every birr": the headline one line above already spends that word, and
      *     hearing it twice in two lines reads as a slogan rather than a sentence.
      *  2. A receipt that is right. The detail — TIN, VAT number, Ethiopian date — belongs further
-     *     down the page where there is room to be believed; up here it is enough that it is the
-     *     receipt the law asks for. It used to add "in Amharic", which the printed receipt is not:
+     *     down the page where there is room to be believed; up here it is enough to name the four
+     *     identifiers. It said "the receipt the law asks for", which it is not until Directive
+     *     1142/2026 registration is live. It used to add "in Amharic", which the printed receipt is not:
      *     receipt printers have no Amharic characters, so easymaz-print spells item names in Latin
      *     letters. The menu, the register and the reports are in Amharic, and say so elsewhere.
      *  3. Power and internet both fail, routinely. A register that stops is a shop that stops.
      *  4. Yours outright. Every competing register here is rented by the month, and this is the
      *     fact that most changes what a buyer thinks they are comparing.
      */
-    body: 'Shows who took the money. Prints the receipt the law asks for. Keeps selling when the power and the internet go. Yours outright — no monthly rent.',
+    body: 'Shows who took the money. Puts your TIN, VAT, FS and MRC on every receipt. Keeps selling when the power and the internet go. Yours outright — no monthly rent.',
     /**
      * Install-framed, not signup-framed.
      *
@@ -609,7 +611,7 @@ const en = {
     kitchen: [
       'It prints in the kitchen and at the bar.',
       'The board shows what is still to make.',
-      'The cashier takes cash or mobile payment and prints a legal receipt.',
+      'The cashier takes cash or mobile payment and prints the receipt, with your TIN, VAT, FS and MRC.',
     ],
     photoLabel: 'Your menu, from a photograph',
     photoBody:
@@ -623,7 +625,7 @@ const en = {
      */
     notLabel: 'A menu is not a register',
     notBody:
-      'A digital menu shows what you sell. A sales register records the sale, shows who took the money and prints the receipt the law asks for. A menu alone does not meet Directive 1142/2026.',
+      'A digital menu shows what you sell. A sales register records the sale, shows who took the money and prints a receipt with your tax details. A menu alone does not meet Directive 1142/2026.',
     notLink: 'Read why a QR menu is not a sales register',
     faqLabel: 'What diners and owners ask',
     faq: [
@@ -664,9 +666,9 @@ const en = {
     navLabel: 'Register',
     title: 'Cash register machine in Ethiopia: what arrives',
     description:
-      'Cash register machine for restaurants in Ethiopia: records cash and mobile payment under the cashier’s name, prints Directive 1142/2026 receipts.',
+      'Cash register machine for restaurants in Ethiopia: records cash and mobile payment under the cashier’s name, prints your TIN, VAT, FS and MRC on receipts. Directive 1142/2026 registration built in.',
     lede:
-      'Five pieces on your counter, installed and tested with you. It records every sale under the name of whoever took the money, and prints the receipt Directive 1142/2026 asks for.',
+      'Five pieces on your counter, installed and tested with you. It records every sale under the name of whoever took the money, and prints your TIN, VAT, FS and MRC on every receipt. Registration under Directive 1142/2026 is built in and switches on when the Ministry of Revenues publishes its specification.',
     arrivesNote:
       'Mini PC: Intel N100 or N150, 16GB, 512GB NVMe, 2.5GbE. We build your menu from a photo of the paper one, and install in one evening.',
     rolesLabel: 'What each person sees',
@@ -851,7 +853,7 @@ const en = {
       },
       {
         q: 'Are Easymaz receipts compliant with Directive 1142/2026?',
-        a: 'It is built for the Directive. Every receipt carries your TIN, VAT number, FS and MRC, and every sale is logged for an inspector.',
+        a: 'Not yet. A Directive receipt is registered with the Ministry of Revenues in real time, and the Ministry has not yet published how. Every Easymaz receipt carries your TIN, VAT number, FS and MRC and every sale is logged; registration is built in and switches on when the specification is out.',
       },
       {
         q: 'Does Easymaz keep working when the power or the line goes down?',

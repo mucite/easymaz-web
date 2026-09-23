@@ -34,7 +34,7 @@ const am: Resources = {
     // Same order as the English: the money, the law, the outage, then the menu. See the note
     // there for why the QR menu no longer opens the sentence a search result shows.
     description:
-      'ለኢትዮጵያ ካፌዎችና ምግብ ቤቶች ካሽ ሬጅስተር እና የሽያጭ መመዝገቢያ። እያንዳንዱን ብር ማን እንደተቀበለ ይሰይማል፤ መመሪያ ቁጥር 1142/2026ን የሚያሟላ ደረሰኝ ያትማል፤ መብራትና መስመር ሲቋረጡም ይሠራል። በኪራይ ሳይሆን ገዝተው ይወስዱታል።',
+      'ለኢትዮጵያ ካፌዎችና ምግብ ቤቶች ካሽ ሬጅስተር እና የሽያጭ መመዝገቢያ። እያንዳንዱን ብር ማን እንደተቀበለ ይሰይማል፤ ቲን፣ የተእታ ቁጥር፣ FS እና MRC የያዘ ደረሰኝ ያትማል፤ መብራትና መስመር ሲቋረጡም ይሠራል። በኪራይ ሳይሆን ገዝተው ይወስዱታል። የመመሪያ ቁጥር 1142/2026 ምዝገባ ተዘጋጅቷል፤ ሚኒስቴሩ ሲከፍተው ይጀምራል።',
   },
   nav: {
     reports: 'ሪፖርት',
@@ -60,16 +60,16 @@ const am: Resources = {
     // proposition moved off compliance and onto what an owner actually wants.
     //
     // Two clauses of the same shape, as in the English, because the line has to
-    // scan in one pass. ይቆጠራል for the money and ሕጋዊ ነው for the receipt keep the
+    // scan in one pass. ይቆጠራል for the money and ይመዘገባል for the receipt keep the
     // pair parallel, and both are the plain words a restaurant owner would use
     // rather than the accountant's.
     //
     // Still wants a native speaker's eye, along with the rest of this file.
-    title: 'እያንዳንዱ ብር ይቆጠራል። እያንዳንዱ ደረሰኝ ሕጋዊ ነው።',
+    title: 'እያንዳንዱ ብር ይቆጠራል። እያንዳንዱ ደረሰኝ ይመዘገባል።',
     // Four short sentences, matching the English beat for beat — see the note there. Declarative,
     // not imperative: "know", "print", "buy once" is ordinary English marketing and is not
     // idiomatic Amharic, which is the same reason the headline above is not an imperative.
-    body: 'ገንዘቡን ማን እንደተቀበለ ያሳያል። ሕጉ የሚጠይቀውን ደረሰኝ ያትማል። መብራትና መስመር ሲቋረጡም ይሸጣል። የእርስዎ ንብረት ነው — ወርሃዊ ኪራይ የለም።',
+    body: 'ገንዘቡን ማን እንደተቀበለ ያሳያል። በእያንዳንዱ ደረሰኝ ላይ ቲን፣ የተእታ ቁጥር፣ FS እና MRC ያትማል። መብራትና መስመር ሲቋረጡም ይሸጣል። የእርስዎ ንብረት ነው — ወርሃዊ ኪራይ የለም።',
     // "Have Easymaz installed", not "start now" — see the note in en.ts. ያስገጥሙ
     // is the polite imperative of "to have something fitted", which is what a
     // commissioning visit is; nav.getStarted keeps አሁን ይጀምሩ for the header.
@@ -352,14 +352,14 @@ const am: Resources = {
     kitchen: [
       'በኩሽናውና በመጠጥ ቤቱ ይታተማል።',
       'ሰሌዳው ገና መሠራት ያለበትን ያሳያል።',
-      'ካሸሩ ጥሬ ገንዘብ ወይም የሞባይል ክፍያ ይቀበላል፤ ሕጋዊ ደረሰኝም ያትማል።',
+      'ካሸሩ ጥሬ ገንዘብ ወይም የሞባይል ክፍያ ይቀበላል፤ ቲን፣ የተእታ ቁጥር፣ FS እና MRC የያዘ ደረሰኝም ያትማል።',
     ],
     photoLabel: 'ሜኑዎ ከፎቶ',
     photoBody:
       'የወረቀት ሜኑውን ፎቶ ያንሱ፤ ኢዚማዝ ምድቦቹን፣ ምግቦቹንና ዋጋዎቹን በአማርኛና በእንግሊዝኛ ያስገባል። መተየብ የለም።',
     notLabel: 'ሜኑ መመዝገቢያ አይደለም',
     notBody:
-      'ዲጂታል ሜኑ የሚሸጡትን ያሳያል። የሽያጭ መመዝገቢያ ግን ሽያጩን ይመዘግባል፣ ገንዘቡን ማን እንደተቀበለ ያሳያል፣ ሕጉ የሚጠይቀውንም ደረሰኝ ያትማል። ሜኑ ብቻውን መመሪያ 1142/2026ን አያሟላም።',
+      'ዲጂታል ሜኑ የሚሸጡትን ያሳያል። የሽያጭ መመዝገቢያ ግን ሽያጩን ይመዘግባል፣ ገንዘቡን ማን እንደተቀበለ ያሳያል፣ የግብር መረጃዎን የያዘ ደረሰኝም ያትማል። ሜኑ ብቻውን መመሪያ 1142/2026ን አያሟላም።',
     notLink: 'የQR ሜኑ ለምን የሽያጭ መመዝገቢያ እንዳልሆነ ያንብቡ',
     faqLabel: 'ደንበኞችና ባለቤቶች የሚጠይቁት',
     faq: [
@@ -392,9 +392,9 @@ const am: Resources = {
     navLabel: 'መመዝገቢያ',
     title: 'ካሽ ሬጅስተር ማሽን በኢትዮጵያ፦ ከእሱ ጋር የሚመጣው',
     description:
-      'ለምግብ ቤቶች ካሽ ሬጅስተር ማሽን፦ ጥሬ ገንዘብና ሞባይል ክፍያን በካሸሩ ስም ይመዘግባል፤ መመሪያ 1142/2026 የሚጠይቀውን ደረሰኝ ያትማል። ተተክሎና ተፈትኖ ይሰጣል።',
+      'ለምግብ ቤቶች ካሽ ሬጅስተር ማሽን፦ ጥሬ ገንዘብና ሞባይል ክፍያን በካሸሩ ስም ይመዘግባል፤ ቲን፣ የተእታ ቁጥር፣ FS እና MRC የያዘ ደረሰኝ ያትማል። የመመሪያ 1142/2026 ምዝገባ ተዘጋጅቷል። ተተክሎና ተፈትኖ ይሰጣል።',
     lede:
-      'በመደርደሪያዎ ላይ አምስት ነገሮች፣ ተተክለውና ከእርስዎ ጋር ተፈትነው። እያንዳንዱን ሽያጭ ገንዘቡን በተቀበለው ሰው ስም ይመዘግባል፤ መመሪያ 1142/2026 የሚጠይቀውንም ደረሰኝ ያትማል።',
+      'በመደርደሪያዎ ላይ አምስት ነገሮች፣ ተተክለውና ከእርስዎ ጋር ተፈትነው። እያንዳንዱን ሽያጭ ገንዘቡን በተቀበለው ሰው ስም ይመዘግባል፤ በእያንዳንዱ ደረሰኝ ላይም ቲን፣ የተእታ ቁጥር፣ FS እና MRC ያትማል። በመመሪያ 1142/2026 መሠረት ከገቢዎች ሚኒስቴር ጋር የሚደረገው ምዝገባ ተዘጋጅቷል፤ ሚኒስቴሩ ዝርዝር መግለጫውን ሲያወጣ ይጀምራል።',
     arrivesNote:
       'ሚኒ ፒሲ፦ Intel N100 ወይም N150፣ 16 ጂቢ፣ 512 ጂቢ NVMe፣ 2.5GbE። ሜኑዎን ከወረቀቱ ፎቶ እናዘጋጃለን፤ በአንድ ምሽት እንተክላለን።',
     rolesLabel: 'እያንዳንዱ ሰው የሚያየው',
@@ -529,7 +529,7 @@ const am: Resources = {
       },
       {
         q: 'የኢዚማዝ ደረሰኞች መመሪያ ቁጥር 1142/2026ን ያሟላሉ?',
-        a: 'ለመመሪያው ተብሎ የተሠራ ነው። እያንዳንዱ ደረሰኝ ቲን፣ የተ.እ.ታ. ቁጥር፣ FS እና MRC ይይዛል፤ እያንዳንዱ ሽያጭም ለተቆጣጣሪ ይመዘገባል።',
+        a: 'ገና አይደለም። በመመሪያው መሠረት ደረሰኝ በቅጽበት በገቢዎች ሚኒስቴር ይመዘገባል፤ ሚኒስቴሩ ግን ይህ እንዴት እንደሚሠራ ገና አላሳወቀም። እያንዳንዱ የኢዚማዝ ደረሰኝ ቲን፣ የተ.እ.ታ. ቁጥር፣ FS እና MRC ይይዛል፤ እያንዳንዱ ሽያጭም ይመዘገባል። ምዝገባው ተዘጋጅቷል፤ ዝርዝሩ ሲወጣ ይጀምራል።',
       },
       {
         q: 'መብራት ወይም ኔትወርክ ሲቋረጥ ኢዚማዝ ይሠራል?',

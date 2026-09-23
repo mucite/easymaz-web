@@ -36,7 +36,7 @@ const CARD = `
   .accent { color: #386B4D; }
 </style>
 <div class="mark"><div class="disc">e</div><div class="name">Easymaz</div></div>
-<h1>Every birr counted.<br>Every receipt legal.</h1>
+<h1>Every birr counted.<br>Every receipt on record.</h1>
 <div class="foot">
   <span class="accent">Sales register for cafés and restaurants</span>
   <span class="rule"></span>

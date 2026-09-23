@@ -513,7 +513,7 @@ export const GUIDES: Guide[] = [
           { h: 'What Easymaz answers' },
           {
             p: [
-              'Easymaz is built to the directive rather than adapted to it, which is the whole of the difference the six questions are asking about. Receipts carry the four identifiers, on the slip and on the phone, dated in the Ethiopian calendar. Every receipt, cancellation and refund goes into an audit log that exports. Sales are recorded on the register in the restaurant, so the answer to the fifth question is that the records are already where they would have to be sent. It keeps selling through a power cut and an outage, and it times the 72 hours afterwards.',
+              'Easymaz is built to the directive rather than adapted to it, which is the whole of the difference the six questions are asking about. It is not yet accredited, and it does not yet register receipts with the Authority: that switches on when the Authority publishes its transmission specification. Receipts carry the four identifiers, on the slip and on the phone, dated in the Ethiopian calendar. Every receipt, cancellation and refund goes into an audit log that exports. Sales are recorded on the register in the restaurant, so the answer to the fifth question is that the records are already where they would have to be sent. It keeps selling through a power cut and an outage, and it times the 72 hours afterwards.',
               'Put the six questions to us the way you would put them to anybody else quoting you. The ones about the system have answers you can check on a machine in your own dining room.',
               'This is a summary written for restaurant owners, not legal advice. Directive 1142/2026 is the authority on itself, and your accountant or the Ministry of Revenues is the authority on how it applies to your business.',
             ],
@@ -566,7 +566,7 @@ export const GUIDES: Guide[] = [
           { h: 'ኢዚማዝ የሚመልሰው' },
           {
             p: [
-              'ኢዚማዝ ለመመሪያው ተስተካክሎ ሳይሆን ለመመሪያው ተብሎ የተሠራ ነው፤ ስድስቱ ጥያቄዎች የሚጠይቁትም ልዩነት ይኸው ነው። ደረሰኞች አራቱን መለያዎች በወረቀቱም በስልኩም ላይ ይይዛሉ፤ በኢትዮጵያ ዘመን አቆጣጠርም ተጻፈው። እያንዳንዱ ደረሰኝ፣ ስረዛና ተመላሽ ወደ ሚወጣ ኦዲት ሎግ ይገባል። ሽያጭ የሚመዘገበው በምግብ ቤቱ ውስጥ ባለው መመዝገቢያ ላይ ነው፤ ስለዚህ የአምስተኛው ጥያቄ መልስ መዝገቦቹ መሄድ ወደሚገባቸው ቦታ አስቀድመው መድረሳቸው ነው። መብራትና መስመር ሲቋረጡ መሸጡን ይቀጥላል፤ ከዚያም 72 ሰዓቱን ይቆጥራል።',
+              'ኢዚማዝ ለመመሪያው ተስተካክሎ ሳይሆን ለመመሪያው ተብሎ የተሠራ ነው፤ ስድስቱ ጥያቄዎች የሚጠይቁትም ልዩነት ይኸው ነው። ገና እውቅና አላገኘም፤ ደረሰኞችንም ገና ለባለሥልጣኑ አያስመዘግብም፤ ይህ ባለሥልጣኑ የማስተላለፊያ ዝርዝሩን ሲያወጣ ይጀምራል። ደረሰኞች አራቱን መለያዎች በወረቀቱም በስልኩም ላይ ይይዛሉ፤ በኢትዮጵያ ዘመን አቆጣጠርም ተጻፈው። እያንዳንዱ ደረሰኝ፣ ስረዛና ተመላሽ ወደ ሚወጣ ኦዲት ሎግ ይገባል። ሽያጭ የሚመዘገበው በምግብ ቤቱ ውስጥ ባለው መመዝገቢያ ላይ ነው፤ ስለዚህ የአምስተኛው ጥያቄ መልስ መዝገቦቹ መሄድ ወደሚገባቸው ቦታ አስቀድመው መድረሳቸው ነው። መብራትና መስመር ሲቋረጡ መሸጡን ይቀጥላል፤ ከዚያም 72 ሰዓቱን ይቆጥራል።',
               'ስድስቱን ጥያቄዎች ዋጋ ለሚሰጥዎት ለማንኛውም ሰው እንደሚጠይቁት ሁሉ ለእኛም ይጠይቁን። ስለ ሥርዓቱ ያሉት መልሶች በራስዎ ምግብ ቤት ውስጥ ባለ ማሽን ላይ የሚረጋገጡ ናቸው።',
               'ይህ ለምግብ ቤት ባለቤቶች የተጻፈ ማጠቃለያ ነው እንጂ የሕግ ምክር አይደለም። ስለ ራሱ ሥልጣን ያለው መመሪያ 1142/2026 ራሱ ነው፤ በንግድዎ ላይ እንዴት ተፈጻሚ እንደሚሆን ደግሞ የሂሳብ ባለሙያዎ ወይም የገቢዎች ሚኒስቴር ነው።',
             ],

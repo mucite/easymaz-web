@@ -53,83 +53,9 @@ export function PricingPage() {
         </Container>
       </Box>
 
-      {/* The two packages, before the support cards: which one a restaurant is decides the rest. */}
-      <Box sx={{ ...toneVars('base'), pb: { xs: 5, md: 7 } }}>
-        <Container maxWidth="lg">
-          <Typography component="h2" variant="h3">
-            {d.pricing.packagesLabel}
-          </Typography>
-          <Box
-            sx={{
-              mt: { xs: 3, md: 4 },
-              display: 'grid',
-              gridTemplateColumns: { xs: '1fr', md: 'repeat(2, minmax(0,1fr))' },
-              gap: { xs: 2.5, md: 3 },
-            }}
-          >
-            {d.pricing.packages.map((pkg, i) => (
-              <Stack
-                key={pkg.name}
-                sx={{
-                  p: { xs: 2.5, md: 3.5 },
-                  border: '1px solid var(--rule)',
-                  borderTop: i === 0 ? '2px solid var(--accent)' : '1px solid var(--rule)',
-                  borderRadius: '4px',
-                  backgroundColor: 'var(--surface)',
-                }}
-              >
-                <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between', gap: 1 }}>
-                  <Typography component="h3" sx={{ ...labelSx({ track: '0.16em', size: '0.78rem' }), color: 'var(--fg)' }}>
-                    {pkg.name}
-                  </Typography>
-                  {i === 0 && (
-                    <Typography component="span" sx={{ ...labelSx({ track: '0.08em', size: '0.62rem' }), color: 'var(--accent)' }}>
-                      {d.pricing.packagesRecommended}
-                    </Typography>
-                  )}
-                </Stack>
-                <Typography variant="body2" sx={{ mt: 1.25, color: 'var(--fg-dim)' }}>
-                  {pkg.forWho}
-                </Typography>
-                <Typography
-                  component="p"
-                  sx={{ mt: 2.5, fontFamily: (th) => th.typography.h1.fontFamily, fontWeight: 700, fontSize: '2rem', lineHeight: 1, color: 'var(--fg)', fontVariantNumeric: 'tabular-nums' }}
-                >
-                  {pkg.price}
-                </Typography>
-                <Typography component="p" sx={{ mt: 0.75, ...labelSx({ track: '0.08em', size: '0.66rem' }), color: 'var(--fg-faint)' }}>
-                  {pkg.priceNote}
-                </Typography>
-                {[
-                  { label: d.pricing.packagesWeLabel, lines: pkg.we },
-                  { label: d.pricing.packagesYouLabel, lines: pkg.you },
-                  { label: d.pricing.packagesPayLabel, lines: pkg.pay },
-                ].map((group) => (
-                  <Box key={group.label} sx={{ mt: 2.5, pt: 2, borderTop: '1px solid var(--rule)' }}>
-                    <Typography component="p" sx={{ ...labelSx({ track: '0.12em', size: '0.66rem' }), color: 'var(--fg-faint)' }}>
-                      {group.label}
-                    </Typography>
-                    <Box component="ul" sx={{ listStyle: 'none', m: 0, mt: 1, p: 0, display: 'grid', rowGap: 0.75 }}>
-                      {group.lines.map((line) => (
-                        <Typography key={line} component="li" variant="body2" sx={{ color: 'var(--fg-dim)', lineHeight: 1.5 }}>
-                          {line}
-                        </Typography>
-                      ))}
-                    </Box>
-                  </Box>
-                ))}
-              </Stack>
-            ))}
-          </Box>
-          <Typography variant="body2" sx={{ mt: 2.5, color: 'var(--fg-faint)' }}>
-            {d.pricing.packagesSpec}
-          </Typography>
-        </Container>
-      </Box>
-
       <Plans onPricingPage />
 
-      <Box sx={{ ...toneVars('base'), py: { xs: 6, md: 9 } }}>
+      <Box sx={{ ...toneVars('base'), pt: { xs: 3, md: 4 }, pb: { xs: 6, md: 9 } }}>
         <Container maxWidth="lg">
           <Typography component="h2" variant="h3" sx={{ maxWidth: '34rem' }}>
             {d.pricing.tableLabel}

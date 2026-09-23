@@ -106,9 +106,6 @@ export function SupportLine() {
       <Typography variant="body2" sx={{ color: 'var(--fg)' }}>
         {d.support.answerWithin}
       </Typography>
-      <Typography variant="body2" sx={{ color: 'var(--fg-dim)' }}>
-        {d.support.answerWithinNote}
-      </Typography>
     </Stack>
   );
 }

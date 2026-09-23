@@ -110,7 +110,7 @@ export const GUIDES: Guide[] = [
           { h: 'What Easymaz costs' },
           {
             p: [
-              'Our own price, laid out the way this guide says every quote should be. Two packages. Core: the licence, 124,200 ETB at signing, and a mini PC with Easymaz installed, 75,000 ETB, so 199,200 in all; you bring the tablet, printer, drawer and UPS. Turnkey: the licence, 138,000 ETB, and all the equipment surveyed, installed and tested; the tablet is not included. Either licence can be paid as two payments of 69,000 six months apart. Turnkey equipment is quoted on the day. Equipment is paid before it is ordered.',
+              'Our own price, laid out the way this guide says every quote should be. Two packages. Core: the licence, 124,200 ETB at signing, and a mini PC with Easymaz installed, 75,000 ETB, so 199,200 in all; you bring the POS terminal, printer, drawer and UPS. Turnkey: the licence, 138,000 ETB, and all the equipment, a 15-inch POS terminal included, surveyed, installed and tested. Either licence can be paid as two payments of 69,000 six months apart. Turnkey equipment is quoted on the day. Equipment is paid before it is ordered.',
               'Support is 17,250 ETB a month and optional, bought three, six or twelve months at a time. Over three years it adds 621,000 ETB. The register keeps selling without it, because the licence does not depend on support. Every figure includes VAT.',
               'Prices are Easymaz’s as of September 2026. This is a guide for restaurant owners comparing quotes, not legal or tax advice; your accountant or the Ministry of Revenues is the authority on how the directive applies to your business.',
             ],
@@ -163,7 +163,7 @@ export const GUIDES: Guide[] = [
           { h: 'ኢዚማዝ ስንት ያስከፍላል' },
           {
             p: [
-              'የራሳችን ዋጋ፣ ይህ ማብራሪያ ማንኛውም ዋጋ ማቅረቢያ መሆን አለበት በሚለው መልኩ። ሁለት ጥቅሎች አሉ። መሠረታዊ፦ ፈቃዱ ሲፈረም 124,200 ብር እና ኢዚማዝ የተጫነበት ሚኒ ፒሲ 75,000 ብር፣ በአጠቃላይ 199,200 ብር፤ ታብሌት፣ ማተሚያ፣ የገንዘብ ሳጥንና ዩፒኤስ የእርስዎ ናቸው። ሙሉ ተከላ፦ ፈቃዱ 138,000 ብር እና ሁሉም መሣሪያ ተለክቶ፣ ተተክሎና ተፈትኖ፤ ታብሌቱ አልተካተተም። ሁለቱም ፈቃዶች በስድስት ወር ልዩነት በሁለት 69,000 ብር ክፍያ ሊከፈሉ ይችላሉ። የሙሉ ተከላ መሣሪያ ዋጋ በዕለቱ ይሰጣል። መሣሪያ ከመታዘዙ በፊት ይከፈላል።',
+              'የራሳችን ዋጋ፣ ይህ ማብራሪያ ማንኛውም ዋጋ ማቅረቢያ መሆን አለበት በሚለው መልኩ። ሁለት ጥቅሎች አሉ። መሠረታዊ፦ ፈቃዱ ሲፈረም 124,200 ብር እና ኢዚማዝ የተጫነበት ሚኒ ፒሲ 75,000 ብር፣ በአጠቃላይ 199,200 ብር፤ የPOS ተርሚናል፣ ማተሚያ፣ የገንዘብ ሳጥንና ዩፒኤስ የእርስዎ ናቸው። ሙሉ ተከላ፦ ፈቃዱ 138,000 ብር እና ሁሉም መሣሪያ ተለክቶ፣ ተተክሎና ተፈትኖ፤ ታብሌቱ አልተካተተም። ሁለቱም ፈቃዶች በስድስት ወር ልዩነት በሁለት 69,000 ብር ክፍያ ሊከፈሉ ይችላሉ። የሙሉ ተከላ መሣሪያ ዋጋ በዕለቱ ይሰጣል። መሣሪያ ከመታዘዙ በፊት ይከፈላል።',
               'ድጋፍ በወር 17,250 ብር ሲሆን በምርጫ ነው፤ ለሦስት፣ ለስድስት ወይም ለአሥራ ሁለት ወር በአንድ ጊዜ ይገዛል። በሦስት ዓመት 621,000 ብር ይጨምራል። ፈቃዱ በድጋፍ ላይ ስለማይመሠረት ካሽ ሬጅስተሩ ያለ ድጋፍም መሸጡን ይቀጥላል። ሁሉም ዋጋዎች ተ.እ.ታ.ን ያካትታሉ።',
               'ዋጋዎቹ የኢዚማዝ የሴፕቴምበር 2026 ዋጋዎች ናቸው። ይህ ዋጋ ለሚያወዳድሩ ምግብ ቤት ባለቤቶች የተጻፈ ማብራሪያ ነው እንጂ የሕግ ወይም የታክስ ምክር አይደለም፤ መመሪያው በንግድዎ ላይ እንዴት ተፈጻሚ እንደሚሆን የሂሳብ ባለሙያዎ ወይም የገቢዎች ሚኒስቴር ነው የሚያውቀው።',
             ],

@@ -27,7 +27,7 @@ const en = {
      * 155 characters, which is all most results display, carry all three arguments.
      */
     description:
-      'Cash register for cafés and restaurants in Ethiopia. Names who took every birr, prints Directive 1142/2026 receipts, runs through outages. Bought, not rented.',
+      'Cash register for cafés and restaurants in Ethiopia. Shows who took every birr, prints Directive 1142/2026 receipts, runs through outages. Bought, not rented.',
   },
   /**
    * Five labels, each a short noun phrase, so the bar scans as one row rather
@@ -135,7 +135,7 @@ const en = {
      *  4. Yours outright. Every competing register here is rented by the month, and this is the
      *     fact that most changes what a buyer thinks they are comparing.
      */
-    body: 'Names who took the money. Prints the receipt the law asks for, in Amharic. Keeps selling when the power and the internet go. Yours outright — no monthly rent.',
+    body: 'Shows who took the money. Prints the receipt the law asks for, in Amharic. Keeps selling when the power and the internet go. Yours outright — no monthly rent.',
     /**
      * Install-framed, not signup-framed.
      *
@@ -370,7 +370,6 @@ const en = {
     vatNote: 'All prices include 15% VAT. If you are VAT-registered you reclaim it.',
     currency: 'ETB',
     choose: 'Request a callback',
-    proOnly: 'Professional',
     support: {
       label: 'Support after you open',
       tag: 'Optional',
@@ -392,14 +391,7 @@ const en = {
     fallbackHours: 'Mon–Sat, 8:30–18:30',
     /** The longer band, its own field now — see SupportContact on the API. */
     fallbackHoursCritical: 'If Easymaz stops working: every day, 8:00–22:00',
-    answerWithin: 'A fault reported by telephone is answered within two hours.',
-    /*
-     * The article, in the order a restaurant meets it: what the answer gets them first, the
-     * citation second. It read as one sentence ending "the confirmation Directive 1142/2026
-     * Article 22(1)(b)(1) turns on", which asks somebody to hold a clause number in their head
-     * before being told what it buys them — and what it buys them is the whole point of the line.
-     */
-    answerWithinNote: 'Where we cannot fix it in that time, what you get is a confirmation saying so — and under Article 22(1)(b)(1) of Directive 1142/2026 that confirmation is what lets you invoice on paper until the system is back.',
+    answerWithin: 'A fault reported by phone is answered within two hours.',
   },
   contact: {
     eyebrow: 'Next step',
@@ -497,8 +489,7 @@ const en = {
       we: 'We provide',
       you: 'You provide',
       items: {
-        tablet: 'Tablet',
-        stand: 'Tablet stand',
+        terminal: 'POS terminal, 15-inch',
         minipc: 'Mini PC, runs Easymaz',
         drawer: 'Cash drawer',
         printer: 'Receipt printer, 80 mm',
@@ -521,8 +512,9 @@ const en = {
         forWho: 'Already have a receipt printer, cash drawer and UPS? Take Core.',
         price: '199,200 ETB',
         priceNote: 'Licence and mini PC, paid once',
+        summary: 'We bring the mini PC. You bring the terminal, printer, drawer and UPS.',
         we: ['Easymaz licence, yours for good', 'Mini PC with Easymaz set up', 'Installation, quoted on the day'],
-        you: ['Tablet and stand', 'Receipt printer, 80 mm', 'Cash drawer', 'UPS'],
+        you: ['POS terminal, 15-inch', 'Receipt printer, 80 mm', 'Cash drawer', 'UPS'],
         pay: ['Licence: 124,200, or 2 × 69,000 six months apart', 'Mini PC: 75,000, before we order it'],
       },
       {
@@ -530,8 +522,9 @@ const en = {
         forWho: 'Starting from nothing? We bring and install everything.',
         price: '138,000 ETB',
         priceNote: 'Licence. Equipment quoted on the day',
-        we: ['Easymaz licence, yours for good', 'Mini PC, tablet stand, receipt printer, cash drawer, UPS', 'Room survey, installation and test'],
-        you: ['Tablet'],
+        summary: 'We bring and install all the equipment.',
+        we: ['Easymaz licence, yours for good', 'Mini PC, 15-inch POS terminal, receipt printer, cash drawer, UPS', 'Room survey, installation and test'],
+        you: ['Nothing but the counter'],
         pay: ['Licence: 138,000, or 2 × 69,000 six months apart', 'Equipment: quoted on the day, before we order it'],
       },
     ],
@@ -563,8 +556,8 @@ const en = {
         a: 'The licence, yes: 2 × 69,000, six months apart. Equipment is paid before we order it.',
       },
       {
-        q: 'Is the tablet included?',
-        a: 'No. Use your own; most restaurants have one. We check it before we install.',
+        q: 'Is the POS terminal included?',
+        a: 'With Turnkey, yes: a 15-inch touchscreen. With Core you bring your own, and we check it before we install.',
       },
     ],
     /** The link from the home page's pricing section to this page. */
@@ -666,11 +659,11 @@ const en = {
     description:
       'Cash register machine for restaurants in Ethiopia: records cash and mobile payment under the cashier’s name, prints Directive 1142/2026 receipts.',
     lede:
-      'A mini PC on the counter, a stand over the drawer for your own tablet, an 80 mm thermal receipt printer, a cash drawer and a UPS — surveyed for the room, installed and tested before anybody sells through it. What runs on them records every sale under the name of whoever took the money, and prints the receipt Directive 1142/2026 asks for.',
+      'A mini PC on the counter, a 15-inch POS terminal, an 80 mm thermal receipt printer, a cash drawer and a UPS — surveyed for the room, installed and tested before anybody sells through it. What runs on them records every sale under the name of whoever took the money, and prints the receipt Directive 1142/2026 asks for.',
     arrivesLabel: 'What arrives',
     arrives: [
       'A mini PC (Intel N100 or N150, 16GB, 512GB NVMe, 2.5GbE), which the register runs on.',
-      'A stand over the cash drawer, for the tablet the cashier works on. The tablet is not in this charge — you buy that one yourself.',
+      'A 15-inch touchscreen POS terminal, which the cashier works on.',
       'An 80 mm thermal receipt printer.',
       'A cash drawer, which the printed receipt opens.',
       'A UPS, so a power cut is not the end of the evening.',
@@ -855,30 +848,31 @@ const en = {
   faq: {
     eyebrow: 'Questions',
     title: 'What a restaurant asks first.',
+    /** One or two sentences each. The FAQPage schema carries these words. */
     items: [
       {
         q: 'What does Easymaz do?',
-        a: 'Easymaz is a complete sales register for a café or restaurant in Ethiopia. Customers order from a QR menu at the table or a waiter takes the order; it prints in the kitchen and at the bar, settles in cash or by mobile payment through Chapa, prints a receipt, and reports what every member of staff took.',
+        a: 'It is a sales register for cafés and restaurants in Ethiopia. It takes orders, prints in the kitchen, takes payment, prints the receipt and reports who took what.',
       },
       {
         q: 'Are Easymaz receipts compliant with Directive 1142/2026?',
-        a: 'Easymaz is built to the Directive rather than adapted to it. Every receipt carries the taxpayer’s identifiers — TIN, VAT registration, FS and MRC — on paper and on the customer’s phone, dated in the Ethiopian calendar, and every receipt, cancellation and refund is kept in an audit log that exports for an inspector. Sales are recorded on the register in the restaurant, not in the cloud.',
+        a: 'It is built for the Directive. Every receipt carries your TIN, VAT number, FS and MRC, and every sale is logged for an inspector.',
       },
       {
         q: 'Does Easymaz keep working when the power or the line goes down?',
-        a: 'Yes. The register is in the restaurant, so a sale rings up and a receipt prints with the network unreachable, and the UPS in the equipment package carries the machine and the printer through a cut. What the outage changes is paperwork rather than trading: Article 22 gives you 72 hours from the moment registration is available again to file what was invoiced in the meantime, and Easymaz keeps the list so nothing is filed from memory.',
+        a: 'Yes. It runs in the restaurant, and the UPS keeps it going through a power cut.',
       },
       {
         q: 'Which payments does Easymaz support?',
-        a: 'Cash, with change calculated and the drawer opened on the printed receipt, and Chapa, which settles both cards and mobile money.',
+        a: 'Cash, and Chapa for cards and mobile money.',
       },
       {
         q: 'Is Easymaz available in Amharic?',
-        a: 'Yes. The customer QR menu, the register, the receipts and the reports are all available in Amharic and English, and receipts are dated in the Ethiopian calendar.',
+        a: 'Yes. The menu, the register, the receipts and the reports are in Amharic and English.',
       },
       {
         q: 'How much does a restaurant POS cost in Ethiopia?',
-        a: 'You buy it, not rent it. Core: 199,200 ETB, licence and mini PC. Turnkey: licence 138,000 plus equipment quoted on the day. Either licence can be 2 × 69,000. Support is 17,250 a month and optional. VAT included.',
+        a: 'Easymaz Core is 199,200 ETB for the licence and mini PC. Turnkey is 138,000 ETB for the licence, plus equipment quoted on the day. VAT included.',
       },
     ],
   },

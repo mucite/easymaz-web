@@ -180,7 +180,7 @@ export const GUIDES: Guide[] = [
       en: {
         title: 'Directive 1142/2026: what it asks of a restaurant',
         description:
-          'What Ethiopia’s electronic invoicing directive requires of a café or restaurant, which parts are already in force, and what is still waiting on a schedule from the Authority.',
+          'What Ethiopia’s e-invoicing directive requires of a café or restaurant, which parts are in force, and what still waits on a schedule from the Authority.',
         standfirst:
           'The Ministry of Revenues issued Electronic Invoicing System Administration Directive No. 1142/2026 in June 2026. It is in force. What it does not yet carry is a date for cafés and restaurants, and that distinction is the whole of what an owner needs to understand right now.',
         blocks: [
@@ -450,7 +450,7 @@ export const GUIDES: Guide[] = [
       en: {
         title: 'How to check a sales register supplier is accredited',
         description:
-          'Directive 1142/2026 approves the system and the supplier behind it. What that means for a café or restaurant comparing quotes, and the six questions to ask before buying one.',
+          'Directive 1142/2026 approves the system and the supplier behind it. What that means when comparing quotes, and six questions to ask before buying.',
         standfirst:
           'Most of Directive 1142/2026 is not about restaurants. It is about who may sell a restaurant the machine, and it sets conditions a supplier has to meet before a taxpayer may lawfully register a sale through its system. That is a vendor problem until the day you have paid for the wrong one.',
         blocks: [
@@ -563,7 +563,7 @@ export const GUIDES: Guide[] = [
       en: {
         title: 'Paper invoices during an outage, and the 72 hours after',
         description:
-          'When Article 22 lets a restaurant fall back to manual QR invoices, what has to happen within 72 hours of the connection returning, and how to keep the count straight.',
+          'When Article 22 allows manual QR invoices in an outage, what must happen within 72 hours of the line returning, and how to keep the count straight.',
         standfirst:
           'Every sales register loses its connection eventually. Directive 1142/2026 expects that and permits paper, under conditions, but it attaches a duty to each invoice written that way and a clock that starts when the line comes back. The clock is the part restaurants miss.',
         blocks: [

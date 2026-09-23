@@ -95,7 +95,7 @@ function titleFor(route: Route, d: ReturnType<typeof useDict>, lang: Lang): stri
 
 function descriptionFor(route: Route, d: ReturnType<typeof useDict>): string {
   if (route.kind === 'pricing') return d.pricing.description;
-  if (route.kind === 'qr-menu') return d.qrMenu.lede;
+  if (route.kind === 'qr-menu') return d.qrMenu.description;
   if (route.kind === 'register') return d.register.description;
   if (route.kind === 'addis') return d.addis.description;
   if (route.kind === 'guides') return d.guides.indexLede;

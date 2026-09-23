@@ -57,7 +57,7 @@ export const VENUES: Venue[] = [
       en: {
         title: 'What a bar needs from a sales register',
         description:
-          'A bar loses money between the bottle and the till, not on the menu. What a sales register can name — who poured it, who rang it, what closed the evening — and the one thing it cannot.',
+          'A bar loses money between the bottle and the till. What a sales register can name — who poured it, who rang it, what closed the evening — and what it cannot.',
         standfirst:
           'The argument for a register in a restaurant is the kitchen: an order that reaches the cook and a bill that matches it. A bar has no kitchen in that sense. Drink goes from a shelf to a glass in four seconds, and whether it was recorded is a decision somebody made inside those four seconds. That is the whole problem, and it is worth being exact about which half of it software solves.',
         blocks: [

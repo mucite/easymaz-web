@@ -27,7 +27,7 @@ const en = {
      * 155 characters, which is all most results display, carry all three arguments.
      */
     description:
-      'Sales register for cafés and restaurants in Ethiopia. Names who took every birr and prints a receipt that satisfies Directive 1142/2026, with the power and the line down. QR menu, kitchen tickets and mobile payment included. Bought outright, not rented.',
+      'Cash register for cafés and restaurants in Ethiopia. Names who took every birr, prints Directive 1142/2026 receipts, runs through outages. Bought, not rented.',
   },
   /**
    * Five labels, each a short noun phrase, so the bar scans as one row rather
@@ -755,6 +755,9 @@ const en = {
   qrMenu: {
     eyebrow: 'QR menu',
     title: 'A QR menu that takes the order',
+    // The lede runs past 160 characters, so the search result gets its own sentence.
+    description:
+      'A code on every table, the menu in Amharic and English, the order straight to the kitchen and the register. Part of the register, not a separate bill.',
     lede:
       'A code on every table, the menu in Amharic and English, and the order goes straight to the kitchen and onto the register. The menu is part of the sales register, not a separate product with a separate bill.',
     shotsLabel: 'What the diner holds',

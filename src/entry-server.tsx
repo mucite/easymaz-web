@@ -109,7 +109,7 @@ export async function render(lang: Lang, route: Route = HOME): Promise<Rendered>
     (route.kind === 'pricing'
       ? dict.pricing.description
       : route.kind === 'qr-menu'
-        ? dict.qrMenu.lede
+        ? dict.qrMenu.description
         : route.kind === 'register'
           ? dict.register.description
           : route.kind === 'addis'

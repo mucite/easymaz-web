@@ -250,7 +250,7 @@ const en = {
      *
      * They replaced a set of panels built out of type and rules in this file —
      * an honest illustration, labelled as one, but an illustration, and a
-     * restaurant owner deciding whether to spend 171,350 birr wants to see the
+     * restaurant owner deciding whether to spend 224,200 birr wants to see the
      * thing running. These are captures of Easymaz serving one order: a customer
      * orders shiro and a coffee on table 7, it reaches the kitchen board, the
      * cashier settles it in cash, and the receipt carries the pair of names.

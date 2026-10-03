@@ -408,7 +408,7 @@ const en = {
     body: 'We survey, install and support in person, so the first question is where you are. Tell us that and what you sell, and we will tell you what it costs.',
     primary: 'Get Easymaz installed',
     emailLabel: 'Or talk to a person',
-    email: 'info@easymaz.com',
+    email: 'info@easymaz.app',
     subject: 'Easymaz for my restaurant',
   },
   /**

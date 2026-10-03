@@ -258,7 +258,7 @@ function orgNode() {
     alternateName: 'ኢዚማዝ',
     url: `${SITE}/`,
     logo: `${SITE}/favicon.svg`,
-    email: 'info@easymaz.com',
+    email: 'info@easymaz.app',
     // The number the site already publishes, in the form the rest of the world dials it. A local
     // 07 number is unreadable to anything outside Ethiopia, and an entity Google cannot place is
     // an entity it will not show a knowledge panel for.
@@ -275,7 +275,7 @@ function orgNode() {
       '@type': 'ContactPoint',
       contactType: 'customer support',
       telephone: PHONE,
-      email: 'info@easymaz.com',
+      email: 'info@easymaz.app',
       areaServed: 'ET',
       availableLanguage: ['am', 'en'],
     },

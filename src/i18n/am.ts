@@ -208,7 +208,7 @@ const am: Resources = {
     body: 'በአካል መጥተን እንመለከታለን፣ እንተክላለን፣ እንደግፋለን፤ ስለዚህ የመጀመሪያው ጥያቄ የት እንዳሉ ነው። ይህንና ምን እንደሚሸጡ ይንገሩን፤ ዋጋውን እንነግርዎታለን።',
     primary: 'ኢዚማዝን ያስገጥሙ',
     emailLabel: 'ወይም ሰው ያናግሩ',
-    email: 'info@easymaz.com',
+    email: 'info@easymaz.app',
     subject: 'ኢዚማዝ ለምግብ ቤቴ',
   },
   callback: {

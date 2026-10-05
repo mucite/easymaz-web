@@ -20,7 +20,15 @@ import type { Lang } from '../i18n';
 export type Block =
   | { h: string }
   | { p: string[] }
-  | { list: string[] };
+  | { list: string[] }
+  /**
+   * Where the reader can check what the guide says.
+   *
+   * <p>Google's reviews guidance asks for links to other useful resources, our own or other
+   * sites'. A guide that cites an article number and never names the body that published it asks
+   * to be taken on trust, and a guide written by a vendor is the one that should not.
+   */
+  | { links: { label: string; href: string }[] };
 
 export type GuideText = {
   /** The <title>, and the h1. Under about 60 characters so search does not truncate it. */
@@ -44,6 +52,14 @@ export type Guide = {
   published: boolean;
   /** ISO date, for the article schema and the byline. */
   updated: string;
+  /**
+   * What the Article schema says the guide is about.
+   *
+   * <p>It was one string for every guide — the directive — which told a search engine that the
+   * price guide was a page about tax law. A page competing for "cash register machine price" has
+   * to say that is what it is about, in the schema as well as in the title.
+   */
+  about: string;
   text: Record<Lang, GuideText>;
 };
 
@@ -62,15 +78,31 @@ export const GUIDES: Guide[] = [
      */
     slug: 'cash-register-price-ethiopia',
     published: true,
-    updated: '2026-09-23',
+    updated: '2026-10-05',
+    about: 'Cash register machine prices in Ethiopia',
     text: {
       en: {
-        title: 'Cash register price in Ethiopia: what a quote includes',
+        /*
+         * "machine" and the year, because that is how the query arrives: Search Console shows
+         * "cash register machine price in ethiopia" as the page's top query, and a title that
+         * drops a word the searcher typed is a result that looks like it answers something else.
+         */
+        title: 'Cash register machine price in Ethiopia (2026)',
         description:
-          'What a cash register costs an Ethiopian restaurant: the five charges a quote should list, how to compare buying with renting, and our own full price.',
+          'Cash register machine price in Ethiopia, 2026: Easymaz Core is 224,200 ETB with VAT. The five charges every quote should list, and how to compare them.',
         standfirst:
-          'Ask three suppliers in Addis what a cash register costs and you will get three numbers that do not describe the same thing. One is a machine, one is a monthly fee, one is a licence with the hardware quoted separately. The price that matters is what the restaurant has paid by the end of its third year, and a quote only tells you that if it names every charge.',
+          'Ask three suppliers in Addis what a cash register machine costs and you will get three numbers that do not describe the same thing. One is a machine, one is a monthly fee, one is a licence with the hardware quoted separately. The price that matters is what the restaurant has paid by the end of its third year, and a quote only tells you that if it names every charge.',
         blocks: [
+          /* The answer first. A reader who searched for a price and has to scroll past three
+             paragraphs to find one goes back to the results, and the result that wins the
+             snippet is the one that states the figure in a sentence of its own. */
+          { h: 'The short answer' },
+          {
+            p: [
+              'A complete cash register machine for an Ethiopian restaurant — the software, the computer it runs on, a receipt printer, a cash drawer and backup power — is a six-figure purchase in birr. Easymaz Core is 224,200 ETB with VAT included, paid once, for the licence and the mini PC; you bring the screen, the printer, the drawer and the UPS. Turnkey brings everything, installed, with the equipment quoted after a visit. Support is optional, at 17,250 ETB a month.',
+              'What any other quote is worth depends on which of the five charges below it includes. That is the rest of this guide.',
+            ],
+          },
           { h: 'Why the numbers do not compare' },
           {
             p: [
@@ -100,6 +132,33 @@ export const GUIDES: Guide[] = [
               'Then ask the question the arithmetic cannot answer: what you own at the end of it. A licence you have paid for keeps working. A subscription you stop paying does not, and the sales records may go with it.',
             ],
           },
+          /* The arithmetic done, in birr, on the one price this guide can vouch for. The reviews
+             guidance asks for measurements rather than adjectives, and a three-year total is the
+             measurement this whole guide argues for. */
+          { h: 'The three-year arithmetic, worked' },
+          {
+            p: ['Easymaz Core over thirty-six months, every figure with VAT:'],
+          },
+          {
+            list: [
+              'Without support: 224,200 ETB, paid once. Nothing more falls due.',
+              'With support for all three years: 224,200 + (17,250 × 36) = 845,200 ETB.',
+              'Either way, plus the POS terminal, printer, cash drawer and UPS you buy yourself.',
+            ],
+          },
+          {
+            p: [
+              'For a rented system, do the same sum: the monthly fee times thirty-six, plus any setup fee, plus the hardware. To take a round number that is nobody’s actual price, a fee of 10,000 ETB a month is 360,000 ETB before the hardware, and nothing is yours at the end. Put each quote you receive through the same lines and the totals compare.',
+            ],
+          },
+          { h: 'Which kind suits which restaurant' },
+          {
+            list: [
+              'One counter, no waiters, no kitchen tickets: a stand-alone fiscal machine may be all the law and the business need. A full system is more than this restaurant will use.',
+              'Unsure the restaurant will trade for three years, or short of cash this month: renting asks less on the first day, and that can matter more than what it costs by the third year.',
+              'Waiters, a kitchen, and a plan to stay: a bought system pays for itself against a monthly fee, and it is the one that records who took which order and which payment.',
+            ],
+          },
           { h: 'The cheapest register is the one you buy once' },
           {
             p: [
@@ -120,20 +179,51 @@ export const GUIDES: Guide[] = [
               'Every figure includes VAT.',
             ],
           },
+          /* The drawbacks, said by the seller. A guide that lists only the merits of the product
+             it ends on is an advertisement, and the reviews system is built to tell the two apart. */
+          { h: 'Where Easymaz is not the right answer' },
+          {
+            list: [
+              'It is paid in full at signing. There are no instalments, so a restaurant that needs to spread the cost should rent, or wait.',
+              'Core leaves the equipment to you. If nobody at the restaurant can buy a printer and a drawer that work together, Turnkey or another supplier will cost less trouble.',
+              'Support over three years, 621,000 ETB, costs more than the licence and the mini PC together. It is optional, but if you expect to call often, count it.',
+              'We survey, install and support in Addis Ababa. Outside the city, ask us before you plan on it.',
+              'Registration under Directive 1142/2026 switches on when the Ministry of Revenues publishes its technical specification. Until then, nobody’s register is registered under it, ours included.',
+            ],
+          },
           {
             p: [
-              'Prices are Easymaz’s as of September 2026. This is a guide for restaurant owners comparing quotes, not legal or tax advice; your accountant or the Ministry of Revenues is the authority on how the directive applies to your business.',
+              'Prices are Easymaz’s as of October 2026. This guide is written by Easymaz, which sells and installs the register it prices, so weigh it accordingly. It is for restaurant owners comparing quotes, not legal or tax advice; your accountant or the Ministry of Revenues is the authority on how the directive applies to your business.',
+            ],
+          },
+          { h: 'Check it yourself' },
+          {
+            links: [
+              { label: 'Ministry of Revenues, Ethiopia', href: 'https://www.mor.gov.et/' },
+              { label: 'Our guide to Directive 1142/2026', href: '/guides/directive-1142-2026/' },
+              {
+                label: 'Six questions to ask any supplier about accreditation',
+                href: '/guides/accredited-sales-register-supplier/',
+              },
+              { label: 'The Easymaz price page, line by line', href: '/pricing/' },
             ],
           },
         ],
       },
       am: {
-        title: 'የካሽ ሬጅስተር ዋጋ በኢትዮጵያ፦ ዋጋ ማቅረቢያው ምን ያካትታል',
+        title: 'የካሽ ሬጅስተር ማሽን ዋጋ በኢትዮጵያ (2026)',
         description:
-          'ለኢትዮጵያ ምግብ ቤት ካሽ ሬጅስተር ስንት ያስከፍላል፦ ዋጋ ማቅረቢያ መዘርዘር ያለባቸው አምስት ክፍያዎች፣ መግዛትን ከመከራየት ጋር እንዴት ማወዳደር እንደሚቻል፣ እና የእኛ ሙሉ ዋጋ።',
+          'የካሽ ሬጅስተር ማሽን ዋጋ በኢትዮጵያ፣ 2026፦ ኢዚማዝ መሠረታዊ 224,200 ብር ተ.እ.ታ.ን ጨምሮ። ለኢትዮጵያ ምግብ ቤት ካሽ ሬጅስተር ስንት ያስከፍላል፦ ዋጋ ማቅረቢያ መዘርዘር ያለባቸው አምስት ክፍያዎች፣ መግዛትን ከመከራየት ጋር እንዴት ማወዳደር እንደሚቻል፣ እና የእኛ ሙሉ ዋጋ።',
         standfirst:
           'በአዲስ አበባ ሦስት አቅራቢዎችን ካሽ ሬጅስተር ስንት ነው ብለው ቢጠይቁ አንድ ዓይነት ነገር የማይገልጹ ሦስት ቁጥሮች ያገኛሉ። አንዱ ማሽን ነው፣ አንዱ ወርሃዊ ክፍያ ነው፣ አንዱ ደግሞ መሣሪያው ለብቻው የተጠቀሰበት ፈቃድ ነው። የሚያስፈልገው ዋጋ ምግብ ቤቱ በሦስተኛው ዓመት መጨረሻ የከፈለው ጠቅላላ ገንዘብ ነው፤ ዋጋ ማቅረቢያ ይህን የሚነግርዎት ሁሉንም ክፍያ ከጠቀሰ ብቻ ነው።',
         blocks: [
+          { h: 'አጭሩ መልስ' },
+          {
+            p: [
+              'ለኢትዮጵያ ምግብ ቤት የተሟላ ካሽ ሬጅስተር ማሽን — ሶፍትዌሩ፣ የሚሠራበት ኮምፒውተር፣ የደረሰኝ ማተሚያ፣ የገንዘብ ሳጥንና የመጠባበቂያ ኃይል — በብር ባለ ስድስት አሃዝ ግዢ ነው። ኢዚማዝ መሠረታዊ ለፈቃዱና ለሚኒ ፒሲው 224,200 ብር ነው፤ ተ.እ.ታ.ን ያካትታል፣ አንድ ጊዜ ይከፈላል፤ ስክሪኑን፣ ማተሚያውን፣ የገንዘብ ሳጥኑንና ዩፒኤሱን እርስዎ ያመጣሉ። ሙሉ ተከላ ሁሉንም ተክሎ ያመጣል፤ የመሣሪያው ዋጋ ከጉብኝት በኋላ ይሰጣል። ድጋፍ በምርጫ ነው፣ በወር 17,250 ብር።',
+              'የሌላ ማንኛውም ዋጋ ማቅረቢያ ዋጋ ከታች ካሉት አምስት ክፍያዎች የትኞቹን እንደሚያካትት ይወሰናል። የቀረው ማብራሪያ ስለዚያ ነው።',
+            ],
+          },
           { h: 'ቁጥሮቹ ለምን አይወዳደሩም' },
           {
             p: [
@@ -163,6 +253,30 @@ export const GUIDES: Guide[] = [
               'ከዚያም ሂሳቡ የማይመልሰውን ጥያቄ ይጠይቁ፦ በመጨረሻ የእርስዎ የሆነው ምንድን ነው? የከፈሉበት ፈቃድ መሥራቱን ይቀጥላል። መክፈል ያቆሙት ደንበኝነት ግን አይቀጥልም፤ የሽያጭ መዝገቦቹም አብረው ሊሄዱ ይችላሉ።',
             ],
           },
+          { h: 'የሦስት ዓመቱ ሂሳብ፣ ተሠርቶ' },
+          {
+            p: ['ኢዚማዝ መሠረታዊ በሠላሳ ስድስት ወር፣ ሁሉም ቁጥር ተ.እ.ታ.ን ጨምሮ፦'],
+          },
+          {
+            list: [
+              'ያለ ድጋፍ፦ 224,200 ብር፣ አንድ ጊዜ። ሌላ የሚከፈል የለም።',
+              'ለሦስቱም ዓመት ከድጋፍ ጋር፦ 224,200 + (17,250 × 36) = 845,200 ብር።',
+              'በሁለቱም፣ ራስዎ የሚገዙት የPOS ተርሚናል፣ ማተሚያ፣ የገንዘብ ሳጥንና ዩፒኤስ ተጨማሪ ናቸው።',
+            ],
+          },
+          {
+            p: [
+              'ለሚከራይ ሥርዓትም ያንኑ ሂሳብ ይሥሩ፦ ወርሃዊ ክፍያው በሠላሳ ስድስት ተባዝቶ፣ ከማስጀመሪያ ክፍያና ከመሣሪያው ጋር። የማንም ትክክለኛ ዋጋ ያልሆነ ክብ ቁጥር ብንወስድ፣ በወር 10,000 ብር የሆነ ክፍያ ከመሣሪያው በፊት 360,000 ብር ይሆናል፤ በመጨረሻም የእርስዎ የሆነ ነገር የለም። የሚቀርብልዎትን እያንዳንዱን ዋጋ በእነዚሁ መስመሮች ያስሉ፤ ድምሮቹ ይወዳደራሉ።',
+            ],
+          },
+          { h: 'የትኛው ዓይነት ለየትኛው ምግብ ቤት ይሆናል' },
+          {
+            list: [
+              'አንድ ካውንተር፣ አስተናጋጅ የሌለው፣ ወደ ኩሽና ትእዛዝ የማይላክበት፦ ለብቻው የሚቆም የታክስ ማሽን ሕጉና ንግዱ የሚፈልጉት ሁሉ ሊሆን ይችላል። ሙሉ ሥርዓት ይህ ምግብ ቤት ከሚጠቀመው በላይ ነው።',
+              'ምግብ ቤቱ ለሦስት ዓመት እንደሚሠራ እርግጠኛ ካልሆኑ፣ ወይም በዚህ ወር ገንዘብ ካጠረዎት፦ መከራየት በመጀመሪያው ቀን ያነሰ ይጠይቃል፤ ይህም በሦስተኛው ዓመት ከሚያስከፍለው በላይ ሊያስፈልግ ይችላል።',
+              'አስተናጋጆች፣ ኩሽና፣ እና የመቆየት ዕቅድ ካለ፦ የሚገዛ ሥርዓት ከወርሃዊ ክፍያ አንጻር ራሱን ይከፍላል፤ የትኛውን ትእዛዝና የትኛውን ክፍያ ማን እንደወሰደ የሚመዘግበውም እሱ ነው።',
+            ],
+          },
           { h: 'ርካሹ ካሽ ሬጅስተር አንድ ጊዜ የሚገዙት ነው' },
           {
             p: [
@@ -183,9 +297,31 @@ export const GUIDES: Guide[] = [
               'ሁሉም ዋጋዎች ተ.እ.ታ.ን ያካትታሉ።',
             ],
           },
+          { h: 'ኢዚማዝ ትክክለኛው ምርጫ የማይሆንበት' },
+          {
+            list: [
+              'ሲፈረም ሙሉ በሙሉ ይከፈላል። ክፍያን በጊዜ መከፋፈል የለም፤ ስለዚህ ወጪውን ማከፋፈል የሚያስፈልገው ምግብ ቤት ቢከራይ ወይም ቢጠብቅ ይሻላል።',
+              'መሠረታዊ መሣሪያውን ለእርስዎ ይተዋል። በምግብ ቤቱ ውስጥ አብረው የሚሠሩ ማተሚያና የገንዘብ ሳጥን መግዛት የሚችል ሰው ከሌለ፣ ሙሉ ተከላ ወይም ሌላ አቅራቢ ችግሩን ይቀንሳል።',
+              'የሦስት ዓመት ድጋፍ፣ 621,000 ብር፣ ከፈቃዱና ከሚኒ ፒሲው ድምር ይበልጣል። በምርጫ ነው፤ ግን ብዙ ጊዜ እንደሚደውሉ ካሰቡ ይቁጠሩት።',
+              'ቅኝት፣ ተከላና ድጋፍ የምንሰጠው በአዲስ አበባ ነው። ከከተማው ውጭ ከሆኑ ከማቀድዎ በፊት ይጠይቁን።',
+              'በመመሪያ 1142/2026 መሠረት ምዝገባ የሚጀምረው የገቢዎች ሚኒስቴር ቴክኒካዊ መግለጫውን ሲያወጣ ነው። እስከዚያ የማንም ካሽ ሬጅስተር በእሱ አልተመዘገበም፤ የእኛም ጭምር።',
+            ],
+          },
           {
             p: [
-              'ዋጋዎቹ የኢዚማዝ የሴፕቴምበር 2026 ዋጋዎች ናቸው። ይህ ዋጋ ለሚያወዳድሩ ምግብ ቤት ባለቤቶች የተጻፈ ማብራሪያ ነው እንጂ የሕግ ወይም የታክስ ምክር አይደለም፤ መመሪያው በንግድዎ ላይ እንዴት ተፈጻሚ እንደሚሆን የሂሳብ ባለሙያዎ ወይም የገቢዎች ሚኒስቴር ነው የሚያውቀው።',
+              'ዋጋዎቹ የኢዚማዝ የኦክቶበር 2026 ዋጋዎች ናቸው። ይህን ማብራሪያ የጻፈው ዋጋውን የሚሰጠውን ካሽ ሬጅስተር የሚሸጠውና የሚተክለው ኢዚማዝ ነው፤ ይህንን አስበው ያንብቡት። ይህ ዋጋ ለሚያወዳድሩ ምግብ ቤት ባለቤቶች የተጻፈ ማብራሪያ ነው እንጂ የሕግ ወይም የታክስ ምክር አይደለም፤ መመሪያው በንግድዎ ላይ እንዴት ተፈጻሚ እንደሚሆን የሂሳብ ባለሙያዎ ወይም የገቢዎች ሚኒስቴር ነው የሚያውቀው።',
+            ],
+          },
+          { h: 'ራስዎ ያረጋግጡ' },
+          {
+            links: [
+              { label: 'የገቢዎች ሚኒስቴር፣ ኢትዮጵያ', href: 'https://www.mor.gov.et/' },
+              { label: 'ስለ መመሪያ 1142/2026 ያዘጋጀነው ማብራሪያ', href: '/am/guides/directive-1142-2026/' },
+              {
+                label: 'ስለ እውቅና ለማንኛውም አቅራቢ የሚጠየቁ ስድስት ጥያቄዎች',
+                href: '/am/guides/accredited-sales-register-supplier/',
+              },
+              { label: 'የኢዚማዝ ዋጋ ገጽ፣ መስመር በመስመር', href: '/am/pricing/' },
             ],
           },
         ],
@@ -196,11 +332,17 @@ export const GUIDES: Guide[] = [
     slug: 'directive-1142-2026',
     published: true,
     updated: '2026-09-09',
+    about: 'Electronic Invoicing System Administration Directive No. 1142/2026 (Ethiopia)',
     text: {
       en: {
-        title: 'Directive 1142/2026: what it asks of a restaurant',
+        /*
+         * At position five on 29 impressions with no click, the result was being seen and passed
+         * over. The number alone does not say what the directive is to someone who has only heard
+         * it named; "e-invoicing" and "Ethiopia" do, and they are what the rest of the query is.
+         */
+        title: 'Directive 1142/2026: Ethiopia’s e-invoicing rules, explained',
         description:
-          'What Ethiopia’s e-invoicing directive requires of a café or restaurant, which parts are in force, and what still waits on a schedule from the Authority.',
+          'Ethiopia’s e-invoicing Directive 1142/2026 in plain words: what a café or restaurant must do, which parts are in force, and what still waits on a date.',
         standfirst:
           'The Ministry of Revenues issued Electronic Invoicing System Administration Directive No. 1142/2026 in June 2026. It is in force. What it does not yet carry is a date for cafés and restaurants, and that distinction is the whole of what an owner needs to understand right now.',
         blocks: [
@@ -336,6 +478,7 @@ export const GUIDES: Guide[] = [
     slug: 'qr-menu-is-not-a-sales-register',
     published: true,
     updated: '2026-09-09',
+    about: 'QR menus and sales registers under Directive No. 1142/2026 (Ethiopia)',
     text: {
       en: {
         title: 'A QR menu is not a sales register',
@@ -466,6 +609,7 @@ export const GUIDES: Guide[] = [
     slug: 'accredited-sales-register-supplier',
     published: true,
     updated: '2026-09-13',
+    about: 'Sales register supplier accreditation under Directive No. 1142/2026 (Ethiopia)',
     text: {
       en: {
         title: 'How to check a sales register supplier is accredited',
@@ -579,6 +723,7 @@ export const GUIDES: Guide[] = [
     slug: 'manual-invoices-72-hours',
     published: true,
     updated: '2026-09-09',
+    about: 'Manual invoices under Article 22 of Directive No. 1142/2026 (Ethiopia)',
     text: {
       en: {
         title: 'Paper invoices during an outage, and the 72 hours after',

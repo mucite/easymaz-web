@@ -444,6 +444,7 @@ const am: Resources = {
       },
     ],
     priceLink: 'ስንት እንደሚያስከፍል',
+    guideLink: 'የካሽ ሬጅስተር ማሽን ዋጋዎች ሲወዳደሩ',
     menuLink: 'አብሮት የሚመጣው የQR ሜኑ',
     fromHome: 'የሚመጣው ምንድን ነው፣ እያንዳንዱ ሰውስ ምን ያያል',
   },

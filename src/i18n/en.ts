@@ -670,7 +670,7 @@ const en = {
     navLabel: 'Register',
     title: 'Cash register machine in Ethiopia: what arrives',
     description:
-      'Cash register machine for restaurants in Ethiopia: records cash and mobile payment under the cashier’s name, prints your TIN, VAT, FS and MRC on receipts. Directive 1142/2026 registration built in.',
+      'Cash register machine for restaurants in Ethiopia: prints TIN, VAT, FS and MRC on every receipt, records each sale by cashier. Installed in Addis Ababa.',
     lede:
       'Five pieces on your counter, installed and tested with you. It records every sale under the name of whoever took the money, and prints your TIN, VAT, FS and MRC on every receipt. Registration under Directive 1142/2026 is built in and switches on when the Ministry of Revenues publishes its specification.',
     arrivesNote:
@@ -718,6 +718,8 @@ const en = {
       },
     ],
     priceLink: 'What it costs',
+    /** To the guide, whose title is the query this page also collects. */
+    guideLink: 'Cash register machine prices, compared',
     menuLink: 'The QR menu it comes with',
     /** The link from the home page's section about who uses the register. */
     fromHome: 'What arrives, and what each person sees',

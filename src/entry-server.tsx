@@ -579,7 +579,7 @@ function schemaFor(lang: Lang, route: Route, dict: (typeof DICTS)[Lang]) {
       isPartOf: { '@id': `${SITE}/#website` },
       image: `${SITE}/og.png`,
       mainEntityOfPage: SITE + pathFor(route, lang),
-      about: 'Electronic Invoicing System Administration Directive No. 1142/2026 (Ethiopia)',
+      about: guide.about,
     },
     breadcrumbNode(lang, [
       { name: 'Easymaz', route: HOME },

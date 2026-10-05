@@ -5,7 +5,7 @@ import type { Block } from '../content/guides';
  * A run of blocks, set as an article.
  *
  * <p>This was the body of GuidePage and is now shared with the venue pages, which are the same
- * kind of document: a heading, a run of paragraphs, a list, and nothing else in the vocabulary.
+ * kind of document: a heading, a run of paragraphs, a list, a list of sources, and nothing else.
  * Two copies of this renderer would be two places for a guide and a venue page to start looking
  * like different websites.
  *
@@ -27,6 +27,42 @@ export function Prose({ blocks }: { blocks: readonly Block[] }) {
             >
               {block.h}
             </Typography>
+          );
+        }
+        if ('links' in block) {
+          return (
+            <Box
+              key={i}
+              component="ul"
+              sx={{ m: 0, mt: 2.5, pl: 0, listStyle: 'none', display: 'grid', rowGap: 1.25 }}
+            >
+              {block.links.map((link) => {
+                // Off-site links open in place like any other: this is a list of sources, and a
+                // reader checking one comes back with the back button.
+                const external = /^https?:\/\//.test(link.href);
+                return (
+                  <Box component="li" key={link.href}>
+                    <Box
+                      component="a"
+                      href={link.href}
+                      rel={external ? 'noopener' : undefined}
+                      sx={{
+                        color: 'var(--accent)',
+                        fontWeight: 500,
+                        textDecoration: 'underline',
+                        textDecorationThickness: '1px',
+                        textUnderlineOffset: '4px',
+                        textDecorationColor: 'color-mix(in srgb, currentColor 40%, transparent)',
+                        transition: 'text-decoration-color 120ms',
+                        '&:hover': { textDecorationColor: 'currentColor' },
+                      }}
+                    >
+                      {link.label}
+                    </Box>
+                  </Box>
+                );
+              })}
+            </Box>
           );
         }
         if ('list' in block) {

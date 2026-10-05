@@ -237,12 +237,16 @@ export function RegisterPage() {
             </Box>
           </Box>
 
-          {/* The two questions this page raises and does not answer: what it costs, and what the
-              menu on it does. Both have documents of their own. */}
+          {/* The questions this page raises and does not answer: what it costs, how that compares,
+              and what the menu on it does. Each has a document of its own. */}
           <Stack direction={{ xs: 'column', sm: 'row' }} useFlexGap
             spacing={{ xs: 1.25, sm: 4 }} sx={{ mt: { xs: 6, md: 8 } }}>
             {[
               { href: pathFor({ kind: 'pricing' }, lang), label: d.register.priceLink },
+              {
+                href: pathFor({ kind: 'guide', slug: 'cash-register-price-ethiopia' }, lang),
+                label: d.register.guideLink,
+              },
               { href: pathFor({ kind: 'qr-menu' }, lang), label: d.register.menuLink },
             ].map((link) => (
               <Box

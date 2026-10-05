@@ -6,7 +6,7 @@ import { Contact } from '../components/Contact';
 import { toneVars } from '../components/tone';
 import { labelSx, mono } from '../theme';
 import { useDict } from '../i18n/useDict';
-import { pathFor } from '../routes';
+import { pathFor, priceSheetPath } from '../routes';
 import { guideBySlug } from '../content/guides';
 import type { Lang } from '../i18n';
 
@@ -156,6 +156,28 @@ export function PricingPage() {
           <Typography variant="body2" sx={{ mt: 2.5, color: 'var(--fg-faint)', maxWidth: '34rem' }}>
             {d.plans.vatNote}
           </Typography>
+
+          {/* The same table, to keep. A price somebody has to come back to a website for is one
+              they cannot forward to a partner or hand to an accountant. */}
+          <Box
+            component="a"
+            href={priceSheetPath(lang)}
+            download
+            sx={{
+              display: 'inline-block',
+              mt: 2,
+              fontWeight: 500,
+              color: 'var(--accent)',
+              textDecoration: 'underline',
+              textDecorationThickness: '1px',
+              textUnderlineOffset: '4px',
+              textDecorationColor: 'color-mix(in srgb, currentColor 40%, transparent)',
+              transition: 'text-decoration-color 120ms',
+              '&:hover': { textDecorationColor: 'currentColor' },
+            }}
+          >
+            {d.pricing.sheet.link}
+          </Box>
 
           {/* The four questions. Headings rather than a disclosure widget: an answer hidden behind
               a click is an answer a crawler reads and a reader does not. */}

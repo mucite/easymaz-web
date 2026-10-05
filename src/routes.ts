@@ -81,6 +81,21 @@ export type Route =
 
 export const HOME: Route = { kind: 'home' };
 
+/**
+ * The price list as a PDF, one per language.
+ *
+ * <p>Not a route: nothing renders it, it is a file in public/ that scripts/price-sheet.mjs writes
+ * from the same dictionary the price page is written from. It exists because the market searches
+ * for one — "cash register machine in ethiopia pdf" — and because a price an owner can forward to a
+ * partner or print for an accountant is a price that travels further than a web page does.
+ *
+ * <p>The filename carries the query words, since a PDF has no other place to put them where a
+ * search result will show them.
+ */
+export function priceSheetPath(lang: Lang): string {
+  return `${lang === 'am' ? '/am' : ''}/easymaz-cash-register-price-list.pdf`;
+}
+
 /** The path a route lives at, in a given language. */
 export function pathFor(route: Route, lang: Lang): string {
   const prefix = lang === 'am' ? '/am' : '';

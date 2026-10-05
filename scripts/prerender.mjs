@@ -19,6 +19,7 @@
 import { readFile, readdir, writeFile, mkdir } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { STAMP, hashSheet } from './price-sheet-hash.mjs';
 
 const DIST = 'dist';
 
@@ -38,9 +39,28 @@ function fileFor(route, lang) {
   throw new Error(`No output path for route kind "${route.kind}"`);
 }
 
-const { render, LANGS, ROUTES, NOT_FOUND } = await import(
+const { render, LANGS, ROUTES, NOT_FOUND, PRICE_SHEET } = await import(
   pathToFileURL(join(process.cwd(), 'dist-ssr/entry-server.js')).href
 );
+
+/*
+ * The price sheet PDFs are rendered locally and committed, because this build has no browser to
+ * render them with. So the build checks they were rendered from the prices it is about to publish,
+ * and stops if not: a page and a PDF that quote different prices is worse than either alone.
+ */
+{
+  const expected = (await readFile(STAMP, 'utf8').catch(() => '')).trim();
+  const missing = [];
+  for (const lang of LANGS) {
+    await readFile(join(DIST, PRICE_SHEET[lang].path)).catch(() => missing.push(PRICE_SHEET[lang].path));
+  }
+  if (missing.length || expected !== hashSheet(PRICE_SHEET)) {
+    throw new Error(
+      `The price sheet PDFs are ${missing.length ? `missing (${missing.join(', ')})` : 'out of date with the prices'}. ` +
+        'Run `npm run pricesheet` and commit what it writes.',
+    );
+  }
+}
 
 const template = await readFile(join(DIST, 'index.html'), 'utf8');
 

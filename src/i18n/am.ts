@@ -324,6 +324,12 @@ const am: Resources = {
       },
     ],
     fromHome: 'ሙሉ ዋጋውን ይዩ',
+    sheet: {
+      link: 'ይህን የዋጋ ዝርዝር ያውርዱ (PDF)',
+      title: 'የኢዚማዝ ካሽ ሬጅስተር ዋጋ ዝርዝር፣ ኢትዮጵያ',
+      issued: 'የወጣበት ቀን',
+      contact: 'ይደውሉ ወይም ይጻፉ',
+    },
   },
   /**
    * የQR ሜኑ ገጽ. Built as Amharic rather than translated clause by clause, and wanting a native

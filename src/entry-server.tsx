@@ -23,7 +23,7 @@ import App from './App';
 import i18n, { type Lang } from './i18n';
 import en from './i18n/en';
 import am from './i18n/am';
-import { HOME, pathFor, type Route } from './routes';
+import { HOME, pathFor, priceSheetPath, type Route } from './routes';
 import { guideBySlug, publishedGuides } from './content/guides';
 import { venueBySlug, publishedVenues } from './content/venues';
 
@@ -617,9 +617,9 @@ function lastmodFor(route: Route): string | null {
  * URL stops believing the rest. Move it when the copy on the page moves.
  */
 const PAGE_UPDATED: Partial<Record<Route['kind'], string>> = {
-  pricing: '2026-09-22',
+  pricing: '2026-10-05',
   'qr-menu': '2026-09-13',
-  register: '2026-09-22',
+  register: '2026-10-05',
   addis: '2026-09-22',
 };
 
@@ -646,3 +646,30 @@ export const ROUTES: Route[] = [
  * written.
  */
 export const NOT_FOUND = { en: en.notFound, am: am.notFound };
+
+/**
+ * Everything the price sheet PDF prints, in both languages.
+ *
+ * <p>scripts/price-sheet.mjs renders the PDFs from this, and scripts/prerender.mjs hashes it and
+ * fails the build if the committed PDFs were made from anything else. A PDF is a copy of the price
+ * that nothing on the page updates, and a copy that disagrees with the page is the one a restaurant
+ * prints and brings to the meeting.
+ */
+export const PRICE_SHEET = Object.fromEntries(
+  LANGS.map((lang) => {
+    const d = DICTS[lang];
+    return [
+      lang,
+      {
+        lang,
+        path: priceSheetPath(lang),
+        site: SITE,
+        pricingUrl: SITE + pathFor({ kind: 'pricing' }, lang),
+        pricing: d.pricing,
+        vatNote: d.plans.vatNote,
+        phone: d.support.fallbackPhone,
+        email: 'info@easymaz.app',
+      },
+    ];
+  }),
+);

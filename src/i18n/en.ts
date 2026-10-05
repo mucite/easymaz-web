@@ -574,6 +574,13 @@ const en = {
     ],
     /** The link from the home page's pricing section to this page. */
     fromHome: 'See the full price',
+    /** The PDF of this page's prices. See priceSheetPath() in routes.ts. */
+    sheet: {
+      link: 'Download this price list (PDF)',
+      title: 'Easymaz cash register price list, Ethiopia',
+      issued: 'Issued',
+      contact: 'Call or write',
+    },
   },
   /**
    * The QR menu page.

@@ -45,8 +45,17 @@ if (published.length === 0) {
   process.exit(1);
 }
 
-/** What a crawler reads off a built page, hashed. Markup, class names and asset paths are left out. */
+/**
+ * What a crawler reads off a built page, hashed. Markup, class names and asset paths are left out.
+ *
+ * A PDF is hashed whole. It is only rewritten by `npm run pricesheet`, which only needs running when
+ * the prices have changed, so a new file is a changed document.
+ */
 async function fingerprint(url) {
+  const { pathname } = new URL(url);
+  if (pathname.endsWith('.pdf')) {
+    return createHash('sha256').update(await readFile(join('dist', pathname))).digest('hex');
+  }
   const html = await readFile(join('dist', new URL(url).pathname, 'index.html'), 'utf8');
   const pick = (re) => html.match(re)?.[1] ?? '';
   const body = pick(/<div id="root">([\s\S]*)<\/div>\s*(?:<script|<\/body>)/)

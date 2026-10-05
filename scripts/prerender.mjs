@@ -19,7 +19,7 @@
 import { readFile, readdir, writeFile, mkdir } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { STAMP, hashSheet } from './price-sheet-hash.mjs';
+import { hashSheet, readStamp } from './price-sheet-hash.mjs';
 
 const DIST = 'dist';
 
@@ -48,8 +48,9 @@ const { render, LANGS, ROUTES, NOT_FOUND, PRICE_SHEET } = await import(
  * render them with. So the build checks they were rendered from the prices it is about to publish,
  * and stops if not: a page and a PDF that quote different prices is worse than either alone.
  */
+const stamp = await readStamp(readFile);
 {
-  const expected = (await readFile(STAMP, 'utf8').catch(() => '')).trim();
+  const expected = stamp.hash;
   const missing = [];
   for (const lang of LANGS) {
     await readFile(join(DIST, PRICE_SHEET[lang].path)).catch(() => missing.push(PRICE_SHEET[lang].path));
@@ -191,11 +192,34 @@ const urls = written
   })
   .join('\n');
 
+/*
+ * The price sheets, which are documents a search engine indexes like any other — and the answer to
+ * the "… pdf" queries — but which no page lists except by a link under a table. Each names the
+ * other as its alternate, the same way the pages do, and carries the day it was rendered, which is
+ * the one date that changes when what it says does.
+ */
+const SITE_ORIGIN = new URL(written[0].loc).origin;
+const sheetLinks = LANGS.map((lang) => ({ lang, href: SITE_ORIGIN + PRICE_SHEET[lang].path }));
+const sheets = sheetLinks
+  .map(({ href }) =>
+    [
+      '  <url>',
+      `    <loc>${href}</loc>`,
+      ...sheetLinks.map((a) => `    <xhtml:link rel="alternate" hreflang="${a.lang}" href="${a.href}" />`),
+      `    <xhtml:link rel="alternate" hreflang="x-default" href="${sheetLinks[0].href}" />`,
+      ...(stamp.issued ? [`    <lastmod>${stamp.issued}</lastmod>`] : []),
+      '    <changefreq>monthly</changefreq>',
+      '    <priority>0.5</priority>',
+      '  </url>',
+    ].join('\n'),
+  )
+  .join('\n');
+
 await writeFile(
   join(DIST, 'sitemap.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset\n  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n  xmlns:xhtml="http://www.w3.org/1999/xhtml"\n>\n${urls}\n</urlset>\n`,
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset\n  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n  xmlns:xhtml="http://www.w3.org/1999/xhtml"\n>\n${urls}\n${sheets}\n</urlset>\n`,
 );
-console.log(`  sitemap.xml                        ${written.length} urls`);
+console.log(`  sitemap.xml                        ${written.length} pages, ${sheetLinks.length} pdfs`);
 
 
 /**

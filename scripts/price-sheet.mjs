@@ -145,5 +145,5 @@ for (const lang of LANGS) {
 }
 await browser.close();
 
-await writeFile(STAMP, `${hashSheet(PRICE_SHEET)}\n`);
+await writeFile(STAMP, `${JSON.stringify({ hash: hashSheet(PRICE_SHEET), issued }, null, 2)}\n`);
 console.log(`wrote ${STAMP}`);

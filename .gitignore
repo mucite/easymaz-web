@@ -27,3 +27,6 @@ scripts/shots/out/
 
 # The translator's working copy, not source. Regenerate with npm run translate:export.
 translation-review*.csv
+
+# What this machine last sent to IndexNow. See scripts/indexnow.mjs.
+.indexnow-state.json

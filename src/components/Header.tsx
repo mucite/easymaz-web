@@ -147,6 +147,33 @@ export function Header({
     '&:focus-visible': { outline: `2px solid ${theme.palette.primary.main}`, outlineOffset: 4 },
   } as const;
 
+  /**
+   * The handset is the one control in the bar that leads to a person, so it is drawn to be found:
+   * filled in amber, the one colour on the page that is not the mark's green, with a ring that pulses
+   * out from it — the convention for "someone is there now". The pulse stops for anyone who has
+   * asked the system for less motion; the fill stays.
+   */
+  const callSx = {
+    position: 'relative',
+    color: tokens.ink,
+    backgroundColor: tokens.call,
+    borderRadius: '4px',
+    '&:hover': { backgroundColor: tokens.call, filter: 'brightness(1.06)' },
+    '&::after': {
+      content: '""',
+      position: 'absolute',
+      inset: 0,
+      borderRadius: 'inherit',
+      boxShadow: `0 0 0 0 ${tokens.call}`,
+      animation: 'call-pulse 2.2s ease-out infinite',
+      '@media (prefers-reduced-motion: reduce)': { animation: 'none' },
+    },
+    '@keyframes call-pulse': {
+      '0%': { boxShadow: `0 0 0 0 ${tokens.call}b3` },
+      '70%, 100%': { boxShadow: `0 0 0 9px ${tokens.call}00` },
+    },
+  } as const;
+
   return (
     <Box
       component="header"
@@ -290,24 +317,20 @@ export function Header({
               aria-expanded={contactAnchor ? 'true' : undefined}
               size="small"
               sx={{
+                ...callSx,
                 display: { xs: 'none', sm: 'inline-flex', lg: 'none' },
-                color: contactAnchor ? 'var(--fg)' : 'var(--fg-dim)',
-                borderRadius: '4px',
-                '&:hover': { color: 'var(--fg)', backgroundColor: 'var(--surface)' },
               }}
             >
               <PhoneIcon size={18} />
-              </IconButton>
+            </IconButton>
             <IconButton
               component="a"
               href={`tel:${phone.replace(/\s+/g, '')}`}
               aria-label={`${t('nav.contact')}: ${phone}`}
               size="small"
               sx={{
+                ...callSx,
                 display: { xs: 'inline-flex', sm: 'none' },
-                color: 'var(--fg)',
-                border: '1px solid var(--rule)',
-                borderRadius: '4px',
               }}
             >
               <PhoneIcon size={18} />

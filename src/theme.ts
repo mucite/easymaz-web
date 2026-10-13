@@ -77,6 +77,14 @@ export const tokens = {
 
   /** the accent as text or an icon, chosen for the ground it sits on */
   accentOn: { onLight: '#386B4D', onDark: '#6AB187' },
+
+  /**
+   * The call button's fill, and the one colour on the page that is not the mark's green — on
+   * purpose. The handset is the shortest way from a visitor to a person, and in green it sat in the
+   * bar as one more control. Amber rather than red: red on a phone reads as a missed call or an
+   * error. Filled, never a stroke: it is 1.9:1 on paper, so the handset on it is `ink`, at 10.6:1.
+   */
+  call: '#F2B33D',
 } as const;
 
 /**

@@ -296,14 +296,21 @@ export function Header({
                 ...navSx,
                 display: { xs: 'none', lg: 'flex' },
                 alignItems: 'center',
-                gap: 0.75,
+                gap: 1,
                 px: 0.5,
                 fontFamily: mono,
                 fontSize: '0.9375rem',
                 color: 'var(--fg)',
               }}
             >
-              <PhoneIcon size={16} />
+              {/* The same amber handset as on a tablet, so the number is found the same way at
+                  every width. A chip rather than a stroke: amber line on paper is 1.9:1. */}
+              <Box
+                component="span"
+                sx={{ ...callSx, display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 28, height: 28 }}
+              >
+                <PhoneIcon size={16} />
+              </Box>
               {phone}
             </Box>
 

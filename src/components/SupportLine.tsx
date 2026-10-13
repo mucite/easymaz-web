@@ -1,18 +1,7 @@
-import * as React from 'react';
 import { Box, Stack, Typography } from '@mui/material';
 import { labelSx, mono } from '../theme';
 import { useDict } from '../i18n/useDict';
-
-interface SupportContact {
-  phone: string;
-  hours: string;
-  /**
-   * The longer band, for a Box that cannot register a sale. Optional because a cloud that predates
-   * the split sends both bands joined inside `hours` — see the band list below.
-   */
-  hoursCritical?: string;
-  answerWithin: string;
-}
+import { useSupportContact } from './supportContact';
 
 /**
  * The support line, published where somebody looking for it would look.
@@ -28,28 +17,9 @@ interface SupportContact {
  * fallback below is the last known figure, shown only if the request fails — on a marketing page a
  * stale number still connects a caller to somebody, where an empty space connects them to nothing.
  */
-const API = (import.meta.env.VITE_API_URL as string | undefined) ?? 'https://api.easymaz.app';
-
 export function SupportLine() {
   const d = useDict();
-  const [contact, setContact] = React.useState<SupportContact | null>(null);
-
-  React.useEffect(() => {
-    let cancelled = false;
-    fetch(`${API}/p/support`)
-      .then((response) => (response.ok ? response.json() : null))
-      .then((body) => {
-        if (!cancelled && body?.data?.phone) {
-          setContact(body.data as SupportContact);
-        }
-      })
-      .catch(() => {
-        /* The fallback below stands. A support number is not worth an error state. */
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
+  const contact = useSupportContact();
 
   const phone = contact?.phone ?? d.support.fallbackPhone;
 

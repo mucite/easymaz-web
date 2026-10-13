@@ -29,6 +29,13 @@ export const CloseIcon = ({ size = 20 }: P) => (
   </svg>
 );
 
+/** A handset, for the header's call button. */
+export const PhoneIcon = ({ size = 20 }: P) => (
+  <svg {...base(size)}>
+    <path d="M6.6 3.5H4.8a1.3 1.3 0 00-1.3 1.4 12.5 12.5 0 0011.6 11.6 1.3 1.3 0 001.4-1.3v-1.8a1 1 0 00-.8-1l-2.5-.6a1 1 0 00-1 .3l-.9.9a9.5 9.5 0 01-4.1-4.1l.9-.9a1 1 0 00.3-1l-.6-2.5a1 1 0 00-1-.8z" />
+  </svg>
+);
+
 /** Half-filled disc: the theme is a state, not a lamp. */
 export const ThemeIcon = ({ size = 20 }: P) => (
   <svg {...base(size)}>

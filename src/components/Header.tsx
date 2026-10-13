@@ -1,23 +1,24 @@
 import { useEffect, useState } from 'react';
-import { Box, Container, Drawer, IconButton, Stack, Tooltip } from '@mui/material';
+import { Box, ButtonBase, Container, Drawer, IconButton, Popover, Stack, Tooltip } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
 import { useTranslation } from 'react-i18next';
-import { CloseIcon, MenuIcon, ThemeIcon } from './Icons';
+import { CloseIcon, MenuIcon, PhoneIcon, ThemeIcon } from './Icons';
 import { LanguageSwitch } from './LanguageSwitch';
 import { Logo } from './Wordmark';
 import { StartButton } from './StartButton';
+import { useSupportPhone } from './supportContact';
 import { toneVars } from './tone';
 import { HOME, pathFor } from '../routes';
 import { useDict } from '../i18n/useDict';
 import type { Lang } from '../i18n';
-import { tokens } from '../theme';
+import { mono, tokens } from '../theme';
 
 const links = ['how', 'reports', 'compliance', 'plans'] as const;
 
 /**
- * What the marker measures against. Contact has no link in the bar — the Get Started button is the
- * action there — but it has to be measured anyway: without it, scrolling past the plans into the
- * closing section left the marker sitting under Pricing, pointing at a section the reader had
+ * What the marker measures against. Contact is not one of the section tabs — it sits at the right,
+ * beside Get Started — but it has to be measured anyway: without it, scrolling past the plans into
+ * the closing section left the marker sitting under Pricing, pointing at a section the reader had
  * already left. Measuring it means the marker simply clears.
  */
 const measured = [...links, 'contact'] as const;
@@ -75,18 +76,23 @@ function useCurrentSection(ids: readonly string[]): string | null {
  * @param sections whether this document has the sections the anchors point at. A guide does not,
  *   and four dead anchors on it would be four links that scroll nowhere — so that document's bar
  *   names the other pages instead of the sections it hasn't got.
+ * @param contactHere whether this document ends in the contact section. A guide does not, so its
+ *   Contact link goes to the home page's instead of to an anchor that isn't there.
  */
 export function Header({
   onToggleMode,
   sections = true,
+  contactHere = true,
 }: {
   onToggleMode: () => void;
   sections?: boolean;
+  contactHere?: boolean;
 }) {
   const { t } = useTranslation();
   const theme = useTheme();
   const dark = theme.palette.mode === 'dark';
   const [open, setOpen] = useState(false);
+  const [contactAnchor, setContactAnchor] = useState<HTMLElement | null>(null);
   const current = useCurrentSection(measured);
   // The wordmark goes home, in the language being read: on /am/ it must not send a reader to the
   // English document.
@@ -94,6 +100,7 @@ export function Header({
   const lang: Lang = i18n.language.startsWith('am') ? 'am' : 'en';
   const home = pathFor(HOME, lang);
   const d = useDict();
+  const phone = useSupportPhone();
 
   /**
    * The other documents, named in the bar rather than only in the footer.
@@ -109,6 +116,7 @@ export function Header({
   // destination the anchors cannot stand in for. Named rather than taken from the end of the list
   // below: `pages[pages.length - 1]` meant that adding a page to the bar silently changed which
   // link the home page got, which is exactly what happened when Addis Ababa was added.
+  const contact = contactHere ? '#contact' : `${home}#contact`;
   const guides = { href: pathFor({ kind: 'guides' }, lang), label: d.guides.navLabel };
 
   const pages = [
@@ -134,6 +142,9 @@ export function Header({
     fontSize: '0.9375rem',
     fontWeight: 500,
     letterSpacing: '0.005em',
+    // One line each. Between 900 and 1000px the bar is tight, and a label that breaks in two —
+    // "How it / works" — reads as two links.
+    whiteSpace: 'nowrap',
     color: 'var(--fg-dim)',
     textDecoration: 'none',
     transition: 'color 120ms',
@@ -179,8 +190,8 @@ export function Header({
               display: { xs: 'none', md: 'flex' },
               alignItems: 'center',
               alignSelf: 'stretch',
-              gap: { md: 3, lg: 4 },
-              ml: { md: 3.5, lg: 5 },
+              gap: { md: 2.25, lg: 4 },
+              ml: { md: 2.5, lg: 5 },
             }}
           >
             {(sections ? links : []).map((key) => (
@@ -228,7 +239,7 @@ export function Header({
           </Stack>
 
           {/* Everything a visitor might do, at the end of the line where a hand reaches. */}
-          <Stack direction="row" sx={{ alignItems: 'center', ml: 'auto' }} spacing={{ xs: 1, md: 1.25 }}>
+          <Stack direction="row" sx={{ alignItems: 'center', ml: 'auto' }} spacing={{ xs: 1, md: 1 }}>
             {/* Language and theme are settings, touched once. On a phone they are in the drawer:
                 four controls in a 390px bar made the masthead the busiest thing on the document. */}
             <Box sx={{ display: { xs: 'none', sm: 'flex' }, alignItems: 'center', gap: 0.75 }}>
@@ -252,10 +263,104 @@ export function Header({
               </Tooltip>
             </Box>
 
+            {/* Contact, at the right beside the action rather than among the section tabs. It was only
+                in the drawer and at the foot of the page, so a visitor who came to ask a question
+                had to scroll the whole document before learning they could. It opens the number in
+                place, under the word, rather than scrolling the reader away from where they were. */}
+            <ButtonBase
+              disableRipple
+              onClick={(event) => setContactAnchor(event.currentTarget)}
+              aria-haspopup="dialog"
+              aria-expanded={contactAnchor ? 'true' : undefined}
+              sx={{
+                ...navSx,
+                fontFamily: 'inherit',
+                display: { xs: 'none', lg: 'flex' },
+                alignItems: 'center',
+                px: 0.5,
+                ...((current === 'contact' || contactAnchor) && { color: 'var(--fg)' }),
+              }}
+            >
+              {t('nav.contact')}
+            </ButtonBase>
+
+            {/* Below 1200px the word does not fit beside five links and the settings, so the same
+                panel opens from a handset. On a phone the handset dials straight away: the panel
+                would only be one more tap between the reader and the call. */}
+            <Tooltip title={t('nav.contact')}>
+              <IconButton
+                onClick={(event) => setContactAnchor(event.currentTarget)}
+                aria-label={t('nav.contact')}
+                aria-haspopup="dialog"
+                aria-expanded={contactAnchor ? 'true' : undefined}
+                size="small"
+                sx={{
+                  display: { xs: 'none', sm: 'inline-flex', lg: 'none' },
+                  color: contactAnchor ? 'var(--fg)' : 'var(--fg-dim)',
+                  borderRadius: '4px',
+                  '&:hover': { color: 'var(--fg)', backgroundColor: 'var(--surface)' },
+                }}
+              >
+                <PhoneIcon size={18} />
+              </IconButton>
+            </Tooltip>
+            <IconButton
+              component="a"
+              href={`tel:${phone.replace(/\s+/g, '')}`}
+              aria-label={`${t('nav.contact')}: ${phone}`}
+              size="small"
+              sx={{
+                display: { xs: 'inline-flex', sm: 'none' },
+                color: 'var(--fg)',
+                border: '1px solid var(--rule)',
+                borderRadius: '4px',
+              }}
+            >
+              <PhoneIcon size={18} />
+            </IconButton>
+
+            <Popover
+              open={contactAnchor !== null}
+              anchorEl={contactAnchor}
+              onClose={() => setContactAnchor(null)}
+              anchorOrigin={{ vertical: 'bottom', horizontal: 'right' }}
+              transformOrigin={{ vertical: 'top', horizontal: 'right' }}
+              slotProps={{
+                paper: {
+                  sx: {
+                    ...toneVars('base'),
+                    mt: 1.5,
+                    px: 2.5,
+                    py: 2,
+                    border: '1px solid var(--rule)',
+                    borderRadius: '4px',
+                    boxShadow: '0 12px 32px rgba(0,0,0,0.12)',
+                  },
+                },
+              }}
+            >
+              <Box
+                component="a"
+                href={`tel:${phone.replace(/\s+/g, '')}`}
+                onClick={() => setContactAnchor(null)}
+                sx={{
+                  fontFamily: mono,
+                  fontSize: '1.125rem',
+                  color: 'var(--fg)',
+                  textDecoration: 'none',
+                  whiteSpace: 'nowrap',
+                  borderBottom: '1px solid var(--rule)',
+                  '&:hover': { borderColor: 'var(--fg)' },
+                }}
+              >
+                {phone}
+              </Box>
+            </Popover>
+
             <StartButton
               label={t('nav.getStarted')}
               small
-              sx={{ display: { xs: 'none', sm: 'inline-flex' }, px: 2, py: 0.9 }}
+              sx={{ display: { xs: 'none', sm: 'inline-flex' }, px: 2, py: 0.9, whiteSpace: 'nowrap', flexShrink: 0 }}
             />
 
             <IconButton
@@ -298,7 +403,7 @@ export function Header({
             </IconButton>
           </Stack>
           <Stack spacing={2}>
-            {(sections ? [...links, 'contact' as const] : []).map((key) => (
+            {(sections ? links : []).map((key) => (
               <Box
                 key={key}
                 component="a"
@@ -320,6 +425,14 @@ export function Header({
                 {page.label}
               </Box>
             ))}
+            <Box
+              component="a"
+              href={contact}
+              onClick={() => setOpen(false)}
+              sx={{ ...navSx, fontSize: '1.0625rem', color: 'var(--fg)' }}
+            >
+              {t('nav.contact')}
+            </Box>
           </Stack>
           {/* On xs the header's own button is hidden, so this is the only place the primary action
               appears on a phone. */}

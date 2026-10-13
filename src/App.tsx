@@ -202,7 +202,11 @@ export default function App({ route: given }: { route?: Route } = {}) {
       >
         {d.nav.skip}
       </Box>
-      <Header onToggleMode={toggleMode} sections={route.kind === 'home'} />
+      <Header
+        onToggleMode={toggleMode}
+        sections={route.kind === 'home'}
+        contactHere={route.kind !== 'guides' && !guide}
+      />
       <Box component="main" id="main">
         {route.kind === 'home' && (
           <>

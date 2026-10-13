@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Box, ButtonBase, Container, Drawer, IconButton, Popover, Stack, Tooltip } from '@mui/material';
+import { Box, Container, Drawer, IconButton, Popover, Stack, Tooltip } from '@mui/material';
 import { useTheme } from '@mui/material/styles';
 import { useTranslation } from 'react-i18next';
 import { CloseIcon, MenuIcon, PhoneIcon, ThemeIcon } from './Icons';
@@ -76,17 +76,13 @@ function useCurrentSection(ids: readonly string[]): string | null {
  * @param sections whether this document has the sections the anchors point at. A guide does not,
  *   and four dead anchors on it would be four links that scroll nowhere — so that document's bar
  *   names the other pages instead of the sections it hasn't got.
- * @param contactHere whether this document ends in the contact section. A guide does not, so its
- *   Contact link goes to the home page's instead of to an anchor that isn't there.
  */
 export function Header({
   onToggleMode,
   sections = true,
-  contactHere = true,
 }: {
   onToggleMode: () => void;
   sections?: boolean;
-  contactHere?: boolean;
 }) {
   const { t } = useTranslation();
   const theme = useTheme();
@@ -116,7 +112,6 @@ export function Header({
   // destination the anchors cannot stand in for. Named rather than taken from the end of the list
   // below: `pages[pages.length - 1]` meant that adding a page to the bar silently changed which
   // link the home page got, which is exactly what happened when Addis Ababa was added.
-  const contact = contactHere ? '#contact' : `${home}#contact`;
   const guides = { href: pathFor({ kind: 'guides' }, lang), label: d.guides.navLabel };
 
   const pages = [
@@ -263,47 +258,46 @@ export function Header({
               </Tooltip>
             </Box>
 
-            {/* Contact, at the right beside the action rather than among the section tabs. It was only
-                in the drawer and at the foot of the page, so a visitor who came to ask a question
-                had to scroll the whole document before learning they could. It opens the number in
-                place, under the word, rather than scrolling the reader away from where they were. */}
-            <ButtonBase
-              disableRipple
-              onClick={(event) => setContactAnchor(event.currentTarget)}
-              aria-haspopup="dialog"
-              aria-expanded={contactAnchor ? 'true' : undefined}
+            {/* The support number itself, at the right beside the action rather than among the
+                section tabs. It was only at the foot of the page, so a visitor who came to ask a
+                question had to scroll the whole document to find out they could — and a "Contact"
+                label in its place was still one step away from the thing they came for. */}
+            <Box
+              component="a"
+              href={`tel:${phone.replace(/\s+/g, '')}`}
               sx={{
                 ...navSx,
-                fontFamily: 'inherit',
                 display: { xs: 'none', lg: 'flex' },
                 alignItems: 'center',
+                gap: 0.75,
                 px: 0.5,
-                ...((current === 'contact' || contactAnchor) && { color: 'var(--fg)' }),
+                fontFamily: mono,
+                fontSize: '0.9375rem',
+                color: 'var(--fg)',
               }}
             >
-              {t('nav.contact')}
-            </ButtonBase>
+              <PhoneIcon size={16} />
+              {phone}
+            </Box>
 
-            {/* Below 1200px the word does not fit beside five links and the settings, so the same
-                panel opens from a handset. On a phone the handset dials straight away: the panel
+            {/* Below 1200px the number does not fit beside five links and the settings, so it opens
+                in a panel from a handset. On a phone the handset dials straight away: the panel
                 would only be one more tap between the reader and the call. */}
-            <Tooltip title={t('nav.contact')}>
-              <IconButton
-                onClick={(event) => setContactAnchor(event.currentTarget)}
-                aria-label={t('nav.contact')}
-                aria-haspopup="dialog"
-                aria-expanded={contactAnchor ? 'true' : undefined}
-                size="small"
-                sx={{
-                  display: { xs: 'none', sm: 'inline-flex', lg: 'none' },
-                  color: contactAnchor ? 'var(--fg)' : 'var(--fg-dim)',
-                  borderRadius: '4px',
-                  '&:hover': { color: 'var(--fg)', backgroundColor: 'var(--surface)' },
-                }}
-              >
-                <PhoneIcon size={18} />
+            <IconButton
+              onClick={(event) => setContactAnchor(event.currentTarget)}
+              aria-label={t('nav.contact')}
+              aria-haspopup="dialog"
+              aria-expanded={contactAnchor ? 'true' : undefined}
+              size="small"
+              sx={{
+                display: { xs: 'none', sm: 'inline-flex', lg: 'none' },
+                color: contactAnchor ? 'var(--fg)' : 'var(--fg-dim)',
+                borderRadius: '4px',
+                '&:hover': { color: 'var(--fg)', backgroundColor: 'var(--surface)' },
+              }}
+            >
+              <PhoneIcon size={18} />
               </IconButton>
-            </Tooltip>
             <IconButton
               component="a"
               href={`tel:${phone.replace(/\s+/g, '')}`}
@@ -427,11 +421,12 @@ export function Header({
             ))}
             <Box
               component="a"
-              href={contact}
+              href={`tel:${phone.replace(/\s+/g, '')}`}
               onClick={() => setOpen(false)}
-              sx={{ ...navSx, fontSize: '1.0625rem', color: 'var(--fg)' }}
+              sx={{ ...navSx, display: 'flex', alignItems: 'center', gap: 1, fontFamily: mono, fontSize: '1.0625rem', color: 'var(--fg)' }}
             >
-              {t('nav.contact')}
+              <PhoneIcon size={18} />
+              {phone}
             </Box>
           </Stack>
           {/* On xs the header's own button is hidden, so this is the only place the primary action

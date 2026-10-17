@@ -293,9 +293,9 @@ const en = {
   register: {
     eyebrow: 'The sales register',
     navLabel: 'Sales register',
-    title: 'Easymaz in Ethiopia: what arrives',
+    title: 'Cash register machine in Ethiopia: what arrives',
     description:
-      'Easymaz, the sales register for restaurants in Ethiopia: prints TIN, VAT, FS and MRC on every receipt, records each sale by cashier. Installed in Addis Ababa.',
+      'Cash register machine for restaurants in Ethiopia: the Easymaz sales register prints TIN, VAT, FS and MRC on every receipt and records each sale by cashier.',
     lede: 'Five pieces on your counter, installed and tested with you: what arrives, who sees what, and what it does the evening the power goes.',
     arrivesNote: 'Mini PC: Intel N100 or N150, 16GB, 512GB NVMe, 2.5GbE.',
     rolesLabel: 'What each person sees',

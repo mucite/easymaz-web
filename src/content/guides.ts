@@ -87,8 +87,8 @@ export const GUIDES: Guide[] = [
          * "cash register machine price in ethiopia" as the page's top query, and a title that
          * drops a word the searcher typed is a result that looks like it answers something else.
          */
-        // The searched phrase stays in the title and description, beside the name we use everywhere.
-        title: 'Cash register machine price in Ethiopia (2026): sales registers compared',
+        // The searched phrase, as typed; "sales register" carries the rest of the page.
+        title: 'Cash register machine price in Ethiopia (2026)',
         description:
           'Cash register machine price in Ethiopia, 2026: the Easymaz sales register is {$core} with VAT for Core. The five charges every quote should list, and how to compare them.',
         standfirst:
@@ -190,6 +190,20 @@ export const GUIDES: Guide[] = [
               'Support over three years adds {$professional36}; the licence and the mini PC are {$core}. It is optional, but if you expect to call often, count it.',
               'We survey, install and support in Addis Ababa. Outside the city, ask us before you plan on it.',
               'Registration under Directive 1142/2026 switches on when the Ministry of Revenues publishes its technical specification. Until then, nobody’s register is registered under it, ours included.',
+            ],
+          },
+          // Two questions people search for alongside the price: the MRC, and who sells these here.
+          { h: 'The MRC on a receipt, and how to check it' },
+          {
+            p: [
+              'MRC is the machine registration code: the number that ties a receipt to the registered sales register that printed it. It sits on every fiscal receipt beside the TIN, the VAT number and the FS number.',
+              'To check a register before you buy it, ask the supplier for a printed sample receipt and look for all four. A quote for a machine that cannot print them is a quote for something you cannot use.',
+            ],
+          },
+          { h: 'Sales register suppliers in Ethiopia' },
+          {
+            p: [
+              'Most suppliers are in Addis Ababa, and each sells one of the three shapes above. Whoever you ask, get the five charges in writing, and ask about accreditation under Directive 1142/2026 before you sign. The six questions below cover it.',
             ],
           },
           {
@@ -307,6 +321,19 @@ export const GUIDES: Guide[] = [
               'የሦስት ዓመት ድጋፍ {$professional36} ይጨምራል፤ ፈቃዱና ሚኒ ፒሲው {$core} ናቸው። በምርጫ ነው፤ ግን ብዙ ጊዜ እንደሚደውሉ ካሰቡ ይቁጠሩት።',
               'ቅኝት፣ ተከላና ድጋፍ የምንሰጠው በአዲስ አበባ ነው። ከከተማው ውጭ ከሆኑ ከማቀድዎ በፊት ይጠይቁን።',
               'በመመሪያ 1142/2026 መሠረት ምዝገባ የሚጀምረው የገቢዎች ሚኒስቴር ቴክኒካዊ መግለጫውን ሲያወጣ ነው። እስከዚያ የማንም ካሽ ሬጅስተር በእሱ አልተመዘገበም፤ የእኛም ጭምር።',
+            ],
+          },
+          { h: 'በደረሰኝ ላይ ያለው MRC እና እንዴት እንደሚያረጋግጡት' },
+          {
+            p: [
+              'MRC የማሽን መመዝገቢያ ኮድ ነው፦ ደረሰኙን ካተመው የተመዘገበ ካሽ ሬጅስተር ጋር የሚያገናኘው ቁጥር። በእያንዳንዱ ደረሰኝ ላይ ከቲን፣ ከተእታ ቁጥርና ከFS ቁጥር ጋር ይታተማል።',
+              'ከመግዛትዎ በፊት አቅራቢውን የታተመ የናሙና ደረሰኝ ይጠይቁና አራቱንም ይፈልጉ። እነዚህን ማተም የማይችል ማሽን ዋጋ፣ መጠቀም የማይችሉት ነገር ዋጋ ነው።',
+            ],
+          },
+          { h: 'በኢትዮጵያ የካሽ ሬጅስተር አቅራቢዎች' },
+          {
+            p: [
+              'አብዛኞቹ አቅራቢዎች በአዲስ አበባ ናቸው፤ እያንዳንዱም ከላይ ካሉት ሦስት ዓይነቶች አንዱን ይሸጣል። ማንንም ቢጠይቁ አምስቱን ክፍያዎች በጽሑፍ ይቀበሉ፤ ከመፈረምዎም በፊት በመመሪያ 1142/2026 ስለ እውቅና ይጠይቁ። ከታች ያሉት ስድስት ጥያቄዎች ይሸፍኑታል።',
             ],
           },
           {

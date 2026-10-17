@@ -1,6 +1,6 @@
-import { Box, Typography } from '@mui/material';
+import { Box, Button, Typography } from '@mui/material';
 import { Shell } from './Section';
-import { PrimaryAction, TextLink } from './Actions';
+import { PrimaryAction } from './Actions';
 import { SPACE } from './layout';
 import { toneVars } from './tone';
 import { useDict, useLang } from '../i18n/useDict';
@@ -9,7 +9,7 @@ import { pathFor } from '../routes';
 /**
  * The home hero: type and nothing else. The headline set large across the page, one sentence a
  * line, the first quiet and the second in full ink, so the pair reads as a statement and its
- * answer. Under it, the four points in two columns and the way to the prices on the right. No
+ * answer. Under it, the four points in two columns and the two ways on beneath them. No
  * picture: the words are the product's promise, and the product itself is shown further down.
  */
 
@@ -58,10 +58,7 @@ export function Hero() {
           sx={{
             mt: SPACE.content,
             display: 'grid',
-            gridTemplateColumns: { md: 'minmax(0, 1fr) auto' },
-            columnGap: 8,
             rowGap: SPACE.item,
-            alignItems: 'end',
           }}
         >
           <Box
@@ -97,10 +94,13 @@ export function Hero() {
               </Box>
             ))}
           </Box>
-          <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 3 }}>
-            {/* The header carries "Ask for a call"; the hero leads to the prices. */}
+          {/* Read in order: the points, then the two ways on, side by side under them and the same
+              height. The header carries "Ask for a call"; the hero leads to the prices. */}
+          <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 1.5 }}>
             <PrimaryAction href={pathFor({ kind: 'pricing' }, lang)}>{d.hero.secondary}</PrimaryAction>
-            <TextLink href="#how">{d.hero.tour}</TextLink>
+            <Button href="#how" variant="outlined">
+              {d.hero.tour}
+            </Button>
           </Box>
         </Box>
       </Shell>

@@ -41,6 +41,7 @@ const en = {
     points: ['See who took the money.', 'Your TIN, VAT, FS and MRC on every receipt.', 'Sells on when the internet drops.', 'Yours to keep. No rent.'],
     primary: 'Ask for a call',
     secondary: 'See prices',
+    tour: 'How it works',
     /** The product beside the headline: the phone switches between three diner screens. */
     stage: { label: 'Show on the phone', menu: 'Menu', order: 'Order', receipt: 'Receipt', live: 'Order 042 sent to the kitchen' },
   },
@@ -157,6 +158,9 @@ const en = {
       legend: 'Core brings the mini PC. Turnkey brings everything drawn here.',
       both: 'In Core and Turnkey',
       turnkeyOnly: 'In Turnkey, or your own',
+      pick: 'Show what each package brings',
+      we: 'We bring it',
+      you: 'You bring it',
       items: {
         terminal: 'POS terminal, 15-inch',
         minipc: 'Mini PC, runs Easymaz',

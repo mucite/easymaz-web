@@ -76,6 +76,7 @@ const am: Resources = {
     // commissioning visit is; nav.getStarted keeps አሁን ይጀምሩ for the header.
     primary: 'ይደውሉልኝ ይበሉ',
     secondary: 'ዋጋውን ይዩ',
+    tour: 'እንዴት እንደሚሠራ',
     stage: { label: 'በስልኩ ላይ ያሳዩ', menu: 'ሜኑ', order: 'ኦርደር', receipt: 'ደረሰኝ', live: 'ኦርደር 042 ወደ ኩሽና ተልኳል' },
   },
   reports: {
@@ -228,6 +229,9 @@ const am: Resources = {
       legend: 'መሠረታዊ ሚኒ ፒሲውን ያካትታል። ሙሉ ተከላ እዚህ የተሳሉትን ሁሉ ያካትታል።',
       both: 'በመሠረታዊም በሙሉ ተከላም',
       turnkeyOnly: 'በሙሉ ተከላ፣ ወይም የራስዎ',
+      pick: 'እያንዳንዱ ጥቅል የሚያመጣውን ያሳዩ',
+      we: 'እኛ እናመጣለን',
+      you: 'እርስዎ ያመጣሉ',
       items: {
         terminal: 'የPOS ተርሚናል፣ 15 ኢንች',
         minipc: 'ሚኒ ፒሲ፣ ኢዚማዝ የሚሠራበት',

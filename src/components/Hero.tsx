@@ -5,14 +5,15 @@ import { Shot } from './Shot';
 import { SPACE } from './layout';
 import { toneVars } from './tone';
 import { useDict, useLang } from '../i18n/useDict';
+import { pathFor } from '../routes';
 
 /**
- * The hero photograph (an owner at the counter with the cash, the card terminal and the receipts),
+ * The hero photograph (a woman behind a restaurant counter; Unsplash, Tlou Manamela, mirrored),
  * 1584 x 672 in AVIF with WebP as the fallback, cropped to 16:10 inside the product stage. A 16:10
  * crop of a 2.36:1 frame renders the file at 1.47 times the crop's width, which the sizes say.
  */
 const WIDTHS = [880, 1280, 1584] as const;
-const srcset = (ext: 'avif' | 'webp') => WIDTHS.map((w) => `/hero/sales-easymaz-${w}.${ext} ${w}w`).join(', ');
+const srcset = (ext: 'avif' | 'webp') => WIDTHS.map((w) => `/hero/counter-woman-${w}.${ext} ${w}w`).join(', ');
 const SIZES = '(min-width: 1200px) 760px, (min-width: 900px) calc(68vw - 66px), (min-width: 600px) calc(97vw - 46px), calc(133vw - 42px)';
 
 const SCREENS = ['menu', 'order', 'receipt'] as const;
@@ -76,7 +77,7 @@ const stageSx = {
     boxShadow: 'var(--c-shadow)',
   },
   '& .photo picture': { display: 'block', height: '100%' },
-  '& .photo img': { display: 'block', width: '100%', height: '100%', objectFit: 'cover', objectPosition: '34% 50%' },
+  '& .photo img': { display: 'block', width: '100%', height: '100%', objectFit: 'cover', objectPosition: '30% 40%' },
 
   '& .device': {
     position: 'absolute',
@@ -308,8 +309,10 @@ export function Hero() {
               ))}
             </Box>
             <Box sx={{ mt: 4, display: 'flex', gap: 1.5, flexWrap: 'wrap' }}>
-              <PrimaryAction href="#contact">{d.hero.primary}</PrimaryAction>
-              <TonalAction href="#plans">{d.hero.secondary}</TonalAction>
+              {/* The header carries "Ask for a call"; the hero leads to the prices instead, so the
+                  same button is not on screen twice. */}
+              <PrimaryAction href={pathFor({ kind: 'pricing' }, lang)}>{d.hero.secondary}</PrimaryAction>
+              <TonalAction href="#how">{d.hero.tour}</TonalAction>
             </Box>
           </Box>
 
@@ -320,7 +323,7 @@ export function Hero() {
                   <source type="image/avif" srcSet={srcset('avif')} sizes={SIZES} />
                   <source type="image/webp" srcSet={srcset('webp')} sizes={SIZES} />
                   {/* Decorative: the copy beside it says everything it shows. */}
-                  <img src="/hero/sales-easymaz-1280.webp" width={1584} height={672} alt="" loading="eager" fetchPriority="high" decoding="async" />
+                  <img src="/hero/counter-woman-1280.webp" width={1584} height={990} alt="" loading="eager" fetchPriority="high" decoding="async" />
                 </picture>
                 <p className="live">
                   <i aria-hidden />

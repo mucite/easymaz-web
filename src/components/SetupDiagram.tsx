@@ -15,7 +15,8 @@ import { MEASURE, SPACE } from './layout';
  * Inline SVG in the page's hairline, so it themes with the page. On a phone the names would be
  * too small inside the drawing, so there it carries numbers and the names are listed under it.
  *
- * <p>No script.
+ * <p>No script: the package switch is two radio buttons, neither checked at first, and CSS
+ * (`:has()`) relabels and redraws the parts for the one picked.
  */
 type Key = 'terminal' | 'drawer' | 'printer' | 'minipc' | 'ups';
 /** What comes in both packages; everything else on the drawing comes in Turnkey only. */
@@ -39,24 +40,70 @@ const CALLOUTS: {
 export function SetupDiagram() {
   const d = useDict();
   const s = d.pricing.setup;
+  const names = d.pricing.packages.map((pkg) => pkg.name);
   const ours = (key: Key) => (IN_BOTH.includes(key) ? 'part always' : 'part');
   const oursPart = { stroke: 'var(--accent)', fill: 'var(--surface)', strokeDasharray: 'none' };
+  const core = '&:has(input[value="core"]:checked)';
+  const turnkey = '&:has(input[value="turnkey"]:checked)';
+  const show = { display: 'inline' };
+  const hide = { display: 'none' };
 
+  // Nothing is picked to begin with: each part says which package brings it. Picking a package
+  // then answers for that package alone, "We bring it" or "You bring it", and Turnkey draws every
+  // part solid. Two radio buttons and CSS :has(); no script.
   return (
     <Box
       sx={{
-        '& .part': { strokeWidth: 1.6, strokeLinejoin: 'round', stroke: 'var(--fg-faint)', fill: 'var(--surface)', strokeDasharray: '5 4' },
+        '& .part': { strokeWidth: 1.6, strokeLinejoin: 'round', stroke: 'var(--fg-faint)', fill: 'var(--surface)', strokeDasharray: '5 4', transition: 'stroke 160ms' },
         '& .part.always': oursPart,
+        [`${turnkey} .part`]: oursPart,
         '& .ours-c': { fill: 'var(--fg-faint)', color: 'var(--fg-faint)' },
         '& .always-we .ours-c': { fill: 'var(--fg)', color: 'var(--fg)' },
+        [`${turnkey} .ours-c`]: { fill: 'var(--fg)', color: 'var(--fg)' },
+        '& .say-we, & .say-you': hide,
+        [`${core} .say-which, ${turnkey} .say-which`]: hide,
+        [`${core} .always-we .say-we`]: show,
+        [`${core} .callout:not(.always-we) .say-you`]: show,
+        [`${turnkey} .say-we`]: show,
       }}
     >
-      <Typography component="h2" variant="h3">
-        {s.label}
-      </Typography>
-      <Typography variant="body1" sx={{ mt: SPACE.heading, color: 'var(--fg-dim)', maxWidth: MEASURE.intro }}>
-        {s.legend}
-      </Typography>
+      <Box sx={{ display: 'flex', flexWrap: 'wrap', alignItems: 'flex-end', justifyContent: 'space-between', gap: SPACE.item }}>
+        <Box>
+          <Typography component="h2" variant="h3">
+            {s.label}
+          </Typography>
+          <Typography variant="body1" sx={{ mt: SPACE.heading, color: 'var(--fg-dim)', maxWidth: MEASURE.intro }}>
+            {s.legend}
+          </Typography>
+        </Box>
+        <Box
+          component="fieldset"
+          sx={{
+            m: 0,
+            p: 0,
+            border: '1px solid var(--rule-strong)',
+            borderRadius: 999,
+            display: 'inline-flex',
+            overflow: 'hidden',
+            '& legend': { position: 'absolute', width: '1px', height: '1px', p: 0, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap' },
+            '& label': { position: 'relative', display: 'block', cursor: 'pointer' },
+            '& label + label': { borderLeft: '1px solid var(--rule-strong)' },
+            '& input': { position: 'absolute', inset: 0, opacity: 0, m: 0, cursor: 'pointer' },
+            '& span': { display: 'block', minWidth: 104, px: 2.5, lineHeight: '40px', textAlign: 'center', fontWeight: 600, fontSize: '0.9375rem', color: 'var(--fg)' },
+            '& label:hover input:not(:checked) + span': { backgroundColor: 'color-mix(in srgb, var(--fg) 8%, transparent)' },
+            '& input:checked + span': { backgroundColor: 'var(--c-primary)', color: 'var(--c-on-primary)' },
+            '& input:focus-visible + span': { outline: '3px solid var(--c-focus)', outlineOffset: '-3px', borderRadius: 999 },
+          }}
+        >
+          <legend>{s.pick}</legend>
+          {(['core', 'turnkey'] as const).map((key, i) => (
+            <label key={key}>
+              <input type="radio" name="setup-package" value={key} />
+              <span>{names[i]}</span>
+            </label>
+          ))}
+        </Box>
+      </Box>
 
       <Box
         sx={{
@@ -107,7 +154,7 @@ export function SetupDiagram() {
             const numX = c.align === 'start' ? lx + 16 : lx;
             const numY = ly - 6;
             return (
-              <g key={c.key} className={IN_BOTH.includes(c.key) ? 'always-we' : undefined}>
+              <g key={c.key} className={IN_BOTH.includes(c.key) ? 'callout always-we' : 'callout'}>
                 <path className="lead" d={`M${c.from[0]} ${c.from[1]}L${c.to[0]} ${c.to[1]}`} />
                 <circle className="dot" cx={c.from[0]} cy={c.from[1]} r="3" />
                 <g className="txt">
@@ -115,7 +162,9 @@ export function SetupDiagram() {
                     {s.items[c.key]}
                   </text>
                   <text className="who ours-c" x={lx} y={ly + 17} textAnchor={c.align}>
-                    {IN_BOTH.includes(c.key) ? s.both : s.turnkeyOnly}
+                    <tspan className="say-which">{IN_BOTH.includes(c.key) ? s.both : s.turnkeyOnly}</tspan>
+                    <tspan className="say-we">{s.we}</tspan>
+                    <tspan className="say-you">{s.you}</tspan>
                   </text>
                 </g>
                 <g className="num">
@@ -133,7 +182,7 @@ export function SetupDiagram() {
       {/* On a phone the names are listed here, against the numbers in the drawing. */}
       <Box component="ol" sx={{ display: { xs: 'grid', md: 'none' }, listStyle: 'none', m: 0, mt: 3, p: 0, rowGap: 1 }}>
         {CALLOUTS.map((c, i) => (
-          <Stack component="li" key={c.key} direction="row" className={IN_BOTH.includes(c.key) ? 'always-we' : undefined} sx={{ alignItems: 'center', gap: 1.5 }}>
+          <Stack component="li" key={c.key} direction="row" className={IN_BOTH.includes(c.key) ? 'callout always-we' : 'callout'} sx={{ alignItems: 'center', gap: 1.5 }}>
             <Box
               aria-hidden
               className="ours-c"
@@ -145,7 +194,9 @@ export function SetupDiagram() {
               {s.items[c.key]}
               {', '}
               <Box component="span" className="ours-c">
-                {IN_BOTH.includes(c.key) ? s.both : s.turnkeyOnly}
+                <span className="say-which">{IN_BOTH.includes(c.key) ? s.both : s.turnkeyOnly}</span>
+                <span className="say-we">{s.we}</span>
+                <span className="say-you">{s.you}</span>
               </Box>
             </Typography>
           </Stack>

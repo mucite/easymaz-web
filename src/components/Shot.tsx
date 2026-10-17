@@ -4,7 +4,7 @@ import { Box } from '@mui/material';
 const SHOTS = {
   menu: { width: 828, height: 1720 },
   order: { width: 828, height: 1720 },
-  receipt: { width: 600, height: 1184 },
+  receipt: { width: 503, height: 1083 },
   kitchen: { width: 1280, height: 800 },
 } as const;
 

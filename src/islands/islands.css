@@ -328,9 +328,3 @@
 }
 .calc-out .btn-primary { justify-self: start; }
 
-/* The support plan the calculator lands on, highlighted in the price list (PriceGroups). */
-:root:not([data-calc-plan='enterprise']) li[data-plan='professional'],
-:root[data-calc-plan='enterprise'] li[data-plan='enterprise'] {
-  border-color: var(--c-fg);
-  box-shadow: inset 0 0 0 1px var(--c-fg);
-}

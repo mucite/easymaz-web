@@ -74,8 +74,7 @@ function Row({ item, quoted }: { item: Item; quoted: string }) {
 
 /**
  * The price list as two groups: what is bought once, as one bundle with the first payment added up
- * at its foot, and the two support plans side by side. The plan the calculator lands on is
- * highlighted here (the calculator sets data-calc-plan on the document; Professional by default).
+ * at its foot, and the two support plans side by side, equal: neither is picked for the reader.
  */
 export function PriceGroups() {
   const d = useDict();

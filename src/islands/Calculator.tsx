@@ -34,7 +34,6 @@ export default function Calculator({ lang, copy }: CalculatorProps) {
   const q = quote({ premises, term, miniPc });
   // Highlight the matching plan in the price list above.
   useEffect(() => {
-    document.documentElement.dataset.calcPlan = q.plan;
   }, [q.plan]);
   const planName = q.plan === 'enterprise' ? copy.enterprise : copy.professional;
   const clamp = (n: number) => Math.min(MAX_PREMISES, Math.max(1, Number.isFinite(n) ? Math.round(n) : 1));

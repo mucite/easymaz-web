@@ -1,13 +1,17 @@
-import { Box, Container, Stack } from '@mui/material';
+import { Box, Stack } from '@mui/material';
 import { CloseIcon, MenuIcon, PhoneIcon, ThemeIcon } from './Icons';
 import { LanguageSwitch } from './LanguageSwitch';
 import { Logo } from './Wordmark';
 import { PrimaryAction, TextLink } from './Actions';
 import { toneVars } from './tone';
+import { Shell } from './Section';
 import { HOME, pathFor, type Route } from '../routes';
 import { useDict, useLang } from '../i18n/useDict';
 import { APP_URL } from '../links';
 
+
+/** From here the five page links fit in the header; below it they are in the menu. */
+const WIDE = '@media (min-width: 1000px)';
 
 /**
  * One row: the mark, the pages, and at the right the number and the one action.
@@ -102,7 +106,7 @@ export function Header({ route, contactHere }: { route: Route; contactHere: bool
       component="header"
       sx={{ ...toneVars('base'), position: 'sticky', top: 0, zIndex: 20, borderBottom: '1px solid var(--rule)' }}
     >
-      <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3 } }}>
+      <Shell>
         <Stack direction="row" sx={{ alignItems: 'center', height: { xs: 60, md: 68 }, gap: 2 }}>
           <Box component="a" href={home} aria-label="Easymaz" sx={{ display: 'flex', textDecoration: 'none', flexShrink: 0 }}>
             <Logo />
@@ -112,7 +116,9 @@ export function Header({ route, contactHere }: { route: Route; contactHere: bool
             component="nav"
             aria-label={d.nav.navLabel}
             direction="row"
-            sx={{ display: { xs: 'none', md: 'flex' }, alignItems: 'center', gap: { md: 2.5, lg: 3.5 }, ml: { md: 2, lg: 4 } }}
+            // The five links need about 1000px beside the language switch, the phone and the action;
+            // below that they live in the menu, so the header never pushes the page sideways.
+            sx={{ display: 'none', [WIDE]: { display: 'flex' }, alignItems: 'center', gap: { md: 2.5, lg: 3.5 }, ml: { md: 2, lg: 4 } }}
           >
             {navItems.map((item) => (
               <Box key={item.href} component="a" href={item.href} aria-current={item.href === here ? 'page' : undefined} sx={navSx}>
@@ -137,13 +143,13 @@ export function Header({ route, contactHere }: { route: Route; contactHere: bool
               aria-controls="site-menu"
               aria-expanded="false"
               aria-label={d.nav.menuLabel}
-              sx={{ ...iconButtonSx, display: { xs: 'inline-flex', md: 'none' } }}
+              sx={{ ...iconButtonSx, display: 'inline-flex', [WIDE]: { display: 'none' } }}
             >
               <MenuIcon size={20} />
             </Box>
           </Stack>
         </Stack>
-      </Container>
+      </Shell>
 
       {/* The phone and tablet menu: a native dialog, so focus, Escape and the backdrop come free. */}
       <Box

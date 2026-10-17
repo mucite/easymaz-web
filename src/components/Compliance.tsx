@@ -1,7 +1,7 @@
 import { Box, Typography } from '@mui/material';
 import { Section } from './Section';
 import { Feature } from './Feature';
-import { threeUpSx } from './layout';
+import { MEASURE, SPACE, threeUpSx } from './layout';
 import { TextLink } from './Actions';
 import { ClockIcon, InspectIcon, PercentIcon, ReceiptIcon } from './Icons';
 import { useDict, useLang } from '../i18n/useDict';
@@ -22,7 +22,7 @@ export function Compliance() {
   return (
     <Section id="compliance" tone="tint" eyebrow={d.compliance.eyebrow} title={d.compliance.title} lede={d.compliance.lede}>
       {stake.length > 0 && (
-        <Box sx={{ borderLeft: '3px solid var(--c-mark)', pl: 2.5, mb: 5, maxWidth: '42rem' }}>
+        <Box sx={{ borderLeft: '3px solid var(--rule-strong)', pl: 3, mb: SPACE.content, maxWidth: MEASURE.intro }}>
           {stake.map((line) => (
             <Typography key={line} sx={{ color: 'var(--fg)', fontSize: '1.125rem' }}>
               {line}
@@ -35,7 +35,7 @@ export function Compliance() {
           <Feature key={fact.title} Icon={ICONS[i % ICONS.length]} title={fact.title} body={fact.body} />
         ))}
       </Box>
-      <Box sx={{ mt: { xs: 4, md: 5.5 } }}>
+      <Box sx={{ mt: SPACE.content }}>
         <TextLink href={pathFor({ kind: 'guide', slug: 'directive-1142-2026' }, lang)}>{d.compliance.guideLink}</TextLink>
       </Box>
     </Section>

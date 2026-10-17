@@ -1,4 +1,5 @@
 import { Box, Typography } from '@mui/material';
+import { MEASURE, SPACE, cardRowSx, cardSx } from './layout';
 import { ChainArt, EquipmentArt, HeadsetArt, InstallArt, LicenceArt, MiniPcArt } from './PriceIcons';
 
 const PRICE_ART = {
@@ -35,7 +36,7 @@ function Figure({ k, quoted, large }: { k: string; quoted: string; large?: boole
 function Art({ icon }: { icon: string }) {
   const Drawing = PRICE_ART[icon as keyof typeof PRICE_ART];
   return (
-    <Box aria-hidden sx={{ width: 52, height: 52, borderRadius: '14px', display: 'grid', placeItems: 'center', color: 'var(--fg)', backgroundColor: 'var(--c-soft)', flexShrink: 0 }}>
+    <Box aria-hidden sx={{ width: 52, height: 52, borderRadius: '12px', display: 'grid', placeItems: 'center', color: 'var(--fg)', backgroundColor: 'var(--c-soft)', flexShrink: 0 }}>
       {Drawing && <Drawing size={36} />}
     </Box>
   );
@@ -51,7 +52,7 @@ function Row({ item, quoted }: { item: Item; quoted: string }) {
         columnGap: 2,
         rowGap: 1,
         alignItems: 'center',
-        py: 2.25,
+        py: 2,
         borderTop: '1px solid var(--rule)',
         '&:first-of-type': { borderTop: 0, pt: 0 },
         '@media (min-width: 600px)': { gridTemplateColumns: '52px minmax(0,1fr) auto' },
@@ -83,11 +84,11 @@ export function PriceGroups() {
   const first = add(PRICE.LICENCE, PRICE.MINI_PC);
 
   return (
-    <Box sx={{ display: 'grid', gap: { xs: 4, md: 5 } }}>
+    <Box sx={{ display: 'grid', rowGap: SPACE.content }}>
       {/* Buy once: one panel, read as one bundle. */}
-      <Box component="section" aria-labelledby="buy-once" sx={{ border: '1px solid var(--rule)', borderRadius: '20px', backgroundColor: 'var(--surface)', overflow: 'hidden' }}>
-        <Box sx={{ p: { xs: 2.5, md: 4 } }}>
-          <Typography id="buy-once" component="h2" variant="h3" sx={{ mb: 3 }}>
+      <Box component="section" aria-labelledby="buy-once" sx={{ border: '1px solid var(--rule)', borderRadius: '16px', backgroundColor: 'var(--surface)', overflow: 'hidden' }}>
+        <Box sx={{ p: SPACE.card }}>
+          <Typography id="buy-once" component="h2" variant="h3" sx={{ mb: SPACE.heading }}>
             {p.buyLabel}
           </Typography>
           <Box component="ul" sx={{ listStyle: 'none', m: 0, p: 0 }}>
@@ -103,11 +104,10 @@ export function PriceGroups() {
             gap: 2,
             justifyContent: 'space-between',
             alignItems: 'center',
-            px: { xs: 2.5, md: 4 },
-            py: { xs: 2.5, md: 3 },
+            px: SPACE.card,
+            py: SPACE.card,
             backgroundColor: 'var(--c-soft)',
             borderTop: '1px solid var(--rule)',
-            boxShadow: 'inset 4px 0 0 var(--c-mark)',
           }}
         >
           <Box>
@@ -127,7 +127,7 @@ export function PriceGroups() {
 
       {/* Optional support: two options side by side, tied to the calculator below. */}
       <Box component="section" aria-labelledby="support-plans">
-        <Typography id="support-plans" component="h2" variant="h3" sx={{ mb: 2.5 }}>
+        <Typography id="support-plans" component="h2" variant="h3" sx={{ mb: SPACE.heading }}>
           {p.supportLabel}
         </Typography>
         <Box
@@ -136,9 +136,7 @@ export function PriceGroups() {
             listStyle: 'none',
             m: 0,
             p: 0,
-            display: 'grid',
-            gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0,1fr))' },
-            gap: { xs: 2, md: 3 },
+            ...cardRowSx,
             '& li': { transition: 'border-color 160ms, box-shadow 160ms' },
           }}
         >
@@ -147,22 +145,22 @@ export function PriceGroups() {
               component="li"
               key={item.item}
               data-plan={item.plan}
-              sx={{ display: 'flex', gap: 2, alignItems: 'flex-start', p: { xs: 2.5, md: 3 }, border: '1px solid var(--rule)', borderRadius: '20px', backgroundColor: 'var(--surface)' }}
+              sx={{ ...cardSx, flexDirection: 'row', gap: 2, alignItems: 'stretch' }}
             >
               <Art icon={item.icon} />
-              <Box sx={{ minWidth: 0 }}>
+              <Box sx={{ minWidth: 0, display: 'flex', flexDirection: 'column' }}>
                 <Typography component="h3" sx={{ m: 0, fontWeight: 600, fontSize: '1.0625rem', color: 'var(--fg)' }}>
                   {item.item}
                 </Typography>
-                <Typography sx={{ m: 0, mb: 1.5, fontSize: '0.9375rem', color: 'var(--fg-dim)' }}>{item.note}</Typography>
-                <Box sx={{ '& p': { textAlign: 'start' } }}>
+                <Typography sx={{ m: 0, mb: 2, fontSize: '0.9375rem', color: 'var(--fg-dim)' }}>{item.note}</Typography>
+                <Box sx={{ mt: 'auto', '& p': { textAlign: 'start' } }}>
                   <Figure k={item.k} quoted={p.quoted} large />
                 </Box>
               </Box>
             </Box>
           ))}
         </Box>
-        <Typography sx={{ mt: 2.5, color: 'var(--fg-dim)', maxWidth: '44rem' }}>{p.supportNote}</Typography>
+        <Typography sx={{ mt: 3, color: 'var(--fg-dim)', maxWidth: MEASURE.prose }}>{p.supportNote}</Typography>
         <Typography sx={{ mt: 1, color: 'var(--fg-dim)' }}>{p.updates}</Typography>
       </Box>
     </Box>

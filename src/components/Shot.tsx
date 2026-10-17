@@ -8,11 +8,27 @@ const SHOTS = {
   kitchen: { width: 1280, height: 800 },
 } as const;
 
-/** A capture, lazy (they are all below the fold), with explicit dimensions so nothing shifts. */
-export function Shot({ name, lang, alt, sx, imgSx }: { name: keyof typeof SHOTS; lang: string; alt: string; sx?: object; imgSx?: object }) {
+/** A capture with explicit dimensions so nothing shifts; lazy unless it is the one in view on load. */
+export function Shot({
+  name,
+  lang,
+  alt,
+  sx,
+  imgSx,
+  eager,
+  className,
+}: {
+  name: keyof typeof SHOTS;
+  lang: string;
+  alt: string;
+  sx?: object;
+  imgSx?: object;
+  eager?: boolean;
+  className?: string;
+}) {
   const { width, height } = SHOTS[name];
   return (
-    <Box component="picture" sx={{ display: 'block', ...sx }}>
+    <Box component="picture" className={className} sx={{ display: 'block', ...sx }}>
       <source type="image/avif" srcSet={`/shots/${name}-${lang}.avif`} />
       <Box
         component="img"
@@ -20,7 +36,7 @@ export function Shot({ name, lang, alt, sx, imgSx }: { name: keyof typeof SHOTS;
         alt={alt}
         width={width}
         height={height}
-        loading="lazy"
+        loading={eager ? 'eager' : 'lazy'}
         decoding="async"
         sx={{ display: 'block', ...imgSx }}
       />

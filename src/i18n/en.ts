@@ -41,6 +41,8 @@ const en = {
     points: ['See who took the money.', 'Your TIN, VAT, FS and MRC on every receipt.', 'Sells on when the internet drops.', 'Yours to keep. No rent.'],
     primary: 'Ask for a call',
     secondary: 'See prices',
+    /** The product beside the headline: the phone switches between three diner screens. */
+    stage: { label: 'Show on the phone', menu: 'Menu', order: 'Order', receipt: 'Receipt', live: 'Order 042 sent to the kitchen' },
   },
   reports: {
     eyebrow: 'At closing time',
@@ -53,7 +55,7 @@ const en = {
       },
       {
         title: 'What sold, and when',
-        body: 'Top items, your busiest hours, the average order.',
+        body: 'Top items, your busiest hours and the average order.',
       },
       {
         title: 'Every order carries its payment',
@@ -61,7 +63,7 @@ const en = {
       },
       {
         title: 'Nothing left to add up',
-        body: 'Any period to Excel, up to a year at a time, with your TIN and licence numbers on the sheet.',
+        body: 'Any period up to a year, to Excel, with your TIN on the sheet.',
       },
     ],
   },
@@ -93,15 +95,15 @@ const en = {
     facts: [
       {
         title: 'Your details on every receipt',
-        body: 'TIN, VAT number, FS and MRC, on the printed slip and on the customer’s phone, dated in the Ethiopian calendar.',
+        body: 'TIN, VAT number, FS and MRC on the slip and the diner’s phone, in the Ethiopian calendar.',
       },
       {
         title: 'A record an inspector can read',
-        body: 'Every receipt, cancellation and refund is logged, and the log exports.',
+        body: 'Every receipt, cancellation and refund is logged and can be exported.',
       },
       {
         title: 'VAT only when you are registered',
-        body: 'With a VAT number, {$vatRate} VAT is worked out on every bill and shown on the receipt. Without one, none is charged.',
+        body: 'With a VAT number, {$vatRate} VAT is shown on every bill. Without one, none is charged.',
       },
     ],
   },
@@ -173,13 +175,13 @@ const en = {
         forWho: 'Already have a receipt printer, cash drawer and UPS? Take Core.',
         priceNote: 'Licence and mini PC, paid once',
         we: ['Easymaz licence, yours for good', 'Mini PC with Easymaz set up', 'Installation and test'],
-        you: ['POS terminal, 15-inch', 'Receipt printer: 80 mm, ESC/POS, USB or Ethernet', 'Cash drawer that plugs into the printer (RJ11)', 'UPS'],
+        you: ['POS terminal, 15-inch', 'Receipt printer, 80 mm ESC/POS', 'Cash drawer, plugs into the printer', 'UPS'],
       },
       {
         name: 'Turnkey',
         forWho: 'Starting from nothing? We bring and install everything.',
-        priceNote: 'The licence. Equipment and installation quoted on the day',
-        we: ['Easymaz licence, yours for good', 'Mini PC, 15-inch POS terminal, receipt printer, cash drawer, UPS', 'Room survey, installation and test'],
+        priceNote: 'Licence once. Equipment quoted on the day',
+        we: ['Easymaz licence, yours for good', 'Mini PC and all the equipment above', 'Room survey, installation and test'],
         you: ['Nothing but the counter'],
       },
     ],
@@ -211,7 +213,7 @@ const en = {
       },
       {
         q: 'Do I pay again to renew the licence or get updates?',
-        a: 'No. There is no renewal fee. Tax Authority changes, security fixes and bug fixes are free for as long as you have Easymaz, with or without support. New features may be offered later for a one-off price; you can say no and keep everything you have.',
+        a: 'No. There is no renewal fee. Tax Authority changes, security and bug fixes are free for as long as you have Easymaz, with or without support. New features may come later at a one-off price, which you can decline.',
       },
       {
         q: 'What if I stop paying for support?',
@@ -285,7 +287,7 @@ const en = {
       'Photograph the paper menu and Easymaz reads in the categories, items and prices, in Amharic and English. No typing.',
     notLabel: 'A menu is not a sales register',
     notBody:
-      'A digital menu shows what you sell. A sales register records the sale, shows who took the money and prints a receipt with your tax details. A menu alone does not meet Directive 1142/2026.',
+      'A digital menu shows what you sell. A sales register records the sale and prints your tax details on the receipt, as Directive 1142/2026 requires.',
     notLink: 'Read why a QR menu is not a sales register',
     faqLabel: 'What diners and owners ask',
     faq: [
@@ -314,7 +316,7 @@ const en = {
     outageLabel: 'The evening the power goes',
     outage: [
       'With a UPS on the counter, it keeps selling through a power cut.',
-      'Paper invoices written during an outage are entered and tracked against the 72 hours the law gives you to file them.',
+      'Paper invoices from an outage are entered later and tracked against the 72 hours the law allows.',
     ],
     faqLabel: 'What owners ask',
     faq: [
@@ -394,7 +396,7 @@ const en = {
       },
       {
         q: 'Are Easymaz receipts compliant with Directive 1142/2026?',
-        a: 'Not yet. A Directive receipt is registered with the Ministry of Revenues in real time, and the Ministry has not yet published how. Every Easymaz receipt carries your TIN, VAT number, FS and MRC and every sale is logged; registration is built in and switches on when the specification is out.',
+        a: 'Not yet. The Ministry of Revenues has not published how receipts are registered in real time. Easymaz already prints your TIN, VAT number, FS and MRC and logs every sale; registration switches on when the rules are out.',
       },
       {
         q: 'Which payments does Easymaz support?',

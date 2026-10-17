@@ -1,5 +1,6 @@
 import { Box, Stack, Typography } from '@mui/material';
 import { useDict } from '../i18n/useDict';
+import { MEASURE, SPACE } from './layout';
 
 /**
  * The counter, drawn, with a line to each thing on it.
@@ -39,7 +40,7 @@ export function SetupDiagram() {
   const d = useDict();
   const s = d.pricing.setup;
   const ours = (key: Key) => (IN_BOTH.includes(key) ? 'part always' : 'part');
-  const oursPart = { stroke: 'var(--accent)', fill: 'color-mix(in srgb, var(--accent) 16%, var(--surface))', strokeDasharray: 'none' };
+  const oursPart = { stroke: 'var(--accent)', fill: 'var(--surface)', strokeDasharray: 'none' };
 
   return (
     <Box
@@ -47,19 +48,19 @@ export function SetupDiagram() {
         '& .part': { strokeWidth: 1.6, strokeLinejoin: 'round', stroke: 'var(--fg-faint)', fill: 'var(--surface)', strokeDasharray: '5 4' },
         '& .part.always': oursPart,
         '& .ours-c': { fill: 'var(--fg-faint)', color: 'var(--fg-faint)' },
-        '& .always-we .ours-c': { fill: 'var(--accent)', color: 'var(--accent)' },
+        '& .always-we .ours-c': { fill: 'var(--fg)', color: 'var(--fg)' },
       }}
     >
       <Typography component="h2" variant="h3">
         {s.label}
       </Typography>
-      <Typography variant="body1" sx={{ mt: 1, color: 'var(--fg-dim)', maxWidth: '40rem' }}>
+      <Typography variant="body1" sx={{ mt: SPACE.heading, color: 'var(--fg-dim)', maxWidth: MEASURE.intro }}>
         {s.legend}
       </Typography>
 
       <Box
         sx={{
-          mt: { xs: 3, md: 4 },
+          mt: SPACE.content,
           maxWidth: 860,
           mx: 'auto',
           '& svg': { display: 'block', width: '100%', height: 'auto', overflow: 'visible' },
@@ -73,7 +74,7 @@ export function SetupDiagram() {
           '& .who': { fontSize: 12, fontFamily: 'inherit' },
           '& .num': { display: { xs: 'inline', md: 'none' } },
           '& .txt': { display: { xs: 'none', md: 'inline' } },
-          '& .num text': { fill: '#fff', fontSize: 22, fontWeight: 700, fontFamily: 'inherit' },
+          '& .num text': { fill: 'var(--c-base)', fontSize: 22, fontWeight: 700, fontFamily: 'inherit' },
         }}
       >
         <svg viewBox="0 0 800 400" role="img" aria-label={`${s.label}: ${Object.values(s.items).join(', ')}`}>
@@ -130,7 +131,7 @@ export function SetupDiagram() {
       </Box>
 
       {/* On a phone the names are listed here, against the numbers in the drawing. */}
-      <Box component="ol" sx={{ display: { xs: 'grid', md: 'none' }, listStyle: 'none', m: 0, mt: 2.5, p: 0, rowGap: 1 }}>
+      <Box component="ol" sx={{ display: { xs: 'grid', md: 'none' }, listStyle: 'none', m: 0, mt: 3, p: 0, rowGap: 1 }}>
         {CALLOUTS.map((c, i) => (
           <Stack component="li" key={c.key} direction="row" className={IN_BOTH.includes(c.key) ? 'always-we' : undefined} sx={{ alignItems: 'center', gap: 1.5 }}>
             <Box

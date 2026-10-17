@@ -1,4 +1,5 @@
 import { Box, Typography } from '@mui/material';
+import { SPACE } from './layout';
 
 /** A plain list with small green dots. */
 export function DotList({ items }: { items: readonly string[] }) {
@@ -13,7 +14,7 @@ export function DotList({ items }: { items: readonly string[] }) {
             lineHeight: 1.6,
             pl: 2.5,
             position: 'relative',
-            '&::before': { content: '""', position: 'absolute', left: 0, top: '0.62em', width: 7, height: 7, borderRadius: '50%', backgroundColor: 'var(--c-primary)' },
+            '&::before': { content: '""', position: 'absolute', left: 0, top: '0.62em', width: 7, height: 7, borderRadius: '50%', backgroundColor: 'var(--fg-faint)' },
           }}
         >
           {item}
@@ -34,7 +35,7 @@ export function StepList({ items }: { items: readonly string[] }) {
           sx={{
             color: 'var(--fg-dim)',
             lineHeight: 1.6,
-            pl: 4.5,
+            pl: 5,
             position: 'relative',
             counterIncrement: 'step',
             '&::before': {
@@ -42,15 +43,15 @@ export function StepList({ items }: { items: readonly string[] }) {
               position: 'absolute',
               left: 0,
               top: 0,
-              width: 26,
-              height: 26,
+              width: 28,
+              height: 28,
               borderRadius: '50%',
               display: 'grid',
               placeItems: 'center',
               fontSize: '0.8125rem',
               fontWeight: 700,
-              color: 'var(--c-on-primary)',
-              backgroundColor: 'var(--c-primary)',
+              color: 'var(--c-base)',
+              backgroundColor: 'var(--fg)',
             },
           }}
         >
@@ -65,12 +66,12 @@ export function StepList({ items }: { items: readonly string[] }) {
 export function ListBlock({ label, items, note, numbered }: { label: string; items: readonly string[]; note?: string; numbered?: boolean }) {
   return (
     <Box>
-      <Typography component="h2" variant="h3" sx={{ mb: 2.5 }}>
+      <Typography component="h2" variant="h3" sx={{ mb: SPACE.heading }}>
         {label}
       </Typography>
       {numbered ? <StepList items={items} /> : <DotList items={items} />}
       {note && (
-        <Typography variant="body2" sx={{ mt: 2.5, color: 'var(--fg-faint)' }}>
+        <Typography variant="body2" sx={{ mt: 2, color: 'var(--fg-faint)' }}>
           {note}
         </Typography>
       )}

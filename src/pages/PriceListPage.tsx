@@ -63,7 +63,7 @@ export function PriceListPage() {
             component="button"
             type="button"
             data-print
-            sx={{ appearance: 'none', border: 0, borderRadius: '10px', minHeight: 44, px: 2.5, font: 'inherit', fontWeight: 600, cursor: 'pointer', color: 'var(--c-on-primary)', backgroundColor: 'var(--c-primary)', '&:hover': { backgroundColor: 'var(--c-primary-hover)' } }}
+            sx={{ appearance: 'none', border: 0, borderRadius: '999px', minHeight: 48, px: 3, font: 'inherit', fontWeight: 600, cursor: 'pointer', color: 'var(--c-on-primary)', backgroundColor: 'var(--c-primary)', '&:hover': { backgroundColor: 'var(--c-primary-hover)' } }}
           >
             {s.print}
           </Box>

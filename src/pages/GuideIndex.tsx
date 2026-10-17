@@ -1,4 +1,5 @@
 import { Box, Typography } from '@mui/material';
+import { MEASURE } from '../components/layout';
 import { PageHead, Section } from '../components/Section';
 import { useDict, useLang } from '../i18n/useDict';
 import { pathFor } from '../routes';
@@ -13,7 +14,7 @@ export function GuideIndex() {
   return (
     <>
       <PageHead eyebrow={d.guides.eyebrow} title={d.guides.indexTitle} lede={d.guides.indexLede} />
-      <Section id="guides" rhythm="close">
+      <Section id="guides">
         <Box component="ul" sx={{ listStyle: 'none', m: 0, p: 0, borderTop: '1px solid var(--rule)' }}>
           {publishedGuides().map((guide) => {
             const text = guideText(guide, lang);
@@ -24,21 +25,20 @@ export function GuideIndex() {
                   href={pathFor({ kind: 'guide', slug: guide.slug }, lang)}
                   sx={{
                     display: 'grid',
-                    gridTemplateColumns: { md: '10rem minmax(0,1fr)' },
-                    gap: { xs: 1, md: 4 },
-                    py: { xs: 3, md: 3.5 },
+                    rowGap: 1,
+                    py: 3,
                     textDecoration: 'none',
                     '&:hover h2': { color: 'var(--accent)' },
                   }}
                 >
-                  <Typography sx={{ fontSize: '0.875rem', color: 'var(--fg-faint)', pt: { md: 0.75 } }}>
+                  <Typography sx={{ fontSize: '0.875rem', color: 'var(--fg-faint)' }}>
                     {longDate(guide.updated, lang)}
                   </Typography>
                   <Box>
-                    <Typography component="h2" variant="h3" sx={{ color: 'var(--fg)', maxWidth: '36rem' }}>
+                    <Typography component="h2" variant="h3" sx={{ color: 'var(--fg)', maxWidth: MEASURE.intro }}>
                       {text.title}
                     </Typography>
-                    <Typography variant="body2" sx={{ mt: 1, color: 'var(--fg-dim)', maxWidth: '40rem' }}>
+                    <Typography variant="body2" sx={{ mt: 1, color: 'var(--fg-dim)', maxWidth: MEASURE.prose }}>
                       {text.description}
                     </Typography>
                   </Box>

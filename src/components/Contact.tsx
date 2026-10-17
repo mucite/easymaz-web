@@ -1,4 +1,5 @@
 import { Box, Stack, Typography } from '@mui/material';
+import { MEASURE, SPACE } from './layout';
 import { Section } from './Section';
 import { SupportLine } from './SupportLine';
 import { Island } from './Island';
@@ -14,17 +15,18 @@ export function Contact() {
   const mail = `mailto:${d.contact.email}?subject=${encodeURIComponent(d.contact.subject)}`;
 
   return (
-    <Section id="contact" tone="deep" title={d.contact.title} wide rhythm="normal">
+    <Section id="contact" tone="deep" title={d.contact.title} wide>
       <Box
         sx={{
           display: 'grid',
           gridTemplateColumns: { xs: '1fr', md: 'minmax(0, 0.9fr) minmax(0, 1fr)' },
-          gap: { xs: 5, md: 8 },
+          columnGap: { md: 6 },
+          rowGap: SPACE.content,
           alignItems: 'start',
         }}
       >
         <Stack spacing={4} sx={{ alignItems: 'flex-start' }}>
-          <Typography sx={{ color: 'var(--fg-dim)', fontSize: '1.0625rem', maxWidth: '32rem' }}>{d.contact.body}</Typography>
+          <Typography sx={{ color: 'var(--fg-dim)', fontSize: '1.0625rem', maxWidth: MEASURE.intro }}>{d.contact.body}</Typography>
           <SupportLine />
           <Stack spacing={0.5}>
             <Typography sx={{ fontWeight: 600, color: 'var(--fg)' }}>{d.contact.emailLabel}</Typography>
@@ -34,7 +36,7 @@ export function Contact() {
           </Stack>
         </Stack>
 
-        <Box id="callback" sx={{ ...toneVars('tint'), borderRadius: '16px', p: { xs: 2.5, md: 4 }, scrollMarginTop: '76px' }}>
+        <Box id="callback" sx={{ ...toneVars('tint'), borderRadius: '16px', p: SPACE.card, scrollMarginTop: '76px' }}>
           <Typography component="h3" variant="h3" sx={{ color: 'var(--fg)', mb: 2 }}>
             {d.callback.title}
           </Typography>

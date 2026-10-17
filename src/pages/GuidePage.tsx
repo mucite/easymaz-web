@@ -1,4 +1,5 @@
 import { Box, Typography } from '@mui/material';
+import { MEASURE } from '../components/layout';
 import { PageHead, Section } from '../components/Section';
 import { Prose } from '../components/Prose';
 import { LinkRow, PrimaryAction } from '../components/Actions';
@@ -18,31 +19,31 @@ export function GuidePage({ guide }: { guide: Guide }) {
   return (
     <>
       <PageHead eyebrow={d.guides.eyebrow} title={text.title} lede={text.standfirst}>
-        <Typography sx={{ mt: 2.5, fontSize: '0.875rem', color: 'var(--fg-faint)' }}>
+        <Typography sx={{ mt: 2, fontSize: '0.875rem', color: 'var(--fg-faint)' }}>
           {d.guides.updated}{' '}
           <Box component="time" dateTime={guide.updated}>
             {longDate(guide.updated, lang)}
           </Box>
         </Typography>
       </PageHead>
-      <Section id="article" rhythm="close">
+      <Section id="article">
         <Prose blocks={text.blocks} />
       </Section>
-      <Section id="more" tone="tint" rhythm="close">
+      <Section id="more" tone="tint">
         {others.length > 0 && (
-          <Box sx={{ mb: { xs: 5, md: 6 } }}>
+          <Box sx={{ mb: { xs: 3, md: 4 } }}>
             <Typography component="h2" variant="h3" sx={{ mb: 2 }}>
               {d.guides.related}
             </Typography>
             <LinkRow sx={{ flexDirection: 'column' }} links={others.map((o) => ({ href: pathFor({ kind: 'guide', slug: o.slug }, lang), label: guideText(o, lang).title }))} />
           </Box>
         )}
-        <Box sx={{ maxWidth: '36rem', pt: { xs: 4, md: 5 }, borderTop: '1px solid var(--rule)' }}>
+        <Box sx={{ maxWidth: MEASURE.intro, pt: { xs: 3, md: 4 }, borderTop: '1px solid var(--rule)' }}>
           <Typography component="h2" variant="h4">
             {d.guides.ctaLabel}
           </Typography>
           <Typography sx={{ mt: 1, color: 'var(--fg-dim)' }}>{d.guides.ctaBody}</Typography>
-          <PrimaryAction href={pathFor({ kind: 'home' }, lang)} sx={{ mt: 2.5 }}>
+          <PrimaryAction href={pathFor({ kind: 'home' }, lang)} sx={{ mt: 3 }}>
             {d.guides.ctaLink}
           </PrimaryAction>
         </Box>

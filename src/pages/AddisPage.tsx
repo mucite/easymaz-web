@@ -2,7 +2,7 @@ import { Box, Typography } from '@mui/material';
 import { PageHead, Section } from '../components/Section';
 import { Contact } from '../components/Contact';
 import { ListBlock } from '../components/Lists';
-import { pairSx } from '../components/layout';
+import { SPACE, pairSx } from '../components/layout';
 import { QaList } from '../components/Faq';
 import { LinkRow } from '../components/Actions';
 import { useDict, useLang } from '../i18n/useDict';
@@ -20,12 +20,12 @@ export function AddisPage() {
     <>
       <PageHead eyebrow={a.eyebrow} title={a.title} lede={a.lede} />
 
-      <Section id="visit" rhythm="close">
+      <Section id="visit">
         <Box sx={pairSx}>
           <ListBlock label={a.visitLabel} items={a.visit} numbered />
           <Box>
             <ListBlock label={a.localLabel} items={a.local} />
-            <Box sx={{ mt: 5, p: { xs: 2.5, md: 3 }, borderRadius: '16px', backgroundColor: 'var(--c-soft)' }}>
+            <Box sx={{ mt: SPACE.content, p: SPACE.card, borderRadius: '16px', backgroundColor: 'var(--c-soft)' }}>
               <Typography component="h2" variant="h4" sx={{ color: 'var(--c-fg)' }}>
                 {a.outsideLabel}
               </Typography>
@@ -35,10 +35,10 @@ export function AddisPage() {
         </Box>
       </Section>
 
-      <Section id="questions" tone="tint" title={a.faqLabel} rhythm="close">
+      <Section id="questions" tone="tint" title={a.faqLabel}>
         <QaList items={a.faq} />
         <LinkRow
-          sx={{ mt: { xs: 5, md: 6 } }}
+          sx={{ mt: SPACE.content }}
           links={[
             { href: pathFor({ kind: 'register' }, lang), label: a.registerLink },
             ...publishedVenues().map((v) => ({ href: pathFor({ kind: 'venue', slug: v.slug }, lang), label: venueText(v, lang).title })),

@@ -1,4 +1,5 @@
 import { Box, Typography } from '@mui/material';
+import { SPACE } from '../components/layout';
 import { PageHead, Section } from '../components/Section';
 import { Packages } from '../components/Plans';
 import { SetupDiagram } from '../components/SetupDiagram';
@@ -25,9 +26,9 @@ export function PricingPage() {
       <PageHead eyebrow={p.eyebrow} title={p.title} lede={p.lede} />
 
       {/* Every price once, here. The calculator below adds them up; nothing else on the site restates them. */}
-      <Section id="prices" rhythm="close">
+      <Section id="prices">
         <PriceGroups />
-        <Box sx={{ mt: 2.5 }}>
+        <Box sx={{ mt: SPACE.content }}>
           <TextLink href={pathFor({ kind: 'price-list' }, lang)}>{p.sheet.link}</TextLink>
         </Box>
       </Section>
@@ -36,19 +37,19 @@ export function PricingPage() {
         <Island name="calculator" component={Calculator} props={{ lang, copy: p.calculator }} />
       </Section>
 
-      <Section id="packages" rhythm="close">
+      <Section id="packages">
         {/* The counter drawing, with its Core / Turnkey switch: what goes on the counter, and who brings it. */}
         <SetupDiagram />
-        <Typography component="h2" variant="h3" sx={{ mt: { xs: 6, md: 8 }, mb: { xs: 3, md: 4 } }}>
+        <Typography component="h2" variant="h3" sx={{ mt: SPACE.subsection, mb: SPACE.heading }}>
           {p.packagesLabel}
         </Typography>
         <Packages />
       </Section>
 
-      <Section id="questions" tone="tint" title={p.faqLabel} rhythm="close">
+      <Section id="questions" tone="tint" title={p.faqLabel}>
         <QaList items={p.faq} />
         <LinkRow
-          sx={{ mt: { xs: 5, md: 6 } }}
+          sx={{ mt: SPACE.content }}
           links={[
             { href: pathFor({ kind: 'register' }, lang), label: d.register.fromHome },
             { href: pathFor({ kind: 'qr-menu' }, lang), label: d.qrMenu.fromHome },

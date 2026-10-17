@@ -14,7 +14,7 @@
   border: 0;
   border-radius: 999px;
   min-height: 48px;
-  padding: 12px 22px;
+  padding: 12px 24px;
   font: 600 1rem/1.25 var(--font);
   color: var(--c-on-primary);
   background: var(--c-primary);
@@ -50,14 +50,14 @@
 @media (min-width: 900px) {
   .calc {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-    gap: 40px;
-    padding: 32px;
+    gap: 48px;
+    padding: 24px;
   }
 }
 
 .calc-in {
   display: grid;
-  gap: 22px;
+  gap: 24px;
   align-content: start;
 }
 .calc-field {
@@ -75,7 +75,7 @@
   color: var(--fg);
 }
 .calc-hint {
-  margin: 6px 0 0;
+  margin: 8px 0 0;
   font-size: 0.875rem;
   line-height: 1.45;
   color: var(--fg-faint);
@@ -147,7 +147,7 @@
   min-height: 44px;
   height: 100%;
   box-sizing: border-box;
-  padding: 8px 10px;
+  padding: 8px 12px;
   border: 1px solid var(--rule-strong);
   border-radius: 999px;
   font-weight: 500;
@@ -194,7 +194,7 @@
 }
 .calc-row {
   display: grid;
-  gap: 6px;
+  gap: 4px;
   padding: 16px 0;
   border-top: 1px solid var(--rule);
 }
@@ -245,7 +245,6 @@
   margin: 0 -12px;
   padding: 16px 12px 16px 16px;
   border-radius: 12px;
-  box-shadow: inset 4px 0 0 var(--c-mark);
 }
 .calc-row.lead + .calc-row {
   border-top: 0;
@@ -279,7 +278,7 @@
 }
 .form-about {
   margin: 0;
-  padding: 10px 12px;
+  padding: 8px 12px;
   border-radius: 12px;
   background: var(--c-soft);
   color: var(--c-fg);
@@ -287,7 +286,7 @@
 }
 .form-field {
   display: grid;
-  gap: 6px;
+  gap: 8px;
 }
 .form-field label {
   font-weight: 600;
@@ -296,7 +295,7 @@
 }
 .form-field input {
   min-height: 48px;
-  padding: 10px 14px;
+  padding: 12px 16px;
   border: 1px solid var(--c-rule-strong);
   border-radius: 12px;
   font: 400 1rem/1.4 var(--font);
@@ -332,6 +331,6 @@
 /* The support plan the calculator lands on, highlighted in the price list (PriceGroups). */
 :root:not([data-calc-plan='enterprise']) li[data-plan='professional'],
 :root[data-calc-plan='enterprise'] li[data-plan='enterprise'] {
-  border-color: var(--c-primary);
-  box-shadow: inset 0 0 0 1px var(--c-primary);
+  border-color: var(--c-fg);
+  box-shadow: inset 0 0 0 1px var(--c-fg);
 }

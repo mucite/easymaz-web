@@ -1,4 +1,5 @@
 import { Box, Stack, Typography } from '@mui/material';
+import { cardRowSx, cardSx } from './layout';
 import { Section } from './Section';
 import { TextLink } from './Actions';
 import { useDict, useLang } from '../i18n/useDict';
@@ -13,17 +14,9 @@ export function Packages() {
   const d = useDict();
   const p = d.pricing;
   return (
-    <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0,1fr))' }, gap: { xs: 2, md: 3 } }}>
+    <Box sx={cardRowSx}>
       {p.packages.map((pkg) => (
-        <Stack
-          key={pkg.name}
-          sx={{
-            p: { xs: 2.5, md: 3.5 },
-            border: '1px solid var(--rule)',
-            borderRadius: '16px',
-            backgroundColor: 'var(--surface)',
-          }}
-        >
+        <Stack key={pkg.name} sx={cardSx}>
           <Typography component="h3" variant="h3" sx={{ color: 'var(--fg)' }}>
             {pkg.name}
           </Typography>
@@ -37,7 +30,7 @@ export function Packages() {
             { label: p.packagesWeLabel, lines: pkg.we },
             { label: p.packagesYouLabel, lines: pkg.you },
           ].map((group) => (
-            <Box key={group.label} sx={{ mt: 2.5, pt: 2, borderTop: '1px solid var(--rule)' }}>
+            <Box key={group.label} sx={{ mt: 3, pt: 2, borderTop: '1px solid var(--rule)' }}>
               <Typography component="h4" sx={{ fontWeight: 600, fontSize: '0.9375rem', color: 'var(--fg)' }}>
                 {group.label}
               </Typography>
@@ -61,7 +54,7 @@ export function Plans() {
   const d = useDict();
   const lang = useLang();
   return (
-    <Section id="plans" eyebrow={d.plans.eyebrow} title={d.plans.title} lede={d.plans.body} rhythm="close">
+    <Section id="plans" eyebrow={d.plans.eyebrow} title={d.plans.title} lede={d.plans.body}>
       <TextLink href={pathFor({ kind: 'pricing' }, lang)}>{d.plans.link}</TextLink>
     </Section>
   );

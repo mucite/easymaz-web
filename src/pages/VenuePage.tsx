@@ -1,4 +1,5 @@
 import { Box, Typography } from '@mui/material';
+import { SPACE } from '../components/layout';
 import { PageHead, Section } from '../components/Section';
 import { Prose } from '../components/Prose';
 import { Contact } from '../components/Contact';
@@ -19,19 +20,19 @@ export function VenuePage({ venue }: { venue: Venue }) {
   return (
     <>
       <PageHead eyebrow={d.venues.eyebrow} title={text.title} lede={text.standfirst} />
-      <Section id="article" rhythm="close">
+      <Section id="article">
         <Prose blocks={text.blocks} />
       </Section>
-      <Section id="questions" tone="tint" title={d.venues.faqLabel} rhythm="close">
+      <Section id="questions" tone="tint" title={d.venues.faqLabel}>
         <QaList items={text.faq} />
         {others.length > 0 && (
-          <Box sx={{ mt: { xs: 5, md: 6 } }}>
-            <Typography sx={{ fontWeight: 600, mb: 1.5 }}>{d.venues.otherLabel}</Typography>
+          <Box sx={{ mt: SPACE.content }}>
+            <Typography sx={{ fontWeight: 600, mb: 2 }}>{d.venues.otherLabel}</Typography>
             <LinkRow links={others.map((o) => ({ href: pathFor({ kind: 'venue', slug: o.slug }, lang), label: venueText(o, lang).title }))} />
           </Box>
         )}
         <LinkRow
-          sx={{ mt: 4, pt: 3, borderTop: '1px solid var(--rule)' }}
+          sx={{ mt: SPACE.content, pt: 3, borderTop: '1px solid var(--rule)' }}
           links={[
             { href: pathFor({ kind: 'register' }, lang), label: d.venues.registerLink },
             { href: pathFor({ kind: 'pricing' }, lang), label: d.venues.priceLink },

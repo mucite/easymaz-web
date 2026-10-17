@@ -1,7 +1,7 @@
 import { Box, Typography } from '@mui/material';
 import { PageHead, Section } from '../components/Section';
 import { Contact } from '../components/Contact';
-import { pairSx } from '../components/layout';
+import { SPACE, pairSx } from '../components/layout';
 import { Shot } from '../components/Shot';
 import { QaList } from '../components/Faq';
 import { LinkRow, TextLink } from '../components/Actions';
@@ -12,10 +12,12 @@ const frameSx = {
   display: 'block',
   width: '100%',
   height: 'auto',
-  borderRadius: '12px',
+  boxSizing: 'border-box',
+  borderRadius: '16px',
   border: '1px solid var(--rule)',
   backgroundColor: 'var(--mat)',
   padding: 'var(--mat-pad)',
+  boxShadow: 'var(--c-shadow)',
 } as const;
 
 /** The QR menu, told as what it is attached to: the kitchen and the sales register. */
@@ -33,7 +35,7 @@ export function QrMenuPage() {
     <>
       <PageHead eyebrow={q.eyebrow} title={q.title} lede={q.lede} />
 
-      <Section id="screens" title={q.shotsLabel} rhythm="close">
+      <Section id="screens" title={q.shotsLabel}>
         {/* Three across on a tablet and up; on a phone they scroll sideways, one and a bit in view. */}
         <Box
           component="ul"
@@ -53,17 +55,18 @@ export function QrMenuPage() {
           }}
         >
           {shots.map((shot) => (
-            <Box component="li" key={shot.name} sx={{ scrollSnapAlign: 'start', maxWidth: 340, mx: { sm: 'auto' }, width: '100%' }}>
-              <Shot name={shot.name} lang={lang} alt={shot.alt} imgSx={frameSx} />
+            <Box component="li" key={shot.name} sx={{ scrollSnapAlign: 'start', width: '100%' }}>
+              {/* One phone shape for all three, so the row is even: the receipt is cropped to it from the top. */}
+              <Shot name={shot.name} lang={lang} alt={shot.alt} imgSx={{ ...frameSx, aspectRatio: '828 / 1720', objectFit: 'cover', objectPosition: 'top' }} />
             </Box>
           ))}
         </Box>
         <Typography sx={{ mt: 2, fontSize: '0.875rem', color: 'var(--fg-faint)' }}>{q.shotsNote}</Typography>
       </Section>
 
-      <Section id="journey" tone="tint" title={q.kitchenLabel} rhythm="close">
+      <Section id="journey" tone="tint" title={q.kitchenLabel}>
         <Shot name="kitchen" lang={lang} alt={q.kitchenAlt} imgSx={frameSx} />
-        <Box sx={{ mt: 3 }}>
+        <Box sx={{ mt: SPACE.content }}>
           <TextLink href={`${pathFor({ kind: 'home' }, lang)}#how`}>{q.howLink}</TextLink>
         </Box>
       </Section>
@@ -74,17 +77,17 @@ export function QrMenuPage() {
             <Typography component="h2" variant="h3">
               {q.photoLabel}
             </Typography>
-            <Typography sx={{ mt: 2, color: 'var(--fg-dim)' }}>{q.photoBody}</Typography>
+            <Typography sx={{ mt: SPACE.heading, color: 'var(--fg-dim)' }}>{q.photoBody}</Typography>
           </Box>
           <Box>
             <Typography component="h2" variant="h3">
               {q.notLabel}
             </Typography>
-            <Typography sx={{ mt: 2, color: 'var(--fg-dim)' }}>{q.notBody}</Typography>
+            <Typography sx={{ mt: SPACE.heading, color: 'var(--fg-dim)' }}>{q.notBody}</Typography>
           </Box>
         </Box>
         <LinkRow
-          sx={{ mt: 4 }}
+          sx={{ mt: SPACE.content }}
           links={[
             { href: pathFor({ kind: 'guide', slug: 'qr-menu-is-not-a-sales-register' }, lang), label: q.notLink },
             { href: pathFor({ kind: 'pricing' }, lang), label: d.register.priceLink },
@@ -92,7 +95,7 @@ export function QrMenuPage() {
         />
       </Section>
 
-      <Section id="questions" tone="tint" title={q.faqLabel} rhythm="close">
+      <Section id="questions" tone="tint" title={q.faqLabel}>
         <QaList items={q.faq} />
       </Section>
 

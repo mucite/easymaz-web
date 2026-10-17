@@ -1,5 +1,7 @@
-import { Box, Container, Stack, Typography } from '@mui/material';
+import { Box, Stack, Typography } from '@mui/material';
+import { SPACE } from './layout';
 import { toneVars } from './tone';
+import { Shell } from './Section';
 import { Logo } from './Wordmark';
 import { useDict, useLang } from '../i18n/useDict';
 import { pathFor } from '../routes';
@@ -19,8 +21,8 @@ export function Footer() {
   ];
 
   return (
-    <Box component="footer" sx={{ ...toneVars('base'), borderTop: '1px solid var(--rule)', py: { xs: 5, md: 6 } }}>
-      <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3 } }}>
+    <Box component="footer" sx={{ ...toneVars('base'), borderTop: '1px solid var(--rule)', py: SPACE.content }}>
+      <Shell>
         <Stack direction={{ xs: 'column', md: 'row' }} sx={{ gap: 3, justifyContent: 'space-between', alignItems: { md: 'center' } }}>
           <Logo compact />
           <Box component="ul" sx={{ listStyle: 'none', m: 0, p: 0, display: 'flex', flexWrap: 'wrap', columnGap: 3, rowGap: 1.5 }}>
@@ -37,10 +39,10 @@ export function Footer() {
             ))}
           </Box>
         </Stack>
-        <Typography sx={{ mt: 3.5, pt: 2.5, borderTop: '1px solid var(--rule)', fontSize: '0.875rem', color: 'var(--fg-faint)' }}>
+        <Typography sx={{ mt: 3, pt: 3, borderTop: '1px solid var(--rule)', fontSize: '0.875rem', color: 'var(--fg-faint)' }}>
           {d.footer.rights}
         </Typography>
-      </Container>
+      </Shell>
     </Box>
   );
 }

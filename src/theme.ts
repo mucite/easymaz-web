@@ -11,14 +11,14 @@ import { createTheme, type Theme } from '@mui/material/styles';
  */
 export const tokens = {
   green: '#1E5B44',
-  greenDark: '#164634',
-  mark: '#2F8A5F',
-  paper: '#F5F7F5',
-  band: '#ECF1ED',
-  ink: '#10201A',
-  grey: '#586A61',
-  line: '#DCE4DE',
-  nightGround: '#0F1613',
+  greenDark: '#00432E',
+  mark: '#1E5B44',
+  paper: '#FAFAFA',
+  band: '#F4F4F5',
+  ink: '#18181B',
+  grey: '#52525B',
+  line: '#E4E4E7',
+  nightGround: '#0B0B0C',
 } as const;
 
 /** One family for everything; Ethiopic falls through to Noto Sans Ethiopic in the same stack. */
@@ -43,9 +43,9 @@ export function buildTheme(mode: 'light' | 'dark'): Theme {
     cssVariables: false,
     palette: {
       mode,
-      primary: { main: dark ? '#6FC39B' : tokens.green, contrastText: dark ? '#0F2219' : '#FFFFFF' },
+      primary: { main: dark ? '#96D3B6' : tokens.green, contrastText: dark ? '#003826' : '#FFFFFF' },
       secondary: { main: tokens.mark, contrastText: '#FFFFFF' },
-      background: { default: dark ? tokens.nightGround : tokens.paper, paper: dark ? '#1A2420' : '#FFFFFF' },
+      background: { default: dark ? tokens.nightGround : tokens.paper, paper: dark ? '#1A1A1D' : '#FFFFFF' },
       text: {
         primary: dark ? '#F2F2F2' : tokens.ink,
         secondary: dark ? '#A3A3A3' : tokens.grey,
@@ -108,7 +108,9 @@ export function buildTheme(mode: 'light' | 'dark'): Theme {
           ':lang(am) h1, :lang(am) h2, :lang(am) h3': { letterSpacing: '0', lineHeight: 1.3 },
           ':lang(am) p, :lang(am) li, :lang(am) dd': { lineHeight: 1.75 },
           ':lang(am) h1': { fontSize: 'clamp(2rem, 4.6vw, 3.25rem)' },
-          '::selection': { background: '#CFE5D8', color: tokens.ink },
+          'h1, h2, h3': { textWrap: 'balance' },
+          'p, li, dd': { textWrap: 'pretty' },
+          '::selection': { background: '#E4E4E7', color: tokens.ink },
           // One visible focus ring for everything.
           'a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-visible, [role="radio"]:focus-visible': {
             outline: '3px solid var(--c-focus)',

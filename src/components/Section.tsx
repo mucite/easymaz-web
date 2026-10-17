@@ -1,6 +1,16 @@
 import { Box, Container, Typography } from '@mui/material';
 import type { ReactNode } from 'react';
 import { toneVars, type Tone } from './tone';
+import { CONTAINER, MEASURE, SPACE } from './layout';
+
+/** The one container: every band, the header and the footer share its width and its left edge. */
+export function Shell({ children, sx }: { children: ReactNode; sx?: object }) {
+  return (
+    <Container maxWidth={CONTAINER.maxWidth} sx={{ px: CONTAINER.gutter, ...sx }}>
+      {children}
+    </Container>
+  );
+}
 
 type Props = {
   id?: string;
@@ -10,49 +20,51 @@ type Props = {
   title?: string;
   lede?: string;
   children: ReactNode;
-  /** the heading and lede sit in a narrow measure by default */
+  /** let the heading run past the intro measure (the closing contact band) */
   wide?: boolean;
-  /** how much air the band gets */
-  rhythm?: 'major' | 'normal' | 'close';
   /** heading level for the title; h2 by default */
   as?: 'h1' | 'h2';
 };
 
-const PADDING = {
-  major: { xs: 8, md: 12 },
-  normal: { xs: 7, md: 10 },
-  close: { xs: 6, md: 8 },
-} as const;
-
-/** One band of a page: a ground, a heading, and what it says. */
-export function Section({ id, tone = 'base', eyebrow, title, lede, children, wide, rhythm = 'normal', as = 'h2' }: Props) {
+/**
+ * One band of a page: a ground, a heading, and what it says. Every band has the same padding;
+ * a band that follows one of the same ground drops its top padding, so two bands never stack
+ * their air into one big gap.
+ */
+export function Section({ id, tone = 'base', eyebrow, title, lede, children, wide, as = 'h2' }: Props) {
+  const hasIntro = Boolean(eyebrow || title || lede);
   return (
     <Box
       component="section"
       id={id}
+      data-tone={tone}
       sx={{
         ...toneVars(tone),
-        py: PADDING[rhythm],
+        py: SPACE.section,
+        '[data-tone="base"] + &[data-tone="base"], [data-tone="tint"] + &[data-tone="tint"]': { pt: 0 },
         // Clears the sticky header when a link jumps here.
         scrollMarginTop: '72px',
       }}
     >
-      <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3 } }}>
-        {(eyebrow || title || lede) && (
-          <Box sx={{ maxWidth: wide ? 'none' : '44rem' }}>
-            {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-            {title && (
-              <Typography variant={as === 'h1' ? 'h1' : 'h2'} component={as} sx={{ mt: eyebrow ? 1.25 : 0, color: 'var(--fg)' }}>
-                {title}
-              </Typography>
-            )}
-            {lede && (
-              <Typography sx={{ mt: 2, color: 'var(--fg-dim)', maxWidth: '38rem' }}>{lede}</Typography>
-            )}
-          </Box>
-        )}
-        <Box sx={{ mt: eyebrow || title || lede ? { xs: 4, md: 5.5 } : 0 }}>{children}</Box>
-      </Container>
+      <Shell>
+        {hasIntro && <Intro eyebrow={eyebrow} title={title} lede={lede} as={as} wide={wide} />}
+        <Box sx={{ mt: hasIntro ? SPACE.content : 0 }}>{children}</Box>
+      </Shell>
+    </Box>
+  );
+}
+
+/** A heading with its eyebrow and lede, held to the intro measure. */
+function Intro({ eyebrow, title, lede, as, wide }: { eyebrow?: string; title?: string; lede?: string; as: 'h1' | 'h2'; wide?: boolean }) {
+  return (
+    <Box sx={{ maxWidth: wide ? 'none' : MEASURE.intro }}>
+      {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
+      {title && (
+        <Typography variant={as === 'h1' ? 'h1' : 'h2'} component={as} sx={{ mt: eyebrow ? 1 : 0, color: 'var(--fg)' }}>
+          {title}
+        </Typography>
+      )}
+      {lede && <Typography sx={{ mt: SPACE.lede, color: 'var(--fg-dim)', maxWidth: MEASURE.intro }}>{lede}</Typography>}
     </Box>
   );
 }
@@ -62,29 +74,32 @@ export function Eyebrow({ children, color }: { children: ReactNode; color?: stri
   return (
     <Typography
       component="p"
-      sx={{ color: color ?? 'var(--accent)', fontWeight: 600, fontSize: '0.9375rem', lineHeight: 1.4, m: 0 }}
+      sx={{ color: color ?? 'var(--fg-dim)', fontWeight: 600, fontSize: '0.9375rem', lineHeight: 1.4, m: 0 }}
     >
       {children}
     </Typography>
   );
 }
 
-/** A heading and its lede for the top of a page that is not the home page. */
+/**
+ * The head of a page that is not the home page. It is the intro of the band that follows (always
+ * on the same ground), so its bottom is the intro-to-content gap, not a band's padding.
+ */
 export function PageHead({ eyebrow, title, lede, children }: { eyebrow?: string; title: string; lede?: string; children?: ReactNode }) {
   return (
-    <Box sx={{ ...toneVars('base'), pt: { xs: 5, md: 9 }, pb: { xs: 4, md: 6 } }}>
-      <Container maxWidth="lg" sx={{ px: { xs: 2, sm: 3 } }}>
-        <Box sx={{ maxWidth: '46rem' }}>
+    <Box data-tone="base" sx={{ ...toneVars('base'), pt: SPACE.head, pb: SPACE.content }}>
+      <Shell>
+        <Box sx={{ maxWidth: MEASURE.intro }}>
           {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
-          <Typography variant="h1" sx={{ mt: eyebrow ? 1.5 : 0, fontSize: 'clamp(2.1rem, 4.6vw, 3.25rem)' }}>
+          <Typography variant="h1" sx={{ mt: eyebrow ? 1 : 0, fontSize: 'clamp(2.125rem, 4.6vw, 3.25rem)' }}>
             {title}
           </Typography>
           {lede && (
-            <Typography sx={{ mt: 2.5, color: 'var(--fg-dim)', fontSize: '1.125rem', lineHeight: 1.6 }}>{lede}</Typography>
+            <Typography sx={{ mt: SPACE.lede, color: 'var(--fg-dim)', fontSize: '1.125rem', lineHeight: 1.6 }}>{lede}</Typography>
           )}
           {children}
         </Box>
-      </Container>
+      </Shell>
     </Box>
   );
 }

@@ -1,13 +1,14 @@
 import { Box, Typography } from '@mui/material';
+import { MEASURE } from './layout';
 import { Section } from './Section';
 import { useDict } from '../i18n/useDict';
 
 /** Questions and answers, always visible: an answer behind a click is one a reader skips. */
 export function QaList({ items }: { items: { q: string; a: string }[] }) {
   return (
-    <Box component="dl" sx={{ m: 0, maxWidth: '44rem' }}>
-      {items.map((entry, i) => (
-        <Box key={entry.q} sx={{ py: 3, borderTop: i === 0 ? 0 : '1px solid var(--rule)', pt: i === 0 ? 0 : 3 }}>
+    <Box component="dl" sx={{ m: 0, maxWidth: MEASURE.prose, display: 'grid', rowGap: 3, '& > div + div': { pt: 3, borderTop: '1px solid var(--rule)' } }}>
+      {items.map((entry) => (
+        <Box key={entry.q}>
           <Typography component="dt" variant="h4" sx={{ color: 'var(--fg)' }}>
             {entry.q}
           </Typography>
@@ -23,7 +24,7 @@ export function QaList({ items }: { items: { q: string; a: string }[] }) {
 export function Faq() {
   const d = useDict();
   return (
-    <Section id="faq" tone="tint" eyebrow={d.faq.eyebrow} title={d.faq.title} rhythm="close">
+    <Section id="faq" tone="tint" eyebrow={d.faq.eyebrow} title={d.faq.title}>
       <QaList items={d.faq.items} />
     </Section>
   );

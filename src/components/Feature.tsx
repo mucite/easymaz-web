@@ -4,7 +4,7 @@ import type { ComponentType } from 'react';
 /** One claim with its mark: a small green-tinted square holding a line icon, a heading, a line. */
 export function Feature({ Icon, title, body }: { Icon: ComponentType<{ size?: number }>; title: string; body: string }) {
   return (
-    <Box sx={{ maxWidth: '30rem' }}>
+    <Box>
       <Box
         aria-hidden
         sx={{
@@ -13,7 +13,7 @@ export function Feature({ Icon, title, body }: { Icon: ComponentType<{ size?: nu
           borderRadius: '12px',
           display: 'grid',
           placeItems: 'center',
-          color: 'var(--accent)',
+          color: 'var(--fg)',
           backgroundColor: 'var(--c-soft)',
           mb: 2,
         }}

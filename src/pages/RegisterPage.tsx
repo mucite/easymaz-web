@@ -1,4 +1,5 @@
 import { Box, Typography } from '@mui/material';
+import { SPACE } from '../components/layout';
 import { PageHead, Section } from '../components/Section';
 import { Contact } from '../components/Contact';
 import { SetupDiagram } from '../components/SetupDiagram';
@@ -22,14 +23,14 @@ export function RegisterPage() {
     <>
       <PageHead eyebrow={r.eyebrow} title={r.title} lede={r.lede} />
 
-      <Section id="counter" rhythm="close">
+      <Section id="counter">
         <SetupDiagram />
         <Typography variant="body2" sx={{ mt: 3, color: 'var(--fg-faint)' }}>
           {r.arrivesNote}
         </Typography>
       </Section>
 
-      <Section id="roles" tone="tint" title={r.rolesLabel} rhythm="close">
+      <Section id="roles" tone="tint" title={r.rolesLabel}>
         <RoleList roles={r.roles} />
         <Typography variant="body2" sx={{ mt: 3, color: 'var(--fg-faint)' }}>
           {r.rolesNote}
@@ -37,10 +38,10 @@ export function RegisterPage() {
       </Section>
 
       <Section id="outage">
-        <Box sx={{ display: 'grid', gridTemplateColumns: { md: 'minmax(0,1fr) auto' }, gap: { xs: 5, md: 8 }, alignItems: 'center' }}>
+        <Box sx={{ display: 'grid', gridTemplateColumns: { md: 'minmax(0,1fr) auto' }, columnGap: { md: 6 }, rowGap: SPACE.content, alignItems: 'center' }}>
           <Box>
             <ListBlock label={r.outageLabel} items={r.outage} />
-            <Box sx={{ mt: 4 }}>
+            <Box sx={{ mt: SPACE.content }}>
               <TextLink href={`${pathFor({ kind: 'home' }, lang)}#compliance`}>{r.printsLink}</TextLink>
             </Box>
           </Box>
@@ -48,17 +49,17 @@ export function RegisterPage() {
         </Box>
       </Section>
 
-      <Section id="questions" tone="tint" title={r.faqLabel} rhythm="close">
+      <Section id="questions" tone="tint" title={r.faqLabel}>
         <QaList items={r.faq} />
       </Section>
 
-      <Section id="rooms" title={d.venues.fromRegister} lede={d.venues.fromRegisterNote} rhythm="close">
+      <Section id="rooms" title={d.venues.fromRegister} lede={d.venues.fromRegisterNote}>
         <LinkRow
           sx={{ flexDirection: 'column' }}
           links={publishedVenues().map((v) => ({ href: pathFor({ kind: 'venue', slug: v.slug }, lang), label: venueText(v, lang).title }))}
         />
         <LinkRow
-          sx={{ mt: { xs: 5, md: 6 }, pt: 3, borderTop: '1px solid var(--rule)' }}
+          sx={{ mt: SPACE.content, pt: 3, borderTop: '1px solid var(--rule)' }}
           links={[
             { href: pathFor({ kind: 'pricing' }, lang), label: r.priceLink },
             { href: pathFor({ kind: 'guide', slug: 'cash-register-price-ethiopia' }, lang), label: r.guideLink },

@@ -3,42 +3,41 @@
  * first frame with no script. Light is the default; dark applies for a device that asks for it
  * and for the stored choice the header's toggle sets (data-mode), which wins over the device.
  *
- * Material 3 roles, generated from the Easymaz green (#1E5B44) as the seed colour with Google's
- * material-color-utilities (SchemeContent), so every tone comes from one hue:
- *   page = surface #F8FAF6, bands = surface-container #ECEEEB, panels = surface-container-lowest,
- *   text = on-surface / on-surface-variant, hairlines = outline-variant, chips = secondary-container.
- * The Easymaz green is this seed's primary-container and is every filled button and link (7.9:1
- * with white); hover deepens to the scheme's primary #00432E. Faint text #56605A keeps AA (4.7:1)
- * on the bands. There is no second hue. Regenerate from the seed rather than editing a tone.
- * Keep theme.ts `tokens` in step.
+ * Surfaces are true neutrals (no green tint): page, alternate band, white panels, 1px hairlines,
+ * ink text in three steps. Faint text #6A6A72 keeps AA (4.8:1) on the band #F4F4F5.
+ * Green (#1E5B44, dark #96D3B6) is the action colour and nothing else: the filled primary button,
+ * links, the focus ring, check marks, the selected segment and the live dot. Keep theme.ts
+ * `tokens` in step.
  */
 
 :root {
-  --c-base: #F8FAF6;
-  --c-base-rgb: 248, 250, 246;
-  --c-tint: #ECEEEB;
-  --c-fg: #191C1A;
-  --c-fg-dim: #404944;
-  --c-fg-faint: #56605A;
-  --c-rule: #BFC9C2;
-  --c-rule-strong: #707973;
+  --c-base: #FAFAFA;
+  --c-base-rgb: 250, 250, 250;
+  --c-tint: #F4F4F5;
+  --c-fg: #18181B;
+  --c-fg-dim: #52525B;
+  --c-fg-faint: #6A6A72;
+  --c-rule: #E4E4E7;
+  --c-rule-strong: #A1A1AA;
   --c-surface: #FFFFFF;
   --c-accent: #1E5B44;
   --c-primary: #1E5B44;
   --c-primary-hover: #00432E;
   --c-on-primary: #FFFFFF;
-  --c-mark: #1E5B44;
-  --c-chip: #CDE6D7;
-  --c-on-chip: #1E3A2E;
+  --c-mark: #18181B;
+  --c-chip: #F4F4F5;
+  --c-on-chip: #18181B;
   --c-focus: #1E5B44;
-  --c-soft: #E7E9E5;
+  --c-soft: #F4F4F5;
   --c-error: #BA1A1A;
+  --c-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.06);
 
-  /* The one deep band: the closing contact section. */
-  --c-deep: #00432E;
-  --c-on-deep: #FFFFFF;
-  --c-on-deep-dim: rgba(255, 255, 255, 0.86);
-  --c-deep-rule: rgba(255, 255, 255, 0.22);
+  /* The one dark band: the closing contact section, in ink, not in green. */
+  --c-deep: #18181B;
+  --c-on-deep: #FAFAFA;
+  --c-on-deep-dim: rgba(250, 250, 250, 0.78);
+  --c-deep-rule: rgba(255, 255, 255, 0.14);
+  --c-deep-accent: #96D3B6;
 
   --c-solid: #FFFFFF;
   --c-mat: transparent;
@@ -48,64 +47,68 @@
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-mode='light']) {
-    --c-base: #111412;
-    --c-base-rgb: 17, 20, 18;
-    --c-tint: #191C1A;
-    --c-fg: #E1E3DF;
-    --c-fg-dim: #BFC9C2;
-    --c-fg-faint: #8A938D;
-    --c-rule: #404944;
-    --c-rule-strong: #8A938D;
-    --c-surface: #1D201E;
+    --c-base: #0B0B0C;
+    --c-base-rgb: 11, 11, 12;
+    --c-tint: #141416;
+    --c-fg: #F4F4F5;
+    --c-fg-dim: #A1A1AA;
+    --c-fg-faint: #8E8E96;
+    --c-rule: #27272A;
+    --c-rule-strong: #71717A;
+    --c-surface: #1A1A1D;
     --c-accent: #96D3B6;
     --c-primary: #96D3B6;
     --c-primary-hover: #B1EFD1;
     --c-on-primary: #003826;
-    --c-mark: #96D3B6;
-    --c-chip: #384E43;
-    --c-on-chip: #CDE6D7;
+    --c-mark: #F4F4F5;
+    --c-chip: #232326;
+    --c-on-chip: #F4F4F5;
     --c-focus: #96D3B6;
-    --c-soft: #272B28;
+    --c-soft: #232326;
     --c-error: #FFB4AB;
-    --c-deep: #1E5B44;
-    --c-on-deep: #E1E3DF;
-    --c-on-deep-dim: rgba(238, 243, 239, 0.84);
-    --c-deep-rule: rgba(238, 243, 239, 0.2);
-    --c-solid: #191C1A;
-    --c-mat: rgba(238, 243, 239, 0.08);
-    --c-mat-pad: 10px;
-    --c-photo-dim: brightness(0.85);
+    --c-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.3);
+    --c-deep: #1A1A1D;
+    --c-on-deep: #F4F4F5;
+    --c-on-deep-dim: rgba(244, 244, 245, 0.78);
+    --c-deep-rule: rgba(255, 255, 255, 0.12);
+    --c-deep-accent: #96D3B6;
+    --c-solid: #141416;
+    --c-mat: transparent;
+    --c-mat-pad: 0px;
+    --c-photo-dim: none;
   }
 }
 
 :root[data-mode='dark'] {
-  --c-base: #111412;
-  --c-base-rgb: 17, 20, 18;
-  --c-tint: #191C1A;
-  --c-fg: #E1E3DF;
-  --c-fg-dim: #BFC9C2;
-  --c-fg-faint: #8A938D;
-  --c-rule: #404944;
-  --c-rule-strong: #8A938D;
-  --c-surface: #1D201E;
+  --c-base: #0B0B0C;
+  --c-base-rgb: 11, 11, 12;
+  --c-tint: #141416;
+  --c-fg: #F4F4F5;
+  --c-fg-dim: #A1A1AA;
+  --c-fg-faint: #8E8E96;
+  --c-rule: #27272A;
+  --c-rule-strong: #71717A;
+  --c-surface: #1A1A1D;
   --c-accent: #96D3B6;
   --c-primary: #96D3B6;
   --c-primary-hover: #B1EFD1;
   --c-on-primary: #003826;
-  --c-mark: #96D3B6;
-  --c-chip: #384E43;
-  --c-on-chip: #CDE6D7;
+  --c-mark: #F4F4F5;
+  --c-chip: #232326;
+  --c-on-chip: #F4F4F5;
   --c-focus: #96D3B6;
-  --c-soft: #272B28;
+  --c-soft: #232326;
   --c-error: #FFB4AB;
-  --c-deep: #1E5B44;
-  --c-on-deep: #E1E3DF;
-  --c-on-deep-dim: rgba(238, 243, 239, 0.84);
-  --c-deep-rule: rgba(238, 243, 239, 0.2);
-  --c-solid: #191C1A;
-  --c-mat: rgba(238, 243, 239, 0.08);
-  --c-mat-pad: 10px;
-  --c-photo-dim: brightness(0.85);
+  --c-shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px rgba(0, 0, 0, 0.3);
+  --c-deep: #1A1A1D;
+  --c-on-deep: #F4F4F5;
+  --c-on-deep-dim: rgba(244, 244, 245, 0.78);
+  --c-deep-rule: rgba(255, 255, 255, 0.12);
+  --c-deep-accent: #96D3B6;
+  --c-solid: #141416;
+  --c-mat: transparent;
+  --c-mat-pad: 0px;
+  --c-photo-dim: none;
 }
 
 html {

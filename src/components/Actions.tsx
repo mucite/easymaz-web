@@ -11,6 +11,23 @@ export function PrimaryAction({ href, children, small, sx }: { href: string; chi
   );
 }
 
+/** A secondary action that sits beside the primary one: an M3 filled tonal button, the same height. */
+export function TonalAction({ href, children, sx }: { href: string; children: ReactNode; sx?: object }) {
+  return (
+    <Button
+      href={href}
+      sx={{
+        backgroundColor: 'var(--c-chip)',
+        color: 'var(--c-on-chip)',
+        '&:hover': { backgroundColor: 'color-mix(in srgb, var(--c-on-chip) 8%, var(--c-chip))' },
+        ...sx,
+      }}
+    >
+      {children}
+    </Button>
+  );
+}
+
 /** Everything else a section offers: a text link. */
 export function TextLink({ href, children, sx, download }: { href: string; children: ReactNode; sx?: object; download?: boolean }) {
   return (

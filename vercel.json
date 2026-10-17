@@ -1,10 +1,5 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "build": {
-    "env": {
-      "PLAYWRIGHT_BROWSERS_PATH": "0"
-    }
-  },
   "trailingSlash": true,
   "cleanUrls": false,
   "redirects": [
@@ -16,6 +11,16 @@
     {
       "source": "/:path*/index.html",
       "destination": "/:path*/",
+      "permanent": true
+    },
+    {
+      "source": "/easymaz-cash-register-price-list.pdf",
+      "destination": "/pricing/",
+      "permanent": true
+    },
+    {
+      "source": "/am/easymaz-cash-register-price-list.pdf",
+      "destination": "/am/pricing/",
       "permanent": true
     }
   ],
@@ -30,7 +35,25 @@
       ]
     },
     {
-      "source": "/(index.html|am/index.html)?",
+      "source": "/(hero|shots)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800, stale-while-revalidate=86400"
+        }
+      ]
+    },
+    {
+      "source": "/(.*)/",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=0, must-revalidate"
+        }
+      ]
+    },
+    {
+      "source": "/",
       "headers": [
         {
           "key": "Cache-Control",

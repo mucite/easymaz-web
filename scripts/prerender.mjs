@@ -19,7 +19,6 @@
 import { readFile, readdir, writeFile, mkdir } from 'node:fs/promises';
 import { join, dirname } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { hashSheet, readStamp } from './price-sheet-hash.mjs';
 
 const DIST = 'dist';
 
@@ -28,6 +27,7 @@ function fileFor(route, lang) {
   const prefix = lang === 'am' ? 'am/' : '';
   if (route.kind === 'home') return `${prefix}index.html`;
   if (route.kind === 'pricing') return `${prefix}pricing/index.html`;
+  if (route.kind === 'price-list') return `${prefix}pricing/price-list/index.html`;
   if (route.kind === 'qr-menu') return `${prefix}qr-menu/index.html`;
   if (route.kind === 'register') return `${prefix}cash-register/index.html`;
   if (route.kind === 'venue') return `${prefix}cash-register/${route.slug}/index.html`;
@@ -39,31 +39,25 @@ function fileFor(route, lang) {
   throw new Error(`No output path for route kind "${route.kind}"`);
 }
 
-const { render, LANGS, ROUTES, NOT_FOUND, PRICE_SHEET } = await import(
+const { render, LANGS, ROUTES, NOT_FOUND } = await import(
   pathToFileURL(join(process.cwd(), 'dist-ssr/entry-server.js')).href
 );
 
+// Notes in index.html are for whoever edits it, not for every visitor's download.
+let template = (await readFile(join(DIST, 'index.html'), 'utf8')).replace(/\s*<!--[\s\S]*?-->/g, '');
+
 /*
- * The price sheet PDFs are rendered locally and committed, because this build has no browser to
- * render them with. So the build checks they were rendered from the prices it is about to publish,
- * and stops if not: a page and a PDF that quote different prices is worse than either alone.
+ * The one stylesheet (palette, fonts, island styles: a few KB) is inlined into every document, so
+ * nothing render-blocking stands between the HTML and the first paint. The component styles are
+ * already inline, extracted per page by entry-server.tsx.
  */
-const stamp = await readStamp(readFile);
 {
-  const expected = stamp.hash;
-  const missing = [];
-  for (const lang of LANGS) {
-    await readFile(join(DIST, PRICE_SHEET[lang].path)).catch(() => missing.push(PRICE_SHEET[lang].path));
-  }
-  if (missing.length || expected !== hashSheet(PRICE_SHEET)) {
-    throw new Error(
-      `The price sheet PDFs are ${missing.length ? `missing (${missing.join(', ')})` : 'out of date with the prices'}. ` +
-        'Run `npm run pricesheet` and commit what it writes.',
-    );
+  const links = [...template.matchAll(/<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/g)];
+  for (const [tag, href] of links) {
+    const css = await readFile(join(DIST, href), 'utf8');
+    template = template.replace(tag, `<style>${css}</style>`);
   }
 }
-
-const template = await readFile(join(DIST, 'index.html'), 'utf8');
 
 /**
  * The two faces the first screen is set in, preloaded by name.
@@ -83,8 +77,8 @@ const template = await readFile(join(DIST, 'index.html'), 'utf8');
  * the browser has no idea which of them to fetch first, which is the situation this is fixing.
  */
 const FIRST_SCREEN_FACES = {
-  en: [/^manrope-latin-700-normal-.*\.woff2$/, /^manrope-latin-400-normal-.*\.woff2$/],
-  am: [/^noto-sans-ethiopic-ethiopic-700-normal-.*\.woff2$/],
+  en: [/^geist-.*\.woff2$/],
+  am: [/^ethiopic-.*\.woff2$/, /^geist-.*\.woff2$/],
 };
 
 const assets = await readdir(join(DIST, 'assets'));
@@ -123,6 +117,7 @@ for (const route of ROUTES) {
   html = setTag(html, 'name="twitter:title"', 'content', page.title);
   html = setTag(html, 'name="twitter:description"', 'content', page.description);
   html = setTag(html, 'property="og:url"', 'content', page.canonical);
+  if (page.noindex) html = setTag(html, 'name="robots"', 'content', 'noindex, follow');
   html = setTag(html, 'rel="canonical"', 'href', page.canonical);
   html = setTag(html, 'property="og:locale"', 'content', page.lang === 'am' ? 'am_ET' : 'en_ET');
   html = setTag(html, 'property="og:locale:alternate"', 'content', page.lang === 'am' ? 'en_ET' : 'am_ET');
@@ -157,6 +152,7 @@ for (const route of ROUTES) {
     lastmod: page.lastmod,
     lang: page.lang,
     title: page.title,
+    noindex: page.noindex,
   });
 
   const words = page.html.replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length;
@@ -172,6 +168,7 @@ for (const route of ROUTES) {
  * one is written from the same route list the documents are.
  */
 const urls = written
+  .filter((w) => !w.noindex)
   .map(({ loc, alternates, home, lastmod }) => {
     const links = alternates
       .map((a) => `    <xhtml:link rel="alternate" hreflang="${a.lang}" href="${a.href}" />`)
@@ -192,34 +189,11 @@ const urls = written
   })
   .join('\n');
 
-/*
- * The price sheets, which are documents a search engine indexes like any other — and the answer to
- * the "… pdf" queries — but which no page lists except by a link under a table. Each names the
- * other as its alternate, the same way the pages do, and carries the day it was rendered, which is
- * the one date that changes when what it says does.
- */
-const SITE_ORIGIN = new URL(written[0].loc).origin;
-const sheetLinks = LANGS.map((lang) => ({ lang, href: SITE_ORIGIN + PRICE_SHEET[lang].path }));
-const sheets = sheetLinks
-  .map(({ href }) =>
-    [
-      '  <url>',
-      `    <loc>${href}</loc>`,
-      ...sheetLinks.map((a) => `    <xhtml:link rel="alternate" hreflang="${a.lang}" href="${a.href}" />`),
-      `    <xhtml:link rel="alternate" hreflang="x-default" href="${sheetLinks[0].href}" />`,
-      ...(stamp.issued ? [`    <lastmod>${stamp.issued}</lastmod>`] : []),
-      '    <changefreq>monthly</changefreq>',
-      '    <priority>0.5</priority>',
-      '  </url>',
-    ].join('\n'),
-  )
-  .join('\n');
-
 await writeFile(
   join(DIST, 'sitemap.xml'),
-  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset\n  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n  xmlns:xhtml="http://www.w3.org/1999/xhtml"\n>\n${urls}\n${sheets}\n</urlset>\n`,
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset\n  xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"\n  xmlns:xhtml="http://www.w3.org/1999/xhtml"\n>\n${urls}\n</urlset>\n`,
 );
-console.log(`  sitemap.xml                        ${written.length} pages, ${sheetLinks.length} pdfs`);
+console.log(`  sitemap.xml                        ${written.length} pages`);
 
 
 /**
@@ -263,7 +237,7 @@ function notFoundSection(lang) {
 }
 
 let notFound = template;
-notFound = notFound.replace(/<title>[\s\S]*?<\/title>/, '<title>404 — Easymaz</title>');
+notFound = notFound.replace(/<title>[\s\S]*?<\/title>/, '<title>404 | Easymaz</title>');
 notFound = setTag(notFound, 'name="robots"', 'content', 'noindex, follow');
 notFound = notFound.replace(/\s*<link rel="canonical"[^>]*>/, '');
 notFound = notFound.replace(/\s*<link rel="alternate"[^>]*>/g, '');
@@ -273,16 +247,16 @@ notFound = notFound.replace(/\s*<script type="module"[^>]*><\/script>/, '');
 notFound = notFound.replace(
   '</head>',
   `    <style>
-      body { margin: 0; font-family: Manrope, system-ui, sans-serif; color: #0E1513; }
-      body:lang(am), [lang='am'] { font-family: 'Noto Sans Ethiopic', system-ui, sans-serif; }
+      body { margin: 0; font-family: Geist, system-ui, sans-serif; color: #1A1A1A; background: #FFFFFF; }
+      body:lang(am), [lang='am'] { font-family: Geist, 'Noto Sans Ethiopic', system-ui, sans-serif; }
       main { max-width: 42rem; margin: 0 auto; padding: 4rem 1.5rem 5rem; }
       section + section { margin-top: 4rem; padding-top: 3rem; border-top: 1px solid #0002; }
-      .code { font-family: 'Noto Sans Mono', ui-monospace, monospace; font-size: 0.8rem; letter-spacing: 0.14em; opacity: 0.6; margin: 0; }
+      .code { font-size: 0.9rem; font-weight: 600; color: #1E5B44; margin: 0; }
       h1 { font-size: 1.6rem; margin: 0.5rem 0 1rem; }
       ul { padding-left: 1.1rem; line-height: 2; }
       a { color: inherit; }
       @media (prefers-color-scheme: dark) {
-        body { color: #F5F6F3; }
+        body { color: #F2F2F2; background: #121212; }
         section + section { border-color: #FFF3; }
       }
     </style>

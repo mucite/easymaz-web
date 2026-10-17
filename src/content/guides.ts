@@ -1,4 +1,4 @@
-import type { Lang } from '../i18n';
+import type { Lang } from '../i18n/lang';
 
 /**
  * The guides, and the only place their text lives.
@@ -89,7 +89,7 @@ export const GUIDES: Guide[] = [
          */
         title: 'Cash register machine price in Ethiopia (2026)',
         description:
-          'Cash register machine price in Ethiopia, 2026: Easymaz Core is 224,200 ETB with VAT. The five charges every quote should list, and how to compare them.',
+          'Cash register machine price in Ethiopia, 2026: Easymaz Core is {$core} with VAT. The five charges every quote should list, and how to compare them.',
         standfirst:
           'Ask three suppliers in Addis what a cash register machine costs and you will get three numbers that do not describe the same thing. One is a machine, one is a monthly fee, one is a licence with the hardware quoted separately. The price that matters is what the restaurant has paid by the end of its third year, and a quote only tells you that if it names every charge.',
         blocks: [
@@ -99,7 +99,7 @@ export const GUIDES: Guide[] = [
           { h: 'The short answer' },
           {
             p: [
-              'A complete cash register machine for an Ethiopian restaurant — the software, the computer it runs on, a receipt printer, a cash drawer and backup power — is a six-figure purchase in birr. Easymaz Core is 224,200 ETB with VAT included, paid once, for the licence and the mini PC; you bring the screen, the printer, the drawer and the UPS. Turnkey brings everything, installed, with the equipment quoted after a visit. Support is optional, at 17,250 ETB a month.',
+              'A complete cash register machine for an Ethiopian restaurant is a six-figure purchase in birr: the software, the computer it runs on, a receipt printer, a cash drawer and backup power. Easymaz Core is {$core} with VAT included, paid once, for the licence and the mini PC; you bring the screen, the printer, the drawer and the UPS. Turnkey brings everything, installed, with the equipment quoted after a visit. Support is optional, at {$professional} a month.',
               'What any other quote is worth depends on which of the five charges below it includes. That is the rest of this guide.',
             ],
           },
@@ -117,7 +117,7 @@ export const GUIDES: Guide[] = [
               'The software: a one-off licence, or a fee by the month or the year. If it is a fee, ask what stops working when you stop paying it.',
               'Installation: whether somebody comes to the restaurant, sets it up and tests it with you, or whether the box is delivered.',
               'Support: what it costs, how it is billed, and whether it is optional.',
-              'VAT: whether the figures include it. A quote with VAT and a quote without it differ by 15%.',
+              'VAT: whether the figures include it. A quote with VAT and a quote without it differ by {$vatRate}.',
             ],
           },
           {
@@ -141,8 +141,8 @@ export const GUIDES: Guide[] = [
           },
           {
             list: [
-              'Without support: 224,200 ETB, paid once. Nothing more falls due.',
-              'With support for all three years: 224,200 + (17,250 × 36) = 845,200 ETB.',
+              'Without support: {$core}, paid once. Nothing more falls due.',
+              'With support for all three years: {$coreFigure} + ({$professionalFigure} × 36) = {$core36}.',
               'Either way, plus the POS terminal, printer, cash drawer and UPS you buy yourself.',
             ],
           },
@@ -172,10 +172,10 @@ export const GUIDES: Guide[] = [
           },
           {
             list: [
-              'Core: the licence, 124,200 ETB, and a mini PC with Easymaz installed, 100,000 ETB. 224,200 ETB in all, paid in full at signing. You bring the POS terminal, an 80 mm ESC/POS printer on USB or Ethernet, a cash drawer that opens through it, and a UPS.',
-              'Turnkey: the same licence, 124,200 ETB, paid in full at signing. All the equipment, a 15-inch POS terminal included, surveyed, installed and tested, quoted on the day.',
+              'Core: the licence, {$licence}, and a mini PC with Easymaz installed, {$miniPc}. {$core} in all, paid in full at signing. You bring the POS terminal, an 80 mm ESC/POS printer on USB or Ethernet, a cash drawer that opens through it, and a UPS.',
+              'Turnkey: the same licence, {$licence}, paid in full at signing. All the equipment, a 15-inch POS terminal included, surveyed, installed and tested, quoted on the day.',
               'Equipment is paid in full before it is ordered.',
-              'Support: 17,250 ETB a month and optional, bought three, six or twelve months at a time. Over three years it adds 621,000 ETB. The register keeps selling without it.',
+              'Support: {$professional} a month and optional, bought three, six or twelve months at a time. Over three years it adds {$professional36}. The register keeps selling without it.',
               'Every figure includes VAT.',
             ],
           },
@@ -186,7 +186,7 @@ export const GUIDES: Guide[] = [
             list: [
               'It is paid in full at signing. There are no instalments, so a restaurant that needs to spread the cost should rent, or wait.',
               'Core leaves the equipment to you. If nobody at the restaurant can buy a printer and a drawer that work together, Turnkey or another supplier will cost less trouble.',
-              'Support over three years, 621,000 ETB, costs more than the licence and the mini PC together. It is optional, but if you expect to call often, count it.',
+              'Support over three years adds {$professional36}; the licence and the mini PC are {$core}. It is optional, but if you expect to call often, count it.',
               'We survey, install and support in Addis Ababa. Outside the city, ask us before you plan on it.',
               'Registration under Directive 1142/2026 switches on when the Ministry of Revenues publishes its technical specification. Until then, nobody’s register is registered under it, ours included.',
             ],
@@ -214,14 +214,14 @@ export const GUIDES: Guide[] = [
       am: {
         title: 'የካሽ ሬጅስተር ማሽን ዋጋ በኢትዮጵያ (2026)',
         description:
-          'የካሽ ሬጅስተር ማሽን ዋጋ በኢትዮጵያ፣ 2026፦ ኢዚማዝ መሠረታዊ 224,200 ብር ተ.እ.ታ.ን ጨምሮ። ለኢትዮጵያ ምግብ ቤት ካሽ ሬጅስተር ስንት ያስከፍላል፦ ዋጋ ማቅረቢያ መዘርዘር ያለባቸው አምስት ክፍያዎች፣ መግዛትን ከመከራየት ጋር እንዴት ማወዳደር እንደሚቻል፣ እና የእኛ ሙሉ ዋጋ።',
+          'የካሽ ሬጅስተር ማሽን ዋጋ በኢትዮጵያ፣ 2026፦ ኢዚማዝ መሠረታዊ {$core} ተ.እ.ታ.ን ጨምሮ። ለኢትዮጵያ ምግብ ቤት ካሽ ሬጅስተር ስንት ያስከፍላል፦ ዋጋ ማቅረቢያ መዘርዘር ያለባቸው አምስት ክፍያዎች፣ መግዛትን ከመከራየት ጋር እንዴት ማወዳደር እንደሚቻል፣ እና የእኛ ሙሉ ዋጋ።',
         standfirst:
           'በአዲስ አበባ ሦስት አቅራቢዎችን ካሽ ሬጅስተር ስንት ነው ብለው ቢጠይቁ አንድ ዓይነት ነገር የማይገልጹ ሦስት ቁጥሮች ያገኛሉ። አንዱ ማሽን ነው፣ አንዱ ወርሃዊ ክፍያ ነው፣ አንዱ ደግሞ መሣሪያው ለብቻው የተጠቀሰበት ፈቃድ ነው። የሚያስፈልገው ዋጋ ምግብ ቤቱ በሦስተኛው ዓመት መጨረሻ የከፈለው ጠቅላላ ገንዘብ ነው፤ ዋጋ ማቅረቢያ ይህን የሚነግርዎት ሁሉንም ክፍያ ከጠቀሰ ብቻ ነው።',
         blocks: [
           { h: 'አጭሩ መልስ' },
           {
             p: [
-              'ለኢትዮጵያ ምግብ ቤት የተሟላ ካሽ ሬጅስተር ማሽን — ሶፍትዌሩ፣ የሚሠራበት ኮምፒውተር፣ የደረሰኝ ማተሚያ፣ የገንዘብ ሳጥንና የመጠባበቂያ ኃይል — በብር ባለ ስድስት አሃዝ ግዢ ነው። ኢዚማዝ መሠረታዊ ለፈቃዱና ለሚኒ ፒሲው 224,200 ብር ነው፤ ተ.እ.ታ.ን ያካትታል፣ አንድ ጊዜ ይከፈላል፤ ስክሪኑን፣ ማተሚያውን፣ የገንዘብ ሳጥኑንና ዩፒኤሱን እርስዎ ያመጣሉ። ሙሉ ተከላ ሁሉንም ተክሎ ያመጣል፤ የመሣሪያው ዋጋ ከጉብኝት በኋላ ይሰጣል። ድጋፍ በምርጫ ነው፣ በወር 17,250 ብር።',
+              'ለኢትዮጵያ ምግብ ቤት የተሟላ ካሽ ሬጅስተር ማሽን በብር ባለ ስድስት አሃዝ ግዢ ነው፦ ሶፍትዌሩ፣ የሚሠራበት ኮምፒውተር፣ የደረሰኝ ማተሚያ፣ የገንዘብ ሳጥንና የመጠባበቂያ ኃይል። ኢዚማዝ መሠረታዊ ለፈቃዱና ለሚኒ ፒሲው {$core} ነው፤ ተ.እ.ታ.ን ያካትታል፣ አንድ ጊዜ ይከፈላል፤ ስክሪኑን፣ ማተሚያውን፣ የገንዘብ ሳጥኑንና ዩፒኤሱን እርስዎ ያመጣሉ። ሙሉ ተከላ ሁሉንም ተክሎ ያመጣል፤ የመሣሪያው ዋጋ ከጉብኝት በኋላ ይሰጣል። ድጋፍ በምርጫ ነው፣ በወር {$professional}።',
               'የሌላ ማንኛውም ዋጋ ማቅረቢያ ዋጋ ከታች ካሉት አምስት ክፍያዎች የትኞቹን እንደሚያካትት ይወሰናል። የቀረው ማብራሪያ ስለዚያ ነው።',
             ],
           },
@@ -239,7 +239,7 @@ export const GUIDES: Guide[] = [
               'ሶፍትዌሩ፦ የአንድ ጊዜ ፈቃድ፣ ወይም በወር ወይም በዓመት የሚከፈል ክፍያ። ክፍያ ከሆነ፣ መክፈል ሲያቆሙ ምን መሥራት እንደሚያቆም ይጠይቁ።',
               'ተከላው፦ ሰው ወደ ምግብ ቤቱ መጥቶ ይተክለዋል፣ ከእርስዎ ጋርም ይፈትነዋል፤ ወይስ ማሽኑ ብቻ ይላካል።',
               'ድጋፉ፦ ስንት እንደሚያስከፍል፣ እንዴት እንደሚከፈል፣ እና በምርጫ መሆኑን።',
-              'ተ.እ.ታ.፦ ቁጥሮቹ ታክሱን ያካትቱ እንደሆነ። ተ.እ.ታ. ያለውና የሌለው ዋጋ ማቅረቢያ በ15% ይለያያሉ።',
+              'ተ.እ.ታ.፦ ቁጥሮቹ ታክሱን ያካትቱ እንደሆነ። ተ.እ.ታ. ያለውና የሌለው ዋጋ ማቅረቢያ በ{$vatRate} ይለያያሉ።',
             ],
           },
           {
@@ -260,8 +260,8 @@ export const GUIDES: Guide[] = [
           },
           {
             list: [
-              'ያለ ድጋፍ፦ 224,200 ብር፣ አንድ ጊዜ። ሌላ የሚከፈል የለም።',
-              'ለሦስቱም ዓመት ከድጋፍ ጋር፦ 224,200 + (17,250 × 36) = 845,200 ብር።',
+              'ያለ ድጋፍ፦ {$core}፣ አንድ ጊዜ። ሌላ የሚከፈል የለም።',
+              'ለሦስቱም ዓመት ከድጋፍ ጋር፦ {$coreFigure} + ({$professionalFigure} × 36) = {$core36}።',
               'በሁለቱም፣ ራስዎ የሚገዙት የPOS ተርሚናል፣ ማተሚያ፣ የገንዘብ ሳጥንና ዩፒኤስ ተጨማሪ ናቸው።',
             ],
           },
@@ -291,10 +291,10 @@ export const GUIDES: Guide[] = [
           },
           {
             list: [
-              'መሠረታዊ፦ ፈቃዱ 124,200 ብር እና ኢዚማዝ የተጫነበት ሚኒ ፒሲ 100,000 ብር። በአጠቃላይ 224,200 ብር፣ ሲፈረም ሙሉ በሙሉ። የPOS ተርሚናል፣ በUSB ወይም በEthernet የሚገናኝ 80 ሚሜ ESC/POS ማተሚያ፣ በማተሚያው የሚከፈት የገንዘብ ሳጥንና ዩፒኤስ የእርስዎ ናቸው።',
-              'ሙሉ ተከላ፦ ያው ፈቃድ 124,200 ብር፣ ሲፈረም ሙሉ በሙሉ። 15 ኢንች የPOS ተርሚናልን ጨምሮ ሁሉም መሣሪያ ተለክቶ፣ ተተክሎና ተፈትኖ፤ ዋጋው በዕለቱ ይሰጣል።',
+              'መሠረታዊ፦ ፈቃዱ {$licence} እና ኢዚማዝ የተጫነበት ሚኒ ፒሲ {$miniPc}። በአጠቃላይ {$core}፣ ሲፈረም ሙሉ በሙሉ። የPOS ተርሚናል፣ በUSB ወይም በEthernet የሚገናኝ 80 ሚሜ ESC/POS ማተሚያ፣ በማተሚያው የሚከፈት የገንዘብ ሳጥንና ዩፒኤስ የእርስዎ ናቸው።',
+              'ሙሉ ተከላ፦ ያው ፈቃድ {$licence}፣ ሲፈረም ሙሉ በሙሉ። 15 ኢንች የPOS ተርሚናልን ጨምሮ ሁሉም መሣሪያ ተለክቶ፣ ተተክሎና ተፈትኖ፤ ዋጋው በዕለቱ ይሰጣል።',
               'መሣሪያ ከመታዘዙ በፊት ሙሉ በሙሉ ይከፈላል።',
-              'ድጋፍ፦ በወር 17,250 ብር፣ በምርጫ፤ ለሦስት፣ ለስድስት ወይም ለአሥራ ሁለት ወር በአንድ ጊዜ ይገዛል። በሦስት ዓመት 621,000 ብር ይጨምራል። ካሽ ሬጅስተሩ ያለ ድጋፍም መሸጡን ይቀጥላል።',
+              'ድጋፍ፦ በወር {$professional}፣ በምርጫ፤ ለሦስት፣ ለስድስት ወይም ለአሥራ ሁለት ወር በአንድ ጊዜ ይገዛል። በሦስት ዓመት {$professional36} ይጨምራል። ካሽ ሬጅስተሩ ያለ ድጋፍም መሸጡን ይቀጥላል።',
               'ሁሉም ዋጋዎች ተ.እ.ታ.ን ያካትታሉ።',
             ],
           },
@@ -303,7 +303,7 @@ export const GUIDES: Guide[] = [
             list: [
               'ሲፈረም ሙሉ በሙሉ ይከፈላል። ክፍያን በጊዜ መከፋፈል የለም፤ ስለዚህ ወጪውን ማከፋፈል የሚያስፈልገው ምግብ ቤት ቢከራይ ወይም ቢጠብቅ ይሻላል።',
               'መሠረታዊ መሣሪያውን ለእርስዎ ይተዋል። በምግብ ቤቱ ውስጥ አብረው የሚሠሩ ማተሚያና የገንዘብ ሳጥን መግዛት የሚችል ሰው ከሌለ፣ ሙሉ ተከላ ወይም ሌላ አቅራቢ ችግሩን ይቀንሳል።',
-              'የሦስት ዓመት ድጋፍ፣ 621,000 ብር፣ ከፈቃዱና ከሚኒ ፒሲው ድምር ይበልጣል። በምርጫ ነው፤ ግን ብዙ ጊዜ እንደሚደውሉ ካሰቡ ይቁጠሩት።',
+              'የሦስት ዓመት ድጋፍ {$professional36} ይጨምራል፤ ፈቃዱና ሚኒ ፒሲው {$core} ናቸው። በምርጫ ነው፤ ግን ብዙ ጊዜ እንደሚደውሉ ካሰቡ ይቁጠሩት።',
               'ቅኝት፣ ተከላና ድጋፍ የምንሰጠው በአዲስ አበባ ነው። ከከተማው ውጭ ከሆኑ ከማቀድዎ በፊት ይጠይቁን።',
               'በመመሪያ 1142/2026 መሠረት ምዝገባ የሚጀምረው የገቢዎች ሚኒስቴር ቴክኒካዊ መግለጫውን ሲያወጣ ነው። እስከዚያ የማንም ካሽ ሬጅስተር በእሱ አልተመዘገበም፤ የእኛም ጭምር።',
             ],
@@ -506,7 +506,7 @@ export const GUIDES: Guide[] = [
           { h: 'Somebody took the order' },
           {
             p: [
-              'An order that arrives from a phone belongs to a table, not to a person. When a sale is voided, a bill discounted, or a payment marked as taken and never reaches the register, the question an owner asks is who — and a menu app has no answer, because it was never asked to have one.',
+              'An order that arrives from a phone belongs to a table, not to a person. When a sale is voided, a bill discounted, or a payment marked as taken and never reaches the register, the question an owner asks is who. A menu app has no answer, because it was never asked to have one.',
               'This is the loss owners describe when they describe losses. Not theft in the dramatic sense: a fortnight of small corrections that nobody can attribute.',
             ],
           },
@@ -521,7 +521,7 @@ export const GUIDES: Guide[] = [
           {
             p: [
               'The directive regulates sales register systems: what a receipt must carry, what must be logged, and who may supply the software at all. A supplier has to be accredited before a taxpayer may lawfully use its system, and the conditions run to security clearance and a checksum proving the code has not changed.',
-              'No QR menu product claims to be an accredited sales register, and none of them should — it is a different category with a different obligation attached. The distinction matters because a restaurant that has digitised its menu has not, by doing so, done anything about the directive.',
+              'No QR menu product claims to be an accredited sales register, and none of them should: it is a different category with a different obligation attached. The distinction matters because a restaurant that has digitised its menu has not, by doing so, done anything about the directive.',
             ],
           },
           { h: 'You can have both' },
@@ -577,7 +577,7 @@ export const GUIDES: Guide[] = [
           {
             p: [
               'መመሪያው የሚመራው የሽያጭ መመዝገቢያ ሥርዓቶችን ነው፦ ደረሰኝ ምን መያዝ እንዳለበት፣ ምን መመዝገብ እንዳለበት፣ እና ሶፍትዌሩን ማን ማቅረብ እንደሚችል። አቅራቢ ታክስ ከፋይ በሕጋዊ መንገድ ከመጠቀሙ በፊት እውቅና ማግኘት አለበት፤ ሁኔታዎቹም የደኅንነት ማረጋገጫና ኮዱ አለመቀየሩን የሚያሳይ ቼክሰም ያካትታሉ።',
-              'ማንኛውም የQR ሜኑ ምርት እውቅና ያለው የሽያጭ መመዝገቢያ ነኝ አይልም፤ ማለትም የለበትም — የተለየ ምድብ ከተለየ ግዴታ ጋር ነው። ልዩነቱ የሚያስፈልገው ሜኑውን ዲጂታል ያደረገ ምግብ ቤት በዚያው ምክንያት ስለ መመሪያው ምንም እንዳላደረገ ስለሆነ ነው።',
+              'ማንኛውም የQR ሜኑ ምርት እውቅና ያለው የሽያጭ መመዝገቢያ ነኝ አይልም፤ ማለትም የለበትም፤ የተለየ ምድብ ከተለየ ግዴታ ጋር ነው። ልዩነቱ የሚያስፈልገው ሜኑውን ዲጂታል ያደረገ ምግብ ቤት በዚያው ምክንያት ስለ መመሪያው ምንም እንዳላደረገ ስለሆነ ነው።',
             ],
           },
           { h: 'ሁለቱንም መያዝ ይቻላል' },
@@ -639,7 +639,7 @@ export const GUIDES: Guide[] = [
             list: [
               'Under what accreditation is the system registered, and in whose name?',
               'Has it been submitted for inspection, and what stage is that at today?',
-              'Does the receipt carry all four identifiers — TIN, VAT registration, FS number and machine registration code — on the printed slip and on the customer’s phone?',
+              'Does the receipt carry all four identifiers (TIN, VAT registration, FS number and machine registration code) on the printed slip and on the customer’s phone?',
               'Does the audit log export in a form an inspector can read, and can I get at it without asking you?',
               'What happens to my records if your accreditation is refused or withdrawn?',
               'Can the register keep selling with the line down, and does it track the 72 hours the law then gives me?',
@@ -692,7 +692,7 @@ export const GUIDES: Guide[] = [
             list: [
               'ሥርዓቱ በምን እውቅና፣ በማን ስም ተመዝግቧል?',
               'ለምርመራ ቀርቧል? ዛሬ በምን ደረጃ ላይ ነው?',
-              'ደረሰኙ አራቱንም መለያዎች — ቲን፣ የተእታ ምዝገባ፣ የደረሰኝ ቁጥርና የማሽን ምዝገባ ኮድ — በታተመው ወረቀትም በደንበኛው ስልክም ላይ ይይዛል?',
+              'ደረሰኙ አራቱንም መለያዎች (ቲን፣ የተእታ ምዝገባ፣ የደረሰኝ ቁጥርና የማሽን ምዝገባ ኮድ) በታተመው ወረቀትም በደንበኛው ስልክም ላይ ይይዛል?',
               'ኦዲት ሎጉ መርማሪ ሊያነበው በሚችል መልኩ ይወጣል? እናንተን ሳልጠይቅ ማግኘት እችላለሁ?',
               'እውቅናችሁ ከተከለከለ ወይም ከተነሳ የእኔ መዝገቦች ምን ይሆናሉ?',
               'መስመሩ ሲቋረጥ መመዝገቢያው መሸጥ ይቀጥላል? ከዚያም ሕጉ የሚሰጠኝን 72 ሰዓት ይቆጥራል?',

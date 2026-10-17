@@ -24,7 +24,7 @@ import { tokens } from '../theme';
  *     between the disc and the wordmark — is untouched.
  *
  * The disc keeps the brand green and the "e" keeps its white on every ground,
- * because that pairing is the mark. See `tokens.brand`.
+ * because that pairing is the mark. See `tokens.green`.
  */
 
 /** Measured ink bounds of the full lockup (disc + wordmark). */
@@ -42,7 +42,7 @@ const MARK_PATH =
 function Mark() {
   return (
     <>
-      <circle cx="19.5" cy="12.5" r="10.5" fill={tokens.brand} />
+      <circle cx="19.5" cy="12.5" r="10.5" fill={tokens.green} />
       <path d={MARK_PATH} fill="#FFFFFF" />
     </>
   );

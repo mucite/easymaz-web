@@ -1,98 +1,108 @@
 /*
- * The palette, as CSS rather than as JavaScript.
+ * The palette, as CSS custom properties, so the prerendered HTML paints the right theme at the
+ * first frame with no script. Light is the default; dark applies for a device that asks for it
+ * and for the stored choice the header's toggle sets (data-mode), which wins over the device.
  *
- * The page is prerendered, and a prerender has to pick one theme: the HTML on disk was built in
- * light mode, with every colour baked into an emotion class. A visitor whose device is dark
- * therefore got the light page at first paint and watched it flip to dark when React hydrated —
- * about two and a half seconds later on a throttled connection, and the whole document at once.
- * With a photograph in the hero that flip went from a blemish to the first thing anybody saw.
- *
- * So the grounds and the ink are declared here, against `prefers-color-scheme`, and every
- * component reads them through `toneVars()`. This file is imported from `main.tsx`, which means
- * Vite hoists it into the stylesheet the prerendered HTML already links in its head — so it
- * applies at the first paint, before a line of the bundle has run. The markup is then genuinely
- * theme-agnostic: the same classes, the same custom properties, different values. Nothing flips,
- * because nothing has to be told which theme it is in.
- *
- * `theme.ts` keeps its own copies of these values, because MUI's palette needs real colours in
- * JavaScript for the handful of components that compute with them. The two must agree. If you
- * change a value here, change `tokens` and `buildTheme` with it — tone.ts explains what each one
- * is for and what contrast it was measured at, and none of that reasoning is repeated here.
- *
- * Dark is written twice on purpose: once for a device that asks for it, and once for the
- * `data-mode` attribute the header's toggle sets and index.html replays before the first paint.
- * A stored choice has to beat the device, and there is no way to say that once in plain CSS.
+ * Neutral, Square-style grounds: white page, #F7F7F7 alternate bands, #E6E6E6 hairlines,
+ * near-black text and a neutral grey for secondary text (#6B6B6B: 5.3:1 on white, 4.97:1 on
+ * #F7F7F7, so AA everywhere). Deep green #1E5B44 is the primary action and links (7.9:1 on
+ * white). Adey yellow #F5C400 is only ever a small highlight. Keep theme.ts `tokens` in step.
  */
 
 :root {
-  --c-base: #F5F6F3;
-  --c-base-rgb: 245, 246, 243;
-  --c-tint: #DCE5E0;
-  --c-fg: #0E1513;
-  --c-fg-dim: rgba(14, 21, 19, 0.78);
-  --c-fg-faint: rgba(14, 21, 19, 0.62);
-  --c-rule: rgba(14, 21, 19, 0.13);
+  --c-base: #FFFFFF;
+  --c-base-rgb: 255, 255, 255;
+  --c-tint: #F7F7F7;
+  --c-fg: #1A1A1A;
+  --c-fg-dim: #424242;
+  --c-fg-faint: #6B6B6B;
+  --c-rule: #E6E6E6;
+  --c-rule-strong: #949494;
   --c-surface: #FFFFFF;
+  --c-accent: #1E5B44;
+  --c-primary: #1E5B44;
+  --c-primary-hover: #164634;
+  --c-on-primary: #FFFFFF;
+  --c-yellow: #F5C400;
+  --c-on-yellow: #1A1A1A;
+  --c-focus: #1E5B44;
+  --c-soft: #F2F2F2;
+  --c-error: #B3261E;
+
+  /* The one deep band: the closing contact section. */
+  --c-deep: #1E5B44;
+  --c-on-deep: #FFFFFF;
+  --c-on-deep-dim: rgba(255, 255, 255, 0.86);
+  --c-deep-rule: rgba(255, 255, 255, 0.24);
+
+  --c-solid: #FFFFFF;
   --c-mat: transparent;
   --c-mat-pad: 0px;
-  --c-accent: #386B4D;
-
-  /* An opaque fill for something that sits over the hero photograph: a translucent surface there
-     tints the picture instead of covering it. */
-  --c-solid: #FFFFFF;
-
-  /* The hero photograph is a bright room. On a light ground it is left alone. */
   --c-photo-dim: none;
-  /* The scrim over it, where the copy runs the full width of a phone. */
-  --c-photo-scrim-edge: 0.93;
-  --c-photo-scrim-mid: 0.88;
 }
 
 @media (prefers-color-scheme: dark) {
   :root:not([data-mode='light']) {
-    --c-base: #0E1513;
-    --c-base-rgb: 14, 21, 19;
-    --c-tint: #1A2623;
-    --c-fg: #E9EEEC;
-    --c-fg-dim: rgba(233, 238, 236, 0.80);
-    --c-fg-faint: rgba(233, 238, 236, 0.62);
-    --c-rule: rgba(233, 238, 236, 0.16);
-    --c-surface: rgba(255, 255, 255, 0.04);
-    --c-mat: rgba(233, 238, 236, 0.09);
+    --c-base: #121212;
+    --c-base-rgb: 18, 18, 18;
+    --c-tint: #1A1A1A;
+    --c-fg: #F2F2F2;
+    --c-fg-dim: #CFCFCF;
+    --c-fg-faint: #A3A3A3;
+    --c-rule: #2E2E2E;
+    --c-rule-strong: #7A7A7A;
+    --c-surface: #1F1F1F;
+    --c-accent: #7ACCA4;
+    --c-primary: #6FC39B;
+    --c-primary-hover: #86D1AC;
+    --c-on-primary: #0F2219;
+    --c-focus: #F5C400;
+    --c-soft: #262626;
+    --c-error: #FFB4A9;
+    --c-deep: #12382B;
+    --c-on-deep: #F2F2F2;
+    --c-on-deep-dim: rgba(242, 242, 242, 0.84);
+    --c-deep-rule: rgba(242, 242, 242, 0.2);
+    --c-solid: #1A1A1A;
+    --c-mat: rgba(242, 242, 242, 0.08);
     --c-mat-pad: 10px;
-    --c-accent: #6AB187;
-    --c-solid: #1A2623;
-    --c-photo-dim: brightness(0.52) contrast(1.08) saturate(0.85);
-    --c-photo-scrim-edge: 0.86;
-    --c-photo-scrim-mid: 0.78;
+    --c-photo-dim: brightness(0.85);
   }
 }
 
 :root[data-mode='dark'] {
-  --c-base: #0E1513;
-  --c-base-rgb: 14, 21, 19;
-  --c-tint: #1A2623;
-  --c-fg: #E9EEEC;
-  --c-fg-dim: rgba(233, 238, 236, 0.80);
-  --c-fg-faint: rgba(233, 238, 236, 0.62);
-  --c-rule: rgba(233, 238, 236, 0.16);
-  --c-surface: rgba(255, 255, 255, 0.04);
-  --c-mat: rgba(233, 238, 236, 0.09);
+  --c-base: #121212;
+  --c-base-rgb: 18, 18, 18;
+  --c-tint: #1A1A1A;
+  --c-fg: #F2F2F2;
+  --c-fg-dim: #CFCFCF;
+  --c-fg-faint: #A3A3A3;
+  --c-rule: #2E2E2E;
+  --c-rule-strong: #7A7A7A;
+  --c-surface: #1F1F1F;
+  --c-accent: #7ACCA4;
+  --c-primary: #6FC39B;
+  --c-primary-hover: #86D1AC;
+  --c-on-primary: #0F2219;
+  --c-focus: #F5C400;
+  --c-soft: #262626;
+  --c-error: #FFB4A9;
+  --c-deep: #12382B;
+  --c-on-deep: #F2F2F2;
+  --c-on-deep-dim: rgba(242, 242, 242, 0.84);
+  --c-deep-rule: rgba(242, 242, 242, 0.2);
+  --c-solid: #1A1A1A;
+  --c-mat: rgba(242, 242, 242, 0.08);
   --c-mat-pad: 10px;
-  --c-accent: #6AB187;
-  --c-solid: #1A2623;
-  --c-photo-dim: brightness(0.52) contrast(1.08) saturate(0.85);
-  --c-photo-scrim-edge: 0.86;
-  --c-photo-scrim-mid: 0.78;
+  --c-photo-dim: brightness(0.85);
 }
 
-/*
- * The ground behind everything, for the moment before MUI's CssBaseline paints it.
- *
- * Every band on the page paints its own ground, so this shows only where the document runs out:
- * the overscroll at either end, and any gap while the bundle is still arriving. Baseline sets the
- * same colour from the palette once it runs, and agrees with this one.
- */
-body {
+html {
   background-color: var(--c-base);
+}
+
+body {
+  margin: 0;
+  background-color: var(--c-base);
+  color: var(--c-fg);
 }

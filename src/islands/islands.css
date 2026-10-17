@@ -1,0 +1,337 @@
+/*
+ * Styles for the two islands (Calculator, CallbackForm). Plain CSS so the browser needs no styling
+ * runtime for them. Colours come from the section's tone variables (--fg, --rule, ...) and the
+ * palette (--c-*), so they follow the ground and the theme.
+ */
+
+.island {
+  display: block;
+  --font: 'Geist', 'Geist Fallback', 'Noto Sans Ethiopic', system-ui, sans-serif;
+}
+
+.btn-primary {
+  appearance: none;
+  border: 0;
+  border-radius: 10px;
+  min-height: 48px;
+  padding: 12px 22px;
+  font: 500 1rem/1.25 var(--font);
+  color: var(--c-on-primary);
+  background: var(--c-primary);
+  cursor: pointer;
+  transition: background-color 120ms;
+}
+.btn-primary:hover {
+  background: var(--c-primary-hover);
+}
+.btn-primary:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+.btn-primary:focus-visible,
+.stepper button:focus-visible,
+.seg input:focus-visible + span,
+.form input:focus-visible,
+.stepper input:focus-visible {
+  outline: 3px solid var(--c-focus);
+  outline-offset: 2px;
+}
+
+/* ---------- calculator ---------- */
+
+.calc {
+  display: grid;
+  gap: 24px;
+  border: 1px solid var(--rule);
+  border-radius: 16px;
+  background: var(--c-surface);
+  padding: 20px;
+}
+@media (min-width: 900px) {
+  .calc {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 40px;
+    padding: 32px;
+  }
+}
+
+.calc-in {
+  display: grid;
+  gap: 22px;
+  align-content: start;
+}
+.calc-field {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+.calc-label {
+  display: block;
+  padding: 0;
+  margin-bottom: 8px;
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--fg);
+}
+.calc-hint {
+  margin: 6px 0 0;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--fg-faint);
+}
+
+.stepper {
+  display: inline-flex;
+  align-items: stretch;
+  border: 1px solid var(--rule-strong);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.stepper button {
+  appearance: none;
+  border: 0;
+  width: 48px;
+  min-height: 48px;
+  font-size: 1.375rem;
+  line-height: 1;
+  color: var(--fg);
+  background: transparent;
+  cursor: pointer;
+}
+.stepper button:hover:not(:disabled) {
+  background: var(--c-soft);
+}
+.stepper button:disabled {
+  color: var(--fg-faint);
+  cursor: default;
+}
+.stepper input {
+  width: 64px;
+  border: 0;
+  border-inline: 1px solid var(--rule);
+  text-align: center;
+  font: 600 1.125rem/1 var(--font);
+  font-variant-numeric: tabular-nums;
+  color: var(--fg);
+  background: transparent;
+  -moz-appearance: textfield;
+}
+.stepper input::-webkit-outer-spin-button,
+.stepper input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* A segmented control made of real radio buttons. */
+.seg {
+  display: flex;
+  gap: 8px;
+}
+.seg label {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 0;
+}
+.seg input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  cursor: pointer;
+}
+.seg span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  height: 100%;
+  box-sizing: border-box;
+  padding: 8px 10px;
+  border: 1px solid var(--rule-strong);
+  border-radius: 10px;
+  font-weight: 500;
+  font-size: 0.9375rem;
+  color: var(--fg);
+  text-align: center;
+  transition: background-color 120ms, border-color 120ms, color 120ms;
+}
+.seg input:checked + span {
+  border-color: var(--c-primary);
+  background: var(--c-primary);
+  color: var(--c-on-primary);
+}
+.seg label:hover input:not(:checked):not(:disabled) + span {
+  border-color: var(--fg);
+}
+.seg label.off span {
+  color: var(--fg-faint);
+  border-style: dashed;
+}
+.seg small {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 400;
+  opacity: 0.85;
+}
+.seg span:has(small) {
+  flex-direction: column;
+  gap: 2px;
+  line-height: 1.25;
+}
+.seg input:disabled {
+  cursor: not-allowed;
+}
+
+.calc-out {
+  display: grid;
+  gap: 16px;
+  align-content: start;
+}
+.calc-out dl {
+  margin: 0;
+  display: grid;
+}
+.calc-row {
+  display: grid;
+  gap: 6px;
+  padding: 16px 0;
+  border-top: 1px solid var(--rule);
+}
+.calc-row:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+@media (min-width: 560px) {
+  .calc-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: 16px;
+  }
+}
+.calc-row dt {
+  font-weight: 600;
+  color: var(--fg);
+}
+.calc-note {
+  display: block;
+  font-weight: 400;
+  font-size: 0.875rem;
+  color: var(--fg-faint);
+}
+.calc-row dd {
+  margin: 0;
+  text-align: start;
+}
+@media (min-width: 560px) {
+  .calc-row dd {
+    text-align: end;
+  }
+}
+.calc-total {
+  display: block;
+  font: 700 1.5rem/1.15 var(--font);
+  letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: 'tnum';
+  color: var(--fg);
+  white-space: nowrap;
+}
+.calc-row.lead .calc-total {
+  font-size: 2rem;
+}
+.calc-row.lead {
+  background: var(--c-soft);
+  margin: 0 -12px;
+  padding: 16px 12px 16px 16px;
+  border-radius: 12px;
+  box-shadow: inset 4px 0 0 var(--c-yellow);
+}
+.calc-row.lead + .calc-row {
+  border-top: 0;
+}
+.calc-net {
+  display: block;
+  font-feature-settings: 'tnum';
+  margin-top: 2px;
+  font-size: 0.8125rem;
+  color: var(--fg-faint);
+  font-variant-numeric: tabular-nums;
+}
+.calc-install {
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--fg-dim);
+}
+
+/* ---------- callback form ---------- */
+
+.form {
+  display: grid;
+  gap: 16px;
+  max-width: 460px;
+}
+.form-lede,
+.form-note {
+  margin: 0;
+  color: var(--fg-dim);
+  line-height: 1.55;
+}
+.form-about {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: var(--c-soft);
+  color: var(--c-fg);
+  font-size: 0.9375rem;
+}
+.form-field {
+  display: grid;
+  gap: 6px;
+}
+.form-field label {
+  font-weight: 600;
+  font-size: 0.9375rem;
+  color: var(--fg);
+}
+.form-field input {
+  min-height: 48px;
+  padding: 10px 14px;
+  border: 1px solid var(--c-rule-strong);
+  border-radius: 10px;
+  font: 400 1rem/1.4 var(--font);
+  color: var(--c-fg);
+  background: var(--c-surface);
+}
+.form-field input::placeholder {
+  color: var(--c-fg-faint);
+}
+.form-field input[aria-invalid='true'] {
+  border-color: var(--c-error);
+}
+.form-error {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--c-error);
+}
+.form-error a {
+  color: inherit;
+}
+.form-trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+.form .btn-primary {
+  justify-self: start;
+}
+.calc-out .btn-primary { justify-self: start; }
+
+/* The support plan the calculator lands on, highlighted in the price list (PriceGroups). */
+:root:not([data-calc-plan='enterprise']) li[data-plan='professional'],
+:root[data-calc-plan='enterprise'] li[data-plan='enterprise'] {
+  border-color: var(--c-primary);
+  box-shadow: inset 0 0 0 1px var(--c-primary);
+}

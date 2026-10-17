@@ -1,6 +1,4 @@
-import { useState } from 'react';
 import { Box, Stack, Typography } from '@mui/material';
-import { labelSx } from '../theme';
 import { useDict } from '../i18n/useDict';
 
 /**
@@ -15,8 +13,7 @@ import { useDict } from '../i18n/useDict';
  * Inline SVG in the page's hairline, so it themes with the page. On a phone the names would be
  * too small inside the drawing, so there it carries numbers and the names are listed under it.
  *
- * <p>The only motion is the drawing fading in once, in CSS so the prerendered page does it without
- * waiting for JavaScript, and none at all for a reader who asks for reduced motion.
+ * <p>No script: the package switch is two radio buttons, and CSS (`:has()`) recolours the parts.
  */
 type Key = 'terminal' | 'drawer' | 'printer' | 'minipc' | 'ups';
 type Pkg = 'core' | 'turnkey';
@@ -44,47 +41,58 @@ const CALLOUTS: {
 export function SetupDiagram() {
   const d = useDict();
   const s = d.pricing.setup;
-  const [pkg, setPkg] = useState<Pkg>('core');
-  const ours = new Set(OURS[pkg]);
-  const state = (key: Key) => (ours.has(key) ? 'ours' : 'yours');
   const names = d.pricing.packages.map((p) => p.name);
+  // Core is the default; with Turnkey checked every part becomes ours.
+  const ours = (key: Key) => (OURS.core.includes(key) ? 'part always' : 'part');
+  const turnkey = '&:has(input[value="turnkey"]:checked)';
+  const oursPart = { stroke: 'var(--accent)', fill: 'color-mix(in srgb, var(--accent) 16%, var(--surface))', strokeDasharray: 'none' };
 
   return (
-    <Box>
+    <Box
+      sx={{
+        '& .part': { strokeWidth: 1.6, strokeLinejoin: 'round', stroke: 'var(--fg-faint)', fill: 'var(--surface)', strokeDasharray: '5 4', transition: 'stroke 200ms, fill 200ms' },
+        '& .part.always': oursPart,
+        [`${turnkey} .part`]: oursPart,
+        '& .we': { display: 'none' },
+        '& .always-we .we': { display: 'inline' },
+        '& .always-we .you': { display: 'none' },
+        [`${turnkey} .we`]: { display: 'inline' },
+        [`${turnkey} .you`]: { display: 'none' },
+        '& .ours-c': { fill: 'var(--fg-faint)', color: 'var(--fg-faint)' },
+        '& .always-we .ours-c': { fill: 'var(--accent)', color: 'var(--accent)' },
+        [`${turnkey} .ours-c`]: { fill: 'var(--accent)', color: 'var(--accent)' },
+      }}
+    >
       <Stack direction={{ xs: 'column', sm: 'row' }} sx={{ alignItems: { sm: 'center' }, justifyContent: 'space-between', gap: 2 }}>
         <Typography component="h2" variant="h3">
           {s.label}
         </Typography>
-        <Stack
-          direction="row"
-          role="radiogroup"
-          aria-label={s.switchLabel}
-          sx={{ border: '1px solid var(--rule)', borderRadius: '4px', p: '3px', alignSelf: { xs: 'flex-start', sm: 'auto' } }}
+        <Box
+          component="fieldset"
+          sx={{
+            m: 0,
+            p: '4px',
+            border: '1px solid var(--rule-strong)',
+            borderRadius: '12px',
+            display: 'inline-flex',
+            gap: '4px',
+            alignSelf: { xs: 'flex-start', sm: 'auto' },
+            '& legend': { position: 'absolute', width: '1px', height: '1px', p: 0, overflow: 'hidden', clip: 'rect(0 0 0 0)', whiteSpace: 'nowrap' },
+            '& label': { position: 'relative' },
+            '& input': { position: 'absolute', inset: 0, opacity: 0, m: 0, cursor: 'pointer' },
+            '& span': { display: 'block', px: 2.25, py: 1, borderRadius: '9px', fontWeight: 600, fontSize: '0.9375rem', color: 'var(--fg-dim)' },
+            '& input:checked + span': { backgroundColor: 'var(--c-primary)', color: 'var(--c-on-primary)' },
+            '& input:focus-visible + span': { outline: '3px solid var(--c-focus)', outlineOffset: '2px' },
+          }}
         >
+          <legend>{s.switchLabel}</legend>
           {(['core', 'turnkey'] as Pkg[]).map((key, i) => (
-            <Box
-              key={key}
-              component="button"
-              type="button"
-              role="radio"
-              aria-checked={pkg === key}
-              onClick={() => setPkg(key)}
-              sx={{
-                ...labelSx({ track: '0.12em', size: '0.72rem' }),
-                cursor: 'pointer',
-                border: 0,
-                borderRadius: '3px',
-                px: 2.25,
-                py: 1.1,
-                color: pkg === key ? '#fff' : 'var(--fg-dim)',
-                backgroundColor: pkg === key ? 'var(--accent)' : 'transparent',
-                transition: 'background-color 160ms, color 160ms',
-              }}
-            >
-              {names[i]}
-            </Box>
+            <label key={key}>
+              <input type="radio" name="setup-package" value={key} defaultChecked={key === 'core'} />
+              <span>{names[i]}</span>
+            </label>
           ))}
-        </Stack>
+        </Box>
       </Stack>
 
       <Box
@@ -92,80 +100,64 @@ export function SetupDiagram() {
           mt: { xs: 3, md: 4 },
           maxWidth: 860,
           mx: 'auto',
-          '@keyframes counterIn': { from: { opacity: 0 }, to: { opacity: 1 } },
-          '& svg': { display: 'block', width: '100%', height: 'auto', overflow: 'visible', animation: 'counterIn 600ms ease-out both' },
-          '@media (prefers-reduced-motion: reduce)': { '& svg': { animation: 'none' } },
-          '& .part': { strokeWidth: 1.6, strokeLinejoin: 'round', transition: 'stroke 250ms, fill 250ms' },
-          '& .part.ours': { stroke: 'var(--accent)', fill: 'color-mix(in srgb, var(--accent) 16%, var(--surface))' },
-          '& .part.yours': { stroke: 'var(--fg-faint)', fill: 'var(--surface)', strokeDasharray: '5 4' },
+          '& svg': { display: 'block', width: '100%', height: 'auto', overflow: 'visible' },
           '& .detail': { fill: 'none', stroke: 'var(--fg-faint)', strokeWidth: 1.2 },
           '& .screen': { fill: 'var(--c-base)', stroke: 'var(--fg-faint)', strokeWidth: 1 },
           '& .furniture': { fill: 'none', stroke: 'var(--fg-faint)', strokeWidth: 1.4 },
           '& .slab': { fill: 'var(--surface)', stroke: 'var(--fg-faint)', strokeWidth: 1.4 },
           '& .lead': { fill: 'none', stroke: 'var(--fg-faint)', strokeWidth: 1 },
           '& .dot': { fill: 'var(--fg-dim)' },
-          '& .name': { fontSize: 15, fontFamily: 'inherit', fill: 'var(--fg)', transition: 'fill 250ms' },
-          '& .name.ours': { fill: 'var(--accent)', fontWeight: 600 },
-          '& .who': { fontSize: 11.5, fontFamily: 'inherit', fill: 'var(--fg-faint)', letterSpacing: '0.04em' },
-          '& .who.ours': { fill: 'var(--accent)' },
+          '& .name': { fontSize: 15, fontFamily: 'inherit', fill: 'var(--fg)' },
+          '& .who': { fontSize: 12, fontFamily: 'inherit' },
           '& .num': { display: { xs: 'inline', md: 'none' } },
           '& .txt': { display: { xs: 'none', md: 'inline' } },
-          '& .num circle': { transition: 'fill 250ms' },
-          '& .num circle.ours': { fill: 'var(--accent)' },
-          '& .num circle.yours': { fill: 'var(--fg-faint)' },
           '& .num text': { fill: '#fff', fontSize: 22, fontWeight: 700, fontFamily: 'inherit' },
         }}
       >
         <svg viewBox="0 0 800 400" role="img" aria-label={`${s.label}: ${Object.values(s.items).join(', ')}`}>
-          {/* The counter: its top, two legs and the floor. */}
           <rect className="slab" x="40" y="270" width="720" height="12" rx="2" />
           <path className="furniture" d="M64 282V380M736 282V380" />
           <path className="furniture" d="M20 380H780" style={{ opacity: 0.6 }} />
 
-          {/* UPS, on the floor under the counter. */}
-          <rect className={`part ${state('ups')}`} x="92" y="304" width="68" height="76" rx="5" />
+          <rect className={ours('ups')} x="92" y="304" width="68" height="76" rx="5" />
           <circle className="detail" cx="126" cy="324" r="6" />
           <path className="detail" d="M106 352h40M106 360h40" />
 
-          {/* Mini PC, a small box beside the drawer. */}
-          <rect className={`part ${state('minipc')}`} x="150" y="246" width="80" height="24" rx="4" />
+          <rect className={ours('minipc')} x="150" y="246" width="80" height="24" rx="4" />
           <path className="detail" d="M162 258h18" />
           <circle className="dot" cx="218" cy="258" r="2" />
 
-          {/* Cash drawer on the counter, with the POS terminal standing on it. */}
-          <rect className={`part ${state('drawer')}`} x="260" y="224" width="220" height="46" rx="3" />
+          <rect className={ours('drawer')} x="260" y="224" width="220" height="46" rx="3" />
           <path className="detail" d="M345 250h50" />
-          <path className={`part ${state('terminal')}`} d="M334 224h72l-6-8h-60z" />
-          <rect className={`part ${state('terminal')}`} x="363" y="192" width="14" height="24" />
-          <rect className={`part ${state('terminal')}`} x="290" y="96" width="160" height="100" rx="6" />
+          <path className={ours('terminal')} d="M334 224h72l-6-8h-60z" />
+          <rect className={ours('terminal')} x="363" y="192" width="14" height="24" />
+          <rect className={ours('terminal')} x="290" y="96" width="160" height="100" rx="6" />
           <rect className="screen" x="300" y="105" width="140" height="82" rx="2" />
           <path className="detail" d="M308 116h56M308 128h40M308 140h48M388 116h44v58h-44z" style={{ opacity: 0.7 }} />
 
-          {/* Receipt printer, with the end of a slip showing. */}
-          <rect className={`part ${state('printer')}`} x="552" y="212" width="96" height="58" rx="7" />
+          <rect className={ours('printer')} x="552" y="212" width="96" height="58" rx="7" />
           <path className="detail" d="M572 212v-10h56v10" />
           <path className="detail" d="M566 228h68" />
 
-          {/* The lines that name them. */}
           {CALLOUTS.map((c, i) => {
-            const st = state(c.key);
             const [lx, ly] = c.label;
             const numX = c.align === 'start' ? lx + 16 : lx;
             const numY = ly - 6;
             return (
-              <g key={c.key}>
+              <g key={c.key} className={OURS.core.includes(c.key) ? 'always-we' : undefined}>
                 <path className="lead" d={`M${c.from[0]} ${c.from[1]}L${c.to[0]} ${c.to[1]}`} />
                 <circle className="dot" cx={c.from[0]} cy={c.from[1]} r="3" />
                 <g className="txt">
-                  <text className={`name ${st}`} x={lx} y={ly} textAnchor={c.align}>
+                  <text className="name" x={lx} y={ly} textAnchor={c.align}>
                     {s.items[c.key]}
                   </text>
-                  <text className={`who ${st}`} x={lx} y={ly + 17} textAnchor={c.align}>
-                    {st === 'ours' ? s.we : s.you}
+                  <text className="who ours-c" x={lx} y={ly + 17} textAnchor={c.align}>
+                    <tspan className="we">{s.we}</tspan>
+                    <tspan className="you">{s.you}</tspan>
                   </text>
                 </g>
                 <g className="num">
-                  <circle className={st} cx={numX} cy={numY} r="16" />
+                  <circle className="ours-c" cx={numX} cy={numY} r="16" />
                   <text x={numX} y={numY} textAnchor="middle" dominantBaseline="central">
                     {i + 1}
                   </text>
@@ -178,38 +170,25 @@ export function SetupDiagram() {
 
       {/* On a phone the names are listed here, against the numbers in the drawing. */}
       <Box component="ol" sx={{ display: { xs: 'grid', md: 'none' }, listStyle: 'none', m: 0, mt: 2.5, p: 0, rowGap: 1 }}>
-        {CALLOUTS.map((c, i) => {
-          const isOurs = ours.has(c.key);
-          return (
-            <Stack component="li" key={c.key} direction="row" sx={{ alignItems: 'center', gap: 1.5 }}>
-              <Box
-                aria-hidden
-                sx={{
-                  width: 24,
-                  height: 24,
-                  flexShrink: 0,
-                  borderRadius: '50%',
-                  display: 'grid',
-                  placeItems: 'center',
-                  fontSize: '0.75rem',
-                  fontWeight: 700,
-                  color: '#fff',
-                  backgroundColor: isOurs ? 'var(--accent)' : 'var(--fg-faint)',
-                  transition: 'background-color 250ms',
-                }}
-              >
-                {i + 1}
+        {CALLOUTS.map((c, i) => (
+          <Stack component="li" key={c.key} direction="row" className={OURS.core.includes(c.key) ? 'always-we' : undefined} sx={{ alignItems: 'center', gap: 1.5 }}>
+            <Box
+              aria-hidden
+              className="ours-c"
+              sx={{ width: 24, height: 24, flexShrink: 0, borderRadius: '50%', display: 'grid', placeItems: 'center', fontSize: '0.75rem', fontWeight: 700, backgroundColor: 'currentColor', '& span': { color: '#fff' } }}
+            >
+              <span>{i + 1}</span>
+            </Box>
+            <Typography variant="body2" sx={{ color: 'var(--fg)' }}>
+              {s.items[c.key]}
+              {', '}
+              <Box component="span" className="ours-c">
+                <span className="we">{s.we}</span>
+                <span className="you">{s.you}</span>
               </Box>
-              <Typography variant="body2" sx={{ color: 'var(--fg)' }}>
-                {s.items[c.key]}
-                <Box component="span" sx={{ color: isOurs ? 'var(--accent)' : 'var(--fg-faint)' }}>
-                  {' · '}
-                  {isOurs ? s.we : s.you}
-                </Box>
-              </Typography>
-            </Stack>
-          );
-        })}
+            </Typography>
+          </Stack>
+        ))}
       </Box>
     </Box>
   );

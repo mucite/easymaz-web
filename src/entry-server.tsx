@@ -20,14 +20,12 @@ import { CacheProvider } from '@emotion/react';
 import createCache from '@emotion/cache';
 import createEmotionServer from '@emotion/server/create-instance';
 import App from './App';
-import i18n, { type Lang } from './i18n';
-import en from './i18n/en';
-import am from './i18n/am';
-import { HOME, pathFor, priceSheetPath, type Route } from './routes';
+import { DICTS, type Lang } from './i18n';
+import { HOME, pathFor, type Route } from './routes';
 import { guideBySlug, publishedGuides } from './content/guides';
 import { venueBySlug, publishedVenues } from './content/venues';
-
-const DICTS = { en, am } as const;
+import { guideText, venueText as venueTextOf } from './content/text';
+import { MINI_PC_VALID_UNTIL, PRICE, PRICES_UPDATED, VAT_RATE, add, schemaPrice, times, TERMS } from './pricing';
 const SITE = 'https://www.easymaz.app';
 
 export type Rendered = {
@@ -54,6 +52,11 @@ export type Rendered = {
    * a date a crawler learns to ignore.
    */
   lastmod: string | null;
+  /**
+   * Set for a document that repeats another's content (the printable price list repeats the price
+   * page): kept out of the index and the sitemap so the two never compete.
+   */
+  noindex: boolean;
 };
 
 /**
@@ -70,14 +73,12 @@ function withBrand(title: string, lang: Lang): string {
 }
 
 export async function render(lang: Lang, route: Route = HOME): Promise<Rendered> {
-  await i18n.changeLanguage(lang);
-
   const cache = createCache({ key: 'css' });
   const { extractCriticalToChunks, constructStyleTagsFromChunks } = createEmotionServer(cache);
 
   const html = renderToString(
     <CacheProvider value={cache}>
-      <App route={route} />
+      <App route={route} lang={lang} />
     </CacheProvider>,
   );
 
@@ -86,7 +87,7 @@ export async function render(lang: Lang, route: Route = HOME): Promise<Rendered>
   const venue = route.kind === 'venue' ? venueBySlug(route.slug) : undefined;
   // A guide and a venue page each carry their own title and description, because each is about a
   // subject rather than about the product. Everything else takes the dictionary's.
-  const text = guide?.text[lang] ?? venue?.text[lang];
+  const text = (guide && guideText(guide, lang)) ?? (venue && venueTextOf(venue, lang));
 
   // Kept in step with titleFor()/descriptionFor() in App.tsx, which write the same values into the
   // document after hydration. A prerendered title the client then replaces with a different one is
@@ -95,6 +96,8 @@ export async function render(lang: Lang, route: Route = HOME): Promise<Rendered>
     text?.title ??
     (route.kind === 'pricing'
       ? withBrand(dict.pricing.title, lang)
+      : route.kind === 'price-list'
+        ? withBrand(dict.pricing.sheet.title, lang)
       : route.kind === 'qr-menu'
         ? withBrand(dict.qrMenu.title, lang)
         : route.kind === 'register'
@@ -108,6 +111,8 @@ export async function render(lang: Lang, route: Route = HOME): Promise<Rendered>
     text?.description ??
     (route.kind === 'pricing'
       ? dict.pricing.description
+      : route.kind === 'price-list'
+        ? dict.pricing.sheet.description
       : route.kind === 'qr-menu'
         ? dict.qrMenu.description
         : route.kind === 'register'
@@ -128,6 +133,7 @@ export async function render(lang: Lang, route: Route = HOME): Promise<Rendered>
     alternates: LANGS.map((l) => ({ lang: l, href: SITE + pathFor(route, l) })),
     schema: schemaFor(lang, route, dict),
     lastmod: lastmodFor(route),
+    noindex: route.kind === 'price-list',
   };
 }
 
@@ -148,53 +154,31 @@ export async function render(lang: Lang, route: Route = HOME): Promise<Rendered>
  * structured prices and the only one worth caring about: schema that says something the page does
  * not is a page that gets its rich result taken away.
  */
-const OFFERS = [
-  {
+function offers() {
+  const offer = (name: string, c: number, category: string, description: string, extra: object = {}) => ({
     '@type': 'Offer',
-    name: 'Licence, Core',
-    price: '124200',
+    name,
+    price: schemaPrice(c),
     priceCurrency: 'ETB',
-    category: 'one-time',
-    description:
-      'Perpetual licence for one restaurant, paid in full at signing, VAT included. With the 100,000 ETB mini PC, Core is 224,200 ETB.',
-  },
-  {
-    '@type': 'Offer',
-    name: 'Licence, Turnkey',
-    price: '124200',
-    priceCurrency: 'ETB',
-    category: 'one-time',
-    description:
-      'Perpetual licence for one restaurant, VAT included, paid in full at signing. Equipment and installation quoted on the day.',
-  },
-  {
-    '@type': 'Offer',
-    name: 'Mini PC, Core',
-    price: '100000',
-    priceCurrency: 'ETB',
-    priceValidUntil: '2027-01-31',
-    category: 'one-time',
-    description:
-      'Intel N100 or N150, 16GB, 512GB NVMe SSD, 2.5GbE, with Easymaz installed, VAT included. Paid before it is ordered.',
-  },
-  {
-    '@type': 'Offer',
-    name: 'Support, one restaurant',
-    price: '17250',
-    priceCurrency: 'ETB',
-    category: 'per month',
-    description:
-      'One restaurant, VAT included. Terms of three, six or twelve months paid up front, so the shortest is 51,750 ETB.',
-  },
-  {
-    '@type': 'Offer',
-    name: 'Support, two or more restaurants',
-    price: '15525',
-    priceCurrency: 'ETB',
-    category: 'per restaurant per month',
-    description: 'Two restaurants or more on one account, 15,525 ETB for each, VAT included.',
-  },
-];
+    valueAddedTaxIncluded: true,
+    category,
+    description,
+    ...extra,
+  });
+  const core = add(PRICE.LICENCE, PRICE.MINI_PC);
+  const etb = (c: number) => `${schemaPrice(c)} ETB`;
+  return [
+    offer('Licence, per premises', PRICE.LICENCE.gross, 'one-time',
+      `Perpetual licence for one premises, paid in full at signing, ${VAT_RATE}% VAT included. With the mini PC, Core is ${etb(core.gross)}.`),
+    offer('Mini PC, Core', PRICE.MINI_PC.gross, 'one-time',
+      `Intel N100 or N150, 16GB, 512GB NVMe SSD, 2.5GbE, with Easymaz installed, ${VAT_RATE}% VAT included. Paid before it is ordered.`,
+      MINI_PC_VALID_UNTIL ? { priceValidUntil: MINI_PC_VALID_UNTIL } : {}),
+    offer('Support, Professional', PRICE.SUPPORT_PROFESSIONAL.gross, 'per premises per month',
+      `One premises, ${VAT_RATE}% VAT included. Terms of ${TERMS.join(', ')} months paid up front, so the shortest is ${etb(times(PRICE.SUPPORT_PROFESSIONAL, TERMS[0]).gross)}.`),
+    offer('Support, Enterprise', PRICE.SUPPORT_ENTERPRISE.gross, 'per premises per month',
+      `For chains of two or more premises on one account, for each premises, ${VAT_RATE}% VAT included.`),
+  ];
+}
 
 /**
  * What the product does, listed in the language of the document listing it.
@@ -346,7 +330,7 @@ function schemaFor(lang: Lang, route: Route, dict: (typeof DICTS)[Lang]) {
         description: dict.meta.description,
         areaServed: { '@type': 'Country', name: 'Ethiopia' },
         featureList: FEATURES[lang],
-        offers: OFFERS,
+        // No offers here: the prices are shown on /pricing/, and that page's graph carries them.
         publisher: { '@id': `${SITE}/#org` },
       },
       {
@@ -385,7 +369,7 @@ function schemaFor(lang: Lang, route: Route, dict: (typeof DICTS)[Lang]) {
             '@type': 'ListItem',
             position: i + 1,
             url: SITE + pathFor({ kind: 'guide', slug: g.slug }, lang),
-            name: g.text[lang].title,
+            name: guideText(g, lang).title,
           })),
         },
       },
@@ -419,7 +403,7 @@ function schemaFor(lang: Lang, route: Route, dict: (typeof DICTS)[Lang]) {
         '@id': `${SITE}/#software`,
         name: 'Easymaz',
         applicationCategory: 'BusinessApplication',
-        offers: OFFERS,
+        offers: offers(),
       },
       {
         '@type': 'FAQPage',
@@ -434,6 +418,29 @@ function schemaFor(lang: Lang, route: Route, dict: (typeof DICTS)[Lang]) {
       breadcrumbNode(lang, [
         { name: 'Easymaz', route: HOME },
         { name: dict.pricing.title, route },
+      ]),
+    );
+    return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2);
+  }
+
+  if (route.kind === 'price-list') {
+    const path = pathFor(route, lang);
+    graph.push(
+      {
+        '@type': 'WebPage',
+        '@id': `${SITE}${path}#page`,
+        url: SITE + path,
+        name: dict.pricing.sheet.title,
+        description: dict.pricing.sheet.description,
+        inLanguage: lang,
+        isPartOf: { '@id': `${SITE}/#website` },
+        mainEntity: { '@id': `${SITE}/#software` },
+      },
+      { '@type': 'SoftwareApplication', '@id': `${SITE}/#software`, name: 'Easymaz', applicationCategory: 'BusinessApplication', offers: offers() },
+      breadcrumbNode(lang, [
+        { name: 'Easymaz', route: HOME },
+        { name: dict.pricing.title, route: { kind: 'pricing' } },
+        { name: dict.pricing.sheet.title, route },
       ]),
     );
     return JSON.stringify({ '@context': 'https://schema.org', '@graph': graph }, null, 2);
@@ -476,7 +483,7 @@ function schemaFor(lang: Lang, route: Route, dict: (typeof DICTS)[Lang]) {
 
   if (route.kind === 'venue') {
     const venue = venueBySlug(route.slug);
-    const venueText = venue?.text[lang];
+    const venueText = venue && venueTextOf(venue, lang);
     if (!venue || !venueText) return null;
     const path = pathFor(route, lang);
     graph.push(
@@ -562,7 +569,7 @@ function schemaFor(lang: Lang, route: Route, dict: (typeof DICTS)[Lang]) {
 
   if (route.kind !== 'guide') return null;
   const guide = guideBySlug(route.slug);
-  const text = guide?.text[lang];
+  const text = guide && guideText(guide, lang);
   if (!guide || !text) return null;
 
   graph.push(
@@ -603,6 +610,10 @@ function lastmodFor(route: Route): string | null {
     const dates = publishedGuides().map((g) => g.updated).sort();
     return dates.at(-1) ?? null;
   }
+  if (route.kind === 'pricing' || route.kind === 'price-list') {
+    // The price page changes when a price does.
+    return [PAGE_UPDATED.pricing, PRICES_UPDATED?.slice(0, 10)].filter(Boolean).sort().at(-1) ?? null;
+  }
   return PAGE_UPDATED[route.kind] ?? null;
 }
 
@@ -629,6 +640,7 @@ export const LANGS: Lang[] = ['en', 'am'];
 export const ROUTES: Route[] = [
   HOME,
   { kind: 'pricing' },
+  { kind: 'price-list' },
   { kind: 'qr-menu' },
   { kind: 'register' },
   ...publishedVenues().map((v) => ({ kind: 'venue' as const, slug: v.slug })),
@@ -645,31 +657,4 @@ export const ROUTES: Route[] = [
  * scripts/prerender.mjs, which assembles it from this and from the list of pages it has just
  * written.
  */
-export const NOT_FOUND = { en: en.notFound, am: am.notFound };
-
-/**
- * Everything the price sheet PDF prints, in both languages.
- *
- * <p>scripts/price-sheet.mjs renders the PDFs from this, and scripts/prerender.mjs hashes it and
- * fails the build if the committed PDFs were made from anything else. A PDF is a copy of the price
- * that nothing on the page updates, and a copy that disagrees with the page is the one a restaurant
- * prints and brings to the meeting.
- */
-export const PRICE_SHEET = Object.fromEntries(
-  LANGS.map((lang) => {
-    const d = DICTS[lang];
-    return [
-      lang,
-      {
-        lang,
-        path: priceSheetPath(lang),
-        site: SITE,
-        pricingUrl: SITE + pathFor({ kind: 'pricing' }, lang),
-        pricing: d.pricing,
-        vatNote: d.plans.vatNote,
-        phone: d.support.fallbackPhone,
-        email: 'info@easymaz.app',
-      },
-    ];
-  }),
-);
+export const NOT_FOUND = { en: DICTS.en.notFound, am: DICTS.am.notFound };

@@ -1,4 +1,4 @@
-import { LANGS, type Lang } from './i18n';
+import { LANGS, type Lang } from './i18n/lang';
 
 /**
  * Every document this site publishes, and where each one lives.
@@ -25,6 +25,8 @@ export type Route =
    * is the same offer written out in full.
    */
   | { kind: 'pricing' }
+  /** The printable price list: the same figures as the price page, laid out for paper or a PDF. */
+  | { kind: 'price-list' }
   /**
    * The QR menu, as a page rather than as step one of four.
    *
@@ -81,21 +83,6 @@ export type Route =
 
 export const HOME: Route = { kind: 'home' };
 
-/**
- * The price list as a PDF, one per language.
- *
- * <p>Not a route: nothing renders it, it is a file in public/ that scripts/price-sheet.mjs writes
- * from the same dictionary the price page is written from. It exists because the market searches
- * for one — "cash register machine in ethiopia pdf" — and because a price an owner can forward to a
- * partner or print for an accountant is a price that travels further than a web page does.
- *
- * <p>The filename carries the query words, since a PDF has no other place to put them where a
- * search result will show them.
- */
-export function priceSheetPath(lang: Lang): string {
-  return `${lang === 'am' ? '/am' : ''}/easymaz-cash-register-price-list.pdf`;
-}
-
 /** The path a route lives at, in a given language. */
 export function pathFor(route: Route, lang: Lang): string {
   const prefix = lang === 'am' ? '/am' : '';
@@ -104,6 +91,8 @@ export function pathFor(route: Route, lang: Lang): string {
       return `${prefix}/`;
     case 'pricing':
       return `${prefix}/pricing/`;
+    case 'price-list':
+      return `${prefix}/pricing/price-list/`;
     case 'qr-menu':
       return `${prefix}/qr-menu/`;
     case 'register':
@@ -136,7 +125,11 @@ export function resolve(pathname: string): { route: Route; lang: Lang } {
     segments.shift();
   }
 
-  if (segments[0] === 'pricing') return { route: { kind: 'pricing' }, lang };
+  if (segments[0] === 'pricing') {
+    return segments[1] === 'price-list'
+      ? { route: { kind: 'price-list' }, lang }
+      : { route: { kind: 'pricing' }, lang };
+  }
   if (segments[0] === 'qr-menu') return { route: { kind: 'qr-menu' }, lang };
   // The slug is the search term, the route kind is the thing: nobody inside this codebase calls it
   // a cash register, and nobody outside it calls it anything else.
@@ -159,4 +152,9 @@ export function resolve(pathname: string): { route: Route; lang: Lang } {
 /** The same route in every language, for hreflang and for the switcher. */
 export function alternates(route: Route): { lang: Lang; path: string }[] {
   return LANGS.map((lang) => ({ lang, path: pathFor(route, lang) }));
+}
+
+/** The documents that end in the callback form, so the header's action can jump to it in place. */
+export function hasContact(route: Route): boolean {
+  return route.kind !== 'guides' && route.kind !== 'guide' && route.kind !== 'price-list';
 }

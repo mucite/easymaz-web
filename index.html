@@ -7,14 +7,14 @@
          browser paints the right ground before React ever runs, and each
          theme-color applies only under its own media query. -->
     <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#F5F6F3" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0E1513" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#FFFFFF" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)" />
     <meta
       name="description"
       content="Cash register for cafés and restaurants in Ethiopia. Names who took every birr, prints your TIN, VAT, FS and MRC on receipts, runs through outages. Bought, not rented. Directive 1142/2026 registration built in for when the Ministry opens it."
     />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <title>Easymaz — Sales Register and POS for Cafés and Restaurants in Ethiopia</title>
+    <title>Restaurant POS and Cash Register in Ethiopia | Easymaz</title>
 
     <!-- Search. The page is one URL serving two languages from the same markup,
          so the alternates point at the language query the switcher writes, and
@@ -35,7 +35,7 @@
     <meta property="og:url" content="https://www.easymaz.app/" />
     <meta
       property="og:title"
-      content="Easymaz — Sales Register and POS for Cafés and Restaurants in Ethiopia"
+      content="Restaurant POS and Cash Register in Ethiopia | Easymaz"
     />
     <meta
       property="og:description"
@@ -44,12 +44,12 @@
     <meta property="og:image" content="https://www.easymaz.app/og.png" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Easymaz — sales register for cafés and restaurants in Ethiopia" />
+    <meta property="og:image:alt" content="Easymaz, sales register for cafés and restaurants in Ethiopia" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:image" content="https://www.easymaz.app/og.png" />
     <meta
       name="twitter:title"
-      content="Easymaz — Sales Register and POS for Cafés and Restaurants in Ethiopia"
+      content="Restaurant POS and Cash Register in Ethiopia | Easymaz"
     />
     <meta
       name="twitter:description"
@@ -69,19 +69,19 @@
     -->
     <style>
       :root { color-scheme: light dark; }
-      html { background: #F5F6F3; }
-      @media (prefers-color-scheme: dark) { html { background: #0E1513; } }
+      html { background: #FFFFFF; }
+      @media (prefers-color-scheme: dark) { html { background: #121212; } }
       /* A stored choice from a previous visit wins over the device, and is
          applied by the inline script below before the first paint. */
-      html[data-mode='light'] { color-scheme: light; background: #F5F6F3; }
-      html[data-mode='dark'] { color-scheme: dark; background: #0E1513; }
+      html[data-mode='light'] { color-scheme: light; background: #FFFFFF; }
+      html[data-mode='dark'] { color-scheme: dark; background: #121212; }
     </style>
     <script>
       try {
         var m = localStorage.getItem('easymaz.mode');
         if (m === 'light' || m === 'dark') document.documentElement.dataset.mode = m;
       } catch (e) {
-        /* blocked storage — the device preference above already applies */
+        /* blocked storage: the device preference above already applies */
       }
     </script>
 

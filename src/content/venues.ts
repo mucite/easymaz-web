@@ -1,4 +1,4 @@
-import type { Lang } from '../i18n';
+import type { Lang } from '../i18n/lang';
 import type { Block } from './guides';
 
 /**
@@ -57,7 +57,7 @@ export const VENUES: Venue[] = [
       en: {
         title: 'What a bar needs from a sales register',
         description:
-          'A bar loses money between the bottle and the sales register. What a sales register can name — who poured it, who rang it, what closed the evening — and what it cannot.',
+          'A bar loses money between the bottle and the sales register. What a sales register can name (who poured it, who rang it, what closed the evening) and what it cannot.',
         standfirst:
           'In a bar, drink goes from shelf to glass in seconds, and whether it is rung up is decided in those seconds. Here is what a register fixes, and what it does not.',
         blocks: [
@@ -95,7 +95,7 @@ export const VENUES: Venue[] = [
           { h: 'A bar and a restaurant together' },
           {
             p: [
-              'Each room has its own register and licence. With two or more, support is 15,525 ETB per restaurant a month.',
+              'Each room has its own register and licence. With two or more, Enterprise support is {$enterprise} per restaurant a month.',
             ],
           },
         ],
@@ -155,7 +155,7 @@ export const VENUES: Venue[] = [
           { h: 'ባርና ምግብ ቤት በአንድ ላይ' },
           {
             p: [
-              'እያንዳንዱ ክፍል የራሱ ሬጅስተርና ፈቃድ አለው። ሁለትና ከዚያ በላይ ሲሆኑ ድጋፍ ለእያንዳንዱ ምግብ ቤት በወር 15,525 ብር ነው።',
+              'እያንዳንዱ ክፍል የራሱ ሬጅስተርና ፈቃድ አለው። ሁለትና ከዚያ በላይ ሲሆኑ ድጋፍ ለእያንዳንዱ ምግብ ቤት በወር {$enterprise} ነው።',
             ],
           },
         ],
@@ -185,7 +185,7 @@ export const VENUES: Venue[] = [
       en: {
         title: 'A sales register for a hotel restaurant',
         description:
-          'Three outlets, three registers, one owner’s report — and a straight answer about the room folio, which Easymaz does not post to.',
+          'Three outlets, three registers, one owner’s report. And a straight answer about the room folio, which Easymaz does not post to.',
         standfirst:
           'A hotel is a dining room, a bar and often a café, each with its own staff and hours. Easymaz gives each its own register, and you one report across them.',
         blocks: [
@@ -202,7 +202,6 @@ export const VENUES: Venue[] = [
               'Each outlet its own register, staff accounts and closing report.',
               'One owner’s view across all of them.',
               'Food prints in the kitchen for whichever outlet ordered it; the bar prints its own drinks.',
-              'Support at 15,525 ETB per outlet a month once you have two or more.',
             ],
           },
           { h: 'The room folio, plainly' },
@@ -221,7 +220,7 @@ export const VENUES: Venue[] = [
           { h: 'What more outlets cost' },
           {
             p: [
-              'Each outlet has its own licence and equipment. From the second outlet, support is 15,525 ETB per outlet a month. The licence never expires, with or without support.',
+              'Each outlet has its own licence and equipment. From the second outlet, Enterprise support is {$enterprise} per outlet a month. The licence never expires, with or without support.',
             ],
           },
         ],
@@ -234,16 +233,12 @@ export const VENUES: Venue[] = [
             q: 'Can one manager see every outlet?',
             a: 'Yes. Each outlet reports on its own, and the owner sees them all together.',
           },
-          {
-            q: 'Is each outlet priced separately?',
-            a: 'The licence and the equipment are. Support is 15,525 ETB per outlet a month once you have two or more.',
-          },
         ],
       },
       am: {
         title: 'ለሆቴል ምግብ ቤት የሚሆን ካሽ ሬጅስተር',
         description:
-          'ሦስት ክፍል፣ ሦስት ሬጅስተር፣ አንድ የባለቤት ሪፖርት — እና ስለ ክፍል ሒሳብ (room folio) ግልጽ መልስ፦ ኢዚማዝ ወደ ክፍል ሒሳብ አያስተላልፍም።',
+          'ሦስት ክፍል፣ ሦስት ሬጅስተር፣ አንድ የባለቤት ሪፖርት። ስለ ክፍል ሒሳብ (room folio) ደግሞ ግልጽ መልስ፦ ኢዚማዝ ወደ ክፍል ሒሳብ አያስተላልፍም።',
         standfirst:
           'ሆቴል የምግብ አዳራሽ፣ ባርና ብዙ ጊዜ ካፌ ነው፤ እያንዳንዱ የራሱ ሠራተኛና ሰዓት አለው። ኢዚማዝ ለእያንዳንዱ የራሱን ሬጅስተር፣ ለእርስዎ ደግሞ ሁሉንም የሚያሳይ አንድ ሪፖርት ይሰጣል።',
         blocks: [
@@ -260,7 +255,6 @@ export const VENUES: Venue[] = [
               'ለእያንዳንዱ ክፍል የራሱ ሬጅስተር፣ የሠራተኛ አካውንቶችና የመዝጊያ ሪፖርት።',
               'ሁሉንም በአንድ ላይ የሚያሳይ የባለቤት እይታ።',
               'ምግብ ላዘዘው ክፍል በኩሽና ይታተማል፤ ባሩ የራሱን መጠጥ ያትማል።',
-              'ሁለትና ከዚያ በላይ ሲሆኑ ድጋፍ ለእያንዳንዱ ክፍል በወር 15,525 ብር።',
             ],
           },
           { h: 'ስለ ክፍል ሒሳብ፣ በግልጽ' },
@@ -279,7 +273,7 @@ export const VENUES: Venue[] = [
           { h: 'ተጨማሪ ክፍሎች ስንት ያስከፍላሉ' },
           {
             p: [
-              'እያንዳንዱ ክፍል የራሱ ፈቃድና መሣሪያ አለው። ከሁለተኛው ክፍል ጀምሮ ድጋፍ ለእያንዳንዱ በወር 15,525 ብር ነው። ፈቃዱ ድጋፍ ቢኖርም ባይኖርም ጊዜው አያልፍም።',
+              'እያንዳንዱ ክፍል የራሱ ፈቃድና መሣሪያ አለው። ከሁለተኛው ክፍል ጀምሮ ድጋፍ ለእያንዳንዱ በወር {$enterprise} ነው። ፈቃዱ ድጋፍ ቢኖርም ባይኖርም ጊዜው አያልፍም።',
             ],
           },
         ],
@@ -291,10 +285,6 @@ export const VENUES: Venue[] = [
           {
             q: 'አንድ ኃላፊ ሁሉንም ክፍሎች ማየት ይችላል?',
             a: 'ይችላል። እያንዳንዱ ክፍል ለብቻው ሪፖርት ያደርጋል፤ ባለቤቱም ሁሉንም በአንድ ላይ ያያል።',
-          },
-          {
-            q: 'እያንዳንዱ ክፍል ለብቻው ነው የሚከፈለው?',
-            a: 'ፈቃዱና መሣሪያው አዎ። ሁለትና ከዚያ በላይ ሲሆኑ ድጋፍ ለእያንዳንዱ ክፍል በወር 15,525 ብር ነው።',
           },
         ],
       },
@@ -309,7 +299,7 @@ export const VENUES: Venue[] = [
       en: {
         title: 'A sales register for fast food and juice houses',
         description:
-          'No tables, no waiters, a queue that has to keep moving — and a drawer that has to add up at the end of a shift. What changes when the dining room is a counter.',
+          'No tables, no waiters, a queue that has to keep moving, and a drawer that has to add up at the end of a shift. What changes when the dining room is a counter.',
         standfirst:
           'At a counter, one person takes the money, makes the order and hands it over, forty times an hour, mostly in cash. The same register, set up for speed.',
         blocks: [
@@ -367,7 +357,7 @@ export const VENUES: Venue[] = [
       am: {
         title: 'ለፈጣን ምግብና ለጭማቂ ቤት የሚሆን ካሽ ሬጅስተር',
         description:
-          'ጠረጴዛ የለም፣ አስተናጋጅ የለም፣ ተራው መንቀሳቀስ አለበት — የገንዘብ ሳጥኑም በፈረቃው መጨረሻ ልክ መሆን አለበት። መመገቢያው ክፍል ቆጣሪ ሲሆን የሚለወጠው ነገር።',
+          'ጠረጴዛ የለም፣ አስተናጋጅ የለም፣ ተራው መንቀሳቀስ አለበት፤ የገንዘብ ሳጥኑም በፈረቃው መጨረሻ ልክ መሆን አለበት። መመገቢያው ክፍል ቆጣሪ ሲሆን የሚለወጠው ነገር።',
         standfirst:
           'በቆጣሪ ላይ አንድ ሰው ገንዘቡን ይቀበላል፣ ትእዛዙን ያዘጋጃል፣ ያስረክባል፤ በሰዓት አርባ ጊዜ፣ በአብዛኛው በጥሬ ገንዘብ። ያው ሬጅስተር፣ ለፍጥነት የተዘጋጀ።',
         blocks: [

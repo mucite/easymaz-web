@@ -5,33 +5,31 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "tsc -b && vite build && npm run prerender",
+    "build": "node scripts/fetch-prices.mjs && tsc -b && vite build && npm run prerender",
     "lint": "oxlint",
     "preview": "vite preview",
     "og": "node scripts/og-image.mjs",
-    "pricesheet": "vite build --ssr src/entry-server.tsx --outDir dist-ssr --logLevel warn && node scripts/price-sheet.mjs",
     "indexnow": "node scripts/indexnow.mjs",
     "translate:export": "node scripts/translation-export.mjs",
     "translate:import": "node scripts/translation-export.mjs import",
-    "prerender": "vite build --ssr src/entry-server.tsx --outDir dist-ssr --logLevel warn && node scripts/prerender.mjs"
+    "prerender": "vite build --ssr src/entry-server.tsx --outDir dist-ssr --logLevel warn && node scripts/prerender.mjs",
+    "prices": "node scripts/fetch-prices.mjs"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
     "@emotion/styled": "^11.14.1",
-    "@fontsource/manrope": "^5.3.0",
-    "@fontsource/noto-sans-ethiopic": "^5.3.0",
-    "@fontsource/noto-sans-mono": "^5.3.0",
     "@mui/material": "^9.3.1",
     "@vercel/analytics": "^2.0.1",
     "@vercel/speed-insights": "^2.0.0",
-    "i18next": "^26.4.0",
+    "preact": "^10.29.8",
     "react": "^19.2.8",
-    "react-dom": "^19.2.8",
-    "react-i18next": "^17.0.12"
+    "react-dom": "^19.2.8"
   },
   "devDependencies": {
     "@emotion/cache": "^11.14.0",
     "@emotion/server": "^11.11.0",
+    "@fontsource-variable/geist": "^5.3.0",
+    "@fontsource-variable/noto-sans-ethiopic": "^5.3.0",
     "@types/node": "^24.13.3",
     "@types/react": "^19.2.17",
     "@types/react-dom": "^19.2.3",

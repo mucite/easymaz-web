@@ -1,23 +1,28 @@
-export type Tone = 'base' | 'tint';
+export type Tone = 'base' | 'tint' | 'deep';
 
 /**
- * Sections alternate between two grounds, and in light mode both of them are light.
+ * The ground a band paints, and the colours everything inside it reads. Every value is a custom
+ * property from palette.css, so a component does not need to know the theme or the ground.
  *
- * They were `paper` and `ink`, and `ink` was near-black in both themes on purpose: it carried the
- * parts of the story about an outage, so the page went dark where the network did. Nothing on the
- * page argues that any more, and what was left was two black bands mid-document that read as
- * emphasis nobody had asked for.
- *
- * So `tint` is now a light ground in a light theme and a darker one in a dark theme — an
- * alternation rather than an inversion. Everything a section paints comes from these variables, so
- * a component does not need to know which of the two it is sitting on.
- *
- * Nor does it need to know which theme it is in. Every value below is a reference to a custom
- * property declared in `palette.css`, which resolves against `prefers-color-scheme` and the stored
- * `data-mode` override — see the note at the top of that file for why the theme cannot be baked in
- * here. The alphas and the contrast ratios each value was measured at are written down there.
+ * `base` is the warm off-white, `tint` is white (a quiet step, for alternation), `deep` is the
+ * brand green, used once per page for the closing section.
  */
 export function toneVars(tone: Tone) {
+  if (tone === 'deep') {
+    return {
+      backgroundColor: 'var(--c-deep)',
+      color: 'var(--c-on-deep)',
+      '--fg': 'var(--c-on-deep)',
+      '--fg-dim': 'var(--c-on-deep-dim)',
+      '--fg-faint': 'var(--c-on-deep-dim)',
+      '--rule': 'var(--c-deep-rule)',
+      '--rule-strong': 'var(--c-on-deep-dim)',
+      '--surface': 'var(--c-surface)',
+      '--accent': 'var(--c-yellow)',
+      '--mat': 'var(--c-mat)',
+      '--mat-pad': 'var(--c-mat-pad)',
+    } as const;
+  }
   return {
     backgroundColor: tone === 'tint' ? 'var(--c-tint)' : 'var(--c-base)',
     color: 'var(--c-fg)',
@@ -25,12 +30,22 @@ export function toneVars(tone: Tone) {
     '--fg-dim': 'var(--c-fg-dim)',
     '--fg-faint': 'var(--c-fg-faint)',
     '--rule': 'var(--c-rule)',
+    '--rule-strong': 'var(--c-rule-strong)',
     '--surface': 'var(--c-surface)',
-    /** The mat a product capture sits in: a few pixels of mid ground between a dark page and a
-        white screenshot, and nothing at all in light mode where both are already white. */
+    '--accent': 'var(--c-accent)',
     '--mat': 'var(--c-mat)',
     '--mat-pad': 'var(--c-mat-pad)',
-    /** The accent as text or an icon, picked for the ground it lands on — see `tokens.accentOn`. */
-    '--accent': 'var(--c-accent)',
   } as const;
 }
+
+/** A text link: green, underlined thinly, firmer on hover. Secondary actions are these, not buttons. */
+export const textLinkSx = {
+  fontWeight: 600,
+  color: 'var(--accent)',
+  textDecoration: 'underline',
+  textDecorationThickness: '1px',
+  textUnderlineOffset: '4px',
+  textDecorationColor: 'color-mix(in srgb, currentColor 45%, transparent)',
+  transition: 'text-decoration-color 120ms',
+  '&:hover': { textDecorationColor: 'currentColor' },
+} as const;

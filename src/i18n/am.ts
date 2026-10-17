@@ -77,7 +77,6 @@ const am: Resources = {
     primary: 'ይደውሉልኝ ይበሉ',
     secondary: 'ዋጋውን ይዩ',
     tour: 'እንዴት እንደሚሠራ',
-    stage: { label: 'በስልኩ ላይ ያሳዩ', menu: 'ሜኑ', order: 'ኦርደር', receipt: 'ደረሰኝ', live: 'ኦርደር 042 ወደ ኩሽና ተልኳል' },
   },
   reports: {
     eyebrow: 'ቀኑ ሲዘጋ',

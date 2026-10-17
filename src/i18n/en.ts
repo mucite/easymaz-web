@@ -42,8 +42,6 @@ const en = {
     primary: 'Ask for a call',
     secondary: 'See prices',
     tour: 'How it works',
-    /** The product beside the headline: the phone switches between three diner screens. */
-    stage: { label: 'Show on the phone', menu: 'Menu', order: 'Order', receipt: 'Receipt', live: 'Order 042 sent to the kitchen' },
   },
   reports: {
     eyebrow: 'At closing time',

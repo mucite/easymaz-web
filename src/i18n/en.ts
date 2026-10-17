@@ -12,9 +12,9 @@ const en = {
   meta: {
     langName: 'English',
     langShort: 'EN',
-    title: 'Restaurant POS and Cash Register in Ethiopia | Easymaz',
+    title: 'Restaurant POS and Sales Register in Ethiopia | Easymaz',
     description:
-      'Cash register for cafés and restaurants in Ethiopia. Shows who took every birr, prints your TIN, VAT, FS and MRC on receipts, keeps selling when the internet drops. Bought, not rented. Directive 1142/2026 registration built in for when the Ministry opens it.',
+      'Sales register for cafés and restaurants in Ethiopia. Shows who took every birr, prints your TIN, VAT, FS and MRC on receipts, keeps selling when the internet drops. Bought, not rented. Directive 1142/2026 registration built in for when the Ministry opens it.',
   },
   nav: {
     reports: 'Reports',
@@ -139,9 +139,9 @@ const en = {
   },
   pricing: {
     eyebrow: 'Pricing',
-    title: 'Easymaz cash register price in Ethiopia',
+    title: 'Easymaz sales register price in Ethiopia',
     description:
-      'Cash register price in Ethiopia: Core from {$core} with VAT, bought not rented. Turnkey equipment quoted on the day.',
+      'Sales register price in Ethiopia: Core from {$core} with VAT, bought not rented. Turnkey equipment quoted on the day.',
     lede: 'Pay once and Easymaz is yours. Every price includes VAT, with the net price and VAT underneath.',
     supportNote: 'Phone help every day, 8:00 to 22:00. Paid 3, 6 or 12 months up front at the same monthly rate.',
     setup: {
@@ -252,7 +252,7 @@ const en = {
     },
     sheet: {
       link: 'Printable price list',
-      title: 'Easymaz cash register price list, Ethiopia',
+      title: 'Easymaz sales register price list, Ethiopia',
       description: 'The Easymaz price list for Ethiopia, every price with VAT and its net and VAT parts. Print it or save it as a PDF.',
       issued: 'Prices as of',
       contact: 'Call or write',
@@ -293,9 +293,9 @@ const en = {
   register: {
     eyebrow: 'The sales register',
     navLabel: 'Sales register',
-    title: 'Cash register machine in Ethiopia: what arrives',
+    title: 'Easymaz in Ethiopia: what arrives',
     description:
-      'Cash register machine for restaurants in Ethiopia: prints TIN, VAT, FS and MRC on every receipt, records each sale by cashier. Installed in Addis Ababa.',
+      'Easymaz, the sales register for restaurants in Ethiopia: prints TIN, VAT, FS and MRC on every receipt, records each sale by cashier. Installed in Addis Ababa.',
     lede: 'Five pieces on your counter, installed and tested with you: what arrives, who sees what, and what it does the evening the power goes.',
     arrivesNote: 'Mini PC: Intel N100 or N150, 16GB, 512GB NVMe, 2.5GbE.',
     rolesLabel: 'What each person sees',
@@ -324,7 +324,7 @@ const en = {
       },
     ],
     priceLink: 'What it costs',
-    guideLink: 'Cash register machine prices, compared',
+    guideLink: 'Sales register prices, compared',
     menuLink: 'The QR menu it comes with',
     fromHome: 'What arrives, and what each person sees',
   },
@@ -341,9 +341,9 @@ const en = {
   addis: {
     eyebrow: 'Addis Ababa',
     navLabel: 'Addis Ababa',
-    title: 'Cash register installed in Addis Ababa',
+    title: 'Sales register installed in Addis Ababa',
     description:
-      'Cash register for cash and mobile payment, installed at your restaurant in Addis Ababa: we survey, install, test with you and come back when it breaks.',
+      'Sales register for cash and mobile payment, installed at your restaurant in Addis Ababa: we survey, install, test with you and come back when it breaks.',
     lede: 'We come to your restaurant, measure the room, install and test with you, and come back when something breaks.',
     visitLabel: 'What happens, in order',
     visit: [

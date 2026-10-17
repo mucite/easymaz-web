@@ -48,7 +48,7 @@ export function StepList({ items }: { items: readonly string[] }) {
               borderRadius: '50%',
               display: 'grid',
               placeItems: 'center',
-              fontSize: '0.8125rem',
+              fontSize: '0.9375rem',
               fontWeight: 700,
               color: 'var(--c-base)',
               backgroundColor: 'var(--fg)',

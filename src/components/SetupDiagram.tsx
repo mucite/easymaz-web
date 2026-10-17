@@ -84,7 +84,7 @@ export function SetupDiagram() {
             {s.legend}
           </Typography>
           {/* The key to the colours in the drawing. */}
-          <Box component="ul" sx={{ listStyle: 'none', m: 0, mt: SPACE.heading, p: 0, display: 'flex', flexWrap: 'wrap', gap: '8px 24px', fontSize: '0.875rem', color: 'var(--fg-dim)' }}>
+          <Box component="ul" sx={{ listStyle: 'none', m: 0, mt: SPACE.heading, p: 0, display: 'flex', flexWrap: 'wrap', gap: '8px 24px', fontSize: '1rem', color: 'var(--fg-dim)' }}>
             <Box component="li" sx={{ display: 'inline-flex', alignItems: 'center', gap: 1 }}>
               <Box aria-hidden sx={{ width: 16, height: 16, borderRadius: '4px', border: '1.6px solid var(--c-primary)', backgroundColor: 'color-mix(in srgb, var(--c-primary) 18%, var(--surface))' }} />
               {s.we}
@@ -205,7 +205,7 @@ export function SetupDiagram() {
             <Box
               aria-hidden
               className="ours-c"
-              sx={{ width: 24, height: 24, flexShrink: 0, borderRadius: '50%', display: 'grid', placeItems: 'center', fontSize: '0.75rem', fontWeight: 700, backgroundColor: 'currentColor', '& span': { color: '#fff' } }}
+              sx={{ width: 24, height: 24, flexShrink: 0, borderRadius: '50%', display: 'grid', placeItems: 'center', fontSize: '0.8125rem', fontWeight: 700, backgroundColor: 'currentColor', '& span': { color: '#fff' } }}
             >
               <span>{i + 1}</span>
             </Box>

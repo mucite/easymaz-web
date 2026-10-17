@@ -45,7 +45,7 @@ export function PriceListPage() {
     <Box component="thead">
       <Box component="tr">
         {[first, s.net, s.vat, s.total, ...(last ? [last] : [])].map((h, i) => (
-          <Box component="th" scope="col" key={h} sx={{ ...(i === 0 || i === 4 ? cell : num), fontWeight: 600, fontSize: '0.8125rem', color: 'var(--fg-faint)', borderBottom: '2px solid var(--rule-strong)' }}>
+          <Box component="th" scope="col" key={h} sx={{ ...(i === 0 || i === 4 ? cell : num), fontWeight: 600, fontSize: '0.9375rem', color: 'var(--fg-faint)', borderBottom: '2px solid var(--rule-strong)' }}>
             {h}
           </Box>
         ))}
@@ -72,7 +72,7 @@ export function PriceListPage() {
         <Stack direction="row" sx={{ justifyContent: 'space-between', alignItems: 'center', pb: 2, borderBottom: '2px solid var(--fg)', gap: 2 }}>
           <Logo />
           {PRICES_UPDATED && (
-            <Typography sx={{ fontSize: '0.875rem', color: 'var(--fg-dim)', textAlign: 'end' }}>
+            <Typography sx={{ fontSize: '1rem', color: 'var(--fg-dim)', textAlign: 'end' }}>
               {s.issued} {longDate(PRICES_UPDATED, lang)}
             </Typography>
           )}
@@ -90,7 +90,7 @@ export function PriceListPage() {
                 <Box component="tr" key={row.item}>
                   <Box component="th" scope="row" sx={{ ...cell, fontWeight: 600, color: 'var(--fg)' }}>
                     {row.item}
-                    <Box component="span" sx={{ display: 'block', fontWeight: 400, fontSize: '0.8125rem', color: 'var(--fg-faint)' }}>
+                    <Box component="span" sx={{ display: 'block', fontWeight: 400, fontSize: '0.9375rem', color: 'var(--fg-faint)' }}>
                       {row.note}
                     </Box>
                   </Box>
@@ -100,7 +100,7 @@ export function PriceListPage() {
               <Box component="tr">
                 <Box component="th" scope="row" sx={{ ...cell, fontWeight: 700, color: 'var(--fg)' }}>
                   {p.packages[0].name}
-                  <Box component="span" sx={{ display: 'block', fontWeight: 400, fontSize: '0.8125rem', color: 'var(--fg-faint)' }}>
+                  <Box component="span" sx={{ display: 'block', fontWeight: 400, fontSize: '0.9375rem', color: 'var(--fg-faint)' }}>
                     {p.packages[0].priceNote}
                   </Box>
                 </Box>
@@ -122,7 +122,7 @@ export function PriceListPage() {
                   <Box component="tr" key={`${plan.name}-${t}`}>
                     <Box component="th" scope="row" sx={{ ...cell, fontWeight: 600, color: 'var(--fg)' }}>
                       {plan.name}, {t} {p.calculator.months}
-                      <Box component="span" sx={{ display: 'block', fontWeight: 400, fontSize: '0.8125rem', color: 'var(--fg-faint)' }}>
+                      <Box component="span" sx={{ display: 'block', fontWeight: 400, fontSize: '0.9375rem', color: 'var(--fg-faint)' }}>
                         {d.plans.perPremises}
                       </Box>
                     </Box>

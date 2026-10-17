@@ -79,7 +79,7 @@ export const GUIDES: Guide[] = [
     slug: 'cash-register-price-ethiopia',
     published: true,
     updated: '2026-10-05',
-    about: 'Cash register machine prices in Ethiopia',
+    about: 'Sales register prices in Ethiopia',
     text: {
       en: {
         /*
@@ -87,11 +87,12 @@ export const GUIDES: Guide[] = [
          * "cash register machine price in ethiopia" as the page's top query, and a title that
          * drops a word the searcher typed is a result that looks like it answers something else.
          */
-        title: 'Cash register machine price in Ethiopia (2026)',
+        // The searched phrase stays in the title and description, beside the name we use everywhere.
+        title: 'Cash register machine price in Ethiopia (2026): sales registers compared',
         description:
-          'Cash register machine price in Ethiopia, 2026: Easymaz Core is {$core} with VAT. The five charges every quote should list, and how to compare them.',
+          'Cash register machine price in Ethiopia, 2026: the Easymaz sales register is {$core} with VAT for Core. The five charges every quote should list, and how to compare them.',
         standfirst:
-          'Ask three suppliers in Addis what a cash register machine costs and you will get three numbers that do not describe the same thing. One is a machine, one is a monthly fee, one is a licence with the hardware quoted separately. The price that matters is what the restaurant has paid by the end of its third year, and a quote only tells you that if it names every charge.',
+          'Ask three suppliers in Addis what a sales register costs and you will get three numbers that do not describe the same thing. One is a machine, one is a monthly fee, one is a licence with the hardware quoted separately. The price that matters is what the restaurant has paid by the end of its third year, and a quote only tells you that if it names every charge.',
         blocks: [
           /* The answer first. A reader who searched for a price and has to scroll past three
              paragraphs to find one goes back to the results, and the result that wins the
@@ -99,14 +100,14 @@ export const GUIDES: Guide[] = [
           { h: 'The short answer' },
           {
             p: [
-              'A complete cash register machine for an Ethiopian restaurant is a six-figure purchase in birr: the software, the computer it runs on, a receipt printer, a cash drawer and backup power. Easymaz Core is {$core} with VAT included, paid once, for the licence and the mini PC; you bring the screen, the printer, the drawer and the UPS. Turnkey brings everything, installed, with the equipment quoted after a visit. Support is optional, at {$professional} a month.',
+              'A complete sales register for an Ethiopian restaurant is a six-figure purchase in birr: the software, the computer it runs on, a receipt printer, a cash drawer and backup power. Easymaz Core is {$core} with VAT included, paid once, for the licence and the mini PC; you bring the screen, the printer, the drawer and the UPS. Turnkey brings everything, installed, with the equipment quoted after a visit. Support is optional, at {$professional} a month.',
               'What any other quote is worth depends on which of the five charges below it includes. That is the rest of this guide.',
             ],
           },
           { h: 'Why the numbers do not compare' },
           {
             p: [
-              'A cash register in Ethiopia is sold in one of three shapes. A stand-alone machine is bought once and does the one job of printing a fiscal receipt. A rented system costs little on the first day and a fee every month for as long as the restaurant trades, usually with the hardware on top. A bought system charges for the licence and the equipment once, and makes support a separate choice.',
+              'A sales register in Ethiopia is sold in one of three shapes. A stand-alone machine is bought once and does the one job of printing a fiscal receipt. A rented system costs little on the first day and a fee every month for as long as the restaurant trades, usually with the hardware on top. A bought system charges for the licence and the equipment once, and makes support a separate choice.',
               'Any of those can be the right answer. What they cannot be is compared on the first number in the quote, because that number is a different share of the total in each case.',
             ],
           },

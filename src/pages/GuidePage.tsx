@@ -19,7 +19,7 @@ export function GuidePage({ guide }: { guide: Guide }) {
   return (
     <>
       <PageHead eyebrow={d.guides.eyebrow} title={text.title} lede={text.standfirst}>
-        <Typography sx={{ mt: 2, fontSize: '0.875rem', color: 'var(--fg-faint)' }}>
+        <Typography sx={{ mt: 2, fontSize: '1rem', color: 'var(--fg-faint)' }}>
           {d.guides.updated}{' '}
           <Box component="time" dateTime={guide.updated}>
             {longDate(guide.updated, lang)}

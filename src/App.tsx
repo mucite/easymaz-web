@@ -55,7 +55,7 @@ export default function App({ route, lang }: { route: Route; lang: Lang }) {
             backgroundColor: 'var(--c-primary)',
             color: 'var(--c-on-primary)',
             textDecoration: 'none',
-            fontSize: '0.875rem',
+            fontSize: '1rem',
             '&:focus': { top: 12 },
           }}
         >

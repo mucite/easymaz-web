@@ -2,7 +2,6 @@ import { Box, Typography } from '@mui/material';
 import { SPACE } from '../components/layout';
 import { PageHead, Section } from '../components/Section';
 import { Packages } from '../components/Plans';
-import { SetupDiagram } from '../components/SetupDiagram';
 import { Contact } from '../components/Contact';
 import { Island } from '../components/Island';
 import { LinkRow, TextLink } from '../components/Actions';
@@ -38,9 +37,8 @@ export function PricingPage() {
       </Section>
 
       <Section id="packages">
-        {/* The counter drawing, with its Core / Turnkey switch: what goes on the counter, and who brings it. */}
-        <SetupDiagram />
-        <Typography component="h2" variant="h3" sx={{ mt: SPACE.subsection, mb: SPACE.heading }}>
+        {/* The counter drawing lives on the sales register page, under what arrives. */}
+        <Typography component="h2" variant="h3" sx={{ mb: SPACE.heading }}>
           {p.packagesLabel}
         </Typography>
         <Packages />

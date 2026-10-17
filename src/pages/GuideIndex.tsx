@@ -31,7 +31,7 @@ export function GuideIndex() {
                     '&:hover h2': { color: 'var(--accent)' },
                   }}
                 >
-                  <Typography sx={{ fontSize: '0.875rem', color: 'var(--fg-faint)' }}>
+                  <Typography sx={{ fontSize: '1rem', color: 'var(--fg-faint)' }}>
                     {longDate(guide.updated, lang)}
                   </Typography>
                   <Box>

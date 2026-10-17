@@ -32,7 +32,7 @@ export function LanguageSwitch({ route }: { route: Route }) {
             aria-label={fullNames[lang]}
             aria-current={selected ? 'page' : undefined}
             sx={{
-              fontSize: '0.8125rem',
+              fontSize: '0.9375rem',
               fontWeight: 600,
               lineHeight: '34px',
               minWidth: 40,

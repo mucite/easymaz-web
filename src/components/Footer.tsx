@@ -39,7 +39,7 @@ export function Footer() {
             ))}
           </Box>
         </Stack>
-        <Typography sx={{ mt: 3, pt: 3, borderTop: '1px solid var(--rule)', fontSize: '0.875rem', color: 'var(--fg-faint)' }}>
+        <Typography sx={{ mt: 3, pt: 3, borderTop: '1px solid var(--rule)', fontSize: '1rem', color: 'var(--fg-faint)' }}>
           {d.footer.rights}
         </Typography>
       </Shell>

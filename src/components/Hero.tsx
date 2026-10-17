@@ -13,6 +13,31 @@ import { pathFor } from '../routes';
  * picture: the words are the product's promise, and the product itself is shown further down.
  */
 
+/**
+ * The ground behind the hero: ruled like a ledger, the product's own subject, and fading out
+ * towards the edges so it never reaches the type at full strength. CSS only: nothing to
+ * download, nothing in the way of the first paint.
+ */
+const ledger = {
+  position: 'relative',
+  isolation: 'isolate',
+  overflow: 'hidden',
+  '&::before': {
+    content: '""',
+    position: 'absolute',
+    inset: 0,
+    zIndex: -1,
+    pointerEvents: 'none',
+    backgroundImage:
+      'linear-gradient(to right, rgba(16, 24, 40, 0.07) 1px, transparent 1px),' +
+      'linear-gradient(to bottom, rgba(16, 24, 40, 0.07) 1px, transparent 1px)',
+    backgroundSize: '56px 56px',
+    backgroundPosition: 'center top',
+    maskImage: 'radial-gradient(ellipse 70% 75% at 60% 30%, #000 20%, transparent 75%)',
+    WebkitMaskImage: 'radial-gradient(ellipse 70% 75% at 60% 30%, #000 20%, transparent 75%)',
+  },
+} as const;
+
 /** The first sentence of the headline: quiet, but still 3:1 against the page at this size. */
 const QUIET = '#8A8A93';
 
@@ -30,8 +55,8 @@ export function Hero() {
   const [quiet, ...loud] = d.hero.title.split(/(?<=[.።])\s+/);
 
   return (
-    <Box data-tone="base" sx={{ ...toneVars('base') }}>
-      <Shell sx={{ pt: SPACE.head, pb: SPACE.section }}>
+    <Box data-tone="base" sx={{ ...toneVars('base'), ...ledger }}>
+      <Shell sx={{ position: 'relative', pt: SPACE.head, pb: SPACE.section }}>
         <Typography component="p" sx={{ m: 0, fontSize: '0.9375rem', fontWeight: 600, color: 'var(--fg-dim)' }}>
           {d.hero.eyebrow}
         </Typography>

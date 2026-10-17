@@ -37,40 +37,6 @@ function menu() {
   });
 }
 
-const MODE_KEY = 'easymaz.mode';
-
-function currentMode(): 'light' | 'dark' {
-  const set = document.documentElement.dataset.mode;
-  if (set === 'light' || set === 'dark') return set;
-  return matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-}
-
-function theme() {
-  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]');
-  const label = () =>
-    buttons.forEach((b) => {
-      const text = currentMode() === 'dark' ? b.dataset.toLight : b.dataset.toDark;
-      if (text) {
-        b.setAttribute('aria-label', text);
-        b.title = text;
-      }
-    });
-  label();
-  buttons.forEach((b) =>
-    b.addEventListener('click', () => {
-      const next = currentMode() === 'dark' ? 'light' : 'dark';
-      document.documentElement.dataset.mode = next;
-      document.documentElement.style.colorScheme = next;
-      try {
-        localStorage.setItem(MODE_KEY, next);
-      } catch {
-        /* the choice just won't survive a reload */
-      }
-      label();
-    }),
-  );
-}
-
 /** The support number and hours from the API, over the fallback the page was built with. */
 function supportLine() {
   if (!document.querySelector('[data-support]')) return;
@@ -149,7 +115,6 @@ function analytics() {
 }
 
 menu();
-theme();
 document.querySelectorAll('[data-print]').forEach((b) => b.addEventListener('click', () => print()));
 islands();
 supportLine();

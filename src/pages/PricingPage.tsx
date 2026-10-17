@@ -28,7 +28,7 @@ export function PricingPage() {
       {/* Every price once, here. The calculator below adds them up; nothing else on the site restates them. */}
       <Section id="prices">
         <PriceGroups />
-        <Box sx={{ mt: SPACE.content }}>
+        <Box sx={{ mt: 2 }}>
           <TextLink href={pathFor({ kind: 'price-list' }, lang)}>{p.sheet.link}</TextLink>
         </Box>
       </Section>

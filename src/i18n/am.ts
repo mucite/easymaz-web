@@ -50,8 +50,6 @@ const am: Resources = {
     skip: 'ወደ ዋናው ክፍል ዝለል',
   },
   chrome: {
-    toDark: 'ወደ ጨለማ ገጽታ ቀይር',
-    toLight: 'ወደ ብርሃን ገጽታ ቀይር',
     language: 'ቋንቋ',
   },
   hero: {

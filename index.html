@@ -3,12 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <!-- The page follows the device: light and dark are both declared, so the
-         browser paints the right ground before React ever runs, and each
-         theme-color applies only under its own media query. -->
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#FAFAFA" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#0B0B0C" media="(prefers-color-scheme: dark)" />
+    <!-- One light theme: no dark mode. -->
+    <meta name="color-scheme" content="light" />
+    <meta name="theme-color" content="#FAFAFA" />
     <meta
       name="description"
       content="Cash register for cafés and restaurants in Ethiopia. Names who took every birr, prints your TIN, VAT, FS and MRC on receipts, runs through outages. Bought, not rented. Directive 1142/2026 registration built in for when the Ministry opens it."
@@ -68,22 +65,9 @@
       dictionaries the page renders from. See schemaFor() there.
     -->
     <style>
-      :root { color-scheme: light dark; }
+      :root { color-scheme: light; }
       html { background: #FAFAFA; }
-      @media (prefers-color-scheme: dark) { html { background: #0B0B0C; } }
-      /* A stored choice from a previous visit wins over the device, and is
-         applied by the inline script below before the first paint. */
-      html[data-mode='light'] { color-scheme: light; background: #FAFAFA; }
-      html[data-mode='dark'] { color-scheme: dark; background: #0B0B0C; }
     </style>
-    <script>
-      try {
-        var m = localStorage.getItem('easymaz.mode');
-        if (m === 'light' || m === 'dark') document.documentElement.dataset.mode = m;
-      } catch (e) {
-        /* blocked storage: the device preference above already applies */
-      }
-    </script>
 
     <!--
       Crisp live chat.

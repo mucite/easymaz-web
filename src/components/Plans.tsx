@@ -27,17 +27,33 @@ export function Packages() {
             {pkg.priceNote}
           </Typography>
           {[
-            { label: p.packagesWeLabel, lines: pkg.we },
-            { label: p.packagesYouLabel, lines: pkg.you },
+            { label: p.packagesWeLabel, lines: pkg.we, ours: true },
+            { label: p.packagesYouLabel, lines: pkg.you, ours: false },
           ].map((group) => (
             <Box key={group.label} sx={{ mt: 3, pt: 2, borderTop: '1px solid var(--rule)' }}>
               <Typography component="h4" sx={{ fontWeight: 600, fontSize: '0.9375rem', color: 'var(--fg)' }}>
                 {group.label}
               </Typography>
-              <Box component="ul" sx={{ m: 0, mt: 1, pl: 2.5, display: 'grid', rowGap: 0.5 }}>
+              {/* A green tick for what we bring, a quiet dash for what the restaurant brings. */}
+              <Box component="ul" sx={{ listStyle: 'none', m: 0, mt: 1.5, p: 0, display: 'grid', rowGap: 1 }}>
                 {group.lines.map((line) => (
-                  <Typography key={line} component="li" variant="body2" sx={{ color: 'var(--fg-dim)' }}>
-                    {line}
+                  <Typography
+                    key={line}
+                    component="li"
+                    variant="body2"
+                    sx={{
+                      display: 'grid',
+                      gridTemplateColumns: '18px minmax(0, 1fr)',
+                      columnGap: 1.25,
+                      alignItems: 'start',
+                      color: group.ours ? 'var(--fg)' : 'var(--fg-dim)',
+                      '& svg': { width: 18, height: 18, mt: '2px', color: group.ours ? 'var(--c-primary)' : 'var(--fg-faint)' },
+                    }}
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden fill="none" stroke="currentColor" strokeWidth={2.2} strokeLinecap="round" strokeLinejoin="round">
+                      <path d={group.ours ? 'M5 12.5l4.5 4.5L19 7.5' : 'M7 12h10'} />
+                    </svg>
+                    <span>{line}</span>
                   </Typography>
                 ))}
               </Box>

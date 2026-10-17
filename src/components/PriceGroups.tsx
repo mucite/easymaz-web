@@ -159,8 +159,9 @@ export function PriceGroups() {
             </Box>
           ))}
         </Box>
-        <Typography sx={{ mt: 3, color: 'var(--fg-dim)', maxWidth: MEASURE.prose }}>{p.supportNote}</Typography>
-        <Typography sx={{ mt: 1, color: 'var(--fg-dim)' }}>{p.updates}</Typography>
+        <Typography sx={{ mt: 2, fontSize: '0.9375rem', color: 'var(--fg-dim)', maxWidth: MEASURE.prose }}>
+          {p.supportNote} {p.updates}
+        </Typography>
       </Box>
     </Box>
   );

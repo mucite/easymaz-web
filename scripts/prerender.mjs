@@ -247,7 +247,7 @@ notFound = notFound.replace(/\s*<script type="module"[^>]*><\/script>/, '');
 notFound = notFound.replace(
   '</head>',
   `    <style>
-      body { margin: 0; font-family: Manrope, system-ui, sans-serif; color: #10201A; background: #F5F7F5; }
+      body { margin: 0; font-family: Manrope, system-ui, sans-serif; color: #18181B; background: #FAFAFA; }
       body:lang(am), [lang='am'] { font-family: Manrope, 'Noto Sans Ethiopic', system-ui, sans-serif; }
       main { max-width: 42rem; margin: 0 auto; padding: 4rem 1.5rem 5rem; }
       section + section { margin-top: 4rem; padding-top: 3rem; border-top: 1px solid #0002; }
@@ -255,10 +255,6 @@ notFound = notFound.replace(
       h1 { font-size: 1.6rem; margin: 0.5rem 0 1rem; }
       ul { padding-left: 1.1rem; line-height: 2; }
       a { color: inherit; }
-      @media (prefers-color-scheme: dark) {
-        body { color: #EEF3EF; background: #0F1613; }
-        section + section { border-color: #FFF3; }
-      }
     </style>
   </head>`,
 );

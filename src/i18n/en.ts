@@ -31,8 +31,6 @@ const en = {
     skip: 'Skip to main content',
   },
   chrome: {
-    toDark: 'Use the dark theme',
-    toLight: 'Use the light theme',
     language: 'Language',
   },
   hero: {

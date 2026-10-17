@@ -21,9 +21,7 @@ export function Footer() {
   ];
 
   return (
-    // Dark, like the contact band above it on most pages, so the page ends in one dark close
-    // instead of a dark stripe between two light ones; the hairline between them is the band's own.
-    <Box component="footer" sx={{ ...toneVars('deep'), borderTop: '1px solid var(--rule)', py: SPACE.content }}>
+    <Box component="footer" sx={{ ...toneVars('base'), borderTop: '1px solid var(--rule)', py: SPACE.content }}>
       <Shell>
         <Stack direction={{ xs: 'column', md: 'row' }} sx={{ gap: 3, justifyContent: 'space-between', alignItems: { md: 'center' } }}>
           <Logo compact />

@@ -24,7 +24,7 @@ import { LangContext } from './i18n/useDict';
 import { hasContact, type Route } from './routes';
 
 
-const theme = buildTheme('light');
+const theme = buildTheme();
 
 /**
  * One document, rendered at build time (src/entry-server.tsx). This tree never runs in the

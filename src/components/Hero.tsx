@@ -14,7 +14,7 @@ import { pathFor } from '../routes';
  */
 
 /** The first sentence of the headline: quiet, but still 3:1 against the page at this size. */
-const QUIET = { light: '#8A8A93', dark: '#71717A' };
+const QUIET = '#8A8A93';
 
 function Check() {
   return (
@@ -44,9 +44,7 @@ export function Hero() {
             lineHeight: 1.02,
             letterSpacing: '-0.04em',
             '& > span': { display: 'block' },
-            '& .quiet': { color: QUIET.light },
-            '[data-mode="dark"] & .quiet': { color: QUIET.dark },
-            '@media (prefers-color-scheme: dark)': { ':root:not([data-mode="light"]) & .quiet': { color: QUIET.dark } },
+            '& .quiet': { color: QUIET },
             ':lang(am) &': { letterSpacing: 0, lineHeight: 1.25 },
           }}
         >

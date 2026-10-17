@@ -37,13 +37,6 @@ export const PhoneIcon = ({ size = 20 }: P) => (
 );
 
 /** Half-filled disc: the theme is a state, not a lamp. */
-export const ThemeIcon = ({ size = 20 }: P) => (
-  <svg {...base(size)}>
-    <circle cx="10" cy="10" r="6.5" />
-    <path d="M10 3.5a6.5 6.5 0 000 13z" fill="currentColor" stroke="none" />
-  </svg>
-);
-
 export const CheckIcon = ({ size = 20 }: P) => (
   <svg {...base(size)} strokeWidth={1.6}>
     <path d="M4 10.5l4 4 8-9" />

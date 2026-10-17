@@ -15,7 +15,7 @@ export function Contact() {
   const mail = `mailto:${d.contact.email}?subject=${encodeURIComponent(d.contact.subject)}`;
 
   return (
-    <Section id="contact" tone="deep" title={d.contact.title} wide>
+    <Section id="contact" tone="tint" title={d.contact.title} wide>
       <Box
         sx={{
           display: 'grid',
@@ -36,7 +36,7 @@ export function Contact() {
           </Stack>
         </Stack>
 
-        <Box id="callback" sx={{ ...toneVars('tint'), borderRadius: '16px', p: SPACE.card, scrollMarginTop: '76px' }}>
+        <Box id="callback" sx={{ ...toneVars('base'), backgroundColor: '#FFFFFF', border: '1px solid var(--rule)', borderRadius: '16px', p: SPACE.card, scrollMarginTop: '76px' }}>
           <Typography component="h3" variant="h3" sx={{ color: 'var(--fg)', mb: 2 }}>
             {d.callback.title}
           </Typography>

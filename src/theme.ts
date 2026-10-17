@@ -18,7 +18,6 @@ export const tokens = {
   ink: '#18181B',
   grey: '#52525B',
   line: '#E4E4E7',
-  nightGround: '#0B0B0C',
 } as const;
 
 /** One family for everything; Ethiopic falls through to Noto Sans Ethiopic in the same stack. */
@@ -36,21 +35,17 @@ export function labelSx(opts: { size?: string; weight?: number } = {}) {
   return { fontFamily: body, fontSize: size, fontWeight: weight, letterSpacing: 0, lineHeight: 1.4 };
 }
 
-export function buildTheme(mode: 'light' | 'dark'): Theme {
-  const dark = mode === 'dark';
-
+/** The site's one theme: light. */
+export function buildTheme(): Theme {
   return createTheme({
     cssVariables: false,
     palette: {
-      mode,
-      primary: { main: dark ? '#96D3B6' : tokens.green, contrastText: dark ? '#003826' : '#FFFFFF' },
+      mode: 'light',
+      primary: { main: tokens.green, contrastText: '#FFFFFF' },
       secondary: { main: tokens.mark, contrastText: '#FFFFFF' },
-      background: { default: dark ? tokens.nightGround : tokens.paper, paper: dark ? '#1A1A1D' : '#FFFFFF' },
-      text: {
-        primary: dark ? '#F2F2F2' : tokens.ink,
-        secondary: dark ? '#A3A3A3' : tokens.grey,
-      },
-      divider: dark ? '#2E2E2E' : tokens.line,
+      background: { default: tokens.paper, paper: '#FFFFFF' },
+      text: { primary: tokens.ink, secondary: tokens.grey },
+      divider: tokens.line,
     },
     // M3 shape scale: medium (12px) for fields and small surfaces; cards use large (16px).
     shape: { borderRadius: 12 },

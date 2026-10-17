@@ -1,5 +1,5 @@
 import { Box, Stack } from '@mui/material';
-import { CloseIcon, MenuIcon, PhoneIcon, ThemeIcon } from './Icons';
+import { CloseIcon, MenuIcon, PhoneIcon } from './Icons';
 import { LanguageSwitch } from './LanguageSwitch';
 import { Logo } from './Wordmark';
 import { PrimaryAction, TextLink } from './Actions';
@@ -87,20 +87,6 @@ export function Header({ route, contactHere }: { route: Route; contactHere: bool
     </Box>
   );
 
-  const themeToggle = (
-    <Box
-      component="button"
-      type="button"
-      data-theme-toggle
-      data-to-dark={d.chrome.toDark}
-      data-to-light={d.chrome.toLight}
-      aria-label={d.chrome.toDark}
-      sx={{ ...iconButtonSx, border: 0, color: 'var(--fg-dim)' }}
-    >
-      <ThemeIcon size={18} />
-    </Box>
-  );
-
   return (
     <Box
       component="header"
@@ -130,7 +116,6 @@ export function Header({ route, contactHere }: { route: Route; contactHere: bool
           <Stack direction="row" sx={{ alignItems: 'center', ml: 'auto', gap: 1.25 }}>
             <Box sx={{ display: { xs: 'none', sm: 'flex' }, alignItems: 'center', gap: 0.5 }}>
               <LanguageSwitch route={route} />
-              {themeToggle}
             </Box>
             {phoneLink({ display: { xs: 'none', lg: 'inline' } })}
             <PrimaryAction href={contactHref} small sx={{ display: { xs: 'none', sm: 'inline-flex' }, whiteSpace: 'nowrap' }}>
@@ -189,7 +174,6 @@ export function Header({ route, contactHere }: { route: Route; contactHere: bool
           <PrimaryAction href={contactHref}>{d.nav.cta}</PrimaryAction>
           <Stack direction="row" sx={{ mt: 'auto', pt: 2.5, borderTop: '1px solid var(--rule)', alignItems: 'center', justifyContent: 'space-between' }}>
             <LanguageSwitch route={route} />
-            {themeToggle}
           </Stack>
           <TextLink href={APP_URL} sx={{ fontSize: '0.9375rem' }}>
             {d.nav.signIn}

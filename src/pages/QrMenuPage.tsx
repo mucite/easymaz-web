@@ -20,6 +20,15 @@ const frameSx = {
   boxShadow: 'var(--c-shadow)',
 } as const;
 
+/** The receipt as paper: no frame, no rounded shell, a soft drop only (as Receipt draws it). */
+const paperSx = {
+  display: 'block',
+  width: '100%',
+  height: 'auto',
+  backgroundColor: '#fff',
+  boxShadow: '0 1px 2px rgba(0,0,0,0.05), 0 12px 32px rgba(0,0,0,0.07)',
+} as const;
+
 /** The QR menu, told as what it is attached to: the kitchen and the sales register. */
 export function QrMenuPage() {
   const d = useDict();
@@ -56,8 +65,14 @@ export function QrMenuPage() {
         >
           {shots.map((shot) => (
             <Box component="li" key={shot.name} sx={{ scrollSnapAlign: 'start', width: '100%' }}>
-              {/* One phone shape for all three, so the row is even: the receipt is cropped to it from the top. */}
-              <Shot name={shot.name} lang={lang} alt={shot.alt} imgSx={{ ...frameSx, aspectRatio: '828 / 1720', objectFit: 'cover', objectPosition: 'top' }} />
+              {/* The two app screens share one phone shape; the receipt is the slip itself, at its own
+                  shape, which is within a few pixels of theirs, so the row stays even. */}
+              <Shot
+                name={shot.name}
+                lang={lang}
+                alt={shot.alt}
+                imgSx={shot.name === 'receipt' ? paperSx : { ...frameSx, aspectRatio: '828 / 1720', objectFit: 'cover', objectPosition: 'top' }}
+              />
             </Box>
           ))}
         </Box>

@@ -42,24 +42,32 @@ export function SetupDiagram() {
   const s = d.pricing.setup;
   const names = d.pricing.packages.map((pkg) => pkg.name);
   const ours = (key: Key) => (IN_BOTH.includes(key) ? 'part always' : 'part');
-  const oursPart = { stroke: 'var(--accent)', fill: 'var(--surface)', strokeDasharray: 'none' };
+  // Colour says who brings it: green, filled, for what comes from us; grey, dashed, for what the
+  // restaurant brings itself. Unpicked, the mini PC (in both packages) is green and the rest grey.
+  const oursPart = {
+    stroke: 'var(--c-primary)',
+    fill: 'color-mix(in srgb, var(--c-primary) 18%, var(--surface))',
+    strokeDasharray: 'none',
+  };
+  const yoursPart = { stroke: 'var(--fg-faint)', fill: 'var(--surface)', strokeDasharray: '5 4' };
   const core = '&:has(input[value="core"]:checked)';
   const turnkey = '&:has(input[value="turnkey"]:checked)';
   const show = { display: 'inline' };
   const hide = { display: 'none' };
+  const ourLabel = { fill: 'var(--c-primary)', color: 'var(--c-primary)', fontWeight: 600 };
 
   // Nothing is picked to begin with: each part says which package brings it. Picking a package
   // then answers for that package alone, "We bring it" or "You bring it", and Turnkey draws every
-  // part solid. Two radio buttons and CSS :has(); no script.
+  // part green. Two radio buttons and CSS :has(); no script.
   return (
     <Box
       sx={{
-        '& .part': { strokeWidth: 1.6, strokeLinejoin: 'round', stroke: 'var(--fg-faint)', fill: 'var(--surface)', strokeDasharray: '5 4', transition: 'stroke 160ms' },
+        '& .part': { strokeWidth: 1.6, strokeLinejoin: 'round', transition: 'stroke 160ms, fill 160ms', ...yoursPart },
         '& .part.always': oursPart,
         [`${turnkey} .part`]: oursPart,
         '& .ours-c': { fill: 'var(--fg-faint)', color: 'var(--fg-faint)' },
-        '& .always-we .ours-c': { fill: 'var(--fg)', color: 'var(--fg)' },
-        [`${turnkey} .ours-c`]: { fill: 'var(--fg)', color: 'var(--fg)' },
+        '& .always-we .ours-c': ourLabel,
+        [`${turnkey} .ours-c`]: ourLabel,
         '& .say-we, & .say-you': hide,
         [`${core} .say-which, ${turnkey} .say-which`]: hide,
         [`${core} .always-we .say-we`]: show,
@@ -75,6 +83,17 @@ export function SetupDiagram() {
           <Typography variant="body1" sx={{ mt: SPACE.heading, color: 'var(--fg-dim)', maxWidth: MEASURE.intro }}>
             {s.legend}
           </Typography>
+          {/* The key to the colours in the drawing. */}
+          <Box component="ul" sx={{ listStyle: 'none', m: 0, mt: SPACE.heading, p: 0, display: 'flex', flexWrap: 'wrap', gap: '8px 24px', fontSize: '0.875rem', color: 'var(--fg-dim)' }}>
+            <Box component="li" sx={{ display: 'inline-flex', alignItems: 'center', gap: 1 }}>
+              <Box aria-hidden sx={{ width: 16, height: 16, borderRadius: '4px', border: '1.6px solid var(--c-primary)', backgroundColor: 'color-mix(in srgb, var(--c-primary) 18%, var(--surface))' }} />
+              {s.we}
+            </Box>
+            <Box component="li" sx={{ display: 'inline-flex', alignItems: 'center', gap: 1 }}>
+              <Box aria-hidden sx={{ width: 16, height: 16, borderRadius: '4px', border: '1.6px dashed var(--fg-faint)', backgroundColor: 'var(--surface)' }} />
+              {s.you}
+            </Box>
+          </Box>
         </Box>
         <Box
           component="fieldset"

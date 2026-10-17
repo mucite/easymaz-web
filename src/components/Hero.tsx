@@ -7,14 +7,6 @@ import { toneVars } from './tone';
 import { useDict, useLang } from '../i18n/useDict';
 import { pathFor } from '../routes';
 
-/**
- * The hero photograph (a woman behind a restaurant counter; Unsplash, Tlou Manamela, mirrored),
- * 1584 x 672 in AVIF with WebP as the fallback, cropped to 16:10 inside the product stage. A 16:10
- * crop of a 2.36:1 frame renders the file at 1.47 times the crop's width, which the sizes say.
- */
-const WIDTHS = [880, 1280, 1584] as const;
-const srcset = (ext: 'avif' | 'webp') => WIDTHS.map((w) => `/hero/counter-woman-${w}.${ext} ${w}w`).join(', ');
-const SIZES = '(min-width: 1200px) 760px, (min-width: 900px) calc(68vw - 66px), (min-width: 600px) calc(97vw - 46px), calc(133vw - 42px)';
 
 const SCREENS = ['menu', 'order', 'receipt'] as const;
 
@@ -22,9 +14,9 @@ const SCREENS = ['menu', 'order', 'receipt'] as const;
 const DOT = '#1E5B44';
 
 /**
- * The product stage: the photograph as the base card, the kitchen board on a tablet over its top
- * right, and the diner's phone over its bottom left, switched between three screens by an M3
- * segmented button. No script: the segments are radio buttons and the stage reads which one is
+ * The product stage: the kitchen board on a tablet as the base card (the product only, no
+ * people in the picture) and the diner's phone over its bottom left, switched between three
+ * screens by an M3 segmented button. No script: the segments are radio buttons and the stage reads which one is
  * checked with :has(). Every piece is placed in container units (cqw) of the stage, whose shape is
  * fixed by aspect-ratio, so the layout is known before any image arrives and nothing shifts.
  */
@@ -41,7 +33,6 @@ const geometrySx = {
     '--photo-t': '0cqw',
     '--photo-w': '90cqw',
     '--phone-w': '34cqw',
-    '& .tablet': { display: 'none' },
     '& .live': { top: '12px', bottom: 'auto' },
     '& .stage': { aspectRatio: '100 / 95' },
   },
@@ -63,22 +54,6 @@ const stageSx = {
   position: 'relative',
   aspectRatio: '100 / 96',
 
-  '& .photo': {
-    position: 'absolute',
-    left: 'var(--photo-l)',
-    top: 'var(--photo-t)',
-    width: 'var(--photo-w)',
-    aspectRatio: '16 / 10',
-    boxSizing: 'border-box',
-    border: '1px solid var(--rule)',
-    borderRadius: '16px',
-    overflow: 'hidden',
-    backgroundColor: 'var(--c-soft)',
-    boxShadow: 'var(--c-shadow)',
-  },
-  '& .photo picture': { display: 'block', height: '100%' },
-  '& .photo img': { display: 'block', width: '100%', height: '100%', objectFit: 'cover', objectPosition: '30% 40%' },
-
   '& .device': {
     position: 'absolute',
     boxSizing: 'border-box',
@@ -89,7 +64,8 @@ const stageSx = {
     transition: 'transform 200ms cubic-bezier(0.2, 0, 0, 1), box-shadow 200ms',
   },
   '& .device img': { display: 'block', width: '100%', height: '100%' },
-  '& .tablet': { top: 0, right: 0, width: 'var(--tab-w)', borderRadius: '2.2cqw', animationDelay: '40ms' },
+  // The kitchen board is the stage: product only, no people. It sits where a photograph would.
+  '& .tablet': { left: 'var(--photo-l)', top: 'var(--photo-t)', width: 'var(--photo-w)', borderRadius: '2.2cqw', animationDelay: '40ms' },
   '& .tablet .screen': { aspectRatio: '1280 / 800', borderRadius: '1.2cqw', overflow: 'hidden', backgroundColor: '#fff' },
   '& .phone': { left: 0, bottom: 0, width: 'var(--phone-w)', borderRadius: '4.4cqw', zIndex: 2, animationDelay: '140ms' },
   '& .phone .screen': {
@@ -318,21 +294,12 @@ export function Hero() {
 
           <Box sx={{ ...geometrySx, ...switchSx, width: '100%' }}>
             <Box className="stage" sx={stageSx}>
-              <div className="photo">
-                <picture>
-                  <source type="image/avif" srcSet={srcset('avif')} sizes={SIZES} />
-                  <source type="image/webp" srcSet={srcset('webp')} sizes={SIZES} />
-                  {/* Decorative: the copy beside it says everything it shows. */}
-                  <img src="/hero/counter-woman-1280.webp" width={1584} height={990} alt="" loading="eager" fetchPriority="high" decoding="async" />
-                </picture>
+              <Box className="device tablet">
+                <Shot className="screen" name="kitchen" lang={lang} alt={d.qrMenu.kitchenAlt} eager />
                 <p className="live">
                   <i aria-hidden />
                   {st.live}
                 </p>
-              </div>
-
-              <Box className="device tablet">
-                <Shot className="screen" name="kitchen" lang={lang} alt={d.qrMenu.kitchenAlt} />
               </Box>
 
               <Box className="device phone">

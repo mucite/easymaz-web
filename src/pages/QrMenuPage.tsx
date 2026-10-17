@@ -2,84 +2,56 @@ import { Box, Typography } from '@mui/material';
 import { PageHead, Section } from '../components/Section';
 import { Contact } from '../components/Contact';
 import { SPACE, pairSx } from '../components/layout';
-import { Shot } from '../components/Shot';
 import { QaList } from '../components/Faq';
 import { LinkRow, TextLink } from '../components/Actions';
 import { useDict, useLang } from '../i18n/useDict';
 import { pathFor } from '../routes';
 
-const frameSx = {
-  display: 'block',
-  width: '100%',
-  height: 'auto',
-  boxSizing: 'border-box',
-  borderRadius: '16px',
-  border: '1px solid var(--rule)',
-  backgroundColor: 'var(--mat)',
-  padding: 'var(--mat-pad)',
-  boxShadow: 'var(--c-shadow)',
-} as const;
-
-/** The receipt and nothing else: no frame, no shell, no shadow (as Receipt draws it). */
-const paperSx = {
-  display: 'block',
-  width: '100%',
-  height: 'auto',
-  backgroundColor: '#fff',
-} as const;
+/** Line drawings for the three steps, in the page's ink: a table code, a phone, a kitchen ticket. */
+const line = { fill: 'none', stroke: 'currentColor', strokeWidth: 2, strokeLinecap: 'round', strokeLinejoin: 'round' } as const;
+const FLOW_ICONS = [
+  <svg key="scan" viewBox="0 0 72 72">
+    <path {...line} d="M24 60h24M36 60V44M18 44h36l-6-28H24z" />
+    <rect {...line} x="29" y="22" width="14" height="14" rx="1.5" />
+    <path {...line} d="M33 26h2v2h-2zM37 30h2v2h-2z" />
+  </svg>,
+  <svg key="order" viewBox="0 0 72 72">
+    <rect {...line} x="22" y="8" width="28" height="56" rx="5" />
+    <path {...line} d="M29 20h14M29 28h10M29 36h14M29 44h8" />
+    <circle {...line} cx="36" cy="56" r="2" />
+  </svg>,
+  <svg key="kitchen" viewBox="0 0 72 72">
+    <path {...line} d="M20 10h32v48l-4-3-4 3-4-3-4 3-4-3-4 3-4-3-4 3z" />
+    <path {...line} d="M27 22h18M27 30h18M27 38h12" />
+  </svg>,
+];
 
 /** The QR menu, told as what it is attached to: the kitchen and the sales register. */
 export function QrMenuPage() {
   const d = useDict();
   const lang = useLang();
   const q = d.qrMenu;
-  const shots = [
-    { name: 'menu', alt: q.menuAlt },
-    { name: 'order', alt: q.orderAlt },
-    { name: 'receipt', alt: q.receiptAlt },
-  ] as const;
 
   return (
     <>
       <PageHead eyebrow={q.eyebrow} title={q.title} lede={q.lede} />
 
-      <Section id="screens" title={q.shotsLabel}>
-        {/* Three across on a tablet and up; on a phone they scroll sideways, one and a bit in view. */}
-        <Box
-          component="ul"
-          sx={{
-            listStyle: 'none',
-            m: 0,
-            p: 0,
-            display: 'grid',
-            gridAutoFlow: { xs: 'column', sm: 'row' },
-            gridAutoColumns: { xs: '72%', sm: 'auto' },
-            gridTemplateColumns: { sm: 'repeat(3, minmax(0,1fr))' },
-            gap: { xs: 2, md: 4 },
-            alignItems: 'start',
-            overflowX: { xs: 'auto', sm: 'visible' },
-            scrollSnapType: { xs: 'x mandatory', sm: 'none' },
-            pb: { xs: 1, sm: 0 },
-          }}
-        >
-          {shots.map((shot) => (
-            <Box component="li" key={shot.name} sx={{ scrollSnapAlign: 'start', width: '100%' }}>
-              {/* The two app screens share one phone shape; the receipt is the slip itself, at its own
-                  shape, which is within a few pixels of theirs, so the row stays even. */}
-              <Shot
-                name={shot.name}
-                lang={lang}
-                alt={shot.alt}
-                imgSx={shot.name === 'receipt' ? paperSx : { ...frameSx, aspectRatio: '828 / 1720', objectFit: 'cover', objectPosition: 'top' }}
-              />
+      {/* The three steps, drawn: a real sequence, so they are numbered. No app screenshots. */}
+      <Section id="flow" tone="tint" title={q.flowLabel}>
+        <Box component="ol" sx={{ listStyle: 'none', m: 0, p: 0, display: 'grid', gridTemplateColumns: { md: 'repeat(3, minmax(0, 1fr))' }, gap: SPACE.item }}>
+          {q.flow.map((step, i) => (
+            <Box component="li" key={step.name} sx={{ display: 'grid', gridTemplateRows: 'auto auto 1fr', rowGap: 1.5 }}>
+              <Box aria-hidden sx={{ width: 72, height: 72, color: 'var(--fg)', '& svg': { width: '100%', height: '100%' } }}>
+                {FLOW_ICONS[i]}
+              </Box>
+              <Typography component="h3" variant="h4" sx={{ display: 'flex', alignItems: 'baseline', gap: 1 }}>
+                <Box component="span" sx={{ color: 'var(--fg-faint)', fontVariantNumeric: 'tabular-nums' }}>{i + 1}.</Box>
+                {step.name}
+              </Typography>
+              <Typography sx={{ color: 'var(--fg-dim)', maxWidth: '22rem' }}>{step.body}</Typography>
             </Box>
           ))}
         </Box>
-        <Typography sx={{ mt: 2, fontSize: '0.875rem', color: 'var(--fg-faint)' }}>{q.shotsNote}</Typography>
-      </Section>
-
-      <Section id="journey" tone="tint" title={q.kitchenLabel}>
-        <Shot name="kitchen" lang={lang} alt={q.kitchenAlt} imgSx={frameSx} />
         <Box sx={{ mt: SPACE.content }}>
           <TextLink href={`${pathFor({ kind: 'home' }, lang)}#how`}>{q.howLink}</TextLink>
         </Box>

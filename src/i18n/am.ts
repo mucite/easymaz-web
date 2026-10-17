@@ -116,12 +116,6 @@ const am: Resources = {
     // The four screens, captured from Easymaz rather than drawn — see the long
     // note in en.ts. Every screen exists in both languages; these are the
     // Amharic captures, so an Amharic reader sees the product in Amharic.
-    shots: {
-      /** See the note on the English string: this is the disclosure, not a caption. */
-      note: 'ኢዚማዝ ያተመው ደረሰኝ። በላዩ ላይ ያለው ምግብ ቤት ለማሳያ የተዘጋጀ ነው።',
-      /** The one capture left on this page. The other three showed screens every product has. */
-      receiptAlt: 'የጠረጴዛ 7 ደረሰኝ፦ ቲን፣ የተእታ ቁጥር፣ የFS ቁጥርና MRC ይዞ፣ በኢትዮጵያ ዘመን አቆጣጠር ተቀምጦ፣ ካሸር አበበ፣ አስተናጋጅ ሃና፣ 621.00 ብር በጥሬ ገንዘብ ተከፍሏል።',
-    },
   },
   compliance: {
     eyebrow: 'መመሪያ ቁጥር 1142/2026',
@@ -355,13 +349,12 @@ const am: Resources = {
       'በእያንዳንዱ ጠረጴዛ ላይ ኮድ፣ ሜኑው በአማርኛና በእንግሊዝኛ፣ ትእዛዙም በቀጥታ ወደ ኩሽናውና ወደ መመዝገቢያው ይሄዳል። ሜኑው የሽያጭ መመዝገቢያው አካል ነው እንጂ የተለየ ክፍያ ያለው የተለየ ምርት አይደለም።',
     lede:
       'ደንበኞች በጠረጴዛው ላይ ያለውን ኮድ ይቃኛሉ፣ በአማርኛ ወይም በእንግሊዝኛ ያዝዛሉ፤ ትእዛዙም በቀጥታ ወደ ኩሽናውና ወደ መመዝገቢያው ይሄዳል። ተካትቷል፤ የተለየ ክፍያ የለውም።',
-    shotsLabel: 'ደንበኛው የሚይዘው',
-    shotsNote: 'ኢዚማዝ በሥራ ላይ። በእነዚህ ስክሪኖች ላይ ያለው ካፌ የማሳያ ምግብ ቤታችን ነው።',
-    menuAlt: 'የQR ሜኑ በስልክ ላይ፦ ምድቦችና ምግቦች ከዋጋቸው ጋር፣ ደንበኛው በመረጠው ቋንቋ።',
-    orderAlt: 'ትእዛዝ በስልክ ላይ፦ ሁለት ሽሮና አንድ ቡና ለጠረጴዛ 7፣ ከመላኩ በፊት ካለው ጠቅላላ ጋር።',
-    receiptAlt: 'የጠረጴዛ 7 ደረሰኝ፦ ከላይ ቲን፣ የተ.እ.ታ. ቁጥር፣ FS እና MRC፤ ጠቅላላ 621.00።',
-    kitchenAlt: 'የኩሽና ሰሌዳ፦ የጠረጴዛ 7 ትእዛዝ በቲኬት ላይ፣ ገና መሠራት ያለበት ከጎኑ።',
-    kitchenLabel: 'ትእዛዙ የሚሄድበት',
+    flowLabel: 'ከጠረጴዛው እስከ ኩሽናው',
+    flow: [
+      { name: 'ይቃኙ', body: 'በጠረጴዛው ላይ ያለው ኮድ ሜኑውን በስልኩ ብራውዘር ይከፍታል።' },
+      { name: 'ይዘዙ', body: 'ደንበኛው በአማርኛ ወይም በእንግሊዝኛ ምግብ መርጦ ትእዛዙን ይልካል።' },
+      { name: 'ኩሽናና ካሽ ሬጅስተር', body: 'ኩሽና ውስጥ ይታተማል፤ ለክፍያም ካሽ ሬጅስተሩ ላይ ይጠብቃል።' },
+    ],
     howLink: 'ኦርደር እንዴት እንደሚንቀሳቀስ፣ ደረጃ በደረጃ',
     photoLabel: 'ሜኑዎ ከፎቶ',
     photoBody:

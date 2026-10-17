@@ -5,7 +5,6 @@ import { Contact } from '../components/Contact';
 import { SetupDiagram } from '../components/SetupDiagram';
 import { RoleList } from '../components/Roles';
 import { ListBlock } from '../components/Lists';
-import { Receipt } from '../components/Receipt';
 import { QaList } from '../components/Faq';
 import { LinkRow, TextLink } from '../components/Actions';
 import { useDict, useLang } from '../i18n/useDict';
@@ -38,14 +37,9 @@ export function RegisterPage() {
       </Section>
 
       <Section id="outage">
-        <Box sx={{ display: 'grid', gridTemplateColumns: { md: 'minmax(0,1fr) auto' }, columnGap: { md: 6 }, rowGap: SPACE.content, alignItems: 'center' }}>
-          <Box>
-            <ListBlock label={r.outageLabel} items={r.outage} />
-            <Box sx={{ mt: SPACE.content }}>
-              <TextLink href={`${pathFor({ kind: 'home' }, lang)}#compliance`}>{r.printsLink}</TextLink>
-            </Box>
-          </Box>
-          <Receipt />
+        <ListBlock label={r.outageLabel} items={r.outage} />
+        <Box sx={{ mt: SPACE.content }}>
+          <TextLink href={`${pathFor({ kind: 'home' }, lang)}#compliance`}>{r.printsLink}</TextLink>
         </Box>
       </Section>
 

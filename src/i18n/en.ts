@@ -75,11 +75,6 @@ const en = {
       { label: 'Kitchen', body: 'It prints in the kitchen and at the bar, and the board shows what is still to make.' },
       { label: 'Receipt', body: 'The cashier settles it in cash or by mobile money, and the receipt prints.' },
     ],
-    shots: {
-      note: 'A receipt Easymaz printed. The café on it is our demonstration restaurant.',
-      receiptAlt:
-        'The receipt for table 7: TIN, VAT number, FS number and MRC, dated in the Ethiopian calendar, cashier Abebe, waiter Hanna, 621.00 ETB paid in cash.',
-    },
   },
   compliance: {
     eyebrow: 'Directive 1142/2026',
@@ -276,13 +271,12 @@ const en = {
     description:
       'A code on every table, the menu in Amharic and English, the order straight to the kitchen and the sales register. Part of the sales register, not a separate bill.',
     lede: 'Diners scan the code on the table, order in Amharic or English, and the order goes straight to the kitchen and the sales register. Included, not a separate bill.',
-    shotsLabel: 'What the diner holds',
-    shotsNote: 'Easymaz in use. The café on these screens is our demonstration restaurant.',
-    menuAlt: 'The QR menu on a phone: categories and dishes with prices, in the language the diner chose.',
-    orderAlt: 'An order on a phone: two shiro and a coffee for table 7, with the total before it is sent.',
-    receiptAlt: 'The receipt for table 7: TIN, VAT, FS and MRC at the top, total 621.00.',
-    kitchenAlt: 'The kitchen board: the order for table 7 on a ticket, with what is still to make beside it.',
-    kitchenLabel: 'Where the order goes',
+    flowLabel: 'From the table to the kitchen',
+    flow: [
+      { name: 'Scan', body: 'The code on the table opens the menu in the phone’s browser.' },
+      { name: 'Order', body: 'The diner picks dishes in Amharic or English and sends the order.' },
+      { name: 'Kitchen and sales register', body: 'It prints in the kitchen and waits on the sales register for payment.' },
+    ],
     howLink: 'How an order moves, step by step',
     photoLabel: 'Your menu, from a photograph',
     photoBody:

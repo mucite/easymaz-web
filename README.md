@@ -34,8 +34,8 @@ src/
   theme.ts  palette.css fonts.ts  links.ts
 scripts/
   prerender.mjs         renders each route, generates sitemap, prints word counts
-  shots/                product screenshot capture — see its README
-public/                 static assets, robots.txt, screenshots
+  fetch-prices.mjs      the office price list into src/content/prices.json, before the build
+public/                 static assets and robots.txt
 ```
 
 ## Rules
@@ -48,9 +48,8 @@ public/                 static assets, robots.txt, screenshots
   on a page without something coming off it.
 - **No invented statistics.** Prices are shown as arithmetic the reader can check
   (e.g. monthly rate ÷ 30). No "restaurants lose X%" figures.
-- **Screenshots are real.** Captures of the running product, both languages,
-  invented data, crop and scale but never retouch. See
-  [`scripts/shots/README.md`](scripts/shots/README.md).
+- **No pictures of people or product screenshots.** The site is type, line
+  drawings and the counter diagram.
 - **Characterise paper, not rivals.** The page may say what a notebook can't do;
   it doesn't assert what a competitor's POS does.
 

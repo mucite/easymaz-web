@@ -2,7 +2,6 @@ import { Box, Typography } from '@mui/material';
 import { SPACE } from './layout';
 import { Section } from './Section';
 import { TextLink } from './Actions';
-import { Receipt } from './Receipt';
 import { useDict, useLang } from '../i18n/useDict';
 import { pathFor } from '../routes';
 
@@ -37,7 +36,7 @@ function Step({ step, i }: { step: { label: string; body: string }; i: number })
   );
 }
 
-/** Four steps beside the one receipt they produce. */
+/** Four steps, side by side on a laptop: a real sequence, so they are numbered. */
 export function HowItWorks() {
   const d = useDict();
   const lang = useLang();
@@ -45,31 +44,22 @@ export function HowItWorks() {
   return (
     <Section id="how" tone="tint" eyebrow={d.how.eyebrow} title={d.how.title}>
       <Box
+        component="ol"
         sx={{
+          listStyle: 'none',
+          m: 0,
+          p: 0,
           display: 'grid',
-          gridTemplateColumns: { md: 'minmax(0, 1.2fr) minmax(0, 1fr)' },
-          columnGap: { md: 6 },
-          rowGap: SPACE.content,
-          alignItems: 'center',
+          gridTemplateColumns: { sm: 'repeat(2, minmax(0, 1fr))', lg: 'repeat(4, minmax(0, 1fr))' },
+          gap: SPACE.item,
         }}
       >
-        <Box>
-          <Box component="ol" sx={{ listStyle: 'none', m: 0, p: 0, display: 'grid', rowGap: SPACE.item }}>
-            {d.how.steps.map((step, i) => (
-              <Step key={step.label} step={step} i={i} />
-            ))}
-          </Box>
-          <Box sx={{ mt: SPACE.content }}>
-            <TextLink href={pathFor({ kind: 'qr-menu' }, lang)}>{d.qrMenu.fromHome}</TextLink>
-          </Box>
-        </Box>
-
-        <Box component="figure" sx={{ m: 0, justifySelf: 'center' }}>
-          <Receipt height={{ xs: 400, md: 500 }} />
-          <Typography component="figcaption" sx={{ mt: 1.5, fontSize: '0.875rem', color: 'var(--fg-faint)', textAlign: 'center', maxWidth: '20rem', mx: 'auto' }}>
-            {d.how.shots.note}
-          </Typography>
-        </Box>
+        {d.how.steps.map((step, i) => (
+          <Step key={step.label} step={step} i={i} />
+        ))}
+      </Box>
+      <Box sx={{ mt: SPACE.content }}>
+        <TextLink href={pathFor({ kind: 'qr-menu' }, lang)}>{d.qrMenu.fromHome}</TextLink>
       </Box>
     </Section>
   );

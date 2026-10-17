@@ -3,6 +3,7 @@ import { Shell } from './Section';
 import { PrimaryAction } from './Actions';
 import { SPACE } from './layout';
 import { toneVars } from './tone';
+import { Ribbon } from './Ribbon';
 import { useDict, useLang } from '../i18n/useDict';
 import { pathFor } from '../routes';
 
@@ -13,29 +14,11 @@ import { pathFor } from '../routes';
  * picture: the words are the product's promise, and the product itself is shown further down.
  */
 
-/**
- * The ground behind the hero: ruled like a ledger, the product's own subject, and fading out
- * towards the edges so it never reaches the type at full strength. CSS only: nothing to
- * download, nothing in the way of the first paint.
- */
-const ledger = {
+/** The hero holds the ribbon behind its content. */
+const ground = {
   position: 'relative',
   isolation: 'isolate',
   overflow: 'hidden',
-  '&::before': {
-    content: '""',
-    position: 'absolute',
-    inset: 0,
-    zIndex: -1,
-    pointerEvents: 'none',
-    backgroundImage:
-      'linear-gradient(to right, rgba(16, 24, 40, 0.07) 1px, transparent 1px),' +
-      'linear-gradient(to bottom, rgba(16, 24, 40, 0.07) 1px, transparent 1px)',
-    backgroundSize: '56px 56px',
-    backgroundPosition: 'center top',
-    maskImage: 'radial-gradient(ellipse 70% 75% at 60% 30%, #000 20%, transparent 75%)',
-    WebkitMaskImage: 'radial-gradient(ellipse 70% 75% at 60% 30%, #000 20%, transparent 75%)',
-  },
 } as const;
 
 /** The first sentence of the headline: quiet, but still 3:1 against the page at this size. */
@@ -55,8 +38,9 @@ export function Hero() {
   const [quiet, ...loud] = d.hero.title.split(/(?<=[.።])\s+/);
 
   return (
-    <Box data-tone="base" sx={{ ...toneVars('base'), ...ledger }}>
-      <Shell sx={{ position: 'relative', pt: SPACE.head, pb: SPACE.section }}>
+    <Box data-tone="base" sx={{ ...toneVars('base'), ...ground }}>
+      <Ribbon />
+      <Shell sx={{ position: 'relative', pt: SPACE.head, pb: { xs: '180px', md: '260px' } }}>
         <Typography component="p" sx={{ m: 0, fontSize: '0.9375rem', fontWeight: 600, color: 'var(--fg-dim)' }}>
           {d.hero.eyebrow}
         </Typography>

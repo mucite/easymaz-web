@@ -8,14 +8,22 @@ import { useDict, useLang } from '../i18n/useDict';
 import { pathFor } from '../routes';
 
 
+/**
+ * A real restaurant kitchen behind the board: no people, the pass with its ladles and plates
+ * (Unsplash, Jaz. Mine; free licence), 16:10 in AVIF with WebP as the fallback.
+ */
+const WIDTHS = [880, 1280, 1584] as const;
+const srcset = (ext: 'avif' | 'webp') => WIDTHS.map((w) => `/hero/kitchen-${w}.${ext} ${w}w`).join(', ');
+const SIZES = '(min-width: 1200px) 520px, (min-width: 900px) 46vw, 66vw';
+
 const SCREENS = ['menu', 'order', 'receipt'] as const;
 
 /** The live dot: the action green, on a chip that is white in both themes. */
 const DOT = '#1E5B44';
 
 /**
- * The product stage: the kitchen board on a tablet as the base card (the product only, no
- * people in the picture) and the diner's phone over its bottom left, switched between three
+ * The product stage: a real kitchen (no people) as the base card, the kitchen board on a tablet
+ * over its top right and the diner's phone over its bottom left, switched between three
  * screens by an M3 segmented button. No script: the segments are radio buttons and the stage reads which one is
  * checked with :has(). Every piece is placed in container units (cqw) of the stage, whose shape is
  * fixed by aspect-ratio, so the layout is known before any image arrives and nothing shifts.
@@ -64,8 +72,25 @@ const stageSx = {
     transition: 'transform 200ms cubic-bezier(0.2, 0, 0, 1), box-shadow 200ms',
   },
   '& .device img': { display: 'block', width: '100%', height: '100%' },
-  // The kitchen board is the stage: product only, no people. It sits where a photograph would.
-  '& .tablet': { left: 'var(--photo-l)', top: 'var(--photo-t)', width: 'var(--photo-w)', borderRadius: '2.2cqw', animationDelay: '40ms' },
+  // A real kitchen as the base card, the board on a tablet over its top right. On a phone the
+  // board alone is the stage (see geometrySx).
+  '& .photo': {
+    position: 'absolute',
+    left: 'var(--photo-l)',
+    top: 'var(--photo-t)',
+    width: 'var(--photo-w)',
+    aspectRatio: '16 / 10',
+    borderRadius: '16px',
+    overflow: 'hidden',
+    backgroundColor: 'var(--c-soft)',
+  },
+  '& .photo picture': { display: 'block', height: '100%' },
+  '& .photo img': { display: 'block', width: '100%', height: '100%', objectFit: 'cover' },
+  '& .tablet': { top: 0, right: 0, width: 'var(--tab-w)', borderRadius: '2.2cqw', animationDelay: '40ms' },
+  '@media (max-width: 599.95px)': {
+    '& .photo': { display: 'none' },
+    '& .tablet': { left: 'var(--photo-l)', top: 'var(--photo-t)', right: 'auto', width: 'var(--photo-w)' },
+  },
   '& .tablet .screen': { aspectRatio: '1280 / 800', borderRadius: '1.2cqw', overflow: 'hidden', backgroundColor: '#fff' },
   '& .phone': { left: 0, bottom: 0, width: 'var(--phone-w)', borderRadius: '4.4cqw', zIndex: 2, animationDelay: '140ms' },
   '& .phone .screen': {
@@ -294,6 +319,15 @@ export function Hero() {
 
           <Box sx={{ ...geometrySx, ...switchSx, width: '100%' }}>
             <Box className="stage" sx={stageSx}>
+              <div className="photo">
+                <picture>
+                  <source type="image/avif" srcSet={srcset('avif')} sizes={SIZES} />
+                  <source type="image/webp" srcSet={srcset('webp')} sizes={SIZES} />
+                  {/* Decorative: a kitchen, which the copy beside it does not need described. */}
+                  <img src="/hero/kitchen-1280.webp" width={1280} height={800} alt="" loading="eager" fetchPriority="high" decoding="async" />
+                </picture>
+              </div>
+
               <Box className="device tablet">
                 <Shot className="screen" name="kitchen" lang={lang} alt={d.qrMenu.kitchenAlt} eager />
                 <p className="live">

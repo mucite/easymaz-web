@@ -4,13 +4,17 @@ import { TextLink } from './Actions';
 import { useDict, useLang } from '../i18n/useDict';
 import { pathFor } from '../routes';
 
-/** What each package includes (no figures: every price is in the table on the same page). */
+/**
+ * What each package includes, side by side and equal: neither is picked for the reader, because
+ * which one fits depends only on what is already on their counter (no figures: every price is in
+ * the price list on the same page).
+ */
 export function Packages() {
   const d = useDict();
   const p = d.pricing;
   return (
     <Box sx={{ display: 'grid', gridTemplateColumns: { xs: '1fr', sm: 'repeat(2, minmax(0,1fr))' }, gap: { xs: 2, md: 3 } }}>
-      {p.packages.map((pkg, i) => (
+      {p.packages.map((pkg) => (
         <Stack
           key={pkg.name}
           sx={{
@@ -18,19 +22,11 @@ export function Packages() {
             border: '1px solid var(--rule)',
             borderRadius: '16px',
             backgroundColor: 'var(--surface)',
-            ...(i === 0 ? { borderColor: 'var(--c-primary)', boxShadow: 'inset 0 0 0 1px var(--c-primary)' } : {}),
           }}
         >
-          <Stack direction="row" sx={{ alignItems: 'center', justifyContent: 'space-between', gap: 1, flexWrap: 'wrap' }}>
-            <Typography component="h3" variant="h3" sx={{ color: 'var(--fg)' }}>
-              {pkg.name}
-            </Typography>
-            {i === 0 && (
-              <Box component="span" sx={{ fontSize: '0.8125rem', fontWeight: 600, px: 1.25, py: 0.5, borderRadius: '999px', backgroundColor: 'var(--c-yellow)', color: 'var(--c-on-yellow)' }}>
-                {p.packagesRecommended}
-              </Box>
-            )}
-          </Stack>
+          <Typography component="h3" variant="h3" sx={{ color: 'var(--fg)' }}>
+            {pkg.name}
+          </Typography>
           <Typography variant="body2" sx={{ mt: 1, color: 'var(--fg-dim)' }}>
             {pkg.forWho}
           </Typography>

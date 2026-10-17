@@ -13,18 +13,18 @@
 import { chromium } from 'playwright';
 import { readFile, writeFile } from 'node:fs/promises';
 
-const GEIST = (await readFile('src/assets/fonts/geist.woff2')).toString('base64');
+const MANROPE = (await readFile('src/assets/fonts/manrope.woff2')).toString('base64');
 
 const CARD = `
 <!doctype html><meta charset="utf-8">
 <style>
-  @font-face { font-family: 'Geist'; font-weight: 400 700; src: url(data:font/woff2;base64,${GEIST}) format('woff2'); }
+  @font-face { font-family: 'Manrope'; font-weight: 400 800; src: url(data:font/woff2;base64,${MANROPE}) format('woff2'); }
   * { margin: 0; box-sizing: border-box; }
   body {
     width: 1200px; height: 630px; display: flex; flex-direction: column;
     justify-content: space-between; padding: 76px 84px;
-    background: #FFFFFF; color: #1A1A1A;
-    font-family: Geist, sans-serif; font-feature-settings: 'tnum';
+    background: #F5F7F5; color: #10201A;
+    font-family: Manrope, sans-serif; font-feature-settings: 'tnum';
   }
   .mark { display: flex; align-items: center; gap: 18px; }
   .disc { width: 48px; height: 48px; border-radius: 50%; background: #1E5B44;
@@ -32,7 +32,7 @@ const CARD = `
   .name { font-size: 40px; font-weight: 700; letter-spacing: -0.02em; }
   h1 { font-size: 84px; line-height: 1.04; letter-spacing: -0.035em; max-width: 14em; font-weight: 600; }
   .foot { display: flex; align-items: center; gap: 18px; font-size: 26px; color: #6B6B6B; }
-  .dot { width: 14px; height: 14px; border-radius: 50%; background: #F5C400; }
+  .dot { width: 14px; height: 14px; border-radius: 50%; background: #2F8A5F; }
   .accent { color: #1E5B44; font-weight: 600; }
 </style>
 <div class="mark"><div class="disc">e</div><div class="name">Easymaz</div></div>

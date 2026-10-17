@@ -107,7 +107,7 @@ export function PriceGroups() {
             py: { xs: 2.5, md: 3 },
             backgroundColor: 'var(--c-soft)',
             borderTop: '1px solid var(--rule)',
-            boxShadow: 'inset 4px 0 0 var(--c-yellow)',
+            boxShadow: 'inset 4px 0 0 var(--c-mark)',
           }}
         >
           <Box>

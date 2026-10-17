@@ -18,7 +18,7 @@ export function toneVars(tone: Tone) {
       '--rule': 'var(--c-deep-rule)',
       '--rule-strong': 'var(--c-on-deep-dim)',
       '--surface': 'var(--c-surface)',
-      '--accent': 'var(--c-yellow)',
+      '--accent': 'var(--c-mark)',
       '--mat': 'var(--c-mat)',
       '--mat-pad': 'var(--c-mat-pad)',
     } as const;

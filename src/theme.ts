@@ -3,26 +3,26 @@ import { createTheme, type Theme } from '@mui/material/styles';
 /**
  * Easymaz design tokens, shared with the diner app's brand.
  *
- * Deep green carries the brand, links and every primary action. Adey yellow is only a small
- * highlight: the call chip, a badge, the calculator's result marker. Grounds are Square-style
- * neutrals: white, a #F7F7F7 band, #E6E6E6 hairlines, near-black and neutral grey text. The values the page paints with live as CSS
+ * One colour family, Easymaz green: deep green carries the brand, links and every primary action;
+ * a lighter green marks results and a green tint fills chips. Grounds are faint green-greys with
+ * white panels and green-black text. The values the page paints with live as CSS
  * custom properties in palette.css (so the prerendered HTML is right in both themes before any
  * script runs); these copies are for the few places that need a colour in JavaScript.
  */
 export const tokens = {
   green: '#1E5B44',
   greenDark: '#164634',
-  yellow: '#F5C400',
-  paper: '#FFFFFF',
-  band: '#F7F7F7',
-  ink: '#1A1A1A',
-  grey: '#6B6B6B',
-  line: '#E6E6E6',
-  nightGround: '#121212',
+  mark: '#2F8A5F',
+  paper: '#F5F7F5',
+  band: '#ECF1ED',
+  ink: '#10201A',
+  grey: '#586A61',
+  line: '#DCE4DE',
+  nightGround: '#0F1613',
 } as const;
 
 /** One family for everything; Ethiopic falls through to Noto Sans Ethiopic in the same stack. */
-const body = "'Geist', 'Geist Fallback', 'Noto Sans Ethiopic', system-ui, sans-serif";
+const body = "'Manrope', 'Manrope Fallback', 'Noto Sans Ethiopic', system-ui, sans-serif";
 const display = body;
 
 export const fonts = { display, body };
@@ -44,35 +44,36 @@ export function buildTheme(mode: 'light' | 'dark'): Theme {
     palette: {
       mode,
       primary: { main: dark ? '#6FC39B' : tokens.green, contrastText: dark ? '#0F2219' : '#FFFFFF' },
-      secondary: { main: tokens.yellow, contrastText: tokens.ink },
-      background: { default: dark ? tokens.nightGround : tokens.paper, paper: dark ? '#1F1F1F' : '#FFFFFF' },
+      secondary: { main: tokens.mark, contrastText: '#FFFFFF' },
+      background: { default: dark ? tokens.nightGround : tokens.paper, paper: dark ? '#1A2420' : '#FFFFFF' },
       text: {
         primary: dark ? '#F2F2F2' : tokens.ink,
         secondary: dark ? '#A3A3A3' : tokens.grey,
       },
       divider: dark ? '#2E2E2E' : tokens.line,
     },
-    shape: { borderRadius: 10 },
+    // M3 shape scale: medium (12px) for fields and small surfaces; cards use large (16px).
+    shape: { borderRadius: 12 },
     typography: {
       fontFamily: body,
-      // Headings: Geist, semibold, tracked in at display sizes. Clean and calm.
+      // Headings: Manrope, bold, tracked in at display sizes. Clean and calm.
       h1: {
         fontFamily: display,
-        fontWeight: 600,
+        fontWeight: 700,
         fontSize: 'clamp(2.375rem, 5.4vw, 4rem)',
-        lineHeight: 1.04,
-        letterSpacing: '-0.022em',
+        lineHeight: 1.05,
+        letterSpacing: '-0.035em',
       },
       h2: {
         fontFamily: display,
-        fontWeight: 600,
+        fontWeight: 700,
         fontSize: 'clamp(1.875rem, 3.6vw, 2.75rem)',
         lineHeight: 1.1,
-        letterSpacing: '-0.02em',
+        letterSpacing: '-0.03em',
       },
       h3: {
         fontFamily: display,
-        fontWeight: 600,
+        fontWeight: 700,
         fontSize: 'clamp(1.3125rem, 2.2vw, 1.625rem)',
         lineHeight: 1.2,
         letterSpacing: '-0.02em',
@@ -107,7 +108,7 @@ export function buildTheme(mode: 'light' | 'dark'): Theme {
           ':lang(am) h1, :lang(am) h2, :lang(am) h3': { letterSpacing: '0', lineHeight: 1.3 },
           ':lang(am) p, :lang(am) li, :lang(am) dd': { lineHeight: 1.75 },
           ':lang(am) h1': { fontSize: 'clamp(2rem, 4.6vw, 3.25rem)' },
-          '::selection': { background: tokens.yellow, color: tokens.ink },
+          '::selection': { background: '#CFE5D8', color: tokens.ink },
           // One visible focus ring for everything.
           'a:focus-visible, button:focus-visible, input:focus-visible, [tabindex]:focus-visible, [role="radio"]:focus-visible': {
             outline: '3px solid var(--c-focus)',
@@ -123,13 +124,17 @@ export function buildTheme(mode: 'light' | 'dark'): Theme {
       MuiButton: {
         defaultProps: { disableElevation: true, disableRipple: true },
         styleOverrides: {
+          // Material 3 common buttons: a full (stadium) shape, a medium-weight label, and a
+          // state layer on hover rather than a different colour. 48px tall, M3's touch target.
           root: {
-            borderRadius: 10,
-            paddingInline: 20,
+            borderRadius: 999,
+            paddingInline: 24,
             paddingBlock: 10,
-            minHeight: 44,
+            minHeight: 48,
             lineHeight: 1.25,
-            transition: 'background-color 120ms, border-color 120ms',
+            fontWeight: 600,
+            letterSpacing: '0.01em',
+            transition: 'background-color 120ms, border-color 120ms, box-shadow 120ms',
           },
           contained: {
             backgroundColor: 'var(--c-primary)',
@@ -138,11 +143,14 @@ export function buildTheme(mode: 'light' | 'dark'): Theme {
           },
           outlined: {
             borderWidth: 1,
-            borderColor: 'var(--rule-strong)',
-            color: 'var(--fg)',
-            '&:hover': { borderColor: 'var(--fg)', backgroundColor: 'transparent' },
+            borderColor: 'var(--c-rule-strong)',
+            color: 'var(--c-primary)',
+            '&:hover': {
+              borderColor: 'var(--c-rule-strong)',
+              backgroundColor: 'color-mix(in srgb, var(--c-primary) 8%, transparent)',
+            },
           },
-          sizeSmall: { minHeight: 38, paddingBlock: 6, paddingInline: 14, fontSize: '0.9375rem' },
+          sizeSmall: { minHeight: 40, paddingBlock: 6, paddingInline: 16, fontSize: '0.9375rem' },
         },
       },
       MuiLink: { defaultProps: { underline: 'none' } },

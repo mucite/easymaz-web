@@ -61,7 +61,7 @@ export default function App({ route, lang }: { route: Route; lang: Lang }) {
         >
           {d.nav.skip}
         </Box>
-        <Header route={route} sections={route.kind === 'home'} contactHere={hasContact(route)} />
+        <Header route={route} contactHere={hasContact(route)} />
         <Box component="main" id="main">
           {route.kind === 'home' && (
             <>

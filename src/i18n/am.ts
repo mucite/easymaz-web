@@ -224,9 +224,9 @@ const am: Resources = {
     // The counter, drawn — see the note in en.ts.
     setup: {
       label: 'በመደርደሪያዎ ላይ የሚቀመጠው',
-      switchLabel: 'ጥቅል',
-      we: 'እኛ የምናቀርበው',
-      you: 'እርስዎ የሚያቀርቡት',
+      legend: 'መሠረታዊ ሚኒ ፒሲውን ያካትታል። ሙሉ ተከላ እዚህ የተሳሉትን ሁሉ ያካትታል።',
+      both: 'በመሠረታዊም በሙሉ ተከላም',
+      turnkeyOnly: 'በሙሉ ተከላ፣ ወይም የራስዎ',
       items: {
         terminal: 'የPOS ተርሚናል፣ 15 ኢንች',
         minipc: 'ሚኒ ፒሲ፣ ኢዚማዝ የሚሠራበት',
@@ -236,7 +236,6 @@ const am: Resources = {
       },
     },
     packagesLabel: 'እያንዳንዱ ጥቅል የሚያካትተው',
-    packagesRecommended: 'ብዙ ምግብ ቤቶች የሚመርጡት',
     packagesWeLabel: 'እኛ የምናቀርበው',
     packagesYouLabel: 'እርስዎ የሚያቀርቡት',
     packagesPayLabel: 'ክፍያ',

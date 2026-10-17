@@ -77,8 +77,8 @@ let template = (await readFile(join(DIST, 'index.html'), 'utf8')).replace(/\s*<!
  * the browser has no idea which of them to fetch first, which is the situation this is fixing.
  */
 const FIRST_SCREEN_FACES = {
-  en: [/^geist-.*\.woff2$/],
-  am: [/^ethiopic-.*\.woff2$/, /^geist-.*\.woff2$/],
+  en: [/^manrope-.*\.woff2$/],
+  am: [/^ethiopic-.*\.woff2$/, /^manrope-.*\.woff2$/],
 };
 
 const assets = await readdir(join(DIST, 'assets'));
@@ -247,8 +247,8 @@ notFound = notFound.replace(/\s*<script type="module"[^>]*><\/script>/, '');
 notFound = notFound.replace(
   '</head>',
   `    <style>
-      body { margin: 0; font-family: Geist, system-ui, sans-serif; color: #1A1A1A; background: #FFFFFF; }
-      body:lang(am), [lang='am'] { font-family: Geist, 'Noto Sans Ethiopic', system-ui, sans-serif; }
+      body { margin: 0; font-family: Manrope, system-ui, sans-serif; color: #10201A; background: #F5F7F5; }
+      body:lang(am), [lang='am'] { font-family: Manrope, 'Noto Sans Ethiopic', system-ui, sans-serif; }
       main { max-width: 42rem; margin: 0 auto; padding: 4rem 1.5rem 5rem; }
       section + section { margin-top: 4rem; padding-top: 3rem; border-top: 1px solid #0002; }
       .code { font-size: 0.9rem; font-weight: 600; color: #1E5B44; margin: 0; }
@@ -256,7 +256,7 @@ notFound = notFound.replace(
       ul { padding-left: 1.1rem; line-height: 2; }
       a { color: inherit; }
       @media (prefers-color-scheme: dark) {
-        body { color: #F2F2F2; background: #121212; }
+        body { color: #EEF3EF; background: #0F1613; }
         section + section { border-color: #FFF3; }
       }
     </style>

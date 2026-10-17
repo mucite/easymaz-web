@@ -8,7 +8,6 @@ import { HOME, pathFor, type Route } from '../routes';
 import { useDict, useLang } from '../i18n/useDict';
 import { APP_URL } from '../links';
 
-const sectionLinks = ['how', 'reports', 'compliance', 'plans'] as const;
 
 /**
  * One row: the mark, the pages, and at the right the number and the one action.
@@ -16,7 +15,7 @@ const sectionLinks = ['how', 'reports', 'compliance', 'plans'] as const;
  * Static HTML. The menu dialog, the theme toggle and the live support number are wired up by a
  * few lines in src/main.tsx through the data- attributes here; no framework runs for the header.
  */
-export function Header({ route, sections, contactHere }: { route: Route; sections: boolean; contactHere: boolean }) {
+export function Header({ route, contactHere }: { route: Route; contactHere: boolean }) {
   const d = useDict();
   const lang = useLang();
   const home = pathFor(HOME, lang);
@@ -31,9 +30,9 @@ export function Header({ route, sections, contactHere }: { route: Route; section
     { href: pathFor({ kind: 'addis' }, lang), label: d.addis.navLabel },
     { href: pathFor({ kind: 'guides' }, lang), label: d.guides.navLabel },
   ];
-  const navItems = sections
-    ? [...sectionLinks.map((k) => ({ href: `#${k}`, label: d.nav[k] })), pages[4]]
-    : pages;
+  // The same five places on every page, home included: a menu that changes from page to page is
+  // one a visitor has to learn twice, and it is the site's main internal linking for search.
+  const navItems = pages;
   const here = pathFor(route, lang);
 
   const navSx = {
@@ -62,7 +61,7 @@ export function Header({ route, sections, contactHere }: { route: Route; section
     '&:hover': { borderColor: 'var(--rule-strong)' },
   } as const;
 
-  /** The support number: a yellow chip with the handset, and the number beside it where it fits. */
+  /** The support number: a green chip with the handset, and the number beside it where it fits. */
   const phoneLink = (showNumber: object) => (
     <Box
       component="a"
@@ -74,7 +73,7 @@ export function Header({ route, sections, contactHere }: { route: Route; section
       <Box
         component="span"
         aria-hidden
-        sx={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 36, height: 36, borderRadius: '10px', backgroundColor: 'var(--c-yellow)', color: 'var(--c-on-yellow)' }}
+        sx={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', width: 36, height: 36, borderRadius: '10px', backgroundColor: 'var(--c-chip)', color: 'var(--c-on-chip)' }}
       >
         <PhoneIcon size={18} />
       </Box>

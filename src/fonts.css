@@ -1,20 +1,21 @@
 /*
  * Fonts, self-hosted and cut to what the page sets (scripts/fonts/subset.py).
  *
- * Geist for all Latin text: one variable file, weight 400 to 700, 17 KB, so body text and
+ * Manrope for all Latin text: one variable file, weight 400 to 800, 21 KB, so body text and
  * headings come from the same file and one preload covers the first screen.
  * Noto Sans Ethiopic for Amharic: one variable file, weight 400 to 700, fetched only when Ethiopic
  * text is on the page (unicode-range).
  *
- * Geist has a metric-matched local fallback, so the swap from Arial does not move the layout.
+ * Manrope has a metric-matched local fallback (widths and line metrics measured against Arial),
+ * so the swap does not move the layout.
  */
 
 @font-face {
-  font-family: 'Geist';
+  font-family: 'Manrope';
   font-style: normal;
-  font-weight: 400 700;
+  font-weight: 400 800;
   font-display: swap;
-  src: url('./assets/fonts/geist.woff2') format('woff2');
+  src: url('./assets/fonts/manrope.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+2013, U+2018-201D, U+2022, U+2026, U+2212;
 }
 
@@ -28,10 +29,10 @@
 }
 
 @font-face {
-  font-family: 'Geist Fallback';
+  font-family: 'Manrope Fallback';
   src: local('Arial'), local('ArialMT'), local('Helvetica');
-  size-adjust: 103.4%;
-  ascent-override: 97.2%;
-  descent-override: 28.5%;
+  size-adjust: 103.3%;
+  ascent-override: 103.2%;
+  descent-override: 29%;
   line-gap-override: 0%;
 }

@@ -152,9 +152,9 @@ const en = {
     supportNote: 'Phone help every day, 8:00 to 22:00. Paid 3, 6 or 12 months up front at the same monthly rate.',
     setup: {
       label: 'What goes on your counter',
-      switchLabel: 'Package',
-      we: 'We provide',
-      you: 'You provide',
+      legend: 'Core brings the mini PC. Turnkey brings everything drawn here.',
+      both: 'In Core and Turnkey',
+      turnkeyOnly: 'In Turnkey, or your own',
       items: {
         terminal: 'POS terminal, 15-inch',
         minipc: 'Mini PC, runs Easymaz',
@@ -164,7 +164,6 @@ const en = {
       },
     },
     packagesLabel: 'What each package includes',
-    packagesRecommended: 'Most restaurants',
     packagesWeLabel: 'We provide',
     packagesYouLabel: 'You provide',
     packagesPayLabel: 'Payment',

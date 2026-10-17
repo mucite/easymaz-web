@@ -1,6 +1,6 @@
 """Builds the two self-hosted web fonts in src/assets/fonts/ from the npm packages.
 
-  geist.woff2     Geist, Latin only, variable weight 400 to 700. One file for the whole Latin
+  manrope.woff2   Manrope, Latin only, variable weight 400 to 800. One file for the whole Latin
                   page (body and headings), so one preload covers everything above the fold.
   ethiopic.woff2  Noto Sans Ethiopic, the Ethiopic syllabary block (U+1200 to U+137F, what
                   Amharic uses), variable weight 400 to 700. Fetched only when Ethiopic text is
@@ -30,10 +30,10 @@ def build(src, out, unicodes, limits, features):
 
 
 build(
-    'node_modules/@fontsource-variable/geist/files/geist-latin-wght-normal.woff2',
-    'src/assets/fonts/geist.woff2',
+    'node_modules/@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2',
+    'src/assets/fonts/manrope.woff2',
     [*range(0x20, 0x7F), *range(0xA0, 0x100), *PUNCT],
-    {'wght': (400, 700)},
+    {'wght': (400, 800)},
     ['kern', 'liga', 'calt', 'tnum', 'lnum', 'case'],
 )
 build(

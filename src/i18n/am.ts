@@ -34,7 +34,7 @@ const am: Resources = {
     // Same order as the English: the money, the law, the outage, then the menu. See the note
     // there for why the QR menu no longer opens the sentence a search result shows.
     description:
-      'ለኢትዮጵያ ካፌዎችና ምግብ ቤቶች ካሽ ሬጅስተር እና የሽያጭ መመዝገቢያ። እያንዳንዱን ብር ማን እንደተቀበለ ይሰይማል፤ ቲን፣ የተእታ ቁጥር፣ FS እና MRC የያዘ ደረሰኝ ያትማል፤ ኢንተርኔት ሲቋረጥም ይሸጣል። በኪራይ ሳይሆን ገዝተው ይወስዱታል። የመመሪያ ቁጥር 1142/2026 ምዝገባ ተዘጋጅቷል፤ ሚኒስቴሩ ሲከፍተው ይጀምራል።',
+      'ለኢትዮጵያ ካፌዎችና ምግብ ቤቶች ካሽ ሬጅስተር። እያንዳንዱን ብር ማን እንደተቀበለ ይሰይማል፤ ቲን፣ የተእታ ቁጥር፣ FS እና MRC ያትማል፤ ኢንተርኔት ሲቋረጥም ይሸጣል። የሚገዛ እንጂ የሚከራይ አይደለም።',
   },
   nav: {
     reports: 'ሪፖርት',

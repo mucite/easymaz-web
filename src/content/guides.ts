@@ -78,7 +78,7 @@ export const GUIDES: Guide[] = [
      */
     slug: 'cash-register-price-ethiopia',
     published: true,
-    updated: '2026-10-05',
+    updated: '2026-10-22',
     about: 'Sales register prices in Ethiopia',
     text: {
       en: {
@@ -90,7 +90,7 @@ export const GUIDES: Guide[] = [
         // The searched phrase, as typed; "sales register" carries the rest of the page.
         title: 'Cash register machine price in Ethiopia (2026)',
         description:
-          'Cash register machine price in Ethiopia, 2026: the Easymaz sales register is {$core} with VAT for Core. The five charges every quote should list, and how to compare them.',
+          'Cash register machine price in Ethiopia, 2026: a machine, a rented system and a bought one, costed over three years. Easymaz Core is {$core} with VAT.',
         standfirst:
           'Ask three suppliers in Addis what a sales register costs and you will get three numbers that do not describe the same thing. One is a machine, one is a monthly fee, one is a licence with the hardware quoted separately. The price that matters is what the restaurant has paid by the end of its third year, and a quote only tells you that if it names every charge.',
         blocks: [
@@ -221,7 +221,8 @@ export const GUIDES: Guide[] = [
                 href: '/guides/accredited-sales-register-supplier/',
               },
               { label: 'The Easymaz price page, line by line', href: '/pricing/' },
-              { label: 'The Easymaz price list, as a PDF', href: '/easymaz-cash-register-price-list.pdf' },
+              { label: 'How to check the MRC on a receipt', href: '/guides/check-cash-register-mrc/' },
+              { label: 'The Easymaz price list, as a PDF', href: '/pricing/price-list/' },
             ],
           },
         ],
@@ -229,7 +230,7 @@ export const GUIDES: Guide[] = [
       am: {
         title: 'የካሽ ሬጅስተር ማሽን ዋጋ በኢትዮጵያ (2026)',
         description:
-          'የካሽ ሬጅስተር ማሽን ዋጋ በኢትዮጵያ፣ 2026፦ ኢዚማዝ መሠረታዊ {$core} ተ.እ.ታ.ን ጨምሮ። ለኢትዮጵያ ምግብ ቤት ካሽ ሬጅስተር ስንት ያስከፍላል፦ ዋጋ ማቅረቢያ መዘርዘር ያለባቸው አምስት ክፍያዎች፣ መግዛትን ከመከራየት ጋር እንዴት ማወዳደር እንደሚቻል፣ እና የእኛ ሙሉ ዋጋ።',
+          'የካሽ ሬጅስተር ማሽን ዋጋ በኢትዮጵያ፣ 2026፦ ማሽን፣ ኪራይና ግዢ በሦስት ዓመት ሲሰሉ። ኢዚማዝ መሠረታዊ {$core} ተ.እ.ታ.ን ጨምሮ።',
         standfirst:
           'በአዲስ አበባ ሦስት አቅራቢዎችን ካሽ ሬጅስተር ስንት ነው ብለው ቢጠይቁ አንድ ዓይነት ነገር የማይገልጹ ሦስት ቁጥሮች ያገኛሉ። አንዱ ማሽን ነው፣ አንዱ ወርሃዊ ክፍያ ነው፣ አንዱ ደግሞ መሣሪያው ለብቻው የተጠቀሰበት ፈቃድ ነው። የሚያስፈልገው ዋጋ ምግብ ቤቱ በሦስተኛው ዓመት መጨረሻ የከፈለው ጠቅላላ ገንዘብ ነው፤ ዋጋ ማቅረቢያ ይህን የሚነግርዎት ሁሉንም ክፍያ ከጠቀሰ ብቻ ነው።',
         blocks: [
@@ -351,7 +352,149 @@ export const GUIDES: Guide[] = [
                 href: '/am/guides/accredited-sales-register-supplier/',
               },
               { label: 'የኢዚማዝ ዋጋ ገጽ፣ መስመር በመስመር', href: '/am/pricing/' },
-              { label: 'የኢዚማዝ የዋጋ ዝርዝር፣ በPDF', href: '/am/easymaz-cash-register-price-list.pdf' },
+              { label: 'በደረሰኝ ላይ ያለውን MRC እንዴት እንደሚያረጋግጡ', href: '/am/guides/check-cash-register-mrc/' },
+              { label: 'የኢዚማዝ የዋጋ ዝርዝር፣ በPDF', href: '/am/pricing/price-list/' },
+            ],
+          },
+        ],
+      },
+    },
+  },
+  {
+    /**
+     * "check cash register machine mrc" ranks at about 7 against a two-paragraph section buried in
+     * the price guide, and gets no clicks: the result answers a price question for somebody asking
+     * how to read a receipt. This is that answer on a page of its own.
+     *
+     * <p>It says what the four numbers are and how to read them off paper. It does not point at an
+     * online MRC lookup, because the Ministry has not published one we can link to, and a guide that
+     * sends a reader to a checker that does not exist is a guide they stop trusting.
+     */
+    slug: 'check-cash-register-mrc',
+    published: true,
+    updated: '2026-10-22',
+    about: 'The machine registration code (MRC) on Ethiopian fiscal receipts',
+    text: {
+      en: {
+        title: 'How to check a cash register MRC on a receipt',
+        description:
+          'What the MRC on an Ethiopian receipt is, how to read it beside the TIN, VAT and FS numbers, and what to check on a sample receipt before you buy.',
+        standfirst:
+          'Every fiscal receipt printed in Ethiopia carries four numbers that say who sold, on which machine, and which receipt this is. The MRC is the one that names the machine. Reading it takes a minute, and it is the quickest test of whether a sales register is what its supplier says it is.',
+        blocks: [
+          { h: 'The short answer' },
+          {
+            p: [
+              'MRC is the machine registration code: the number that ties a receipt to the registered sales register that printed it. Look for it near the top or the foot of the receipt, beside the TIN and the FS number. Every receipt from the same register carries the same MRC; a receipt with no MRC did not come from a registered machine.',
+            ],
+          },
+          { h: 'The four numbers on a fiscal receipt' },
+          {
+            list: [
+              'TIN: the seller’s taxpayer identification number. It names the business.',
+              'VAT number: printed when the business is registered for VAT. A business that is not registered has none, and its receipt charges no VAT.',
+              'FS number: the receipt’s own number in the register’s sequence. Each receipt is one higher than the last.',
+              'MRC: the machine registration code. It names the register, and it does not change from one receipt to the next.',
+            ],
+          },
+          { h: 'How to check a receipt' },
+          {
+            list: [
+              'All four are printed where they apply, legibly, on the paper itself.',
+              'The TIN is the business you paid, not another one.',
+              'Two receipts from the same counter carry the same MRC, and their FS numbers run in order.',
+              'For an owner: the MRC on your receipts matches the one on your register’s registration papers. If it does not, ask the supplier and your tax office before the register prints another receipt.',
+            ],
+          },
+          { h: 'Before you buy a register' },
+          {
+            p: [
+              'Ask the supplier for a printed sample receipt and look for all four numbers. A machine that cannot print them is not one you can sell through. Then ask who registers the machine with the Ministry of Revenues and how long it takes, because the MRC is issued by that registration, not by the supplier.',
+            ],
+          },
+          { h: 'What Directive 1142/2026 adds' },
+          {
+            p: [
+              'The directive approves sales register systems and the suppliers behind them, not only the machine, and Article 19(1) puts the duty to issue a valid invoice on the business that made the sale. Registration under it switches on when the Ministry of Revenues publishes its technical specification. Until then, ask any supplier how its system will be accredited; our six questions cover it.',
+            ],
+          },
+          {
+            p: [
+              'This guide is written by Easymaz, which sells a sales register that prints all four numbers. It is for restaurant owners, not legal or tax advice; your accountant or the Ministry of Revenues is the authority on your registration.',
+            ],
+          },
+          { h: 'Check it yourself' },
+          {
+            links: [
+              { label: 'Ministry of Revenues, Ethiopia', href: 'https://www.mor.gov.et/' },
+              { label: 'Our guide to Directive 1142/2026', href: '/guides/directive-1142-2026/' },
+              {
+                label: 'Six questions to ask any supplier about accreditation',
+                href: '/guides/accredited-sales-register-supplier/',
+              },
+              { label: 'Cash register machine price in Ethiopia', href: '/guides/cash-register-price-ethiopia/' },
+            ],
+          },
+        ],
+      },
+      am: {
+        title: 'የካሽ ሬጅስተር MRC በደረሰኝ ላይ እንዴት እንደሚረጋገጥ',
+        description:
+          'በኢትዮጵያ ደረሰኝ ላይ ያለው MRC ምንድን ነው፣ ከቲን፣ ከተእታ ቁጥርና ከFS ቁጥር ጋር እንዴት እንደሚነበብ፣ እና ከመግዛትዎ በፊት በናሙና ደረሰኝ ላይ ምን እንደሚያረጋግጡ።',
+        standfirst:
+          'በኢትዮጵያ የሚታተም እያንዳንዱ የታክስ ደረሰኝ ማን እንደሸጠ፣ በየትኛው ማሽን እንደሆነና ይህ የትኛው ደረሰኝ እንደሆነ የሚናገሩ አራት ቁጥሮችን ይይዛል። ማሽኑን የሚለየው MRC ነው። ማንበቡ አንድ ደቂቃ ይወስዳል፤ ካሽ ሬጅስተሩ አቅራቢው የሚለው መሆኑን ለማወቅም ፈጣኑ ፈተና ነው።',
+        blocks: [
+          { h: 'አጭሩ መልስ' },
+          {
+            p: [
+              'MRC የማሽን መመዝገቢያ ኮድ ነው፦ ደረሰኙን ካተመው የተመዘገበ ካሽ ሬጅስተር ጋር የሚያገናኘው ቁጥር። በደረሰኙ ላይኛው ወይም ታችኛው ክፍል፣ ከቲንና ከFS ቁጥር አጠገብ ይፈልጉት። ከአንድ ካሽ ሬጅስተር የሚወጡ ደረሰኞች ሁሉ አንድ ዓይነት MRC አላቸው፤ MRC የሌለው ደረሰኝ ከተመዘገበ ማሽን አልወጣም።',
+            ],
+          },
+          { h: 'በታክስ ደረሰኝ ላይ ያሉት አራት ቁጥሮች' },
+          {
+            list: [
+              'ቲን፦ የሻጩ የግብር ከፋይ መለያ ቁጥር። ንግዱን ይለያል።',
+              'የተእታ ቁጥር፦ ንግዱ ለተእታ ከተመዘገበ ይታተማል። ያልተመዘገበ ንግድ የለውም፤ ደረሰኙም ተእታ አያስከፍልም።',
+              'FS ቁጥር፦ የደረሰኙ የራሱ ተከታታይ ቁጥር። እያንዳንዱ ደረሰኝ ከቀዳሚው በአንድ ይበልጣል።',
+              'MRC፦ የማሽን መመዝገቢያ ኮድ። ካሽ ሬጅስተሩን ይለያል፤ ከደረሰኝ ወደ ደረሰኝ አይቀየርም።',
+            ],
+          },
+          { h: 'ደረሰኝን እንዴት እንደሚያረጋግጡ' },
+          {
+            list: [
+              'አራቱም በሚመለከታቸው ቦታ በግልጽ በወረቀቱ ላይ ታትመዋል።',
+              'ቲኑ የከፈሉት ንግድ ነው፤ የሌላ አይደለም።',
+              'ከአንድ ካውንተር የወጡ ሁለት ደረሰኞች አንድ ዓይነት MRC አላቸው፤ የFS ቁጥሮቻቸውም በቅደም ተከተል ናቸው።',
+              'ለባለቤቱ፦ በደረሰኞችዎ ላይ ያለው MRC በካሽ ሬጅስተሩ የምዝገባ ሰነድ ላይ ካለው ጋር ይመሳሰላል። ካልተመሳሰለ፣ ካሽ ሬጅስተሩ ሌላ ደረሰኝ ከማተሙ በፊት አቅራቢውንና የግብር ቢሮዎን ይጠይቁ።',
+            ],
+          },
+          { h: 'ካሽ ሬጅስተር ከመግዛትዎ በፊት' },
+          {
+            p: [
+              'አቅራቢውን የታተመ የናሙና ደረሰኝ ይጠይቁና አራቱንም ቁጥሮች ይፈልጉ። እነዚህን ማተም የማይችል ማሽን የሚሸጡበት አይደለም። ከዚያ ማሽኑን በገቢዎች ሚኒስቴር ማን እንደሚያስመዘግበውና ምን ያህል ጊዜ እንደሚወስድ ይጠይቁ፤ MRC የሚሰጠው በዚያ ምዝገባ ነው እንጂ በአቅራቢው አይደለም።',
+            ],
+          },
+          { h: 'መመሪያ 1142/2026 የሚጨምረው' },
+          {
+            p: [
+              'መመሪያው ማሽኑን ብቻ ሳይሆን የካሽ ሬጅስተር ሥርዓቶችንና ከጀርባቸው ያሉ አቅራቢዎችን ያጸድቃል፤ አንቀጽ 19(1) ትክክለኛ ደረሰኝ የመስጠትን ግዴታ ሽያጩን ባደረገው ንግድ ላይ ያደርጋል። በእሱ መሠረት ምዝገባ የሚጀምረው የገቢዎች ሚኒስቴር ቴክኒካዊ መግለጫውን ሲያወጣ ነው። እስከዚያ ማንኛውንም አቅራቢ ሥርዓቱ እንዴት እውቅና እንደሚያገኝ ይጠይቁ፤ ስድስቱ ጥያቄዎቻችን ይሸፍኑታል።',
+            ],
+          },
+          {
+            p: [
+              'ይህን ማብራሪያ የጻፈው አራቱንም ቁጥሮች የሚያትም ካሽ ሬጅስተር የሚሸጠው ኢዚማዝ ነው። ለምግብ ቤት ባለቤቶች የተጻፈ ነው እንጂ የሕግ ወይም የታክስ ምክር አይደለም፤ ስለ ምዝገባዎ የሂሳብ ባለሙያዎ ወይም የገቢዎች ሚኒስቴር ነው የሚያውቀው።',
+            ],
+          },
+          { h: 'ራስዎ ያረጋግጡ' },
+          {
+            links: [
+              { label: 'የገቢዎች ሚኒስቴር፣ ኢትዮጵያ', href: 'https://www.mor.gov.et/' },
+              { label: 'ስለ መመሪያ 1142/2026 ያዘጋጀነው ማብራሪያ', href: '/am/guides/directive-1142-2026/' },
+              {
+                label: 'ስለ እውቅና ለማንኛውም አቅራቢ የሚጠየቁ ስድስት ጥያቄዎች',
+                href: '/am/guides/accredited-sales-register-supplier/',
+              },
+              { label: 'የካሽ ሬጅስተር ማሽን ዋጋ በኢትዮጵያ', href: '/am/guides/cash-register-price-ethiopia/' },
             ],
           },
         ],

@@ -628,9 +628,9 @@ function lastmodFor(route: Route): string | null {
  * URL stops believing the rest. Move it when the copy on the page moves.
  */
 const PAGE_UPDATED: Partial<Record<Route['kind'], string>> = {
-  pricing: '2026-10-05',
+  pricing: '2026-10-22',
   'qr-menu': '2026-09-13',
-  register: '2026-10-05',
+  register: '2026-10-22',
   addis: '2026-09-22',
 };
 

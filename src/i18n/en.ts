@@ -14,7 +14,7 @@ const en = {
     langShort: 'EN',
     title: 'Restaurant POS and Sales Register in Ethiopia | Easymaz',
     description:
-      'Sales register for cafés and restaurants in Ethiopia. Shows who took every birr, prints your TIN, VAT, FS and MRC on receipts, keeps selling when the internet drops. Bought, not rented. Directive 1142/2026 registration built in for when the Ministry opens it.',
+      'Sales register for cafés and restaurants in Ethiopia: shows who took every birr, prints TIN, VAT, FS and MRC, keeps selling offline. Bought, not rented.',
   },
   nav: {
     reports: 'Reports',
@@ -141,7 +141,7 @@ const en = {
     eyebrow: 'Pricing',
     title: 'Easymaz sales register price in Ethiopia',
     description:
-      'Sales register price in Ethiopia: Core from {$core} with VAT, bought not rented. Turnkey equipment quoted on the day.',
+      'Sales register price in Ethiopia: Core {$core} with VAT, bought not rented, every line itemised. Print the price list or save it as a PDF.',
     lede: 'Pay once and Easymaz is yours. Every price includes VAT, with the net price and VAT underneath.',
     supportNote: 'Phone help every day, 8:00 to 22:00. Paid 3, 6 or 12 months up front at the same monthly rate.',
     setup: {
@@ -293,9 +293,11 @@ const en = {
   register: {
     eyebrow: 'The sales register',
     navLabel: 'Sales register',
-    title: 'Cash register machine in Ethiopia: what arrives',
+    // The supplier query, not the price one: the price guide answers "price", and two pages
+    // competing for one query split the ranking between them.
+    title: 'Cash register supplier for restaurants in Ethiopia',
     description:
-      'Cash register machine for restaurants in Ethiopia: the Easymaz sales register prints TIN, VAT, FS and MRC on every receipt and records each sale by cashier.',
+      'Easymaz supplies, installs and supports the sales register in Addis Ababa. It prints TIN, VAT, FS and MRC on every receipt and records each sale by cashier.',
     lede: 'Five pieces on your counter, installed and tested with you: what arrives, who sees what, and what it does the evening the power goes.',
     arrivesNote: 'Mini PC: Intel N100 or N150, 16GB, 512GB NVMe, 2.5GbE.',
     rolesLabel: 'What each person sees',

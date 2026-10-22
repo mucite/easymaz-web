@@ -104,6 +104,21 @@ export const GUIDES: Guide[] = [
               'What any other quote is worth depends on which of the five charges below it includes. That is the rest of this guide.',
             ],
           },
+          /* Straight after the answer, because most people searching "machine price" want a
+             stand-alone fiscal machine, and the first thing to settle is whether that is enough. */
+          { h: 'A machine or a system: which suits your restaurant' },
+          {
+            p: [
+              'Decide this before you compare prices. A machine and a system are different purchases, and the cheaper one is only cheaper if it does what the restaurant needs.',
+            ],
+          },
+          {
+            list: [
+              'One counter, no waiters, no kitchen tickets: a stand-alone fiscal machine may be all the law and the business need. A full system is more than this restaurant will use.',
+              'Unsure the restaurant will trade for three years, or short of cash this month: renting asks less on the first day, and that can matter more than what it costs by the third year.',
+              'Waiters, a kitchen, and a plan to stay: a bought system pays for itself against a monthly fee, and it is the one that records who took which order and which payment.',
+            ],
+          },
           { h: 'Why the numbers do not compare' },
           {
             p: [
@@ -150,14 +165,6 @@ export const GUIDES: Guide[] = [
           {
             p: [
               'For a rented system, do the same sum: the monthly fee times thirty-six, plus any setup fee, plus the hardware. To take a round number that is nobody’s actual price, a fee of 10,000 ETB a month is 360,000 ETB before the hardware, and nothing is yours at the end. Put each quote you receive through the same lines and the totals compare.',
-            ],
-          },
-          { h: 'Which kind suits which restaurant' },
-          {
-            list: [
-              'One counter, no waiters, no kitchen tickets: a stand-alone fiscal machine may be all the law and the business need. A full system is more than this restaurant will use.',
-              'Unsure the restaurant will trade for three years, or short of cash this month: renting asks less on the first day, and that can matter more than what it costs by the third year.',
-              'Waiters, a kitchen, and a plan to stay: a bought system pays for itself against a monthly fee, and it is the one that records who took which order and which payment.',
             ],
           },
           { h: 'The cheapest register is the one you buy once' },
@@ -241,6 +248,19 @@ export const GUIDES: Guide[] = [
               'የሌላ ማንኛውም ዋጋ ማቅረቢያ ዋጋ ከታች ካሉት አምስት ክፍያዎች የትኞቹን እንደሚያካትት ይወሰናል። የቀረው ማብራሪያ ስለዚያ ነው።',
             ],
           },
+          { h: 'ማሽን ወይስ ሥርዓት፦ ለምግብ ቤትዎ የሚስማማው የትኛው ነው' },
+          {
+            p: [
+              'ዋጋ ከማወዳደርዎ በፊት ይህን ይወስኑ። ማሽንና ሥርዓት የተለያዩ ግዢዎች ናቸው፤ ርካሹ ርካሽ የሚሆነው ምግብ ቤቱ የሚፈልገውን ከሠራ ብቻ ነው።',
+            ],
+          },
+          {
+            list: [
+              'አንድ ካውንተር፣ አስተናጋጅ የሌለው፣ ወደ ኩሽና ትእዛዝ የማይላክበት፦ ለብቻው የሚቆም የታክስ ማሽን ሕጉና ንግዱ የሚፈልጉት ሁሉ ሊሆን ይችላል። ሙሉ ሥርዓት ይህ ምግብ ቤት ከሚጠቀመው በላይ ነው።',
+              'ምግብ ቤቱ ለሦስት ዓመት እንደሚሠራ እርግጠኛ ካልሆኑ፣ ወይም በዚህ ወር ገንዘብ ካጠረዎት፦ መከራየት በመጀመሪያው ቀን ያነሰ ይጠይቃል፤ ይህም በሦስተኛው ዓመት ከሚያስከፍለው በላይ ሊያስፈልግ ይችላል።',
+              'አስተናጋጆች፣ ኩሽና፣ እና የመቆየት ዕቅድ ካለ፦ የሚገዛ ሥርዓት ከወርሃዊ ክፍያ አንጻር ራሱን ይከፍላል፤ የትኛውን ትእዛዝና የትኛውን ክፍያ ማን እንደወሰደ የሚመዘግበውም እሱ ነው።',
+            ],
+          },
           { h: 'ቁጥሮቹ ለምን አይወዳደሩም' },
           {
             p: [
@@ -284,14 +304,6 @@ export const GUIDES: Guide[] = [
           {
             p: [
               'ለሚከራይ ሥርዓትም ያንኑ ሂሳብ ይሥሩ፦ ወርሃዊ ክፍያው በሠላሳ ስድስት ተባዝቶ፣ ከማስጀመሪያ ክፍያና ከመሣሪያው ጋር። የማንም ትክክለኛ ዋጋ ያልሆነ ክብ ቁጥር ብንወስድ፣ በወር 10,000 ብር የሆነ ክፍያ ከመሣሪያው በፊት 360,000 ብር ይሆናል፤ በመጨረሻም የእርስዎ የሆነ ነገር የለም። የሚቀርብልዎትን እያንዳንዱን ዋጋ በእነዚሁ መስመሮች ያስሉ፤ ድምሮቹ ይወዳደራሉ።',
-            ],
-          },
-          { h: 'የትኛው ዓይነት ለየትኛው ምግብ ቤት ይሆናል' },
-          {
-            list: [
-              'አንድ ካውንተር፣ አስተናጋጅ የሌለው፣ ወደ ኩሽና ትእዛዝ የማይላክበት፦ ለብቻው የሚቆም የታክስ ማሽን ሕጉና ንግዱ የሚፈልጉት ሁሉ ሊሆን ይችላል። ሙሉ ሥርዓት ይህ ምግብ ቤት ከሚጠቀመው በላይ ነው።',
-              'ምግብ ቤቱ ለሦስት ዓመት እንደሚሠራ እርግጠኛ ካልሆኑ፣ ወይም በዚህ ወር ገንዘብ ካጠረዎት፦ መከራየት በመጀመሪያው ቀን ያነሰ ይጠይቃል፤ ይህም በሦስተኛው ዓመት ከሚያስከፍለው በላይ ሊያስፈልግ ይችላል።',
-              'አስተናጋጆች፣ ኩሽና፣ እና የመቆየት ዕቅድ ካለ፦ የሚገዛ ሥርዓት ከወርሃዊ ክፍያ አንጻር ራሱን ይከፍላል፤ የትኛውን ትእዛዝና የትኛውን ክፍያ ማን እንደወሰደ የሚመዘግበውም እሱ ነው።',
             ],
           },
           { h: 'ርካሹ ካሽ ሬጅስተር አንድ ጊዜ የሚገዙት ነው' },

@@ -111,7 +111,7 @@ export default function Calculator({ lang, copy }: CalculatorProps) {
 
         <fieldset className="calc-field">
           <legend className="calc-label">{copy.term}</legend>
-          <div className="seg">
+          <div className="seg seg-short">
             {TERMS.map((t) => (
               <label key={t}>
                 <input type="radio" name={`${id}-term`} value={t} checked={term === t} onChange={() => setTerm(t)} />

@@ -168,6 +168,11 @@
   color: var(--fg-faint);
   border-style: dashed;
 }
+/* Short labels ("12 months") stay on one line, even three across on a phone. */
+.seg-short span {
+  white-space: nowrap;
+  padding-inline: 6px;
+}
 .seg small {
   display: block;
   font-size: 0.75rem;

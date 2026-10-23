@@ -34,9 +34,10 @@ const CARD = `
   .foot { display: flex; align-items: center; gap: 18px; font-size: 26px; color: #6B6B6B; }
   .dot { width: 14px; height: 14px; border-radius: 50%; background: #6AB187; }
   .accent { color: #10201A; font-weight: 600; }
+  .note { color: #583C6A; }
 </style>
 <div class="mark"><div class="disc">e</div><div class="name">Easymaz</div></div>
-<h1>Every birr counted.<br>Every receipt on record.</h1>
+<h1><span class="note">Every birr counted.</span><br>Every receipt on record.</h1>
 <div class="foot"><span class="dot"></span><span class="accent">Sales register for cafés and restaurants</span><span>in Ethiopia</span></div>`;
 
 const browser = await chromium.launch();

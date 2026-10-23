@@ -94,10 +94,10 @@
       repo. It is public by design — it ships in the page to every visitor — so
       it lives here rather than in an environment variable. Change it here.
 
-      The chat bubble uses Crisp's preset green theme, not its default blue, so it
-      sits with the logo green. Crisp takes a named theme here, not a hex value.
+      The chat bubble's colour (the logo green, #6AB187) is set in the Crisp
+      dashboard, not here: a theme pushed from the page would override it.
     -->
-    <script type="text/javascript">window.$crisp=[["config","color:theme",["green"]]];window.CRISP_WEBSITE_ID="4653999b-c70f-40df-a39f-f56b9e77e99a";(function(){function load(){var d=document,s=d.createElement("script");s.src="https://client.crisp.chat/l.js";s.async=1;d.getElementsByTagName("head")[0].appendChild(s);}function queue(){"requestIdleCallback"in window?requestIdleCallback(load,{timeout:3000}):setTimeout(load,1200);}document.readyState==="complete"?queue():addEventListener("load",queue);})();</script>
+    <script type="text/javascript">window.$crisp=[];window.CRISP_WEBSITE_ID="4653999b-c70f-40df-a39f-f56b9e77e99a";(function(){function load(){var d=document,s=d.createElement("script");s.src="https://client.crisp.chat/l.js";s.async=1;d.getElementsByTagName("head")[0].appendChild(s);}function queue(){"requestIdleCallback"in window?requestIdleCallback(load,{timeout:3000}):setTimeout(load,1200);}document.readyState==="complete"?queue():addEventListener("load",queue);})();</script>
   </head>
   <body>
     <div id="root"></div>

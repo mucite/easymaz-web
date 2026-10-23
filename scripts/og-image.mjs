@@ -27,13 +27,13 @@ const CARD = `
     font-family: Manrope, sans-serif; font-feature-settings: 'tnum';
   }
   .mark { display: flex; align-items: center; gap: 18px; }
-  .disc { width: 48px; height: 48px; border-radius: 50%; background: #1E5B44;
+  .disc { width: 48px; height: 48px; border-radius: 50%; background: #6AB187;
           display: grid; place-items: center; color: #FFFFFF; font-size: 28px; font-weight: 700; }
   .name { font-size: 40px; font-weight: 700; letter-spacing: -0.02em; }
   h1 { font-size: 84px; line-height: 1.04; letter-spacing: -0.035em; max-width: 14em; font-weight: 600; }
   .foot { display: flex; align-items: center; gap: 18px; font-size: 26px; color: #6B6B6B; }
-  .dot { width: 14px; height: 14px; border-radius: 50%; background: #2F8A5F; }
-  .accent { color: #1E5B44; font-weight: 600; }
+  .dot { width: 14px; height: 14px; border-radius: 50%; background: #6AB187; }
+  .accent { color: #10201A; font-weight: 600; }
 </style>
 <div class="mark"><div class="disc">e</div><div class="name">Easymaz</div></div>
 <h1>Every birr counted.<br>Every receipt on record.</h1>

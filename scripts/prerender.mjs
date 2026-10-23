@@ -251,7 +251,7 @@ notFound = notFound.replace(
       body:lang(am), [lang='am'] { font-family: Manrope, 'Noto Sans Ethiopic', system-ui, sans-serif; }
       main { max-width: 42rem; margin: 0 auto; padding: 4rem 1.5rem 5rem; }
       section + section { margin-top: 4rem; padding-top: 3rem; border-top: 1px solid #0002; }
-      .code { font-size: 0.9rem; font-weight: 600; color: #1E5B44; margin: 0; }
+      .code { font-size: 0.9rem; font-weight: 600; color: #18181B; margin: 0; }
       h1 { font-size: 1.6rem; margin: 0.5rem 0 1rem; }
       ul { padding-left: 1.1rem; line-height: 2; }
       a { color: inherit; }

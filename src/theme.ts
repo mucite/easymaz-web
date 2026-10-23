@@ -3,16 +3,16 @@ import { createTheme, type Theme } from '@mui/material/styles';
 /**
  * Easymaz design tokens, shared with the diner app's brand.
  *
- * One colour family, Easymaz green: deep green carries the brand, links and every primary action;
- * a lighter green marks results and a green tint fills chips. Grounds are faint green-greys with
+ * One colour family, Easymaz green: the logo's #6AB187 carries the brand, link underlines and
+ * every primary action, always with ink on it, never white. Grounds are faint green-greys with
  * white panels and green-black text. The values the page paints with live as CSS
  * custom properties in palette.css (so the prerendered HTML is right in both themes before any
  * script runs); these copies are for the few places that need a colour in JavaScript.
  */
 export const tokens = {
-  green: '#1E5B44',
-  greenDark: '#00432E',
-  mark: '#1E5B44',
+  green: '#6AB187',
+  greenDark: '#5A9F76',
+  mark: '#6AB187',
   paper: '#FAFAFA',
   band: '#F4F4F5',
   ink: '#18181B',
@@ -41,8 +41,8 @@ export function buildTheme(): Theme {
     cssVariables: false,
     palette: {
       mode: 'light',
-      primary: { main: tokens.green, contrastText: '#FFFFFF' },
-      secondary: { main: tokens.mark, contrastText: '#FFFFFF' },
+      primary: { main: tokens.green, contrastText: tokens.ink },
+      secondary: { main: tokens.mark, contrastText: tokens.ink },
       background: { default: tokens.paper, paper: '#FFFFFF' },
       text: { primary: tokens.ink, secondary: tokens.grey },
       divider: tokens.line,
@@ -141,7 +141,7 @@ export function buildTheme(): Theme {
           outlined: {
             borderWidth: 1,
             borderColor: 'var(--c-rule-strong)',
-            color: 'var(--c-primary)',
+            color: 'var(--c-fg)',
             '&:hover': {
               borderColor: 'var(--c-rule-strong)',
               backgroundColor: 'color-mix(in srgb, var(--c-primary) 8%, transparent)',

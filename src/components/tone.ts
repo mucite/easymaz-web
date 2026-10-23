@@ -38,14 +38,14 @@ export function toneVars(tone: Tone) {
   } as const;
 }
 
-/** A text link: the action green, underlined thinly, firmer on hover. Secondary actions are these, not buttons. */
+/** A text link: ink, underlined in the logo green, thicker on hover. Secondary actions are these, not buttons. */
 export const textLinkSx = {
   fontWeight: 600,
-  color: 'var(--accent)',
+  color: 'var(--fg)',
   textDecoration: 'underline',
-  textDecorationThickness: '1px',
+  textDecorationThickness: '2px',
   textUnderlineOffset: '4px',
-  textDecorationColor: 'color-mix(in srgb, currentColor 45%, transparent)',
-  transition: 'text-decoration-color 120ms',
-  '&:hover': { textDecorationColor: 'currentColor' },
+  textDecorationColor: 'var(--accent)',
+  transition: 'text-decoration-thickness 120ms',
+  '&:hover': { textDecorationThickness: '3px' },
 } as const;

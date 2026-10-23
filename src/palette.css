@@ -4,9 +4,10 @@
  *
  * Surfaces are true neutrals (no green tint): page, alternate band, white panels, 1px hairlines,
  * ink text in three steps. Faint text #6A6A72 keeps AA (4.8:1) on the band #F4F4F5.
- * Green (#1E5B44) is the action colour and nothing else: the filled primary button,
- * links, the focus ring, check marks, the selected segment and the live dot. Keep theme.ts
- * `tokens` in step.
+ * Green is the logo's own #6AB187 and the action colour, nothing else: the filled primary
+ * button, link underlines, check marks, the selected segment and the live dot. It is a mid
+ * green, so text never sits in it on a light ground (2.4:1): buttons carry ink, links are ink
+ * with a green underline, and the focus ring is ink. Keep theme.ts `tokens` in step.
  */
 
 :root {
@@ -19,14 +20,14 @@
   --c-rule: #E4E4E7;
   --c-rule-strong: #A1A1AA;
   --c-surface: #FFFFFF;
-  --c-accent: #1E5B44;
-  --c-primary: #1E5B44;
-  --c-primary-hover: #00432E;
-  --c-on-primary: #FFFFFF;
+  --c-accent: #6AB187;
+  --c-primary: #6AB187;
+  --c-primary-hover: #5A9F76;
+  --c-on-primary: #18181B;
   --c-mark: #18181B;
   --c-chip: #F4F4F5;
   --c-on-chip: #18181B;
-  --c-focus: #1E5B44;
+  --c-focus: #18181B;
   --c-soft: #F4F4F5;
   --c-error: #BA1A1A;
   --c-shadow: 0 1px 2px rgba(0, 0, 0, 0.06), 0 8px 24px rgba(0, 0, 0, 0.06);
@@ -36,7 +37,7 @@
   --c-on-deep: #FAFAFA;
   --c-on-deep-dim: rgba(250, 250, 250, 0.78);
   --c-deep-rule: rgba(255, 255, 255, 0.14);
-  --c-deep-accent: #96D3B6;
+  --c-deep-accent: #6AB187;
 
   --c-solid: #FFFFFF;
   --c-mat: transparent;

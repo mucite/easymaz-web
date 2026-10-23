@@ -28,7 +28,7 @@ export function GuideIndex() {
                     rowGap: 1,
                     py: 3,
                     textDecoration: 'none',
-                    '&:hover h2': { color: 'var(--accent)' },
+                    '&:hover h2': { textDecoration: 'underline', textDecorationColor: 'var(--accent)', textDecorationThickness: '3px', textUnderlineOffset: '6px' },
                   }}
                 >
                   <Typography sx={{ fontSize: '1rem', color: 'var(--fg-faint)' }}>

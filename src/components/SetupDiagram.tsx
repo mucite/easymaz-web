@@ -54,7 +54,7 @@ export function SetupDiagram() {
   const turnkey = '&:has(input[value="turnkey"]:checked)';
   const show = { display: 'inline' };
   const hide = { display: 'none' };
-  const ourLabel = { fill: 'var(--c-primary)', color: 'var(--c-primary)', fontWeight: 600 };
+  const ourLabel = { fill: 'var(--fg)', color: 'var(--fg)', fontWeight: 600 };
 
   // Nothing is picked to begin with: each part says which package brings it. Picking a package
   // then answers for that package alone, "We bring it" or "You bring it", and Turnkey draws every

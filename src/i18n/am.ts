@@ -101,14 +101,14 @@ const am: Resources = {
   },
   how: {
     eyebrow: 'ኦርደር እንዴት ይንቀሳቀሳል',
-    title: 'አራት ደረጃ፤ አንድ ኦርደር።',
+    title: 'አራት ደረጃ፤ አንድ የተመዘገበ ኦርደር።',
     // Labels only — the panel under each step shows what its sentence used to
     // describe. See the note in en.ts.
     steps: [
-      { label: 'ስካን', body: 'ደንበኛ በጠረጴዛው ላይ ያለውን ኮድ ቃኝቶ ሜኑውን በአማርኛ ወይም በእንግሊዝኛ ያነባል።' },
-      { label: 'ኦርደር', body: 'ራሱ ይልካል፤ ወይም አስተናጋጅ በካሽ ሬጅስተሩ ላይ ይይዘዋል።' },
-      { label: 'ኩሽና', body: 'በኩሽናና በባር ይታተማል፤ ቦርዱም ገና የሚሠራውን ያሳያል።' },
-      { label: 'ደረሰኝ', body: 'ካሸሩ በጥሬ ገንዘብ ወይም በሞባይል ክፍያ ይዘጋዋል፤ የሚታተመውም ይህ ነው።' },
+      { label: 'ኦርደር', body: 'አስተናጋጁ ኦርደሩን በካሽ ሬጅስተሩ ላይ በራሱ ስም ይይዛል።' },
+      { label: 'ኩሽና', body: 'በኩሽናና በባር ይታተማል። ያለ ቲኬት የሚሠራ ምግብ የለም።' },
+      { label: 'ክፍያ', body: 'ካሸሩ ያንኑ ኦርደር በጥሬ ገንዘብ ወይም በሞባይል ክፍያ ይዘጋዋል።' },
+      { label: 'ደረሰኝ', body: 'ቲን፣ የተእታ ቁጥር፣ FS እና MRC ያለበት ደረሰኝ ይታተማል፤ ሽያጩም ተመዝግቦ ይቀመጣል።' },
     ],
 
     // The four screens, captured from Easymaz rather than drawn — see the long
@@ -373,7 +373,7 @@ const am: Resources = {
       },
     ],
     // The link from the home page's four steps.
-    fromHome: 'የQR ሜኑው ምን እንደሚሠራ',
+    fromHome: 'ደንበኞች በጠረጴዛው ላይ ባለው QR ኮድም ማዘዝ ይችላሉ',
   },
   /**
    * የካሽ ሬጅስተር ገጽ. Built as Amharic, wanting a native speaker's eye like the rest of this file.

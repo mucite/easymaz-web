@@ -66,12 +66,12 @@ const en = {
   },
   how: {
     eyebrow: 'How an order moves',
-    title: 'Four steps, one order.',
+    title: 'Four steps, one order on record.',
     steps: [
-      { label: 'Scan', body: 'A diner scans the code on the table and reads the menu in Amharic or English.' },
-      { label: 'Order', body: 'They send it themselves, or a waiter takes the order on the sales register.' },
-      { label: 'Kitchen', body: 'It prints in the kitchen and at the bar, and the board shows what is still to make.' },
-      { label: 'Receipt', body: 'The cashier settles it in cash or by mobile money, and the receipt prints.' },
+      { label: 'Order', body: 'The waiter takes the order on the sales register, under their own name.' },
+      { label: 'Kitchen', body: 'It prints in the kitchen and at the bar. Nothing is made without a ticket.' },
+      { label: 'Pay', body: 'The cashier settles that same order in cash or by mobile money.' },
+      { label: 'Receipt', body: 'The receipt prints with your TIN, VAT number, FS and MRC, and the sale is on record.' },
     ],
   },
   compliance: {
@@ -288,7 +288,7 @@ const en = {
       { q: 'Does the diner need to install anything?', a: 'No. The menu opens in the phone’s browser from the code on the table.' },
       { q: 'Is the menu in Amharic?', a: 'Amharic and English. The diner chooses; you keep one menu.' },
     ],
-    fromHome: 'What the QR menu does',
+    fromHome: 'Diners can also order from a QR code on the table',
   },
   register: {
     eyebrow: 'The sales register',

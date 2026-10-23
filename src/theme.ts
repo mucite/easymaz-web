@@ -4,7 +4,7 @@ import { createTheme, type Theme } from '@mui/material/styles';
  * Easymaz design tokens, shared with the diner app's brand.
  *
  * One colour family, Easymaz green: the logo's #6AB187 carries the brand, link underlines and
- * every primary action, always with ink on it, never white. Grounds are faint green-greys with
+ * every primary action, with white on it, as in the logo. Grounds are faint green-greys with
  * white panels and green-black text. The values the page paints with live as CSS
  * custom properties in palette.css (so the prerendered HTML is right in both themes before any
  * script runs); these copies are for the few places that need a colour in JavaScript.
@@ -41,8 +41,8 @@ export function buildTheme(): Theme {
     cssVariables: false,
     palette: {
       mode: 'light',
-      primary: { main: tokens.green, contrastText: tokens.ink },
-      secondary: { main: tokens.mark, contrastText: tokens.ink },
+      primary: { main: tokens.green, contrastText: '#FFFFFF' },
+      secondary: { main: tokens.mark, contrastText: '#FFFFFF' },
       background: { default: tokens.paper, paper: '#FFFFFF' },
       text: { primary: tokens.ink, secondary: tokens.grey },
       divider: tokens.line,

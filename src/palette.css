@@ -5,9 +5,9 @@
  * Surfaces are true neutrals (no green tint): page, alternate band, white panels, 1px hairlines,
  * ink text in three steps. Faint text #6A6A72 keeps AA (4.8:1) on the band #F4F4F5.
  * Green is the logo's own #6AB187 and the action colour, nothing else: the filled primary
- * button, link underlines, check marks, the selected segment and the live dot. It is a mid
- * green, so text never sits in it on a light ground (2.4:1): buttons carry ink, links are ink
- * with a green underline, and the focus ring is ink. Keep theme.ts `tokens` in step.
+ * button, link underlines, check marks, the selected segment and the live dot. Buttons and
+ * selected segments carry white, as the logo's "e" does. It is a mid green, so it is never a
+ * text colour on a light ground (2.4:1): links are ink with a green underline, the focus ring is ink. Keep theme.ts `tokens` in step.
  */
 
 :root {
@@ -23,7 +23,7 @@
   --c-accent: #6AB187;
   --c-primary: #6AB187;
   --c-primary-hover: #5A9F76;
-  --c-on-primary: #18181B;
+  --c-on-primary: #FFFFFF;
   --c-mark: #18181B;
   --c-chip: #F4F4F5;
   --c-on-chip: #18181B;

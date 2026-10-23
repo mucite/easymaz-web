@@ -22,8 +22,11 @@ const ground = {
   '& a:focus-visible': { outlineColor: 'var(--c-on-deep)' },
 } as const;
 
-/** The first sentence of the headline: quiet, but still well over 3:1 on the darkened footage. */
-const QUIET = 'rgba(250, 250, 250, 0.68)';
+/**
+ * The first sentence of the headline, "Every birr counted.", in the violet of the 200 birr note
+ * (2020 series), sampled from the note's lilac. Over 4:1 on the darkened footage.
+ */
+const QUIET = '#A17EB1';
 
 /**
  * A café counter, muted and looping, under an ink veil. Rendered as plain HTML so it plays with

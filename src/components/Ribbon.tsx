@@ -1,6 +1,6 @@
 /**
- * The hero's ground: two ribbons of fine strands sweeping across the lower half, in the brand's
- * greens running to a cool teal. Drawn here, not downloaded: a few dozen curves, each a hair
+ * The hero's ground: two ribbons of fine strands sweeping across the lower half, in the violets of
+ * the 200 birr note (2020 series), to match "Every birr counted." Drawn here, not downloaded: a few dozen curves, each a hair
  * apart, read as silk. Decorative only, so hidden from assistive technology.
  */
 
@@ -42,15 +42,15 @@ export function Ribbon() {
     >
       <defs>
         <linearGradient id="rb-a" x1="0" x2="1" y1="0" y2="0">
-          <stop offset="0" stopColor="#1E5B44" stopOpacity="0" />
-          <stop offset="0.25" stopColor="#2E8B62" stopOpacity="0.55" />
-          <stop offset="0.7" stopColor="#1F8A85" stopOpacity="0.6" />
-          <stop offset="1" stopColor="#5BC0C7" stopOpacity="0.25" />
+          <stop offset="0" stopColor="#583C6A" stopOpacity="0" />
+          <stop offset="0.25" stopColor="#826292" stopOpacity="0.6" />
+          <stop offset="0.7" stopColor="#A17EB1" stopOpacity="0.6" />
+          <stop offset="1" stopColor="#C29AD0" stopOpacity="0.3" />
         </linearGradient>
         <linearGradient id="rb-b" x1="0" x2="1" y1="0" y2="0">
-          <stop offset="0" stopColor="#7CC59B" stopOpacity="0.1" />
-          <stop offset="0.5" stopColor="#3FA07A" stopOpacity="0.4" />
-          <stop offset="1" stopColor="#1E5B44" stopOpacity="0" />
+          <stop offset="0" stopColor="#C29AD0" stopOpacity="0.12" />
+          <stop offset="0.5" stopColor="#A17EB1" stopOpacity="0.4" />
+          <stop offset="1" stopColor="#583C6A" stopOpacity="0" />
         </linearGradient>
         {/* Fades the ribbons in from nothing at the top, so they never sit under the headline. */}
         <linearGradient id="rb-fade" x1="0" x2="0" y1="0" y2="1">

@@ -100,7 +100,7 @@ export const GUIDES: Guide[] = [
           { h: 'The short answer' },
           {
             p: [
-              'A complete sales register for an Ethiopian restaurant is a six-figure purchase in birr: the software, the computer it runs on, a receipt printer, a cash drawer and backup power. Easymaz Core is {$core} with VAT included, paid once, for the licence and the mini PC; you bring the screen, the printer, the drawer and the UPS. Turnkey brings everything, installed, with the equipment quoted after a visit. Support is optional, at {$professional} a month.',
+              'A complete sales register for an Ethiopian restaurant is a six-figure purchase in birr: the software, the computer it runs on, a receipt printer, a cash drawer and backup power. Easymaz is a different purchase, and a smaller one: it takes the orders, runs the kitchen and keeps the table’s bill, while your own register goes on issuing the receipts. Easymaz Core is {$core} with VAT included, paid once, for the licence and the mini PC; you bring the screen, the printer, the drawer and the UPS. Turnkey brings everything, installed, with the equipment quoted after a visit. Support is optional, at {$professional} a month.',
               'What any other quote is worth depends on which of the five charges below it includes. That is the rest of this guide.',
             ],
           },
@@ -432,7 +432,7 @@ export const GUIDES: Guide[] = [
           },
           {
             p: [
-              'This guide is written by Easymaz, which sells a sales register that prints all four numbers. It is for restaurant owners, not legal or tax advice; your accountant or the Ministry of Revenues is the authority on your registration.',
+              'This guide is written by Easymaz, which supplies an order, kitchen and table system for restaurants. Easymaz is not an accredited sales register and issues no receipts: the restaurant keeps issuing them on the machine it already has. This is for restaurant owners, not legal or tax advice; your accountant or the Ministry of Revenues is the authority on your registration.',
             ],
           },
           { h: 'Check it yourself' },

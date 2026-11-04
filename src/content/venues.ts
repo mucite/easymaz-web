@@ -55,9 +55,9 @@ export const VENUES: Venue[] = [
     updated: '2026-09-23',
     text: {
       en: {
-        title: 'What a bar needs from a sales register',
+        title: 'What a bar needs from an order system',
         description:
-          'A bar loses money between the bottle and the sales register. What a sales register can name (who poured it, who rang it, what closed the evening) and what it cannot.',
+          'A bar loses money between the bottle and the till. What an order system can name (who poured it, who rang it, what closed the evening) and what it cannot.',
         standfirst:
           'In a bar, drink goes from shelf to glass in seconds, and whether it is rung up is decided in those seconds. Here is what a register fixes, and what it does not.',
         blocks: [
@@ -82,7 +82,7 @@ export const VENUES: Venue[] = [
           {
             p: [
               'Easymaz does not count bottles or measure pours. If nothing is rung, nothing is recorded.',
-              'What changes: the sales register says exactly what was sold, by whom and when. Count the shelf against it, and the gap becomes a fact instead of a suspicion.',
+              'What changes: Easymaz says exactly what was ordered, by whom and when. Count the shelf against it, and the gap becomes a fact instead of a suspicion.',
             ],
           },
           { h: 'When the power goes' },
@@ -183,7 +183,7 @@ export const VENUES: Venue[] = [
     updated: '2026-09-23',
     text: {
       en: {
-        title: 'A sales register for a hotel restaurant',
+        title: 'An order system for a hotel restaurant',
         description:
           'Three outlets, three registers, one owner’s report. And a straight answer about the room folio, which Easymaz does not post to.',
         standfirst:
@@ -297,7 +297,7 @@ export const VENUES: Venue[] = [
     updated: '2026-09-23',
     text: {
       en: {
-        title: 'A sales register for fast food and juice houses',
+        title: 'An order system for fast food and juice houses',
         description:
           'No tables, no waiters, a queue that has to keep moving, and a drawer that has to add up at the end of a shift. What changes when the dining room is a counter.',
         standfirst:
@@ -307,7 +307,7 @@ export const VENUES: Venue[] = [
           {
             p: [
               'Order, payment and handover happen in one go. Every second at the register is a second added to the queue.',
-              'The money is mostly small cash through one pair of hands per shift: easy to lose, and easy to account for if the sales register knows whose shift it was.',
+              'The money is mostly small cash through one pair of hands per shift: easy to lose, and easy to account for if the system knows whose shift it was.',
             ],
           },
           { h: 'What a counter needs' },

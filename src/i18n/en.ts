@@ -6,20 +6,21 @@
  *  - No figure from the price list is typed here. Use a placeholder such as {$licence}; see
  *    `tokens()` in src/pricing.ts for the list. They are filled in at build from prices.json.
  *  - No em dashes or en dashes in visible text. Sentence case. Short plain sentences.
- *  - It is a "sales register", never a "till".
+ *  - Easymaz is not a sales register and never says it is. It takes orders, runs the kitchen
+ *    and keeps the table's bill. The restaurant's own register issues the receipt.
  */
 const en = {
   meta: {
     langName: 'English',
     langShort: 'EN',
-    title: 'Restaurant POS and Sales Register in Ethiopia | Easymaz',
+    title: 'Restaurant order and kitchen system in Ethiopia | Easymaz',
     description:
-      'Sales register for cafés and restaurants in Ethiopia: shows who took every birr, prints TIN, VAT, FS and MRC, keeps selling offline. Bought, not rented.',
+      'Easymaz records every order at the table, under the name of whoever took it, prints the kitchen ticket and keeps the table’s bill. At closing your total sits beside what your register rang. Bought, not rented.',
   },
   nav: {
     reports: 'Reports',
     how: 'How it works',
-    compliance: 'Receipts',
+    compliance: 'Your register',
     plans: 'Pricing',
     contact: 'Call us',
     /** The one primary action, everywhere: the callback form. */
@@ -34,9 +35,9 @@ const en = {
     language: 'Language',
   },
   hero: {
-    eyebrow: 'Sales register for cafés and restaurants in Ethiopia',
-    title: 'Every birr counted. Every receipt on record.',
-    points: ['See who took the money.', 'Your TIN, VAT, FS and MRC on every receipt.', 'Sells on when the internet drops.', 'Yours to keep. No rent.'],
+    eyebrow: 'Orders, kitchen and tables for cafés and restaurants in Ethiopia',
+    title: 'Every order on record, before the money moves.',
+    points: ['See who took every order.', 'The kitchen cooks from a ticket, never a shout.', 'At closing, your total beside what your register rang.', 'Yours to keep. No rent.'],
     primary: 'Ask for a call',
     secondary: 'See prices',
     tour: 'How it works',
@@ -68,17 +69,17 @@ const en = {
     eyebrow: 'How an order moves',
     title: 'Four steps, one order on record.',
     steps: [
-      { label: 'Order', body: 'The waiter takes the order on the sales register, under their own name.' },
+      { label: 'Order', body: 'The waiter takes the order at the table, under their own name.' },
       { label: 'Kitchen', body: 'It prints in the kitchen and at the bar. Nothing is made without a ticket.' },
-      { label: 'Pay', body: 'The cashier settles that same order in cash or by mobile money.' },
-      { label: 'Receipt', body: 'The receipt prints with your TIN, VAT number, FS and MRC, and the sale is on record.' },
+      { label: 'Bill', body: 'The table’s bill adds up as it goes. Combine it or split it at the end.' },
+      { label: 'Closing', body: 'You ring the sale on your own register as you do today. Easymaz shows both totals side by side.' },
     ],
   },
   compliance: {
     eyebrow: 'Directive 1142/2026',
     guideLink: 'Read the guide to Directive 1142/2026',
-    title: 'Built for Directive 1142/2026, not patched for it.',
-    lede: 'The receipt is now a legal document. The responsibility is yours, not your software’s.',
+    title: 'Your receipts stay where they are.',
+    lede: 'Easymaz does not issue receipts. You keep the register you have, and Easymaz gives you a second record to check it against.',
     /** Empty on purpose: nothing renders until a real date or fine is known. Never guess. */
     deadline: '',
     deadlineLine: 'Compliant receipts are required from {{deadline}}.',
@@ -86,16 +87,16 @@ const en = {
     penaltyLine: 'A non-compliant receipt carries a penalty of {{penalty}}.',
     facts: [
       {
-        title: 'Your details on every receipt',
-        body: 'TIN, VAT number, FS and MRC on the slip and the diner’s phone, in the Ethiopian calendar.',
+        title: 'Your register still issues the receipt',
+        body: 'It prints the legal receipt exactly as it does today. Easymaz prints the table’s bill, marked clearly as not a fiscal document.',
       },
       {
-        title: 'A record an inspector can read',
-        body: 'Every receipt, cancellation and refund is logged and can be exported.',
+        title: 'A second record, kept apart',
+        body: 'Every order is recorded at the table, before the cashier rings it. At closing you see both totals and any difference between them.',
       },
       {
-        title: 'VAT only when you are registered',
-        body: 'With a VAT number, {$vatRate} VAT is shown on every bill. Without one, none is charged.',
+        title: 'VAT shown only when you are registered',
+        body: 'With a VAT number, {$vatRate} VAT is broken out on every bill. Without one, none is shown.',
       },
     ],
   },
@@ -139,9 +140,9 @@ const en = {
   },
   pricing: {
     eyebrow: 'Pricing',
-    title: 'Easymaz sales register price in Ethiopia',
+    title: 'Easymaz price in Ethiopia',
     description:
-      'Sales register price in Ethiopia: Core {$core} with VAT, bought not rented, every line itemised. Print the price list or save it as a PDF.',
+      'Easymaz price in Ethiopia: Core {$core} with VAT, bought not rented, every line itemised. Print the price list or save it as a PDF.',
     lede: 'Pay once and Easymaz is yours. Every price includes VAT, with the net price and VAT underneath.',
     supportNote: 'Phone help every day, 8:00 to 22:00. Paid 3, 6 or 12 months up front at the same monthly rate.',
     setup: {
@@ -252,7 +253,7 @@ const en = {
     },
     sheet: {
       link: 'Printable price list',
-      title: 'Easymaz sales register price list, Ethiopia',
+      title: 'Easymaz price list, Ethiopia',
       description: 'The Easymaz price list for Ethiopia, every price with VAT and its net and VAT parts. Print it or save it as a PDF.',
       issued: 'Prices as of',
       contact: 'Call or write',
@@ -267,21 +268,21 @@ const en = {
     eyebrow: 'QR menu',
     title: 'A QR menu that takes the order',
     description:
-      'A code on every table, the menu in Amharic and English, the order straight to the kitchen and the sales register. Part of the sales register, not a separate bill.',
-    lede: 'Diners scan the code on the table, order in Amharic or English, and the order goes straight to the kitchen and the sales register. Included, not a separate bill.',
+      'A code on every table, the menu in Amharic and English, the order straight to the kitchen. Part of Easymaz, not a separate bill.',
+    lede: 'Diners scan the code on the table, order in Amharic or English, and the order goes straight to the kitchen. Included, not a separate bill.',
     flowLabel: 'From the table to the kitchen',
     flow: [
       { name: 'Scan', body: 'The code on the table opens the menu in the phone’s browser.' },
       { name: 'Order', body: 'The diner picks dishes in Amharic or English and sends the order.' },
-      { name: 'Kitchen and sales register', body: 'It prints in the kitchen and waits on the sales register for payment.' },
+      { name: 'Kitchen', body: 'It prints in the kitchen and joins the table’s bill, ready to settle.' },
     ],
     howLink: 'How an order moves, step by step',
     photoLabel: 'Your menu, from a photograph',
     photoBody:
       'Photograph the paper menu and Easymaz reads in the categories, items and prices, in Amharic and English. No typing.',
-    notLabel: 'A menu is not a sales register',
+    notLabel: 'A menu is not a sales register, and neither is this',
     notBody:
-      'A digital menu shows what you sell. A sales register records the sale and prints your tax details on the receipt, as Directive 1142/2026 requires.',
+      'A digital menu shows what you sell. A sales register records the sale and prints your tax details on the receipt, as Directive 1142/2026 requires. Easymaz takes the order and keeps the bill; your own register issues the receipt.',
     notLink: 'Read why a QR menu is not a sales register',
     faqLabel: 'What diners and owners ask',
     faq: [
@@ -291,28 +292,28 @@ const en = {
     fromHome: 'Diners can also order from a QR code on the table',
   },
   register: {
-    eyebrow: 'The sales register',
-    navLabel: 'Sales register',
+    eyebrow: 'What arrives',
+    navLabel: 'The system',
     // The supplier query, not the price one: the price guide answers "price", and two pages
     // competing for one query split the ranking between them.
-    title: 'Cash register supplier for restaurants in Ethiopia',
+    title: 'Restaurant order and kitchen system, supplied in Ethiopia',
     description:
-      'Easymaz supplies, installs and supports the sales register in Addis Ababa. It prints TIN, VAT, FS and MRC on every receipt and records each sale by cashier.',
+      'Easymaz supplies, installs and supports the order, kitchen and table system in Addis Ababa. Every order is recorded under the person who took it, and the day’s total sits beside what your own register rang.',
     lede: 'Five pieces on your counter, installed and tested with you: what arrives, who sees what, and what it does the evening the power goes.',
     arrivesNote: 'Mini PC: Intel N100 or N150, 16GB, 512GB NVMe, 2.5GbE.',
     rolesLabel: 'What each person sees',
     roles: [
       { name: 'Owner', body: 'Reports, the menu, prices and staff accounts.' },
-      { name: 'Cashier', body: 'Takes payment, prints receipts, closes the sales register.' },
+      { name: 'Cashier', body: 'Settles the table’s bill, records what was paid, closes the day.' },
       { name: 'Waiter', body: 'Takes orders at the table and sees which seats are free.' },
       { name: 'Kitchen', body: 'Works the kitchen screen and marks orders ready.' },
     ],
     rolesNote: 'Nobody shares a login, so nobody shares the blame.',
-    printsLink: 'What every receipt carries',
+    printsLink: 'What the table’s bill carries',
     outageLabel: 'The evening the power goes',
     outage: [
-      'With a UPS on the counter, it keeps selling through a power cut.',
-      'Paper invoices from an outage are entered later and tracked against the 72 hours the law allows.',
+      'With a UPS on the counter, it keeps taking orders through a power cut.',
+      'Orders taken during an outage are on the system when the power returns, so nothing is reconstructed from memory.',
     ],
     faqLabel: 'What owners ask',
     faq: [
@@ -322,30 +323,30 @@ const en = {
       },
       {
         q: 'Does it work without the internet?',
-        a: 'Yes. Sales are recorded in the restaurant, not in the cloud, so it keeps taking orders and printing receipts.',
+        a: 'Yes. Orders are recorded in the restaurant, not in the cloud, so it keeps taking orders and printing kitchen tickets.',
       },
     ],
     priceLink: 'What it costs',
-    guideLink: 'Sales register prices, compared',
+    guideLink: 'What a restaurant system costs, compared',
     menuLink: 'The QR menu it comes with',
     fromHome: 'What arrives, and what each person sees',
   },
   venues: {
-    eyebrow: 'The sales register, by the room',
+    eyebrow: 'By the room',
     faqLabel: 'What owners ask',
     otherLabel: 'Other rooms',
     registerLink: 'What arrives, and what each person sees',
     priceLink: 'What it costs',
     fromRegister: 'What it looks like in your room',
     fromRegisterNote:
-      'A bar, a hotel and a counter buy this for three different reasons. Each has a page that says which one, and what the sales register does not do there.',
+      'A bar, a hotel and a counter buy this for three different reasons. Each has a page that says which one, and what Easymaz does not do there.',
   },
   addis: {
     eyebrow: 'Addis Ababa',
     navLabel: 'Addis Ababa',
-    title: 'Sales register installed in Addis Ababa',
+    title: 'Restaurant order system installed in Addis Ababa',
     description:
-      'Sales register for cash and mobile payment, installed at your restaurant in Addis Ababa: we survey, install, test with you and come back when it breaks.',
+      'Orders, kitchen and table bills, installed at your restaurant in Addis Ababa: we survey, install, test with you and come back when it breaks.',
     lede: 'We come to your restaurant, measure the room, install and test with you, and come back when something breaks.',
     visitLabel: 'What happens, in order',
     visit: [
@@ -379,7 +380,7 @@ const en = {
       'Plain explanations of the directives and duties that apply to a café or restaurant in Ethiopia, written from the instruments themselves.',
     related: 'The other guides',
     ctaLabel: 'Where this comes from',
-    ctaBody: 'Easymaz is a sales register built for these rules rather than adapted to them, in Amharic and English.',
+    ctaBody: 'Easymaz takes the orders, runs the kitchen and keeps the bill, in Amharic and English. Your own register issues the receipt.',
     ctaLink: 'See what it does',
   },
   faq: {
@@ -388,11 +389,11 @@ const en = {
     items: [
       {
         q: 'What does Easymaz do?',
-        a: 'It is a sales register for cafés and restaurants in Ethiopia. It takes orders, prints in the kitchen, takes payment, prints the receipt and reports who took what.',
+        a: 'It runs the floor of a café or restaurant in Ethiopia. It takes the order at the table or from a QR code, prints in the kitchen, keeps the table’s bill, records what was paid and reports who took what. It does not issue receipts: your own register does that.',
       },
       {
-        q: 'Are Easymaz receipts compliant with Directive 1142/2026?',
-        a: 'Not yet. The Ministry of Revenues has not published how receipts are registered in real time. Easymaz already prints your TIN, VAT number, FS and MRC and logs every sale; registration switches on when the rules are out.',
+        q: 'Does Easymaz issue receipts under Directive 1142/2026?',
+        a: 'No. Easymaz is not an accredited sales register system and does not issue receipts. You keep issuing them on the register you have. The bill Easymaz prints is marked as not a fiscal document. Accreditation is being pursued; until it is granted nothing changes for your receipts.',
       },
       {
         q: 'Which payments does Easymaz support?',
@@ -400,7 +401,7 @@ const en = {
       },
       {
         q: 'Is Easymaz available in Amharic?',
-        a: 'Yes. The menu, the sales register and the reports are in Amharic and English. Receipt printers have no Amharic letters, so the printed receipt spells Amharic item names in Latin letters.',
+        a: 'Yes. The menu, the order screens and the reports are in Amharic and English. Slip printers have no Amharic letters, so a printed bill spells Amharic item names in Latin letters.',
       },
       {
         q: 'How much does a restaurant POS cost in Ethiopia?',
@@ -415,7 +416,7 @@ const en = {
     home: 'Home',
   },
   footer: {
-    rights: '© 2026 Easymaz. Sales register for cafés and restaurants in Ethiopia.',
+    rights: '© 2026 Easymaz. Orders, kitchen and tables for cafés and restaurants in Ethiopia.',
   },
 } as const;
 

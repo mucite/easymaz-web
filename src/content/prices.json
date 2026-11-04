@@ -1,6 +1,6 @@
 {
   "vatRate": 15,
-  "updatedAt": "2026-10-22T16:29:56.120Z",
+  "updatedAt": "2026-10-28T00:21:43.592316Z",
   "items": [
     {
       "item": "LICENCE",
@@ -10,7 +10,7 @@
       "gross": 124200,
       "vatRate": 15,
       "validUntil": null,
-      "effectiveFrom": "2026-10-22T16:29:56.120Z"
+      "effectiveFrom": "2026-10-28T00:21:43.592316Z"
     },
     {
       "item": "MINI_PC",
@@ -20,7 +20,7 @@
       "gross": 100000,
       "vatRate": 15,
       "validUntil": "2027-01-31",
-      "effectiveFrom": "2026-10-22T16:29:56.037Z"
+      "effectiveFrom": "2026-10-28T00:21:43.465235Z"
     },
     {
       "item": "SUPPORT_PROFESSIONAL",
@@ -30,7 +30,7 @@
       "gross": 17250,
       "vatRate": 15,
       "validUntil": null,
-      "effectiveFrom": "2026-10-22T16:29:55.702Z"
+      "effectiveFrom": "2026-10-28T00:21:43.487717Z"
     },
     {
       "item": "SUPPORT_ENTERPRISE",
@@ -40,7 +40,7 @@
       "gross": 15525,
       "vatRate": 15,
       "validUntil": null,
-      "effectiveFrom": "2026-10-22T16:29:56.101Z"
+      "effectiveFrom": "2026-10-28T00:21:43.570010Z"
     }
   ]
 }

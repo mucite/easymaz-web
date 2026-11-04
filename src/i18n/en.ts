@@ -110,7 +110,7 @@ const en = {
   },
   support: {
     label: 'Support',
-    fallbackPhone: '0712-689272',
+    fallbackPhone: '0987-510240',
     fallbackHours: 'Monday to Saturday, 8:30 to 18:30',
     fallbackHoursCritical: 'If Easymaz stops working: every day, 8:00 to 22:00',
     answerWithin: 'A fault reported by phone is answered within two hours.',

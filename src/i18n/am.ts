@@ -165,7 +165,7 @@ const am: Resources = {
   support: {
     label: 'ድጋፍ',
     // Fallback only — see the note in en.ts.
-    fallbackPhone: '0712-689272',
+    fallbackPhone: '0987-510240',
     fallbackHours: 'ከሰኞ እስከ ቅዳሜ፣ ከ2፡30 እስከ 12፡30',
     /** The longer band, its own field now — see SupportContact on the API. */
     fallbackHoursCritical: 'ኢዚማዝ መሥራት ካቆመ፦ በየቀኑ፣ ከ2፡00 እስከ 4፡00',

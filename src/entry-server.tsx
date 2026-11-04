@@ -274,7 +274,7 @@ function orgNode() {
  * network and a schema built from a fetch would be a schema that differs between deploys. Keep it
  * in step with `support.fallbackPhone`.
  */
-const PHONE = '+251712689272';
+const PHONE = '+251987510240';
 
 function siteNode(lang: Lang) {
   return {

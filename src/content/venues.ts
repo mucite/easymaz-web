@@ -75,7 +75,7 @@ export const VENUES: Venue[] = [
               'Drinks print at the bar, food in the kitchen.',
               'What each bartender and cashier took: cash, mobile payment and what is still owed.',
               'Your busiest hours, so the rota can follow them.',
-              'Receipts with your TIN, VAT number, FS and MRC, with Directive 1142/2026 registration built in for when the Ministry opens it.',
+              'The table’s bill, combined or split and marked as not a fiscal document. Your own register issues the receipt.',
             ],
           },
           { h: 'What it does not do' },
@@ -88,8 +88,8 @@ export const VENUES: Venue[] = [
           { h: 'When the power goes' },
           {
             p: [
-              'The register runs in the bar, not in the cloud, and the UPS keeps it going, so drinks are still rung and receipts still print.',
-              'Paper invoices written during an outage are listed for filing within the 72 hours the directive allows.',
+              'Easymaz runs in the bar, not in the cloud, and the UPS keeps it going, so drinks are still recorded and bar tickets still print.',
+              'Orders taken during an outage are on the system when the power returns, so nothing is rebuilt from memory.',
             ],
           },
           { h: 'A bar and a restaurant together' },
@@ -135,7 +135,7 @@ export const VENUES: Venue[] = [
               'መጠጥ በባር፣ ምግብ በኩሽና ይታተማል።',
               'እያንዳንዱ ባርቴንደርና ካሸር የተቀበለው፦ ጥሬ ገንዘብ፣ የሞባይል ክፍያና ገና ያልተከፈለው።',
               'በጣም የሚጨናነቁ ሰዓቶችዎ፣ የሥራ ፈረቃ እንዲከተላቸው።',
-              'ቲን፣ የተ.እ.ታ. ቁጥር፣ FS እና MRC የያዘ ደረሰኝ፤ የመመሪያ 1142/2026 ምዝገባም ተዘጋጅቶ ሚኒስቴሩ ሲከፍተው ይጀምራል።',
+              'የጠረጴዛው ሂሳብ፣ ተጣምሮ ወይም ተከፋፍሎ፣ “የታክስ ደረሰኝ አይደለም” ተብሎ ምልክት ተደርጎበት። ደረሰኙን የሚያትመው የራስዎ መመዝገቢያ ነው።',
             ],
           },
           { h: 'የማያደርገው' },
@@ -148,8 +148,8 @@ export const VENUES: Venue[] = [
           { h: 'መብራት ሲጠፋ' },
           {
             p: [
-              'ሬጅስተሩ የሚሠራው በክላውድ ሳይሆን በባሩ ውስጥ ነው፤ ዩፒኤሱም ያስቀጥለዋል። ስለዚህ መጠጥ መመዝገቡን፣ ደረሰኝም መታተሙን ይቀጥላል።',
-              'በመቋረጥ ጊዜ የተጻፉ የወረቀት ደረሰኞች መመሪያው በሚፈቅደው 72 ሰዓት ውስጥ ለማስገባት ተዘርዝረው ይቀመጣሉ።',
+              'ኢዚማዝ የሚሠራው በክላውድ ሳይሆን በባሩ ውስጥ ነው፤ ዩፒኤሱም ያስቀጥለዋል። ስለዚህ መጠጥ መመዝገቡንና የባር ትኬት ማተሙን ይቀጥላል።',
+              'በመቋረጥ ጊዜ የተያዙ ትዕዛዞች መብራት ሲመለስ በሥርዓቱ ውስጥ ይገኛሉ፤ ከትውስታ የሚገነባ ነገር የለም።',
             ],
           },
           { h: 'ባርና ምግብ ቤት በአንድ ላይ' },
@@ -211,10 +211,10 @@ export const VENUES: Venue[] = [
               'If charging to the room is essential for you, tell us at the survey and we will say honestly whether Easymaz fits.',
             ],
           },
-          { h: 'Receipts under one taxpayer' },
+          { h: 'One taxpayer, every outlet' },
           {
             p: [
-              'Every outlet prints the hotel’s TIN and VAT number. Each machine has its own registration code, so an inspector can tell the bar’s sales from the dining room’s.',
+              'Every outlet’s bills carry the hotel’s name, and each counter is named on its own sales, so you can tell the bar’s takings from the dining room’s. The receipts stay on each outlet’s own registered machine.',
             ],
           },
           { h: 'What more outlets cost' },
@@ -264,10 +264,10 @@ export const VENUES: Venue[] = [
               'ወደ ክፍል ሒሳብ ማስተላለፍ ለእርስዎ ግዴታ ከሆነ በዳሰሳው ቀን ይንገሩን፤ ኢዚማዝ ይስማማ እንደሆነ በግልጽ እንነግርዎታለን።',
             ],
           },
-          { h: 'ደረሰኝ፣ በአንድ ግብር ከፋይ ስም' },
+          { h: 'አንድ ግብር ከፋይ፣ ሁሉም ክፍሎች' },
           {
             p: [
-              'እያንዳንዱ ክፍል የሆቴሉን ቲንና የተ.እ.ታ. ቁጥር ያትማል። እያንዳንዱ ማሽን የራሱ የምዝገባ ኮድ ስላለው ተቆጣጣሪው የባሩን ሽያጭ ከምግብ አዳራሹ መለየት ይችላል።',
+              'የእያንዳንዱ ክፍል ሂሳብ የሆቴሉን ስም ይይዛል፤ እያንዳንዱ ካውንተርም በራሱ ሽያጭ ላይ ይሰየማል፤ ስለዚህ የባሩን ገቢ ከምግብ አዳራሹ መለየት ይችላሉ። ደረሰኙ በእያንዳንዱ ክፍል የራሱ የተመዘገበ ማሽን ላይ ይቀራል።',
             ],
           },
           { h: 'ተጨማሪ ክፍሎች ስንት ያስከፍላሉ' },
@@ -315,9 +315,9 @@ export const VENUES: Venue[] = [
             list: [
               'An order in a few taps, from a grid of the things you actually sell.',
               'The cashier named on every sale of the shift.',
-              'The drawer opening on the receipt, with change worked out.',
+              'The drawer opening when the bill is settled, with change worked out.',
               'Your busy hours, so you know when a second person pays for themselves.',
-              'The receipt, printed as fast as the sale, with your TIN, VAT, FS and MRC. Directive 1142/2026 registration is built in.',
+              'The table’s bill, printed as fast as the sale and marked as not a fiscal document. Your own register issues the receipt.',
             ],
           },
           { h: 'What it is not' },
@@ -373,9 +373,9 @@ export const VENUES: Venue[] = [
             list: [
               'በጥቂት ንክኪ የሚመዘገብ ትእዛዝ፣ በእውነት ከሚሸጧቸው ነገሮች ሰሌዳ።',
               'በፈረቃው እያንዳንዱ ሽያጭ ላይ የካሸሩ ስም።',
-              'ደረሰኙ ሲታተም የሚከፈት የገንዘብ ሳጥን፣ መልሱም ተሰልቶ።',
+              'ሂሳቡ ሲዘጋ የሚከፈት የገንዘብ ሳጥን፣ መልሱም ተሰልቶ።',
               'የሚጨናነቁ ሰዓቶችዎ፣ ሁለተኛ ሰው መቼ እንደሚያስፈልግ እንዲያውቁ።',
-              'ቲን፣ የተ.እ.ታ. ቁጥር፣ FS እና MRC የያዘ ደረሰኝ፣ እንደ ሽያጩ ፍጥነት የሚታተም። የመመሪያ 1142/2026 ምዝገባም ተዘጋጅቷል።',
+              'የጠረጴዛው ሂሳብ፣ እንደ ሽያጩ ፍጥነት የሚታተም፣ “የታክስ ደረሰኝ አይደለም” ተብሎ ምልክት ተደርጎበት። ደረሰኙን የሚያትመው የራስዎ መመዝገቢያ ነው።',
             ],
           },
           { h: 'ምን እንዳልሆነ' },

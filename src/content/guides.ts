@@ -90,7 +90,7 @@ export const GUIDES: Guide[] = [
         // The searched phrase, as typed; "sales register" carries the rest of the page.
         title: 'Cash register machine price in Ethiopia (2026)',
         description:
-          'Cash register machine price in Ethiopia, 2026: a machine, a rented system and a bought one, costed over three years. Easymaz Core is {$core} with VAT.',
+          'Cash register machine price in Ethiopia, 2026: a machine, a rented system and a bought one, costed over three years. Easymaz Core is {$core}, with no VAT added.',
         standfirst:
           'Ask three suppliers in Addis what a sales register costs and you will get three numbers that do not describe the same thing. One is a machine, one is a monthly fee, one is a licence with the hardware quoted separately. The price that matters is what the restaurant has paid by the end of its third year, and a quote only tells you that if it names every charge.',
         blocks: [
@@ -133,7 +133,7 @@ export const GUIDES: Guide[] = [
               'The software: a one-off licence, or a fee by the month or the year. If it is a fee, ask what stops working when you stop paying it.',
               'Installation: whether somebody comes to the restaurant, sets it up and tests it with you, or whether the box is delivered.',
               'Support: what it costs, how it is billed, and whether it is optional.',
-              'VAT: whether the figures include it. A quote with VAT and a quote without it differ by {$vatRate}.',
+              'VAT: whether the figures include it. A supplier registered for VAT must add it, and one that is not may not, so two quotes can differ by 15% before anything else is compared. Easymaz is not registered for VAT, so its figures carry none.',
             ],
           },
           {
@@ -153,7 +153,7 @@ export const GUIDES: Guide[] = [
              measurement this whole guide argues for. */
           { h: 'The three-year arithmetic, worked' },
           {
-            p: ['Easymaz Core over thirty-six months, every figure with VAT:'],
+            p: ['Easymaz Core over thirty-six months, with no VAT added:'],
           },
           {
             list: [

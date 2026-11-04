@@ -100,7 +100,7 @@ export const GUIDES: Guide[] = [
           { h: 'The short answer' },
           {
             p: [
-              'A complete sales register for an Ethiopian restaurant is a six-figure purchase in birr: the software, the computer it runs on, a receipt printer, a cash drawer and backup power. Easymaz is a different purchase, and a smaller one: it takes the orders, runs the kitchen and keeps the table’s bill, while your own register goes on issuing the receipts. Easymaz Core is {$core} with VAT included, paid once, for the licence and the mini PC; you bring the screen, the printer, the drawer and the UPS. Turnkey brings everything, installed, with the equipment quoted after a visit. Support is optional, at {$professional} a month.',
+              'A complete sales register for an Ethiopian restaurant is a six-figure purchase in birr: the software, the computer it runs on, a receipt printer, a cash drawer and backup power. Easymaz is a different purchase, and a smaller one: it takes the orders, runs the kitchen and keeps the table’s bill, while your own register goes on issuing the receipts. Easymaz Core is {$core}, paid once and with no VAT added, for the licence and the mini PC; you bring the screen, the printer, the drawer and the UPS. Turnkey brings everything, installed, with the equipment quoted after a visit. Support is optional, at {$professional} a month.',
               'What any other quote is worth depends on which of the five charges below it includes. That is the rest of this guide.',
             ],
           },
@@ -244,7 +244,7 @@ export const GUIDES: Guide[] = [
           { h: 'አጭሩ መልስ' },
           {
             p: [
-              'ለኢትዮጵያ ምግብ ቤት የተሟላ ካሽ ሬጅስተር ማሽን በብር ባለ ስድስት አሃዝ ግዢ ነው፦ ሶፍትዌሩ፣ የሚሠራበት ኮምፒውተር፣ የደረሰኝ ማተሚያ፣ የገንዘብ ሳጥንና የመጠባበቂያ ኃይል። ኢዚማዝ መሠረታዊ ለፈቃዱና ለሚኒ ፒሲው {$core} ነው፤ ተ.እ.ታ.ን ያካትታል፣ አንድ ጊዜ ይከፈላል፤ ስክሪኑን፣ ማተሚያውን፣ የገንዘብ ሳጥኑንና ዩፒኤሱን እርስዎ ያመጣሉ። ሙሉ ተከላ ሁሉንም ተክሎ ያመጣል፤ የመሣሪያው ዋጋ ከጉብኝት በኋላ ይሰጣል። ድጋፍ በምርጫ ነው፣ በወር {$professional}።',
+              'ለኢትዮጵያ ምግብ ቤት የተሟላ ካሽ ሬጅስተር ማሽን በብር ባለ ስድስት አሃዝ ግዢ ነው፦ ሶፍትዌሩ፣ የሚሠራበት ኮምፒውተር፣ የደረሰኝ ማተሚያ፣ የገንዘብ ሳጥንና የመጠባበቂያ ኃይል። ኢዚማዝ መሠረታዊ ለፈቃዱና ለሚኒ ፒሲው {$core} ነው፤ አንድ ጊዜ ይከፈላል፤ ተ.እ.ታ. አይጨመርም፤ ስክሪኑን፣ ማተሚያውን፣ የገንዘብ ሳጥኑንና ዩፒኤሱን እርስዎ ያመጣሉ። ሙሉ ተከላ ሁሉንም ተክሎ ያመጣል፤ የመሣሪያው ዋጋ ከጉብኝት በኋላ ይሰጣል። ድጋፍ በምርጫ ነው፣ በወር {$professional}።',
               'የሌላ ማንኛውም ዋጋ ማቅረቢያ ዋጋ ከታች ካሉት አምስት ክፍያዎች የትኞቹን እንደሚያካትት ይወሰናል። የቀረው ማብራሪያ ስለዚያ ነው።',
             ],
           },

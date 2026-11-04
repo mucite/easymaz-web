@@ -1,46 +1,46 @@
 {
-  "vatRate": 15,
-  "updatedAt": "2026-10-28T00:21:43.592316Z",
+  "vatRate": 0,
+  "updatedAt": "2026-11-04T22:19:47.393800Z",
   "items": [
     {
       "item": "LICENCE",
       "unit": "ONCE",
-      "net": 108000,
-      "vat": 16200,
-      "gross": 124200,
-      "vatRate": 15,
+      "net": 60000,
+      "vat": 0,
+      "gross": 60000,
+      "vatRate": 0,
       "validUntil": null,
-      "effectiveFrom": "2026-10-28T00:21:43.592316Z"
+      "effectiveFrom": "2026-11-04T22:06:46.029216Z"
     },
     {
       "item": "MINI_PC",
       "unit": "ONCE",
-      "net": 86956.52,
-      "vat": 13043.48,
+      "net": 100000,
+      "vat": 0,
       "gross": 100000,
-      "vatRate": 15,
+      "vatRate": 0,
       "validUntil": "2027-01-31",
-      "effectiveFrom": "2026-10-28T00:21:43.465235Z"
+      "effectiveFrom": "2026-11-04T22:10:48.105241Z"
     },
     {
       "item": "SUPPORT_PROFESSIONAL",
       "unit": "PER_PREMISES_MONTH",
-      "net": 15000,
-      "vat": 2250,
-      "gross": 17250,
-      "vatRate": 15,
+      "net": 9000,
+      "vat": 0,
+      "gross": 9000,
+      "vatRate": 0,
       "validUntil": null,
-      "effectiveFrom": "2026-10-28T00:21:43.487717Z"
+      "effectiveFrom": "2026-11-04T22:19:12.057656Z"
     },
     {
       "item": "SUPPORT_ENTERPRISE",
       "unit": "PER_PREMISES_MONTH",
-      "net": 13500,
-      "vat": 2025,
-      "gross": 15525,
-      "vatRate": 15,
+      "net": 8100,
+      "vat": 0,
+      "gross": 8100,
+      "vatRate": 0,
       "validUntil": null,
-      "effectiveFrom": "2026-10-28T00:21:43.570010Z"
+      "effectiveFrom": "2026-11-04T22:19:47.393800Z"
     }
   ]
 }

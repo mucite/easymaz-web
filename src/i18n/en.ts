@@ -157,7 +157,7 @@ const en = {
         terminal: 'POS terminal, 15-inch',
         minipc: 'Mini PC, runs Easymaz',
         drawer: 'Cash drawer',
-        printer: 'Receipt printer, 80 mm',
+        printer: 'Thermal printer, 80 mm',
         ups: 'UPS, backup power',
       },
     },
@@ -168,10 +168,10 @@ const en = {
     packages: [
       {
         name: 'Core',
-        forWho: 'Already have a receipt printer, cash drawer and UPS? Take Core.',
+        forWho: 'Already have a thermal printer, cash drawer and UPS? Take Core.',
         priceNote: 'Licence and mini PC, paid once',
         we: ['Easymaz licence, yours for good', 'Mini PC with Easymaz set up', 'Installation and test'],
-        you: ['POS terminal, 15-inch', 'Receipt printer, 80 mm ESC/POS', 'Cash drawer, plugs into the printer', 'UPS'],
+        you: ['POS terminal, 15-inch', 'Thermal printer, 80 mm ESC/POS', 'Cash drawer, plugs into the printer', 'UPS'],
       },
       {
         name: 'Turnkey',

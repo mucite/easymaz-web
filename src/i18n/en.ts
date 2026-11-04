@@ -105,7 +105,7 @@ const en = {
     title: 'You buy it. You own it.',
     body: 'A licence for each premises, the mini PC it runs on, and support if you want it.',
     link: 'See every price and work out yours',
-    vatNote: 'Every price includes {$vatRate} VAT. The net price and the VAT are shown under each total.',
+    vatNote: 'The price is the price. Easymaz is not registered for VAT, so nothing is added to these figures.',
     currency: 'ETB',
     perPremises: 'per premises',
   },
@@ -142,8 +142,8 @@ const en = {
     eyebrow: 'Pricing',
     title: 'Easymaz price in Ethiopia',
     description:
-      'Easymaz price in Ethiopia: Core {$core} with VAT, bought not rented, every line itemised. Print the price list or save it as a PDF.',
-    lede: 'Pay once and Easymaz is yours. Every price includes VAT, with the net price and VAT underneath.',
+      'Easymaz price in Ethiopia: Core {$core}, bought not rented, no VAT added, every line itemised. Print the price list or save it as a PDF.',
+    lede: 'Pay once and Easymaz is yours. Easymaz is not registered for VAT, so the figure you see is the figure you pay.',
     supportNote: 'Phone help every day, 8:00 to 22:00. Paid 3, 6 or 12 months up front at the same monthly rate.',
     setup: {
       label: 'What goes on your counter',
@@ -182,7 +182,7 @@ const en = {
       },
     ],
     tableLabel: 'Prices',
-    tableHead: { item: 'What', price: 'Price with VAT', note: 'Terms' },
+    tableHead: { item: 'What', price: 'Price', note: 'Terms' },
     /** `k` names the price list item a row shows; rows without one print `price` as written. */
     /** `k` names the price list item; an item without one is quoted on the day. */
     buyLabel: 'Buy once',
@@ -254,14 +254,14 @@ const en = {
     sheet: {
       link: 'Printable price list',
       title: 'Easymaz price list, Ethiopia',
-      description: 'The Easymaz price list for Ethiopia, every price with VAT and its net and VAT parts. Print it or save it as a PDF.',
+      description: 'The Easymaz price list for Ethiopia, every line itemised, no VAT added. Print it or save it as a PDF.',
       issued: 'Prices as of',
       contact: 'Call or write',
       print: 'Print or save as PDF',
       back: 'Back to pricing',
       net: 'Net',
       vat: 'VAT',
-      total: 'With VAT',
+      total: 'Price',
     },
   },
   qrMenu: {
@@ -405,7 +405,7 @@ const en = {
       },
       {
         q: 'How much does a restaurant POS cost in Ethiopia?',
-        a: 'Easymaz Core is {$core} for the licence and mini PC. Turnkey is the same licence, {$licence}, plus equipment and installation quoted on the day. VAT included.',
+        a: 'Easymaz Core is {$core} for the licence and mini PC. Turnkey is the same licence, {$licence}, plus equipment and installation quoted on the day. No VAT is added: Easymaz is not registered for it.',
       },
     ],
   },

@@ -11,7 +11,7 @@ const PRICE_ART = {
   chain: ChainArt,
 } as const;
 import { useDict, useLang } from '../i18n/useDict';
-import { PRICE, add, breakdown, money, type PriceItem } from '../pricing';
+import { PRICE, VAT_APPLIES, add, breakdown, money, type PriceItem } from '../pricing';
 
 type Item = { k: string; icon: string; item: string; note: string; plan?: string };
 
@@ -26,9 +26,11 @@ function Figure({ k, quoted, large }: { k: string; quoted: string; large?: boole
       <Typography component="p" sx={{ m: 0, fontWeight: 600, fontSize: large ? '1.625rem' : '1.375rem', letterSpacing: '-0.02em', lineHeight: 1.15, whiteSpace: 'nowrap', color: 'var(--fg)', fontFeatureSettings: '"tnum"' }}>
         {money(a.gross, lang)}
       </Typography>
-      <Typography component="p" sx={{ m: 0, mt: 0.25, fontSize: '0.9375rem', color: 'var(--fg-faint)', fontFeatureSettings: '"tnum"' }}>
-        {breakdown(a, lang)}
-      </Typography>
+      {VAT_APPLIES && (
+        <Typography component="p" sx={{ m: 0, mt: 0.25, fontSize: '0.9375rem', color: 'var(--fg-faint)', fontFeatureSettings: '"tnum"' }}>
+          {breakdown(a, lang)}
+        </Typography>
+      )}
     </Box>
   );
 }
@@ -117,9 +119,11 @@ export function PriceGroups() {
             <Typography component="p" sx={{ m: 0, fontWeight: 600, fontSize: '1.75rem', letterSpacing: '-0.02em', lineHeight: 1.1, color: 'var(--c-fg)', fontFeatureSettings: '"tnum"', whiteSpace: 'nowrap' }}>
               {money(first.gross, lang)}
             </Typography>
-            <Typography component="p" sx={{ m: 0, fontSize: '0.9375rem', color: 'var(--c-fg-faint)', fontFeatureSettings: '"tnum"' }}>
-              {breakdown(first, lang)}
-            </Typography>
+            {VAT_APPLIES && (
+              <Typography component="p" sx={{ m: 0, fontSize: '0.9375rem', color: 'var(--c-fg-faint)', fontFeatureSettings: '"tnum"' }}>
+                {breakdown(first, lang)}
+              </Typography>
+            )}
           </Box>
         </Box>
       </Box>

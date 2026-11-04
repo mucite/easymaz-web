@@ -4,7 +4,7 @@ import { TextLink } from '../components/Actions';
 import { toneVars } from '../components/tone';
 import { useDict, useLang } from '../i18n/useDict';
 import { pathFor } from '../routes';
-import { PRICE, PRICES_UPDATED, TERMS, add, figure, longDate, money, times, type Amount } from '../pricing';
+import { PRICE, PRICES_UPDATED, TERMS, VAT_APPLIES, add, figure, longDate, money, times, type Amount } from '../pricing';
 
 /**
  * The printable price list, generated at build from the same prices.json as everything else.
@@ -30,28 +30,36 @@ export function PriceListPage() {
 
   const amountCells = (a: Amount, bold = false) => (
     <>
-      <Box component="td" sx={num}>
-        {figure(a.net)}
-      </Box>
-      <Box component="td" sx={num}>
-        {figure(a.vat)}
-      </Box>
+      {VAT_APPLIES && (
+        <>
+          <Box component="td" sx={num}>
+            {figure(a.net)}
+          </Box>
+          <Box component="td" sx={num}>
+            {figure(a.vat)}
+          </Box>
+        </>
+      )}
       <Box component="td" sx={{ ...num, fontWeight: bold ? 700 : 600, color: 'var(--fg)' }}>
         {money(a.gross, lang)}
       </Box>
     </>
   );
-  const head = (first: string, last?: string) => (
+  const head = (first: string, last?: string) => {
+    // Without VAT there is one money column, so the words column is first and the terms column last.
+    const columns = [first, ...(VAT_APPLIES ? [s.net, s.vat] : []), s.total, ...(last ? [last] : [])];
+    return (
     <Box component="thead">
       <Box component="tr">
-        {[first, s.net, s.vat, s.total, ...(last ? [last] : [])].map((h, i) => (
-          <Box component="th" scope="col" key={h} sx={{ ...(i === 0 || i === 4 ? cell : num), fontWeight: 600, fontSize: '0.9375rem', color: 'var(--fg-faint)', borderBottom: '2px solid var(--rule-strong)' }}>
+        {columns.map((h, i) => (
+          <Box component="th" scope="col" key={h} sx={{ ...(i === 0 || (last != null && i === columns.length - 1) ? cell : num), fontWeight: 600, fontSize: '0.9375rem', color: 'var(--fg-faint)', borderBottom: '2px solid var(--rule-strong)' }}>
             {h}
           </Box>
         ))}
       </Box>
     </Box>
-  );
+    );
+  };
 
   return (
     <Box sx={{ ...toneVars('base'), py: { xs: 4, md: 7 } }}>

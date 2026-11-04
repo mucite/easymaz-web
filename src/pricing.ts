@@ -45,6 +45,16 @@ export const PRICE: Record<PriceItem, Amount> = {
 };
 
 export const VAT_RATE: number = prices.vatRate;
+
+/**
+ * Whether VAT belongs on the page at all.
+ *
+ * <p>Easymaz charges VAT only while it is registered for it. Below the turnover threshold
+ * registration is voluntary, and a business that is not registered may not add VAT or show a VAT
+ * part on a price: the figure the restaurant pays is the whole price. The office publishes a rate
+ * of zero in that case, and every VAT line on the site disappears rather than printing "0".
+ */
+export const VAT_APPLIES: boolean = prices.vatRate > 0;
 export const MINI_PC_VALID_UNTIL: string | null =
   prices.items.find((i) => i.item === 'MINI_PC')?.validUntil ?? null;
 export const PRICES_UPDATED: string | null = prices.updatedAt ?? null;
@@ -131,6 +141,8 @@ export function money(c: number, lang: Lang): string {
 
 /** "108,000 + 16,200 VAT" / "108,000 + 16,200 ተ.እ.ታ." under a total. */
 export function breakdown(a: Amount, lang: Lang): string {
+  // Not registered for VAT: the total is the only figure, so there is nothing to break down.
+  if (!VAT_APPLIES) return '';
   return lang === 'am'
     ? `${figure(a.net)} + ${figure(a.vat)} ተ.እ.ታ. (${VAT_RATE}%)`
     : `${figure(a.net)} net + ${figure(a.vat)} VAT (${VAT_RATE}%)`;

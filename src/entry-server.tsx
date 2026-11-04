@@ -25,7 +25,7 @@ import { HOME, pathFor, type Route } from './routes';
 import { guideBySlug, publishedGuides } from './content/guides';
 import { venueBySlug, publishedVenues } from './content/venues';
 import { guideText, venueText as venueTextOf } from './content/text';
-import { MINI_PC_VALID_UNTIL, PRICE, PRICES_UPDATED, VAT_RATE, add, schemaPrice, times, TERMS } from './pricing';
+import { MINI_PC_VALID_UNTIL, PRICE, PRICES_UPDATED, add, schemaPrice, times, TERMS } from './pricing';
 const SITE = 'https://www.easymaz.app';
 
 export type Rendered = {
@@ -160,7 +160,7 @@ function offers() {
     name,
     price: schemaPrice(c),
     priceCurrency: 'ETB',
-    valueAddedTaxIncluded: true,
+    valueAddedTaxIncluded: false,
     category,
     description,
     ...extra,
@@ -169,14 +169,14 @@ function offers() {
   const etb = (c: number) => `${schemaPrice(c)} ETB`;
   return [
     offer('Licence, per premises', PRICE.LICENCE.gross, 'one-time',
-      `Perpetual licence for one premises, paid in full at signing, ${VAT_RATE}% VAT included. With the mini PC, Core is ${etb(core.gross)}.`),
+      `Perpetual licence for one premises, paid in full at signing. With the mini PC, Core is ${etb(core.gross)}.`),
     offer('Mini PC, Core', PRICE.MINI_PC.gross, 'one-time',
-      `Intel N100 or N150, 16GB, 512GB NVMe SSD, 2.5GbE, with Easymaz installed, ${VAT_RATE}% VAT included. Paid before it is ordered.`,
+      `Intel N100 or N150, 16GB, 512GB NVMe SSD, 2.5GbE, with Easymaz installed. Paid before it is ordered.`,
       MINI_PC_VALID_UNTIL ? { priceValidUntil: MINI_PC_VALID_UNTIL } : {}),
     offer('Support, Professional', PRICE.SUPPORT_PROFESSIONAL.gross, 'per premises per month',
-      `One premises, ${VAT_RATE}% VAT included. Terms of ${TERMS.join(', ')} months paid up front, so the shortest is ${etb(times(PRICE.SUPPORT_PROFESSIONAL, TERMS[0]).gross)}.`),
+      `One premises. Terms of ${TERMS.join(', ')} months paid up front, so the shortest is ${etb(times(PRICE.SUPPORT_PROFESSIONAL, TERMS[0]).gross)}.`),
     offer('Support, Enterprise', PRICE.SUPPORT_ENTERPRISE.gross, 'per premises per month',
-      `For chains of two or more premises on one account, for each premises, ${VAT_RATE}% VAT included.`),
+      `For chains of two or more premises on one account, for each premises.`),
   ];
 }
 

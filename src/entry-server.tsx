@@ -104,6 +104,8 @@ export async function render(lang: Lang, route: Route = HOME): Promise<Rendered>
           ? withBrand(dict.register.title, lang)
           : route.kind === 'addis'
             ? withBrand(dict.addis.title, lang)
+            : route.kind === 'status'
+            ? withBrand(dict.status.title, lang)
             : route.kind === 'guides'
         ? dict.guides.indexTitle
         : dict.meta.title);
@@ -119,6 +121,8 @@ export async function render(lang: Lang, route: Route = HOME): Promise<Rendered>
           ? dict.register.description
           : route.kind === 'addis'
             ? dict.addis.description
+            : route.kind === 'status'
+            ? dict.status.description
             : route.kind === 'guides'
         ? dict.guides.indexLede
         : dict.meta.description);
@@ -645,6 +649,7 @@ export const ROUTES: Route[] = [
   { kind: 'register' },
   ...publishedVenues().map((v) => ({ kind: 'venue' as const, slug: v.slug })),
   { kind: 'addis' },
+  { kind: 'status' },
   { kind: 'guides' },
   ...publishedGuides().map((g) => ({ kind: 'guide' as const, slug: g.slug })),
 ];

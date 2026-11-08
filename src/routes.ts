@@ -78,6 +78,15 @@ export type Route =
    * nothing else is a doorway with a place name on it.
    */
   | { kind: 'addis' }
+  /**
+   * Service status: what is working, what is planned, what is known to be broken.
+   *
+   * <p>A page on the public site rather than a panel inside the administration application,
+   * because the Article 14(1)(e) field visit looks for it on the supplier's own website (Website
+   * Support §2.5) - and because a restaurant whose till is down reads it on a phone, signed in to
+   * nothing.
+   */
+  | { kind: 'status' }
   | { kind: 'guides' }
   | { kind: 'guide'; slug: string };
 
@@ -101,6 +110,8 @@ export function pathFor(route: Route, lang: Lang): string {
       return `${prefix}/cash-register/${route.slug}/`;
     case 'addis':
       return `${prefix}/addis-ababa/`;
+    case 'status':
+      return `${prefix}/status/`;
     case 'guides':
       return `${prefix}/guides/`;
     case 'guide':
@@ -139,6 +150,7 @@ export function resolve(pathname: string): { route: Route; lang: Lang } {
       : { route: { kind: 'register' }, lang };
   }
   if (segments[0] === 'addis-ababa') return { route: { kind: 'addis' }, lang };
+  if (segments[0] === 'status') return { route: { kind: 'status' }, lang };
 
   if (segments[0] === 'guides') {
     return segments[1]

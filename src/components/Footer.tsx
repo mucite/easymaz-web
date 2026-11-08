@@ -17,6 +17,9 @@ export function Footer() {
     { href: pathFor({ kind: 'price-list' }, lang), label: d.pricing.sheet.link },
     { href: pathFor({ kind: 'guides' }, lang), label: d.guides.navLabel },
     { href: pathFor({ kind: 'addis' }, lang), label: d.addis.navLabel },
+    // Linked from every page on purpose: a status page nobody can find from the site is a status
+    // page an inspector does not find either (Art 14(1)(e), Website Support §2.1 and §2.5).
+    { href: pathFor({ kind: 'status' }, lang), label: d.status.heading },
     { href: APP_URL, label: d.nav.signIn },
   ];
 

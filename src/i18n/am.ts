@@ -171,6 +171,37 @@ const am: Resources = {
     fallbackHoursCritical: 'ኢዚማዝ መሥራት ካቆመ፦ በየቀኑ፣ ከ2፡00 እስከ 4፡00',
     answerWithin: 'በስልክ የተነገረ ብልሽት በሁለት ሰዓት ውስጥ ይመለሳል።',
   },
+  /** The status page — see the note in en.ts for what this page is for. */
+  status: {
+    title: 'የአገልግሎት ሁኔታ',
+    description: 'ኢዚማዝ እየሠራ መሆኑን፣ የታቀደ ጥገናን፣ እና የታወቀ ብልሽትን የሚያሳይ ገጽ።',
+    heading: 'የአገልግሎት ሁኔታ',
+    lede: 'ስለ አገልግሎታችን የምናውቀውን፣ እንዳወቅነው እናሳውቃለን።',
+    checking: 'እየተመለከትን ነው…',
+    checkedAt: 'የተመለከትነው',
+    states: {
+      OPERATIONAL: 'የታወቀ ችግር የለም',
+      DEGRADED: 'እየሠራ ነው፣ ግን እንደሚገባው አይደለም',
+      DOWN: 'እየሠራ አይደለም',
+    },
+    unreachable:
+      'ይህ ገጽ የሁኔታ አገልግሎቱን ማግኘት አልቻለም። ይህም ራሱ የሚታወቅ ነገር ነው — ነገር ግን ከታች ያለው ስልክ በሁለቱም ሁኔታ ይመለሳል።',
+    noticesTitle: 'የታወቁ ብልሽቶችና የታቀደ ሥራ',
+    noticesNone: 'ክፍት የሆነ ነገር የለም። የሆነ ነገር ሲበላሽ፣ ከጀመረበት ሰዓት ጋር እዚህ እናስቀምጠዋለን።',
+    kinds: { INCIDENT: 'የታወቀ ብልሽት', MAINTENANCE: 'የታቀደ ሥራ' },
+    severities: { MINOR: 'እየሠራ ነው፣ ግን እንደሚገባው አይደለም', MAJOR: 'እየሠራ አይደለም' },
+    started: 'የጀመረው',
+    until: 'እስከ',
+    ongoing: 'እስካሁን ክፍት',
+    maintenanceTitle: 'የሌሊቱ ጊዜ',
+    maintenanceBody:
+      'ማሻሻያዎች የሚጫኑት በእርስዎ የአካባቢ ሰዓት ከ{from} እስከ {to} ብቻ ነው። እንደገና ማስነሳት ካዝናውን ለሠላሳ ያህል ሰከንድ ያቋርጣል፤ ለዚህም ነው በሥራ ሰዓት ሳይሆን በዚያን ጊዜ የሚደረገው።',
+    uptimeTitle: 'እዚህ የሥራ ጊዜ መቶኛ የሌለው ለምንድን ነው',
+    uptimeBody:
+      'ኢዚማዝ የሚሠራው በእርስዎ ሕንፃ ውስጥ ባለ መሣሪያ፣ በእርስዎ መብራትና በእርስዎ ኔትወርክ ላይ ነው። እነዚህን የሚሸፍን መቶኛ ስለ ሌላ ሰው ቦታ የሚናገር ቁጥር ይሆናል፤ ስለዚህ አናወጣም። የምናወጣው የምንቆጣጠረውን ነው፦ የራሳችን አገልግሎት እየመለሰ መሆኑን፣ ያቀድነውን፣ እና የተበላሸ መሆኑን የምናውቀውን። ካዝናዎ ኢንተርኔት ባይኖርም ትእዛዝ መቀበሉንና ሽያጭ መመዝገቡን ይቀጥላል — ያ የካዝናው መቋረጥ አይደለም።',
+    supportTitle: 'የሆነ ነገር ተበላሽቶ እዚህ ካልተጠቀሰ',
+    supportBody: 'ይደውሉልን። በስልክ የተነገረ ብልሽት በሁለት ሰዓት ውስጥ ይመለሳል።',
+  },
   contact: {
     eyebrow: 'ቀጣዩ እርምጃ',
     // The menu-photograph line moved up into the closing section. What belongs here is the

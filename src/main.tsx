@@ -59,6 +59,107 @@ function supportLine() {
     });
 }
 
+/* ---------- status page ---------- */
+
+/**
+ * The two live things on the status page: the state, and what is open.
+ *
+ * Plain DOM, no React, no dictionary import. This is the page somebody opens when the till is
+ * down, often tethered to a phone, so what it costs to read matters more here than anywhere else
+ * on the site. The labels were prerendered into a JSON block in the language of the document.
+ *
+ * Everything the page says without this - why there is no uptime percentage, the nightly window,
+ * the telephone number - is already in the HTML. A failed fetch leaves those standing and says so,
+ * rather than leaving "Checking..." on screen for ever.
+ */
+function statusPage() {
+  const root = document.querySelector('[data-status="state"]');
+  if (!root) return;
+
+  const labels = JSON.parse(document.querySelector('[data-status-labels]')?.textContent ?? '{}');
+  const dot = document.querySelector<HTMLElement>('[data-status="dot"]');
+  const checked = document.querySelector<HTMLElement>('[data-status="checked-at"]');
+  const list = document.querySelector<HTMLElement>('[data-status="notices"]');
+
+  const say = (text: string) => (root.textContent = text);
+  const line = (text: string, dim = true) => {
+    const p = document.createElement('p');
+    p.textContent = text;
+    p.style.color = dim ? 'var(--fg-dim)' : 'var(--fg)';
+    p.style.margin = '0';
+    return p;
+  };
+
+  const when = (iso?: string | null) =>
+    iso ? new Date(iso).toLocaleString(document.documentElement.lang || 'en') : null;
+
+  fetch(`${API_URL}/p/status`)
+    .then((r) => (r.ok ? r.json() : null))
+    .then((body) => {
+      const page = body?.data;
+      if (!page?.state) throw new Error('no status');
+
+      say(labels.states?.[page.state] ?? page.state);
+      dot?.setAttribute('data-state', page.state);
+      const at = when(page.checkedAt);
+      if (checked && at) checked.textContent = `${labels.checkedAt} ${at}`;
+
+      if (!list) return;
+      list.replaceChildren();
+
+      // The store could not be read. The state already says degraded; this says why, because
+      // "degraded" with an empty list underneath reads as a page that failed to load.
+      if (page.noticesAvailable === false) {
+        list.append(line(labels.unreachable, false));
+        return;
+      }
+      if (!page.notices?.length) {
+        list.append(line(labels.noticesNone));
+        return;
+      }
+
+      const am = document.documentElement.lang === 'am';
+      for (const n of page.notices) {
+        const item = document.createElement('div');
+        item.style.cssText = 'border-top:1px solid var(--rule);padding:16px 0;display:grid;row-gap:6px';
+
+        const tag = document.createElement('p');
+        tag.style.cssText = 'margin:0;font-size:0.875rem;color:var(--fg-faint)';
+        const kind = labels.kinds?.[n.kind] ?? n.kind;
+        const severity = n.severity ? labels.severities?.[n.severity] : null;
+        tag.textContent = severity ? `${kind} · ${severity}` : kind;
+        item.append(tag);
+
+        const title = document.createElement('h3');
+        title.style.cssText = 'margin:0;font-size:1.125rem;color:var(--fg)';
+        // An untranslated notice shows its English rather than a blank line.
+        title.textContent = (am && n.titleAm) || n.title;
+        item.append(title);
+
+        const body = (am && n.bodyAm) || n.body;
+        if (body) item.append(line(body));
+
+        const started = when(n.startsAt);
+        const until = when(n.endsAt);
+        const times = [started && `${labels.started} ${started}`, until ? `${labels.until} ${until}` : labels.ongoing]
+          .filter(Boolean)
+          .join(' · ');
+        if (times) {
+          const stamp = line(times);
+          stamp.style.fontSize = '0.875rem';
+          stamp.style.color = 'var(--fg-faint)';
+          item.append(stamp);
+        }
+        list.append(item);
+      }
+    })
+    .catch(() => {
+      say(labels.states?.DEGRADED ?? '');
+      dot?.setAttribute('data-state', 'DEGRADED');
+      if (list) list.replaceChildren(line(labels.unreachable, false));
+    });
+}
+
 /* ---------- islands ---------- */
 
 const ISLANDS: Record<string, () => Promise<{ default: (props: never) => unknown }>> = {
@@ -118,6 +219,7 @@ menu();
 document.querySelectorAll('[data-print]').forEach((b) => b.addEventListener('click', () => print()));
 islands();
 supportLine();
+statusPage();
 const idle = (fn: () => void) =>
   'requestIdleCallback' in window ? requestIdleCallback(fn, { timeout: 4000 }) : setTimeout(fn, 2000);
 addEventListener('load', () => idle(analytics), { once: true });

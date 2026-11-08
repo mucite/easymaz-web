@@ -116,6 +116,44 @@ const en = {
     fallbackHoursCritical: 'If Easymaz stops working: every day, 8:00 to 22:00',
     answerWithin: 'A fault reported by phone is answered within two hours.',
   },
+  /**
+   * The status page.
+   *
+   * <p>Article 14(1)(e)'s field visit looks on the supplier's own website for a page indicating
+   * uptime, scheduled maintenance or known issues. Two of those three are published here; the
+   * third is refused in writing, and the refusal is the honest part.
+   */
+  status: {
+    title: 'Service status',
+    description:
+      'Whether Easymaz is working, what maintenance is planned, and what is known to be broken.',
+    heading: 'Service status',
+    lede: 'What we know about our own service, published as we know it.',
+    checking: 'Checking…',
+    checkedAt: 'Checked',
+    states: {
+      OPERATIONAL: 'No known problems',
+      DEGRADED: 'Working, but not as it should',
+      DOWN: 'Not working',
+    },
+    unreachable:
+      'This page could not reach the status service. That is itself worth knowing — but the telephone below is answered either way.',
+    noticesTitle: 'Known issues and planned work',
+    noticesNone: 'Nothing open. When something is wrong we put it here, with the time it started.',
+    kinds: { INCIDENT: 'Known issue', MAINTENANCE: 'Planned work' },
+    severities: { MINOR: 'Working, but not as it should', MAJOR: 'Not working' },
+    started: 'Started',
+    until: 'Until',
+    ongoing: 'Still open',
+    maintenanceTitle: 'The nightly window',
+    maintenanceBody:
+      'Updates install only between {from} and {to}, your own local time. A restart interrupts the till for about thirty seconds, which is why it happens then and not during service.',
+    uptimeTitle: 'Why there is no uptime percentage here',
+    uptimeBody:
+      'Easymaz runs on a machine in your building, on your electricity and your network. A percentage covering those would be a figure about somebody else\'s premises, so we do not publish one. What we publish is what we control: whether our own service is answering, what we have planned, and what we know is broken. Your till keeps taking orders and recording sales with the internet down — that is not an outage of the register.',
+    supportTitle: 'If something is wrong and it is not here',
+    supportBody: 'Ring us. A fault reported by telephone is answered within two hours.',
+  },
   contact: {
     eyebrow: 'Next step',
     title: 'Tell us where your restaurant is.',

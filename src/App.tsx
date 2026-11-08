@@ -16,6 +16,7 @@ import { QrMenuPage } from './pages/QrMenuPage';
 import { RegisterPage } from './pages/RegisterPage';
 import { VenuePage } from './pages/VenuePage';
 import { AddisPage } from './pages/AddisPage';
+import { StatusPage } from './pages/StatusPage';
 import { GuideIndex } from './pages/GuideIndex';
 import { guideBySlug } from './content/guides';
 import { venueBySlug } from './content/venues';
@@ -80,6 +81,7 @@ export default function App({ route, lang }: { route: Route; lang: Lang }) {
           {route.kind === 'register' && <RegisterPage />}
           {venue && <VenuePage venue={venue} />}
           {route.kind === 'addis' && <AddisPage />}
+          {route.kind === 'status' && <StatusPage />}
           {route.kind === 'guides' && <GuideIndex />}
           {guide && <GuidePage guide={guide} />}
         </Box>

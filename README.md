@@ -1,6 +1,6 @@
-# Easymaz — marketing site
+# Alempos — marketing site
 
-Static, bilingual (English / አማርኛ) marketing site for **Easymaz**, a
+Static, bilingual (English / አማርኛ) marketing site for **Alempos**, a
 point-of-sale system for restaurants and cafés in Ethiopia. React + TypeScript +
 Vite + Material UI, prerendered to static HTML.
 
@@ -55,9 +55,9 @@ public/                 static assets and robots.txt
 
 ## Accreditation
 
-**Easymaz is not yet accredited under Directive 1142/2026** (submission being
-prepared, as at 13 September 2026). Nothing on the site may say or imply it is —
-no string in `src/i18n/` applies "accredited" / "እውቅና" to Easymaz, and no
+**Alempos is not yet accredited under Directive 1142/2026** (submission being
+prepared, as at 10 November 2026). Nothing on the site may say or imply it is —
+no string in `src/i18n/` applies "accredited" / "እውቅና" to Alempos, and no
 structured data asserts a credential. The word appears only in guides, describing
 what the directive requires of any supplier.
 
@@ -65,7 +65,7 @@ The day it is granted, in this order (Amharic in each step):
 
 1. Guide `accredited-sales-register-supplier` in `src/content/guides.ts`: add
    reference number, date, issuing body; bump `updated`.
-2. `pricing.faq` in `en.ts` / `am.ts`: add "Is Easymaz accredited?" with the
+2. `pricing.faq` in `en.ts` / `am.ts`: add "Is Alempos accredited?" with the
    number. The `FAQPage` schema is built from that array.
 3. Compliance section on the home page: one line with the number.
 4. Schema: `Certification` node on the `SoftwareApplication`, in both
@@ -73,7 +73,7 @@ The day it is granted, in this order (Amharic in each step):
 5. `meta.title` / `pricing.title` may then use the word.
 6. Search Console: request indexing for the changed URLs.
 7. Get listed on the Authority's supplier register, if one exists, under the
-   exact name "Easymaz".
+   exact name "Alempos".
 
 ## Amharic review
 
@@ -90,4 +90,4 @@ bottom-right corner free of our fixed elements.
 
 ## License
 
-Proprietary — copyright (c) 2026 Easymaz, all rights reserved. See [LICENSE](LICENSE).
+Proprietary — copyright (c) 2026 Alempos, all rights reserved. See [LICENSE](LICENSE).
